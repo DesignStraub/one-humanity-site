@@ -53,7 +53,7 @@ const LINKS = {
 /* Words that appear inside the 3D rooms and in the panels. */
 const TEXT = {
   de: {
-    foyer: 'Foyer', robotics: 'Robotics', games: 'Games', werkstatt: 'Werkstatt', kunst: 'Kunst', apps: 'Apps',
+    foyer: 'Start', robotics: 'Robotics', games: 'Games', werkstatt: 'Werkstatt', kunst: 'Kunst', apps: 'Apps',
     appsTitle: 'Online ausprobieren', appsNote: 'Läuft im Browser – ohne Konto, ohne Installation.', appOpen: 'Jetzt öffnen ↗',
     werkstattSub: 'Tools & 3D-Design', kunstSub: 'Art · @marcelloswigswag', roboticsSub: 'Hauptraum · Yusu',
     gamesSub: 'Dahinter: Kunst',
@@ -101,7 +101,7 @@ const TEXT = {
     stickerLabel: 'Kostenloses Sticker-Set anfragen', etsyLabel: 'Zum Shop'
   },
   en: {
-    foyer: 'Foyer', robotics: 'Robotics', games: 'Games', werkstatt: 'Workshop', kunst: 'Art', apps: 'Apps',
+    foyer: 'Home', robotics: 'Robotics', games: 'Games', werkstatt: 'Workshop', kunst: 'Art', apps: 'Apps',
     appsTitle: 'Try it online', appsNote: 'Runs in the browser – no account, nothing to install.', appOpen: 'Open now ↗',
     werkstattSub: 'Tools & 3D design', kunstSub: 'Art · @marcelloswigswag', roboticsSub: 'Main hall · Yusu',
     gamesSub: 'Behind it: art',
@@ -1941,6 +1941,308 @@ function buildApps() {
     holo.rotation.y = time * 0.35;
     holo.position.y = 3.55 + Math.sin(time * 0.8) * 0.08;
   });
+
+  buildForest();
+}
+
+/* --------------------------------------------------------------------------
+   Apps room as a little forest: soft forest floor with moss and leaves,
+   ferns, grass, two slender trees, glowing mushrooms and fireflies.
+   Everything of one kind is merged into one mesh, so it stays light.
+   -------------------------------------------------------------------------- */
+function mergeInto(list) {
+  // list: [geometry, matrix] → one non-indexed geometry with position/normal/uv
+  const pos = [], nor = [], uv = [];
+  for (const [g0, m] of list) {
+    const g = (g0.index ? g0.toNonIndexed() : g0.clone()).applyMatrix4(m);
+    if (!g.attributes.normal) g.computeVertexNormals();
+    pos.push(...g.attributes.position.array);
+    nor.push(...g.attributes.normal.array);
+    if (g.attributes.uv) uv.push(...g.attributes.uv.array);
+    else for (let i = 0; i < g.attributes.position.count; i++) uv.push(0, 0);
+    g.dispose();
+  }
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  out.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  return out;
+}
+const mtx = (x, y, z, ry = 0, rx = 0, sx = 1, sy = sx, sz = sx) => new THREE.Matrix4().compose(
+  new THREE.Vector3(x, y, z),
+  new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, 0, 'YXZ')),
+  new THREE.Vector3(sx, sy, sz));
+
+function forestFloorTexture(w, h) {
+  const c = makeCanvas(w, h);
+  const ctx = c.getContext('2d');
+  const rnd = rng(77);
+  ctx.fillStyle = '#1d170f';
+  ctx.fillRect(0, 0, w, h);
+  // soil, lighter and darker
+  for (let i = 0; i < 900; i++) {
+    const x = rnd() * w, y = rnd() * h, r = 6 + rnd() * 40;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    const light = rnd() < 0.5;
+    g.addColorStop(0, light ? 'rgba(74,56,34,.35)' : 'rgba(8,6,3,.35)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  // moss patches
+  for (let i = 0; i < 70; i++) {
+    const x = rnd() * w, y = rnd() * h, r = 30 + rnd() * 110;
+    for (let k = 0; k < 60; k++) {
+      const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()) * r;
+      const px = x + Math.cos(a) * d, py = y + Math.sin(a) * d, pr = 4 + rnd() * 12;
+      const g = ctx.createRadialGradient(px, py, 0, px, py, pr);
+      const gr = 70 + rnd() * 50;
+      g.addColorStop(0, `rgba(${40 + rnd() * 30},${gr},${22 + rnd() * 16},.55)`);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(px - pr, py - pr, pr * 2, pr * 2);
+    }
+  }
+  // needles and twigs
+  ctx.lineCap = 'round';
+  for (let i = 0; i < 1600; i++) {
+    const x = rnd() * w, y = rnd() * h, a = rnd() * Math.PI, l = 4 + rnd() * 9;
+    ctx.strokeStyle = `rgba(${90 + rnd() * 60},${60 + rnd() * 40},${30 + rnd() * 20},.5)`;
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); ctx.stroke();
+  }
+  for (let i = 0; i < 70; i++) {
+    const x = rnd() * w, y = rnd() * h, a = rnd() * Math.PI, l = 20 + rnd() * 50;
+    ctx.strokeStyle = 'rgba(60,42,26,.8)';
+    ctx.lineWidth = 2 + rnd() * 2;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); ctx.stroke();
+  }
+  // fallen leaves
+  const leafCols = ['#7a4a1c', '#8e5a22', '#5e3a18', '#6d6a26', '#9a6b2a', '#4c3216'];
+  for (let i = 0; i < 520; i++) {
+    const x = rnd() * w, y = rnd() * h, s = 4 + rnd() * 7;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rnd() * Math.PI * 2);
+    ctx.globalAlpha = 0.55 + rnd() * 0.4;
+    ctx.fillStyle = leafCols[Math.floor(rnd() * leafCols.length)];
+    ctx.beginPath(); ctx.ellipse(0, 0, s, s * 0.5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.25)';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath(); ctx.moveTo(-s, 0); ctx.lineTo(s, 0); ctx.stroke();
+    ctx.restore();
+  }
+  // a few spots of glowing moss
+  for (let i = 0; i < 26; i++) {
+    const x = rnd() * w, y = rnd() * h, r = 3 + rnd() * 6;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r * 3);
+    g.addColorStop(0, 'rgba(150,255,200,.55)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r * 3, y - r * 3, r * 6, r * 6);
+  }
+  return c;
+}
+
+function frondTexture() {
+  const c = makeCanvas(128, 512);
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, 128, 512);
+  ctx.strokeStyle = '#3e6a2a';
+  ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(64, 512); ctx.lineTo(64, 8); ctx.stroke();
+  for (let y = 490; y > 20; y -= 14) {
+    const t = 1 - y / 512;             // 0 at the base, 1 at the tip
+    const len = 58 * Math.sin(Math.min(1, (1 - t) * 1.25) * Math.PI * 0.5) * (t < 0.08 ? t / 0.08 : 1);
+    const g = 90 + t * 70;
+    ctx.fillStyle = `rgb(${40 + t * 30},${g},${34 + t * 10})`;
+    for (const d of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(64, y);
+      ctx.quadraticCurveTo(64 + d * len * 0.6, y - 10, 64 + d * len, y - 16);
+      ctx.quadraticCurveTo(64 + d * len * 0.5, y + 2, 64, y + 6);
+      ctx.fill();
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = ANISO;
+  return tex;
+}
+
+function grassTexture() {
+  const c = makeCanvas(256, 256);
+  const ctx = c.getContext('2d');
+  const rnd = rng(31);
+  ctx.clearRect(0, 0, 256, 256);
+  for (let i = 0; i < 46; i++) {
+    const x = 20 + rnd() * 216, h = 120 + rnd() * 130, bend = (rnd() - 0.5) * 70;
+    ctx.fillStyle = `rgb(${50 + rnd() * 40},${100 + rnd() * 70},${36 + rnd() * 20})`;
+    ctx.beginPath();
+    ctx.moveTo(x - 4, 256);
+    ctx.quadraticCurveTo(x + bend * 0.4, 256 - h * 0.6, x + bend, 256 - h);
+    ctx.quadraticCurveTo(x + bend * 0.4 + 2, 256 - h * 0.55, x + 4, 256);
+    ctx.fill();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function buildForest() {
+  const r = ROOMS.apps;
+  const x0 = r.x - r.w / 2, x1 = r.x + r.w / 2, z0 = r.z - r.d / 2, z1 = r.z + r.d / 2;
+  const rnd = rng(2024);
+  const group = new THREE.Group();
+
+  // the forest floor lies just above the glass, leaving the glowing rim free
+  const ftex = new THREE.CanvasTexture(forestFloorTexture(1024, Math.round(1024 * r.d / r.w)));
+  ftex.colorSpace = THREE.SRGBColorSpace;
+  ftex.anisotropy = ANISO;
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(r.w - 0.12, r.d - 0.12), new THREE.MeshStandardMaterial({
+    map: ftex, roughness: 1, metalness: 0, emissive: 0x6a6a6a, emissiveMap: ftex
+  }));
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.set(r.x, 0.003, r.z);
+  group.add(ground);
+
+  // where plants may grow: along the walls but not in front of the screens,
+  // never in the doorway or in the middle
+  const screens = [];
+  for (const ex of exhibits) {
+    if (ex.room !== 'apps' || !ex.root) continue;
+    const v = new THREE.Vector3();
+    ex.root.getWorldPosition(v);
+    screens.push(v);
+  }
+  const freeOfScreens = (x, z, pad) => screens.every((v) => Math.hypot(v.x - x, v.z - z) > pad);
+  const inDoor = (x, z) => x > x1 - 2.2 && Math.abs(z - r.z) < 1.8;
+  const inMiddle = (x, z) => Math.hypot(x - r.x, z - r.z) < 2.4;
+
+  // ferns
+  const fronds = [];
+  const frondGeo = (len) => {
+    const g = new THREE.PlaneGeometry(0.34, len, 1, 8);
+    g.translate(0, len / 2, 0);
+    const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const tt = p.getY(i) / len;
+      p.setZ(i, tt * tt * len * 0.55);
+      p.setY(i, p.getY(i) * (1 - tt * 0.25));
+    }
+    g.computeVertexNormals();
+    return g;
+  };
+  const addFern = (x, z, size) => {
+    const n = 7 + Math.floor(rnd() * 4);
+    for (let k = 0; k < n; k++) {
+      const len = size * (0.75 + rnd() * 0.4);
+      fronds.push([frondGeo(len), mtx(x, 0, z, (k / n) * Math.PI * 2 + rnd() * 0.4, 0.35 + rnd() * 0.35)]);
+    }
+    if (size > 0.8) obstacles.push({ x, z, r: size * 0.5 });
+  };
+  const wallSpots = [];
+  for (let k = 0; k < 80; k++) {
+    const side = Math.floor(rnd() * 4);
+    const t = rnd();
+    const inset = 0.45 + rnd() * 0.5;
+    let x, z;
+    if (side === 0) { x = x0 + inset; z = z0 + 0.6 + t * (r.d - 1.2); }
+    else if (side === 1) { x = x1 - inset; z = z0 + 0.6 + t * (r.d - 1.2); }
+    else if (side === 2) { z = z0 + inset; x = x0 + 0.6 + t * (r.w - 1.2); }
+    else { z = z1 - inset; x = x0 + 0.6 + t * (r.w - 1.2); }
+    if (inDoor(x, z) || !freeOfScreens(x, z, 1.75)) continue;
+    if (wallSpots.some(([a, b]) => Math.hypot(a - x, b - z) < 0.8)) continue;
+    wallSpots.push([x, z]);
+    addFern(x, z, 0.8 + rnd() * 0.55);
+  }
+
+  // grass tufts all over, low enough not to hide anything
+  const tufts = [];
+  for (let k = 0; k < (coarse ? 70 : 120); k++) {
+    const x = x0 + 0.4 + rnd() * (r.w - 0.8), z = z0 + 0.4 + rnd() * (r.d - 0.8);
+    if (inMiddle(x, z) || inDoor(x, z)) continue;
+    const h = 0.18 + rnd() * 0.22;
+    const ry = rnd() * Math.PI;
+    for (let q = 0; q < 3; q++) {
+      const g = new THREE.PlaneGeometry(0.5, 0.5);
+      g.translate(0, 0.25, 0);
+      tufts.push([g, mtx(x, 0, z, ry + (q * Math.PI) / 3, 0, h * 1.6, h * 2, 1)]);
+    }
+  }
+
+  // two slender trees in the far corners, low-poly like the rest of the lab
+  const trunks = [], crowns = [];
+  for (const [x, z] of [[x0 + 0.95, z0 + 0.95], [x0 + 0.95, z1 - 0.95], [x1 - 0.95, z0 + 0.95], [x1 - 0.95, z1 - 0.95]]) {
+    if (!freeOfScreens(x, z, 1.4)) continue;
+    const h = 2.4 + rnd() * 0.6;
+    trunks.push([new THREE.CylinderGeometry(0.06, 0.12, h, 6), mtx(x, h / 2, z, rnd() * 3)]);
+    for (let q = 0; q < 5; q++) {
+      const s = 0.45 + rnd() * 0.3;
+      crowns.push([new THREE.IcosahedronGeometry(1, 0), mtx(x + (rnd() - 0.5) * 0.6, h - 0.2 + q * 0.28, z + (rnd() - 0.5) * 0.6, rnd() * 6, rnd() * 2, s, s * 0.9, s)]);
+    }
+    obstacles.push({ x, z, r: 0.45 });
+  }
+
+  // mushrooms that glow softly, in little groups
+  const stems = [], caps = [];
+  const glowSpots = [];
+  for (let k = 0; k < 9; k++) {
+    const [bx, bz] = wallSpots[Math.floor(rnd() * wallSpots.length)] || [x0 + 1, z0 + 1];
+    for (let q = 0; q < 3 + Math.floor(rnd() * 3); q++) {
+      const x = bx + (rnd() - 0.5) * 0.7, z = bz + (rnd() - 0.5) * 0.7;
+      const h = 0.06 + rnd() * 0.12, cr = 0.035 + rnd() * 0.05;
+      stems.push([new THREE.CylinderGeometry(cr * 0.3, cr * 0.4, h, 6), mtx(x, h / 2, z)]);
+      const cap = new THREE.SphereGeometry(cr, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2);
+      caps.push([cap, mtx(x, h, z, 0, 0, 1, 0.7, 1)]);
+    }
+    glowSpots.push([bx, bz]);
+  }
+
+  // a few mossy stones
+  const stones = [];
+  for (let k = 0; k < 8; k++) {
+    const [bx, bz] = wallSpots[Math.floor(rnd() * wallSpots.length)] || [x0 + 1, z0 + 1];
+    const s = 0.12 + rnd() * 0.2;
+    stones.push([new THREE.DodecahedronGeometry(1, 0), mtx(bx + (rnd() - 0.5) * 0.9, s * 0.35, bz + (rnd() - 0.5) * 0.9, rnd() * 6, rnd(), s * 1.3, s * 0.7, s)]);
+  }
+
+  const leafy = (map, color) => new THREE.MeshStandardMaterial({
+    map, color, roughness: 0.85, side: THREE.DoubleSide, alphaTest: 0.45, emissive: color, emissiveMap: map, emissiveIntensity: 0.28
+  });
+  if (fronds.length) group.add(new THREE.Mesh(mergeInto(fronds), leafy(frondTexture(), 0xbfe3a0)));
+  if (tufts.length) group.add(new THREE.Mesh(mergeInto(tufts), leafy(grassTexture(), 0x9cb886)));
+  if (trunks.length) group.add(new THREE.Mesh(mergeInto(trunks), new THREE.MeshStandardMaterial({ color: 0x4a3524, roughness: 0.9, emissive: 0x1a120a, flatShading: true })));
+  if (crowns.length) group.add(new THREE.Mesh(mergeInto(crowns), new THREE.MeshStandardMaterial({ color: 0x2f5e30, roughness: 0.8, emissive: 0x10261a, flatShading: true })));
+  if (stems.length) group.add(new THREE.Mesh(mergeInto(stems), new THREE.MeshBasicMaterial({ color: 0xcfe8d8 })));
+  if (caps.length) group.add(new THREE.Mesh(mergeInto(caps), new THREE.MeshBasicMaterial({ color: 0x7dffd0 })));
+  if (stones.length) group.add(new THREE.Mesh(mergeInto(stones), new THREE.MeshStandardMaterial({ color: 0x4d5a4a, roughness: 0.95, emissive: 0x141a12, flatShading: true })));
+  // soft glow over each mushroom group (sprites instead of lamps)
+  for (const [x, z] of glowSpots) {
+    const g = new THREE.Sprite(new THREE.SpriteMaterial({ map: DOT, color: 0x7dffd0, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false }));
+    g.scale.setScalar(1.1);
+    g.position.set(x, 0.18, z);
+    group.add(g);
+  }
+  scene.add(group);
+
+  // fireflies drifting slowly through the room
+  const flies = [];
+  for (let k = 0; k < (coarse ? 14 : 24); k++) {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: DOT, color: 0xd8ff8a, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false }));
+    sp.scale.setScalar(0.09);
+    const f = { sp, x: x0 + 0.8 + rnd() * (r.w - 1.6), z: z0 + 0.8 + rnd() * (r.d - 1.6), y: 0.4 + rnd() * 2.2, ph: rnd() * 10, sp2: 0.2 + rnd() * 0.3 };
+    flies.push(f);
+    scene.add(sp);
+  }
+  animated.push((dt, time) => {
+    if (state.room !== 'apps' && state.started) return;
+    for (const f of flies) {
+      const t = time * f.sp2 + f.ph;
+      f.sp.position.set(f.x + Math.sin(t) * 0.8, f.y + Math.sin(t * 1.7) * 0.3, f.z + Math.cos(t * 0.8) * 0.8);
+      f.sp.material.opacity = 0.35 + 0.5 * Math.max(0, Math.sin(t * 2.3 + f.ph));
+    }
+  });
 }
 
 /* --------------------------------------------------------------------------
@@ -3629,7 +3931,7 @@ document.querySelectorAll('[data-room-link]').forEach((a) => a.addEventListener(
    -------------------------------------------------------------------------- */
 const HASH_ROOMS = {
   robotics: 'robotics', projekte: 'robotics', games: 'games', tools: 'werkstatt', design: 'werkstatt',
-  werkstatt: 'werkstatt', workshop: 'werkstatt', kunst: 'kunst', art: 'kunst', foyer: 'foyer', haltung: 'foyer', ueber: 'foyer',
+  werkstatt: 'werkstatt', workshop: 'werkstatt', kunst: 'kunst', art: 'kunst', foyer: 'foyer', start: 'foyer', home: 'foyer', haltung: 'foyer', ueber: 'foyer',
   apps: 'apps', online: 'apps'
 };
 /* Where a link points: a room, and maybe an exhibit in it. */
