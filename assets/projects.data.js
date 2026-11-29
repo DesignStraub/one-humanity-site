@@ -149,6 +149,60 @@ window.OH_PROJECTS = [
       href: 'https://www.youtube.com/@marcelloswigswag',
       label: { de: 'Updates auf YouTube', en: 'Updates on YouTube' }
     },
+    // the concept wall and the bonus at the top of the light steps in the 3D gallery
+    concept: {
+      title: { de: 'So wird Yusu', en: 'Where Yusu is going' },
+      facts: {
+        de: [
+          'Rumpf im CAD: schwarzer Kern, weiße Platten mit Dreiecksfacetten (Stil A)',
+          'Zwei 18-V-Werkzeugakkus tief im Becken, einer lässt sich im Betrieb wechseln',
+          'Drei LEDs auf Herzhöhe zeigen immer an, wenn die Kamera läuft',
+          'Gleiche Modul-Anschlüsse an Hals, Schultern und Hüften – jedes Modul passt überall',
+          'Ziel: Jeder mit einem 3D-Drucker kann Yusu nachbauen'
+        ],
+        en: [
+          'Torso in CAD: black core, white plates with triangle facets (style A)',
+          'Two 18 V power tool batteries low in the pelvis, one can be swapped while running',
+          'Three LEDs at heart height always show when the camera is on',
+          'The same module ports at neck, shoulders and hips – every module fits everywhere',
+          'Goal: anyone with a 3D printer can build Yusu'
+        ]
+      },
+      items: [
+        {
+          src: 'img/yusu-torso-v4.jpg', w: 1024, h: 1280,
+          caption: { de: 'Rumpf v4 im CAD, Stil A (November 2026)', en: 'Torso v4 in CAD, style A (November 2026)' },
+          alt: { de: 'CAD-Render des Rumpfs: weiße facettierte Platten auf schwarzem Kern, runde Schulter-Anschlüsse, Hals oben, auf einem Standfuß', en: 'CAD render of the torso: white faceted plates on a black core, round shoulder ports, neck on top, on a stand' }
+        },
+        {
+          src: 'img/yusu-torso-luft.jpg', w: 1109, h: 1280,
+          caption: { de: 'Schnitt: Akkus unten, Luftweg für den Rechner, Rest bleibt trocken', en: 'Section: batteries at the bottom, an air path for the computer, the rest stays dry' },
+          alt: { de: 'Schnittbild des Rumpfs mit Akku unten, Elektronik und Pfeilen für den Luftweg', en: 'Section of the torso with the battery at the bottom, electronics and arrows for the air path' }
+        },
+        {
+          src: 'img/yusu-torso-stile.jpg', w: 1400, h: 1264,
+          caption: { de: 'Drei Stile zur Wahl – gewählt wurde A, zweifarbig wie der Kopf', en: 'Three styles to choose from – A won, two-tone like the head' },
+          alt: { de: 'Vergleich von drei Rumpf-Varianten von vorne und hinten: zweifarbig facettiert, zweifarbig glatt, ganz weiß', en: 'Comparison of three torso variants from front and back: two-tone faceted, two-tone smooth, all white' }
+        },
+        {
+          src: 'img/yusu-body-exploded.jpg', w: 853, h: 1280,
+          caption: { de: 'Konzept: Kopf, Rumpf, Arme und Beine als steckbare Module', en: 'Concept: head, torso, arms and legs as plug-in modules' },
+          alt: { de: 'Explosionsbild des ganzen Roboters: Kopf, Hals, Rumpf, Arme und Beine schweben getrennt voneinander', en: 'Exploded view of the whole robot: head, neck, torso, arms and legs floating apart' }
+        }
+      ],
+      inside: [
+        {
+          src: 'img/yusu-head-inside.jpg', w: 1280, h: 914,
+          caption: { de: 'Im Kopf: Innenrahmen mit Platinen im CAD', en: 'Inside the head: the inner frame with boards in CAD' },
+          alt: { de: 'CAD-Render: geöffneter Kopf, innen ein Rahmen mit grünen Platinen, darunter der Hals', en: 'CAD render: the opened head, a frame with green boards inside, the neck below' }
+        },
+        {
+          src: 'img/yusu-head-wiring.jpg', w: 825, h: 1100,
+          caption: { de: 'Der echte Kopf, offen auf dem Tisch: Kabel, Display-Platine, Servo', en: 'The real head, open on the bench: wires, display board, servo' },
+          alt: { de: 'Foto: der weiße facettierte Kopf liegt geöffnet auf einer Arbeitsmatte, innen Platinen und bunte Kabel', en: 'Photo: the white faceted head lies open on a work mat, boards and coloured wires inside' }
+        }
+      ]
+    },
     de: {
       title: 'Yusu – OneHumanity R1',
       tagline: 'Ein modularer Roboter in Menschengröße. Begleiter statt Diener.',
