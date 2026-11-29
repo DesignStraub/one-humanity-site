@@ -300,6 +300,9 @@ const walkRects = [];     // [minX, maxX, minZ, maxZ]
 const obstacles = [];     // { x, z, r } circles
 const labels = [];        // canvas textures that depend on the language
 const animated = [];      // per-frame callbacks (dt, time)
+// extras the automatic quality may switch off: level 1 = first to go, 2 = next
+const QFX = { 1: [], 2: [] };
+const qfx = (level, obj) => { QFX[level].push(obj); return obj; };
 
 /* --------------------------------------------------------------------------
    Canvas helpers: text boards, plaques, procedural floors
@@ -1385,7 +1388,7 @@ function buildRoboticsFx(r, color) {
   grid.rotation.x = -Math.PI / 2;
   grid.position.set(r.x, 0.008, r.z);
   grid.renderOrder = 1;
-  scene.add(grid);
+  scene.add(qfx(2, grid));
 
   // 2 · orbit rings around the hologram, each with a bright node
   const orbit = new THREE.Group();
@@ -1427,7 +1430,7 @@ function buildRoboticsFx(r, color) {
   pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
   const sparks = new THREE.Points(pGeo, new THREE.PointsMaterial({ map: DOT, color: 0xbff0ff, size: 0.07, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
   sparks.frustumCulled = false;
-  scene.add(sparks);
+  scene.add(qfx(1, sparks));
 
   // 5 · two energy columns with light cables to the stage
   const column = fxMat(`
@@ -1521,7 +1524,7 @@ function buildRoboticsFx(r, color) {
   }));
   crown.rotation.x = Math.PI / 2;
   crown.position.set(C.x, r.h - 0.4, C.z);
-  scene.add(crown);
+  scene.add(qfx(2, crown));
 
   const tmp = new THREE.Vector3();
   animated.push((dt, time) => {
@@ -1599,14 +1602,14 @@ function rowOnWall(roomId, side, items, opts, openFor) {
 }
 
 /* One project as a framed picture with a plaque, opening the project panel. */
-function projectFrame(p, roomId, side, along, { y = 1.75, maxW = 1.7, maxH = 1.25, style = 'dark', dark = false } = {}) {
+function projectFrame(p, roomId, side, along, { y = 1.75, maxW = 1.7, maxH = 1.25, style = 'dark', dark = false, out = 0.03 } = {}) {
   const img = p.image || {};
   const f = framed({ src: img.src, w: img.w || 4, h: img.h || 3, maxW, maxH, style });
-  place(f.group, wallSpot(roomId, side, along, y));
+  place(f.group, wallSpot(roomId, side, along, y, out));
   const [, fh] = f.group.userData.size;
   const status = R && R.STATUS[p.status];
   const cap = plaque({ de: (p.de || p.en || {}).title, en: (p.en || p.de || {}).title }, () => (status ? pick(status) : ''), { width: Math.min(maxW, 1.4), accent: ROOMS[roomId].accent });
-  place(cap, wallSpot(roomId, side, along, y - fh / 2 - 0.3));
+  place(cap, wallSpot(roomId, side, along, y - fh / 2 - 0.3, out));
   return addExhibit({ id: 'project-' + p.id, root: f.group, meshes: [...f.meshes, cap], room: roomId, open: () => openProject(p) });
 }
 
@@ -2432,7 +2435,7 @@ function buildForest() {
     map, color, roughness: 0.85, side: THREE.DoubleSide, alphaTest: 0.45, emissive: color, emissiveMap: map, emissiveIntensity: 0.28
   });
   if (fronds.length) group.add(new THREE.Mesh(mergeInto(fronds), leafy(frondTexture(), 0xbfe3a0)));
-  if (tufts.length) group.add(new THREE.Mesh(mergeInto(tufts), leafy(grassTexture(), 0x9cb886)));
+  if (tufts.length) group.add(qfx(2, new THREE.Mesh(mergeInto(tufts), leafy(grassTexture(), 0x9cb886))));
   if (trunks.length) group.add(new THREE.Mesh(mergeInto(trunks), new THREE.MeshStandardMaterial({ color: 0x4a3524, roughness: 0.9, emissive: 0x1a120a, flatShading: true })));
   if (crowns.length) group.add(new THREE.Mesh(mergeInto(crowns), new THREE.MeshStandardMaterial({ color: 0x2f5e30, roughness: 0.8, emissive: 0x10261a, flatShading: true })));
   if (stems.length) group.add(new THREE.Mesh(mergeInto(stems), new THREE.MeshBasicMaterial({ color: 0xcfe8d8 })));
@@ -2454,7 +2457,7 @@ function buildForest() {
     sp.scale.setScalar(0.09);
     const f = { sp, x: x0 + 0.8 + rnd() * (r.w - 1.6), z: z0 + 0.8 + rnd() * (r.d - 1.6), y: 0.4 + rnd() * 2.2, ph: rnd() * 10, sp2: 0.2 + rnd() * 0.3 };
     flies.push(f);
-    scene.add(sp);
+    scene.add(qfx(1, sp));
   }
   animated.push((dt, time) => {
     if (state.room !== 'apps' && state.started) return;
@@ -2793,7 +2796,8 @@ function buildWorkshop() {
   const n = designs.length;
   designs.forEach((p, i) => {
     const along = n > 1 ? -5.6 + (11.2 / (n - 1)) * i : 0;
-    projectFrame(p, 'werkstatt', 's', along, { y: 2.3, maxW: 1.45, maxH: 1.15, style: 'dark' });
+    // a little off the pegboard, so the glow behind the frame never shares its plane
+    projectFrame(p, 'werkstatt', 's', along, { y: 2.3, maxW: 1.45, maxH: 1.15, style: 'dark', out: 0.07 });
   });
 
   // photos of the real workshop next to the door
@@ -3140,7 +3144,7 @@ function buildMotes() {
       }`,
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
   });
-  const motes = new THREE.Points(geo, mat);
+  const motes = qfx(1, new THREE.Points(geo, mat));
   motes.frustumCulled = false;
   scene.add(motes);
 
@@ -4640,24 +4644,60 @@ let debugTime = 0;
 /* Keep it smooth: on a device that cannot keep up, render a little coarser;
    when there is room again, sharpen back up. */
 const MAX_PR = Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2);
-const MIN_PR = Math.min(MAX_PR, coarse ? 0.8 : 1);
-const perf = { sum: 0, n: 0, good: 0 };
+const BASE_MIN_PR = Math.min(MAX_PR, coarse ? 0.8 : 1);
+const perf = { sum: 0, n: 0, good: 0, slow: 0, fast: 0, told: false };
+/* Automatic graphics level: if it stays slow even at the coarsest
+   resolution, switch off extras step by step (and allow a coarser
+   resolution); if it runs freely for a long while, bring them back.
+   Antialiasing always stays on. The level is remembered per browser. */
+let qLevel = 0;
+try { qLevel = Math.max(0, Math.min(2, parseInt(localStorage.getItem('oh-quality') || '0', 10) || 0)); } catch (e) { /* private mode */ }
+const minPr = () => Math.max(0.6, BASE_MIN_PR - qLevel * 0.15);
+function setPr(v) {
+  renderer.setPixelRatio(v);
+  skyUniforms.uPixel.value = v;
+}
+function applyQuality() {
+  for (const lvl of [1, 2]) for (const o of QFX[lvl]) o.visible = qLevel < lvl;
+  try { localStorage.setItem('oh-quality', String(qLevel)); } catch (e) { /* private mode */ }
+}
 function adaptQuality(raw) {
   if (document.hidden || raw > 0.25 || state.arriving) return;
   perf.sum += raw;
   perf.n++;
   if (perf.sum < 2) return;
   const avg = perf.sum / perf.n;
+  const span = perf.sum;
   perf.sum = 0;
   perf.n = 0;
   const pr = renderer.getPixelRatio();
-  if (avg > 1 / 40 && pr > MIN_PR + 0.01) {
-    renderer.setPixelRatio(Math.max(MIN_PR, pr - 0.2));
+  const lo = minPr();
+  if (avg > 1 / 40 && pr > lo + 0.01) {
+    setPr(Math.max(lo, pr - 0.2));
     perf.good = 0;
   } else if (avg < 1 / 56 && pr < MAX_PR - 0.01) {
-    if (++perf.good >= 3) { renderer.setPixelRatio(Math.min(MAX_PR, pr + 0.2)); perf.good = 0; }
+    if (++perf.good >= 3) { setPr(Math.min(MAX_PR, pr + 0.2)); perf.good = 0; }
   } else {
     perf.good = 0;
+  }
+  // under ~30 fps for 6 s at the coarsest resolution: one level down
+  if (avg > 1 / 30 && pr <= lo + 0.01 && qLevel < 2) {
+    perf.slow += span;
+    perf.fast = 0;
+    if (perf.slow >= 6) {
+      qLevel++;
+      perf.slow = 0;
+      applyQuality();
+      if (!perf.told) { perf.told = true; toast(pick({ de: 'Grafik automatisch etwas reduziert, damit es flüssig bleibt.', en: 'Graphics turned down a little to keep it smooth.' }), 4200); }
+    }
+  } else if (avg < 1 / 58 && pr >= MAX_PR - 0.01 && qLevel > 0) {
+    // runs freely at full resolution for 25 s: one level back up
+    perf.fast += span;
+    perf.slow = 0;
+    if (perf.fast >= 25) { qLevel--; perf.fast = 0; applyQuality(); }
+  } else {
+    perf.slow = Math.max(0, perf.slow - span * 0.5);
+    perf.fast = 0;
   }
 }
 function tick() {
@@ -4801,12 +4841,15 @@ buildApps();
 buildWorkshop();
 buildArt();
 buildMotes();
+applyQuality();
 
 camera.position.copy(state.pos);
 renderer.setAnimationLoop(tick);
 
 // ?debug in the address: handles for testing in the browser console
 if (/[?&]debug\b/.test(location.search)) window.OH_GALLERY = { THREE, renderer, scene, camera, state, exhibits, goToRoom, visit, beamTo, arrive, finishArrival, hands, handUniforms, poseHands, vm, VM, body, pointAt,
+  quality(l) { if (l === undefined) return qLevel; qLevel = l; applyQuality(); return qLevel; },
+  adapt: (raw) => adaptQuality(raw),
   // run the scene forward by `sec` seconds at once (hidden tabs barely animate)
   advance(sec, step = 1 / 30) { for (let x = 0; x < sec; x += step) { debugTime += step; frame(step, clock.elapsedTime + debugTime); } }
 };
