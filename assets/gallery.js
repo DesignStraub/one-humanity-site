@@ -1963,6 +1963,178 @@ function createEyes(L = EYES_FACE) {
 }
 
 /* --------------------------------------------------------------------------
+   Games room effects: a neon grid in the glass floor with light rolling
+   through it, neon tubes along the walls, floating pixel icons from our own
+   games (Pfand bottle, crown, comet, nitro bolt, heart), a light cone over
+   the big machine with sparks, and a CRT look for the cabinet screens.
+   Shaders and sprites only, no lamps.
+   -------------------------------------------------------------------------- */
+function gamesFx(r) {
+  const uTime = { value: 0 };
+  const PINK = new THREE.Color(0xff4fa0);
+  const CYAN = new THREE.Color(0x4fd8ff);
+  const mat = (fragment, extra = {}, opts = {}) => new THREE.ShaderMaterial({
+    uniforms: { uTime, ...extra },
+    vertexShader: `varying vec2 vUv; varying vec3 vW;
+      void main(){ vUv = uv; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: `uniform float uTime; varying vec2 vUv; varying vec3 vW;
+      ${fragment}`,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false, ...opts
+  });
+
+  // 1 · neon grid in the floor: pink squares, cyan bands rolling from the
+  // foyer door towards the back, a calm ring around the floor sign
+  const grid = new THREE.Mesh(new THREE.PlaneGeometry(r.w - 0.2, r.d - 0.2), mat(`
+    uniform vec2 uCenter; uniform vec3 uPink; uniform vec3 uCyan;
+    void main(){
+      vec2 p = vW.xz / 1.0;
+      vec2 g = abs(fract(p) - 0.5);
+      vec2 fw = fwidth(p) * 1.4;
+      float line = max(1.0 - smoothstep(0.0, fw.x, 0.5 - g.x), 1.0 - smoothstep(0.0, fw.y, 0.5 - g.y));
+      float x = vW.x - uCenter.x;
+      float band = pow(0.5 + 0.5 * sin(x * 0.9 - uTime * 2.2), 10.0);
+      float d = distance(vW.xz, uCenter);
+      float calm = smoothstep(1.7, 2.3, d);
+      float edge = smoothstep(2.5, 6.5, max(abs(vW.x - uCenter.x) * 0.95, abs(vW.z - uCenter.y) * 1.15));
+      vec3 col = mix(uPink, uCyan, band);
+      float a = line * (0.10 + 0.22 * edge + 0.55 * band) * calm;
+      gl_FragColor = vec4(col, a);
+    }`, { uCenter: { value: new THREE.Vector2(r.x, r.z) }, uPink: { value: PINK }, uCyan: { value: CYAN } }));
+  grid.rotation.x = -Math.PI / 2;
+  grid.position.set(r.x, 0.008, r.z);
+  grid.renderOrder = 1;
+  scene.add(qfx(2, grid));
+
+  // 2 · neon tubes along the walls: a cyan one near the floor, a pink one up
+  // high, with light running through them
+  const tube = (color, speed) => mat(`
+    uniform vec3 uColor; uniform float uLen; uniform float uSpeed;
+    void main(){
+      float core = 1.0 - abs(vUv.y - 0.5) * 2.0;
+      float run = pow(0.5 + 0.5 * sin(vUv.x * uLen * 1.4 - uTime * uSpeed), 6.0);
+      gl_FragColor = vec4(mix(uColor, vec3(1.0), run * 0.5 * core), core * (0.55 + 0.45 * run));
+    }`, { uColor: { value: new THREE.Color(color) }, uLen: { value: 1 }, uSpeed: { value: speed } });
+  for (const side of ['n', 's', 'e', 'w']) {
+    const len = (side === 'n' || side === 's' ? r.w : r.d) - WALL * 2 - 0.3;
+    for (const [y, color, speed, hgt] of [[0.14, 0x4fd8ff, 3.0, 0.05], [r.h - 0.22, 0xff4fa0, -2.2, 0.06]]) {
+      // the cyan tube near the floor stops at the doors
+      const piece = (len - DOOR_W) / 2 - 0.1;
+      const parts = (y < 1 && (side === 'e' || side === 'w'))
+        ? [[-(DOOR_W / 2 + 0.1 + piece / 2), piece], [DOOR_W / 2 + 0.1 + piece / 2, piece]]
+        : [[0, len]];
+      for (const [along, l] of parts) {
+        const m = tube(color, speed);
+        m.uniforms.uLen.value = l;
+        const strip = new THREE.Mesh(new THREE.PlaneGeometry(l, hgt), m);
+        place(strip, wallSpot('games', side, along, y, 0.08));
+      }
+    }
+  }
+
+  // 3 · pixel icons floating high up, built from glowing cubes
+  const ICONS = {
+    bottle: { px: ['....kk....', '....kk....', '....gg....', '...gggg...', '..gggggg..', '..gwgggg..', '..gwgggg..', '..gyyyyg..', '..gyyyyg..', '..gggggg..', '..gggggg..', '...gggg...'] },
+    crown: { px: ['y...y...y', 'yy.yyy.yy', 'yyyyyyyyy', 'yrryybbyy', 'yyyyyyyyy'] },
+    comet: { px: ['.......oyy', '......oyyy', '.....ooyyo', '....oo.oo.', '...oo.....', '..o.......', '.o........'] },
+    bolt: { px: ['....ccc', '...ccc.', '..ccc..', '.cccccc', '....cc.', '...cc..', '..cc...', '.c.....'] },
+    heart: { px: ['.pp...pp.', 'ppppppppp', 'ppwpppppp', '.ppppppp.', '..ppppp..', '...ppp...', '....p....'] }
+  };
+  const PAL = { k: 0x3f7a4a, g: 0x5dff8a, w: 0xffffff, y: 0xffd54a, r: 0xff4f6a, b: 0x4fa8ff, o: 0xff8a3c, c: 0x5fe6ff, p: 0xff5fa2 };
+  const cube = new THREE.BoxGeometry(1, 1, 1.5);
+  const icons = [];
+  const spots = [
+    ['bottle', -4.2, 3.5, -2.4], ['crown', 4.0, 3.7, -2.2], ['comet', -3.0, 3.8, 2.6],
+    ['bolt', 3.4, 3.4, 2.4], ['heart', 0.0, 3.9, 1.2]
+  ];
+  const c = new THREE.Color();
+  for (const [name, dx, y, dz] of spots) {
+    const rows = ICONS[name].px;
+    const cells = [];
+    rows.forEach((row, j) => [...row].forEach((ch, i) => { if (PAL[ch]) cells.push([i, j, PAL[ch]]); }));
+    const size = 0.075;
+    const mesh = new THREE.InstancedMesh(cube, new THREE.MeshBasicMaterial({ toneMapped: false, fog: false }), cells.length);
+    const m4 = new THREE.Matrix4();
+    const w = rows[0].length;
+    cells.forEach(([i, j, col], k) => {
+      m4.makeScale(size * 0.92, size * 0.92, size * 0.92);
+      m4.setPosition((i - (w - 1) / 2) * size, ((rows.length - 1) / 2 - j) * size, 0);
+      mesh.setMatrixAt(k, m4);
+      mesh.setColorAt(k, c.setHex(col));
+    });
+    const holder = new THREE.Group();
+    holder.position.set(r.x + dx, y, r.z + dz);
+    holder.add(mesh);
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: DOT, color: PAL[rows.join('').replace(/\./g, '')[4]] || 0xff5fa2, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+    halo.scale.setScalar(Math.max(w, rows.length) * size * 2.6);
+    holder.add(halo);
+    scene.add(holder);
+    icons.push({ holder, mesh, y, phase: dx * 1.3 + dz });
+  }
+
+  // 4 · sparks rising around the big machine (filled in by spotlight())
+  let sparks = null;
+  const sparkData = [];
+
+  animated.push((dt, time) => {
+    if (state.room !== 'games' && state.room !== 'foyer' && state.room !== 'kunst') return;
+    uTime.value = time;
+    for (const it of icons) {
+      it.holder.position.y = it.y + Math.sin(time * 0.9 + it.phase) * 0.12;
+      it.mesh.rotation.y = Math.sin(time * 0.5 + it.phase) * 0.9;
+    }
+    if (sparks && sparks.visible) {
+      const pos = sparks.geometry.attributes.position;
+      sparkData.forEach((d, k) => {
+        d.y += dt * d.v;
+        if (d.y > 3.8) { d.y = 0.2; d.a = Math.random() * Math.PI * 2; }
+        pos.setXYZ(k, d.cx + Math.cos(d.a + d.y * 0.6) * d.rad, d.y, d.cz + Math.sin(d.a + d.y * 0.6) * d.rad * 0.6);
+      });
+      pos.needsUpdate = true;
+    }
+  });
+
+  return {
+    // a scanline overlay for a cabinet screen, flashes with static on a slide change
+    crt(w, h) {
+      const flash = { value: 0 };
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat(`
+        uniform float uFlash;
+        float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+        void main(){
+          float scan = 0.5 + 0.5 * sin(vUv.y * 260.0);
+          float roll = pow(fract(vUv.y * 0.6 - uTime * 0.25), 30.0);
+          float n = hash(floor(vUv * vec2(160.0, 90.0)) + floor(uTime * 24.0));
+          float edge = pow(max(abs(vUv.x - 0.5), abs(vUv.y - 0.5)) * 2.0, 6.0);
+          float a = scan * 0.035 + roll * 0.08 + uFlash * n * 0.9 + edge * 0.25;
+          gl_FragColor = vec4(vec3(0.75, 0.9, 1.0), a);
+        }`, { uFlash: flash }, { side: THREE.FrontSide }));
+      return { mesh, flash };
+    },
+    // a cone of light over the big machine, with sparks going up
+    spotlight(spot) {
+      const h = r.h + 0.4;
+      const cx = spot.pos.x, cz = spot.pos.z + 0.3;
+      const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 1.7, h, 48, 1, true), mat(`
+        uniform vec3 uColor;
+        void main(){
+          float fall = smoothstep(0.0, 0.35, vUv.y) * (1.0 - smoothstep(0.85, 1.0, vUv.y));
+          float rays = 0.65 + 0.35 * sin(vUv.x * 6.2831 * 9.0 + uTime * 0.6);
+          gl_FragColor = vec4(uColor, 0.10 * fall * rays);
+        }`, { uColor: { value: new THREE.Color(0xffc93c) } }));
+      cone.position.set(cx, h / 2, cz);
+      scene.add(qfx(1, cone));
+      const n = 40;
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+      for (let k = 0; k < n; k++) sparkData.push({ cx, cz, y: Math.random() * 3.6, v: 0.25 + Math.random() * 0.5, a: Math.random() * 6.28, rad: 0.9 + Math.random() * 0.6 });
+      sparks = new THREE.Points(g, new THREE.PointsMaterial({ map: DOT, color: 0xffd76a, size: 0.09, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+      sparks.frustumCulled = false;
+      scene.add(qfx(1, sparks));
+    }
+  };
+}
+
+/* --------------------------------------------------------------------------
    Games: arcade cabinets with the covers, screenshots on the wall, itch.io
    -------------------------------------------------------------------------- */
 function buildGames() {
@@ -1978,19 +2150,22 @@ function buildGames() {
     ...rest.map((p, k) => ({ p, side: stars.length ? 's' : (k % 2 ? 's' : 'n'),
       along: stars.length ? (k - (rest.length - 1) / 2) * 3.4 : -3.2 + Math.floor(k / 2) * 3.6 }))
   ];
+  const fx = gamesFx(r);
   spots.forEach(({ p, side, along, big }, i) => {
-    const cab = arcadeCabinet(p, big ? 0xffc93c : neon[i % 2], big);
+    const cab = arcadeCabinet(p, big ? 0xffc93c : neon[i % 2], big, fx, i);
     const spot = wallSpot('games', side, along, 0, big ? 0.6 : 0.45);
     place(cab.group, spot);
     obstacles.push({ x: spot.pos.x, z: spot.pos.z, r: big ? 1.05 : 0.85 });
     const ex = addExhibit({ id: 'project-' + p.id, root: cab.group, meshes: cab.meshes, room: 'games', open: () => openProject(p), viewDist: big ? 3.3 : 2.3 });
     ex.center.set(spot.pos.x, big ? 1.9 : 1.5, spot.pos.z);
-    if (cab.videoEntry) cab.videoEntry.room = 'games';
+    if (big) fx.spotlight(spot);
   });
   if (!ART_OPEN) artDoor();
 
-  // screenshots on the east wall, one per game
-  const shots = games.flatMap((p) => (p.gallery || []).slice(0, 1).map((g) => ({ ...g, project: p })));
+  // screenshots: first one per game, then the second one, around the room
+  const per = games.map((p) => (p.gallery || []).map((g) => ({ ...g, project: p })));
+  const shots = [];
+  for (let k = 0; k < 5; k++) per.forEach((list) => { if (list[k]) shots.push(list[k]); });
   const sign = board(4.4, 1.0, (ctx, w, h) => {
     ctx.clearRect(0, 0, w, h);
     ctx.textAlign = 'center';
@@ -2002,17 +2177,18 @@ function buildGames() {
   }, { px: 1400, transparent: true });
   place(sign, wallSpot('games', 'e', 0, 3.85));
   addExhibit({ id: 'itch', root: sign, meshes: [sign], room: 'games', open: () => openLinks(['itch']) });
-  // beside the doors: east wall left and right of the way to the apps, then the west wall
-  const slots = [['e', -3.9], ['e', 3.9], ['w', -3.9], ['w', 3.9]];
+  // beside the doors, then left and right of the big machine and the row of cabinets
+  const slots = [['e', -3.9, 1.85], ['e', 3.9, 1.85], ['w', -3.9, 1.85], ['w', 3.9, 1.85],
+    ['n', -4.6, 2.0], ['n', 4.6, 2.0], ['s', -4.7, 1.9], ['s', 4.7, 1.9]];
   shots.slice(0, slots.length).forEach((shot, i) => {
-    const [side, along] = slots[i];
-    const f = framed({ src: shot.src, w: shot.w, h: shot.h, maxW: 2.2, maxH: 1.5, style: 'screen' });
-    place(f.group, wallSpot('games', side, along, 1.85));
+    const [side, along, y] = slots[i];
+    const f = framed({ src: shot.src, w: shot.w, h: shot.h, maxW: 2.2, maxH: 1.4, style: 'screen' });
+    place(f.group, wallSpot('games', side, along, y));
     addExhibit({ id: shot.src, root: f.group, meshes: f.meshes, room: 'games', open: () => openMedia(shot, { kicker: (shot.project[lang()] || {}).title, back: shot.project }) });
   });
 }
 
-function arcadeCabinet(p, accent, big = false) {
+function arcadeCabinet(p, accent, big = false, fx = null, index = 0) {
   const group = new THREE.Group();
   const arcade = big ? p.arcade : null;
   const body = new THREE.MeshStandardMaterial({ color: 0x1b1a33, roughness: 0.6 });
@@ -2029,22 +2205,51 @@ function arcadeCabinet(p, accent, big = false) {
     edge.position.set(s * 0.72, 1.15, -0.02);
     group.add(edge);
   }
-  // the big machine shows its trailer upright, like an old vertical arcade
-  const img = arcade && arcade.video ? { src: arcade.poster, w: arcade.w, h: arcade.h } : (p.image || {});
-  const aspect = (img.w || 4) / (img.h || 3);
-  const sh = arcade ? 1.04 : 0.82;
-  const sw = Math.min(1.22, sh * aspect);
-  const screenMat = new THREE.MeshBasicMaterial({ map: img.src ? imageTexture(img.src, img.w, img.h) : null, toneMapped: false });
-  let videoEntry = null;
-  if (arcade && arcade.video) {
-    videoEntry = videoTexture({ video: arcade.video, poster: arcade.poster, w: arcade.w, h: arcade.h });
-    videoEntry.material = screenMat;
-    screenMat.map = videoEntry.poster;
-  }
-  const screen = new THREE.Mesh(new THREE.PlaneGeometry(sw, sw / aspect), screenMat);
+  // attract mode: the screen cycles through the cover and the screenshots
+  // (still pictures, no video), with a short burst of static in between
+  const slides = [p.image, ...(p.gallery || [])].filter((g) => g && g.src);
+  const sw = big ? 1.22 : 1.12;
+  const sh = sw * 9 / 16;
+  const aspect = sw / sh;
+  const texs = slides.map((g) => {
+    const tex = imageTexture(g.src, g.w, g.h).clone();
+    const ia = (g.w || 16) / (g.h || 9);
+    // crop to fill the 16:9 screen
+    if (ia > aspect) { tex.repeat.set(aspect / ia, 1); tex.offset.set((1 - aspect / ia) / 2, 0); }
+    else { tex.repeat.set(1, ia / aspect); tex.offset.set(0, (1 - ia / aspect) / 2); }
+    return tex;
+  });
+  const screenMat = new THREE.MeshBasicMaterial({ map: texs[0] || null, toneMapped: false });
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), screenMat);
   // in front of the cabinet face (tilted back, its top edge must stay clear)
-  screen.position.set(0, arcade ? 1.7 : 1.6, 0.18);
+  screen.position.set(0, big ? 1.72 : 1.62, 0.18);
   screen.rotation.x = -0.08;
+  if (fx) {
+    const crt = fx.crt(sw, sh);
+    crt.mesh.position.set(0, 0, 0.004);
+    screen.add(crt.mesh);
+    let slide = 0;
+    let clock = 1.5 + index * 1.3;
+    animated.push((dt) => {
+      if (texs.length < 2 || state.room !== 'games') return;
+      clock -= dt;
+      crt.flash.value = Math.max(0, crt.flash.value - dt * 4);
+      if (clock <= 0) {
+        clock = 4.2;
+        slide = (slide + 1) % texs.length;
+        screenMat.map = texs[slide];
+        crt.flash.value = 1;
+      }
+    });
+    // the side lights breathe, each cabinet a little out of step
+    animated.push((dt, time) => { side.emissiveIntensity = 0.22 + 0.2 * (0.5 + 0.5 * Math.sin(time * 1.7 + index * 1.9)); });
+    if (!big) {
+      const pool = new THREE.Sprite(new THREE.SpriteMaterial({ map: DOT, color: accent, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+      pool.scale.set(2.4, 0.9, 1);
+      pool.position.set(0, 0.05, 0.8);
+      group.add(pool);
+    }
+  }
   const marquee = board(1.36, 0.3, (ctx, w, h) => {
     ctx.fillStyle = '#0d0c1c';
     ctx.fillRect(0, 0, w, h);
@@ -2086,7 +2291,7 @@ function arcadeCabinet(p, accent, big = false) {
     group.scale.setScalar(1.22);
   }
   group.userData.size = [1.4 * (arcade ? 1.22 : 1), arcade ? 3.5 : 2.5];
-  return { group, meshes, videoEntry };
+  return { group, meshes };
 }
 
 /* --------------------------------------------------------------------------

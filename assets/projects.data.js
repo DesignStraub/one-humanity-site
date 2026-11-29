@@ -314,6 +314,21 @@ window.OH_PROJECTS = [
     },
     gallery: [
       {
+        src: 'img/game-sprint-aachen.jpg', w: 1280, h: 720,
+        caption: { de: 'Version 2.35: Drift durch Aachen', en: 'Version 2.35: drifting through Aachen' },
+        alt: { de: 'Screenshot: silbernes Auto driftet über eine breite Straße in Aachen, unten links die Stadtkarte, rechts der Drehzahlmesser', en: 'Screenshot: a silver car drifting across a wide street in Aachen, city map bottom left, rev counter on the right' }
+      },
+      {
+        src: 'img/game-sprint-altstadt.jpg', w: 1280, h: 720,
+        caption: { de: 'Fachwerk und Nitro in der Altstadt', en: 'Half-timbered houses and nitro in the old town' },
+        alt: { de: 'Screenshot: Auto von hinten an einer Kreuzung zwischen Fachwerkhäusern, Nitro-Anzeige unten rechts', en: 'Screenshot: car seen from behind at a junction between half-timbered houses, nitro gauge bottom right' }
+      },
+      {
+        src: 'img/game-sprint-campus.jpg', w: 1280, h: 720,
+        caption: { de: 'Driftzone am Campus', en: 'Drift zone on campus' },
+        alt: { de: 'Screenshot: Auto rutscht über den Gehweg am Campus, ein Werbeschild fliegt durch die Luft, Drehzahlmesser im roten Bereich', en: 'Screenshot: car sliding over the pavement on campus, a billboard flying through the air, rev counter in the red' }
+      },
+      {
         src: 'img/game-sprint-nitro.jpg', w: 1600, h: 900,
         caption: { de: 'Nachts durch die Stadt, mit Nitro', en: 'Through the city at night, with nitro' },
         alt: { de: 'Screenshot: Auto mit Nitro-Effekt auf einer nächtlichen Straße mit Neonschildern', en: 'Screenshot: car with nitro effect on a night street with neon signs' }
@@ -367,13 +382,18 @@ window.OH_PROJECTS = [
         en: 'Pfandpanik Aachen cover: a cartoon character with crown and beanie among deposit bottles, surrounded by pigeons, wardens and ticket inspectors'
       }
     },
-    // the game's own arcade in the 3D gallery: a bigger cabinet with the trailer running
+    // the game's own arcade in the 3D gallery: a bigger cabinet in the middle
+    // (it cycles through the screenshots, no video)
     arcade: {
       spotlight: true,
-      video: 'img/game-pfandpanik-trailer.mp4', poster: 'img/game-pfandpanik-trailer.jpg', w: 540, h: 960,
       badge: { de: 'Gratis im Browser', en: 'Free in the browser' }
     },
     gallery: [
+      {
+        src: 'img/game-pfandpanik-bagger.jpg', w: 1280, h: 720,
+        caption: { de: 'Endboss: der Bagger von der Baustelle', en: 'Final boss: the excavator from the building site' },
+        alt: { de: 'Screenshot: ein lila Bagger greift die Spielfigur am Bushof an, ein roter Kreis zeigt, wo er zuschlägt', en: 'Screenshot: a purple excavator attacks the player at the bus station, a red circle shows where it strikes' }
+      },
       {
         src: 'img/game-pfandpanik-titel.jpg', w: 1600, h: 900,
         caption: { de: 'Am Bushof: Pfand, Tauben und das Ordnungsamt', en: 'At the bus station: deposit bottles, pigeons and the wardens' },
@@ -393,6 +413,11 @@ window.OH_PROJECTS = [
         src: 'img/game-pfandpanik-figuren.jpg', w: 1280, h: 720,
         caption: { de: '„Wer bist du heute?“ – sechs Figuren zur Wahl', en: '“Who are you today?” – six characters to choose from' },
         alt: { de: 'Screenshot: Auswahl aus sechs Figuren wie Pfand-Paule, Bushof-Bernd und Karnevals-Kalle mit ihren Werten', en: 'Screenshot: choice of six characters such as Pfand-Paule, Bushof-Bernd and Karnevals-Kalle with their stats' }
+      },
+      {
+        src: 'img/game-pfandpanik-waffen.jpg', w: 1280, h: 622,
+        caption: { de: 'Startwaffe wählen: Printen-Wurfstern oder Korn-Molotow', en: 'Pick a starting weapon: Printen throwing star or Korn molotov' },
+        alt: { de: 'Screenshot: vier Karten mit Startwaffen wie Printen-Wurfstern, Pfandflaschen-Schleuder, Kronkorken-Schrot und Korn-Molotow', en: 'Screenshot: four cards with starting weapons such as a Printen throwing star, a deposit bottle sling, bottle cap shot and a Korn molotov' }
       }
     ],
     buy: {
