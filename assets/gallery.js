@@ -1245,6 +1245,7 @@ function buildRobotics() {
   scene.add(label);
   label.userData.exhibit = headExhibit;
   pickables.push(label);
+  buildRoboticsFx(r, cyan);
 
   if (!yusu) return;
 
@@ -1334,6 +1335,226 @@ function buildRobotics() {
   addExhibit({ id: 'yusu-steps', root: plan, meshes: [plan], room: 'robotics', open: () => openProject(yusu) });
 
   // the hall belongs to Yusu alone; other robot ideas live in the workshop
+}
+
+/* --------------------------------------------------------------------------
+   The robotics hall as a lab of light: a hex grid in the floor with pulses
+   rolling out from Yusu, orbit rings and a scan line around the hologram,
+   particles rising in the beam, two energy columns feeding the stage through
+   light cables, and a slowly turning ring high above. Shaders and sprites
+   only – no extra lamps.
+   -------------------------------------------------------------------------- */
+function buildRoboticsFx(r, color) {
+  const uTime = { value: 0 };
+  const uColor = { value: new THREE.Color(color) };
+  const C = HEAD_SPOT;
+  const fxMat = (fragment, extra = {}) => new THREE.ShaderMaterial({
+    uniforms: { uTime, uColor, ...extra },
+    vertexShader: `varying vec2 vUv; varying vec3 vW; varying vec3 vN; varying vec3 vV;
+      void main(){ vUv = uv; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz;
+        vec4 mv = viewMatrix * w; vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform float uTime; uniform vec3 uColor; varying vec2 vUv; varying vec3 vW; varying vec3 vN; varying vec3 vV;
+      ${fragment}`,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false
+  });
+
+  // 1 · hex grid in the floor, pulses rolling out from the stage
+  const grid = new THREE.Mesh(new THREE.PlaneGeometry(r.w - 0.2, r.d - 0.2), fxMat(`
+    uniform vec2 uCenter;
+    float hexEdge(vec2 p){
+      const vec2 s = vec2(1.0, 1.7320508);
+      vec2 a = mod(p, s) - s * 0.5;
+      vec2 b = mod(p - s * 0.5, s) - s * 0.5;
+      vec2 g = dot(a, a) < dot(b, b) ? a : b;
+      g = abs(g);
+      return 0.5 - max(dot(g, normalize(vec2(1.0, 1.7320508))), g.x);
+    }
+    void main(){
+      vec2 p = vW.xz / 0.9;
+      float e = hexEdge(p);
+      float line = 1.0 - smoothstep(0.0, fwidth(e) * 1.6, e - 0.01);
+      float d = distance(vW.xz, uCenter);
+      float wave = mod(uTime * 2.4, 16.0);
+      float pulse = exp(-pow((d - wave) * 1.6, 2.0)) * (1.0 - wave / 16.0);
+      float near = exp(-max(d - 2.4, 0.0) * 0.35);
+      float a = line * (0.05 + 0.10 * near + 0.75 * pulse) + pulse * 0.05;
+      a *= smoothstep(2.35, 2.6, d);
+      gl_FragColor = vec4(uColor, a);
+    }`, { uCenter: { value: new THREE.Vector2(C.x, C.z) } }));
+  grid.rotation.x = -Math.PI / 2;
+  grid.position.set(r.x, 0.008, r.z);
+  grid.renderOrder = 1;
+  scene.add(grid);
+
+  // 2 · orbit rings around the hologram, each with a bright node
+  const orbit = new THREE.Group();
+  orbit.position.set(C.x, HEAD_Y, C.z);
+  scene.add(orbit);
+  const rings = [];
+  [[1.55, 0.35, 0.0, 0.22], [1.75, -0.5, 1.1, -0.16], [1.95, 0.15, 2.2, 0.11]].forEach(([rad, tilt, spin, speed]) => {
+    const holder = new THREE.Group();
+    holder.rotation.set(Math.PI / 2 + tilt, spin, 0);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.006, 6, 160), glowMat(color, 0.45));
+    holder.add(ring);
+    const node = new THREE.Sprite(new THREE.SpriteMaterial({ map: DOT, color: 0xe8fbff, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false }));
+    node.scale.setScalar(0.16);
+    holder.add(node);
+    orbit.add(holder);
+    rings.push({ holder, node, rad, speed, a: spin * 2 });
+  });
+
+  // 3 · a scan line gliding up and down the head
+  const scan = new THREE.Group();
+  scan.position.set(C.x, HEAD_Y, C.z);
+  scene.add(scan);
+  const scanRing = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.01, 6, 120), glowMat(color, 0.9));
+  scanRing.rotation.x = Math.PI / 2;
+  scan.add(scanRing);
+  const scanDisc = new THREE.Mesh(new THREE.CircleGeometry(1.2, 64), fxMat(`
+    uniform float uFade;
+    void main(){ float d = length(vUv - 0.5) * 2.0; gl_FragColor = vec4(uColor, pow(d, 4.0) * 0.18 * uFade); }`, { uFade: { value: 0 } }));
+  scanDisc.rotation.x = -Math.PI / 2;
+  scan.add(scanDisc);
+
+  // 4 · particles rising through the projector beam
+  const N = coarse ? 40 : 80;
+  const pPos = new Float32Array(N * 3);
+  const seeds = [];
+  const rnd = rng(808);
+  for (let i = 0; i < N; i++) seeds.push({ a: rnd() * Math.PI * 2, t: rnd(), v: 0.25 + rnd() * 0.35, k: rnd() });
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+  const sparks = new THREE.Points(pGeo, new THREE.PointsMaterial({ map: DOT, color: 0xbff0ff, size: 0.07, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
+  sparks.frustumCulled = false;
+  scene.add(sparks);
+
+  // 5 · two energy columns with light cables to the stage
+  const column = fxMat(`
+    void main(){
+      float edge = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 1.3);
+      float band = pow(fract(vUv.y * 5.0 - uTime * 0.55), 7.0);
+      float fine = 0.6 + 0.4 * sin(vUv.y * 140.0 - uTime * 6.0);
+      float a = (0.12 + 0.55 * edge) * fine + band * 0.75;
+      a *= smoothstep(0.0, 0.06, vUv.y) * smoothstep(1.0, 0.9, vUv.y);
+      gl_FragColor = vec4(mix(uColor, vec3(1.0), band * 0.5), a);
+    }`);
+  const cable = fxMat(`
+    void main(){
+      float pulse = pow(fract(vUv.x * 3.0 - uTime * 0.9), 10.0);
+      float core = 1.0 - abs(vUv.y - 0.5) * 2.0;
+      gl_FragColor = vec4(mix(uColor, vec3(1.0), pulse * 0.6), core * (0.22 + pulse * 0.9));
+    }`);
+  const H = r.h - 0.6;
+  for (const sx of [-1, 1]) {
+    const x = C.x + sx * 3.7, z = C.z + 1.3;
+    const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, H, 32, 1, true), column);
+    tube.position.set(x, H / 2 + 0.2, z);
+    scene.add(tube);
+    for (const y of [0.1, H + 0.3]) {
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.34, 0.24, 24), MAT.plinth);
+      cap.position.set(x, y, z);
+      scene.add(cap);
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.012, 6, 48), glowMat(color, 0.9));
+      rim.rotation.x = Math.PI / 2;
+      rim.position.set(x, y + (y < 1 ? 0.13 : -0.13), z);
+      scene.add(rim);
+    }
+    obstacles.push({ x, z, r: 0.5 });
+    // the cable runs over the floor to the edge of the stage
+    const dx = C.x - x, dz = C.z - z;
+    const len = Math.hypot(dx, dz) - 2.35 - 0.3;
+    const wire = new THREE.Mesh(new THREE.PlaneGeometry(len, 0.09), cable);
+    wire.rotation.x = -Math.PI / 2;
+    wire.rotation.z = Math.atan2(-dz, dx);
+    const m = 0.3 + len / 2;
+    const L = Math.hypot(dx, dz);
+    wire.position.set(x + (dx / L) * m, 0.014, z + (dz / L) * m);
+    scene.add(wire);
+  }
+
+  // 6 · a ring of light turning high above the stage
+  const crownTex = (() => {
+    const S = 1024;
+    const c = makeCanvas(S, S);
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, S, S);
+    ctx.translate(S / 2, S / 2);
+    ctx.strokeStyle = 'rgba(255,255,255,.9)';
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(0, 0, S * 0.47, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0, 0, S * 0.36, 0, Math.PI * 2); ctx.stroke();
+    for (let k = 0; k < 120; k++) {
+      const a = (k / 120) * Math.PI * 2, long = k % 10 === 0;
+      ctx.lineWidth = long ? 4 : 2;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * S * 0.44, Math.sin(a) * S * 0.44);
+      ctx.lineTo(Math.cos(a) * S * (long ? 0.395 : 0.42), Math.sin(a) * S * (long ? 0.395 : 0.42));
+      ctx.stroke();
+    }
+    // arcs that look like data
+    ctx.lineWidth = 10;
+    for (let k = 0; k < 7; k++) {
+      ctx.strokeStyle = `rgba(255,255,255,${0.25 + (k % 3) * 0.2})`;
+      const a0 = k * 0.9;
+      ctx.beginPath(); ctx.arc(0, 0, S * 0.38, a0, a0 + 0.35 + (k % 2) * 0.3); ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    ctx.font = `700 ${Math.round(S * 0.03)}px ${FONT}`;
+    ctx.textAlign = 'center';
+    const words = 'ONE PLANET · ONE HUMANITY · ONEHUMANITY R1 · YUSU · ';
+    const chars = (words + words).split('');
+    chars.forEach((ch, i) => {
+      ctx.save();
+      ctx.rotate((i / chars.length) * Math.PI * 2);
+      ctx.fillText(ch, 0, -S * 0.325);
+      ctx.restore();
+    });
+    const tx = new THREE.CanvasTexture(c);
+    tx.colorSpace = THREE.SRGBColorSpace;
+    tx.anisotropy = ANISO;
+    return tx;
+  })();
+  const crown = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 5.6), new THREE.MeshBasicMaterial({
+    map: crownTex, color, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false
+  }));
+  crown.rotation.x = Math.PI / 2;
+  crown.position.set(C.x, r.h - 0.4, C.z);
+  scene.add(crown);
+
+  const tmp = new THREE.Vector3();
+  animated.push((dt, time) => {
+    uTime.value = time;
+    for (const g of rings) {
+      g.a += dt * g.speed * 3;
+      g.node.position.set(Math.cos(g.a) * g.rad, Math.sin(g.a) * g.rad, 0);
+      g.holder.rotation.z += dt * g.speed * 0.4;
+    }
+    orbit.rotation.y = time * 0.05;
+    // scan: three seconds up and down, then a short rest
+    const cyc = (time % 6) / 3;
+    const on = cyc < 1;
+    const k = on ? 0.5 - 0.5 * Math.cos(cyc * Math.PI * 2) : 0;
+    scan.position.y = HEAD_Y - 0.95 + k * 1.9;
+    const fade = on ? Math.sin(cyc * Math.PI) : 0;
+    scanRing.material = glowMat(color, Math.round((0.15 + 0.8 * fade) * 20) / 20);
+    scanDisc.material.uniforms.uFade.value = fade;
+    scan.visible = fade > 0.02;
+    // sparks rise from the lens and widen with the beam
+    for (let i = 0; i < N; i++) {
+      const sd = seeds[i];
+      sd.t += dt * sd.v * 0.6;
+      if (sd.t > 1) { sd.t -= 1; sd.a = rnd() * Math.PI * 2; }
+      const y = 1.02 + sd.t * 1.35;
+      const rad = (0.4 + sd.t * 0.7) * (0.3 + 0.7 * sd.k);
+      const a = sd.a + time * 0.4;
+      tmp.set(C.x + Math.cos(a) * rad, y, C.z + Math.sin(a) * rad);
+      pPos[i * 3] = tmp.x; pPos[i * 3 + 1] = tmp.y; pPos[i * 3 + 2] = tmp.z;
+    }
+    pGeo.attributes.position.needsUpdate = true;
+    crown.rotation.z = time * 0.04;
+  });
 }
 
 /* A heading painted straight onto a wall. */
