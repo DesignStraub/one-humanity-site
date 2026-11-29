@@ -43,7 +43,7 @@
         <a href="#apps" data-choice="apps" style="--c:#6dffc4">Apps</a>
         <a href="#werkstatt" data-choice="werkstatt" style="--c:#ffbb73" data-i18n="roomWorkshop">Workshop</a>
         <a href="#kunst" data-choice="kunst" style="--c:#bca2ff" data-i18n="roomArt">Art</a>
-        <a href="#foyer" data-choice="foyer" style="--c:#f3d7a2">Foyer</a>
+        <a href="#start" data-choice="foyer" style="--c:#f3d7a2" data-i18n="roomHome">Home</a>
       </nav>
       <a class="g-intro-web" href="uebersicht.html" data-i18n="introList">Web view without 3D</a>
       <span class="g-intro-scroll" aria-hidden="true"></span>
@@ -62,14 +62,14 @@
 
   <!-- controls on top of the gallery -->
   <header class="g-hud-top">
-    <a class="g-brand" href="#foyer" data-room-link="foyer" aria-label="OneHumanity Labs – Foyer">
+    <a class="g-brand" href="#foyer" data-room-link="foyer" aria-label="OneHumanity Labs – Home">
       <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">
         <path d="M20 28c0-5.5 4.5-10 10-10 3.1 0 6 1.5 7.9 4 1.9-2.5 4.8-4 7.9-4 5.5 0 10 4.5 10 10 0 11.8-18.1 19.4-18.1 19.4S20 39.8 20 28z" fill="currentColor"/>
       </svg>
       <span>OneHumanity <span class="suffix">Labs</span></span>
     </a>
     <nav class="g-rooms" aria-label="Rooms" data-rooms>
-      <button type="button" data-room="foyer">Foyer</button>
+      <button type="button" data-room="foyer" data-i18n="roomHome">Home</button>
       <button type="button" data-room="robotics">Robotics</button>
       <button type="button" data-room="games">Games</button>
       <button type="button" data-room="apps">Apps</button>
@@ -118,6 +118,7 @@
         introList: 'Zur Webansicht ohne 3D →',
         hudSound: 'Ton an oder aus',
         roomWorkshop: 'Werkstatt',
+        roomHome: 'Start',
         roomArt: 'Kunst',
         hudList: 'Webansicht',
         panelClose: 'Schließen'
@@ -129,6 +130,7 @@
         introList: 'Web view without 3D →',
         hudSound: 'Sound on or off',
         roomWorkshop: 'Workshop',
+        roomHome: 'Home',
         roomArt: 'Art',
         hudList: 'Web view',
         panelClose: 'Close'
@@ -139,7 +141,7 @@
   <script src="assets/artworks.data.js?v=20261125a"></script>
   <script src="assets/projects.render.js?v=20261125c"></script>
   <script src="assets/site.js?v=20261126a"></script>
-  <script type="module" src="assets/gallery.js?v=20261128b"></script>
+  <script type="module" src="assets/gallery.js?v=20261129b"></script>
   <script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

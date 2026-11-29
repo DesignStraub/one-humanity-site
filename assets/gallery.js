@@ -53,7 +53,7 @@ const LINKS = {
 /* Words that appear inside the 3D rooms and in the panels. */
 const TEXT = {
   de: {
-    foyer: 'Foyer', robotics: 'Robotics', games: 'Games', werkstatt: 'Werkstatt', kunst: 'Kunst', apps: 'Apps',
+    foyer: 'Start', robotics: 'Robotics', games: 'Games', werkstatt: 'Werkstatt', kunst: 'Kunst', apps: 'Apps',
     appsTitle: 'Online ausprobieren', appsNote: 'Läuft im Browser – ohne Konto, ohne Installation.', appOpen: 'Jetzt öffnen ↗',
     werkstattSub: 'Tools & 3D-Design', kunstSub: 'Art · @marcelloswigswag', roboticsSub: 'Hauptraum · Yusu',
     gamesSub: 'Dahinter: Kunst',
@@ -101,7 +101,7 @@ const TEXT = {
     stickerLabel: 'Kostenloses Sticker-Set anfragen', etsyLabel: 'Zum Shop'
   },
   en: {
-    foyer: 'Foyer', robotics: 'Robotics', games: 'Games', werkstatt: 'Workshop', kunst: 'Art', apps: 'Apps',
+    foyer: 'Home', robotics: 'Robotics', games: 'Games', werkstatt: 'Workshop', kunst: 'Art', apps: 'Apps',
     appsTitle: 'Try it online', appsNote: 'Runs in the browser – no account, nothing to install.', appOpen: 'Open now ↗',
     werkstattSub: 'Tools & 3D design', kunstSub: 'Art · @marcelloswigswag', roboticsSub: 'Main hall · Yusu',
     gamesSub: 'Behind it: art',
@@ -1245,6 +1245,7 @@ function buildRobotics() {
   scene.add(label);
   label.userData.exhibit = headExhibit;
   pickables.push(label);
+  buildRoboticsFx(r, cyan);
 
   if (!yusu) return;
 
@@ -1334,6 +1335,226 @@ function buildRobotics() {
   addExhibit({ id: 'yusu-steps', root: plan, meshes: [plan], room: 'robotics', open: () => openProject(yusu) });
 
   // the hall belongs to Yusu alone; other robot ideas live in the workshop
+}
+
+/* --------------------------------------------------------------------------
+   The robotics hall as a lab of light: a hex grid in the floor with pulses
+   rolling out from Yusu, orbit rings and a scan line around the hologram,
+   particles rising in the beam, two energy columns feeding the stage through
+   light cables, and a slowly turning ring high above. Shaders and sprites
+   only – no extra lamps.
+   -------------------------------------------------------------------------- */
+function buildRoboticsFx(r, color) {
+  const uTime = { value: 0 };
+  const uColor = { value: new THREE.Color(color) };
+  const C = HEAD_SPOT;
+  const fxMat = (fragment, extra = {}) => new THREE.ShaderMaterial({
+    uniforms: { uTime, uColor, ...extra },
+    vertexShader: `varying vec2 vUv; varying vec3 vW; varying vec3 vN; varying vec3 vV;
+      void main(){ vUv = uv; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz;
+        vec4 mv = viewMatrix * w; vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform float uTime; uniform vec3 uColor; varying vec2 vUv; varying vec3 vW; varying vec3 vN; varying vec3 vV;
+      ${fragment}`,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false
+  });
+
+  // 1 · hex grid in the floor, pulses rolling out from the stage
+  const grid = new THREE.Mesh(new THREE.PlaneGeometry(r.w - 0.2, r.d - 0.2), fxMat(`
+    uniform vec2 uCenter;
+    float hexEdge(vec2 p){
+      const vec2 s = vec2(1.0, 1.7320508);
+      vec2 a = mod(p, s) - s * 0.5;
+      vec2 b = mod(p - s * 0.5, s) - s * 0.5;
+      vec2 g = dot(a, a) < dot(b, b) ? a : b;
+      g = abs(g);
+      return 0.5 - max(dot(g, normalize(vec2(1.0, 1.7320508))), g.x);
+    }
+    void main(){
+      vec2 p = vW.xz / 0.9;
+      float e = hexEdge(p);
+      float line = 1.0 - smoothstep(0.0, fwidth(e) * 1.6, e - 0.01);
+      float d = distance(vW.xz, uCenter);
+      float wave = mod(uTime * 2.4, 16.0);
+      float pulse = exp(-pow((d - wave) * 1.6, 2.0)) * (1.0 - wave / 16.0);
+      float near = exp(-max(d - 2.4, 0.0) * 0.35);
+      float a = line * (0.05 + 0.10 * near + 0.75 * pulse) + pulse * 0.05;
+      a *= smoothstep(2.35, 2.6, d);
+      gl_FragColor = vec4(uColor, a);
+    }`, { uCenter: { value: new THREE.Vector2(C.x, C.z) } }));
+  grid.rotation.x = -Math.PI / 2;
+  grid.position.set(r.x, 0.008, r.z);
+  grid.renderOrder = 1;
+  scene.add(grid);
+
+  // 2 · orbit rings around the hologram, each with a bright node
+  const orbit = new THREE.Group();
+  orbit.position.set(C.x, HEAD_Y, C.z);
+  scene.add(orbit);
+  const rings = [];
+  [[1.55, 0.35, 0.0, 0.22], [1.75, -0.5, 1.1, -0.16], [1.95, 0.15, 2.2, 0.11]].forEach(([rad, tilt, spin, speed]) => {
+    const holder = new THREE.Group();
+    holder.rotation.set(Math.PI / 2 + tilt, spin, 0);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.006, 6, 160), glowMat(color, 0.45));
+    holder.add(ring);
+    const node = new THREE.Sprite(new THREE.SpriteMaterial({ map: DOT, color: 0xe8fbff, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false }));
+    node.scale.setScalar(0.16);
+    holder.add(node);
+    orbit.add(holder);
+    rings.push({ holder, node, rad, speed, a: spin * 2 });
+  });
+
+  // 3 · a scan line gliding up and down the head
+  const scan = new THREE.Group();
+  scan.position.set(C.x, HEAD_Y, C.z);
+  scene.add(scan);
+  const scanRing = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.01, 6, 120), glowMat(color, 0.9));
+  scanRing.rotation.x = Math.PI / 2;
+  scan.add(scanRing);
+  const scanDisc = new THREE.Mesh(new THREE.CircleGeometry(1.2, 64), fxMat(`
+    uniform float uFade;
+    void main(){ float d = length(vUv - 0.5) * 2.0; gl_FragColor = vec4(uColor, pow(d, 4.0) * 0.18 * uFade); }`, { uFade: { value: 0 } }));
+  scanDisc.rotation.x = -Math.PI / 2;
+  scan.add(scanDisc);
+
+  // 4 · particles rising through the projector beam
+  const N = coarse ? 40 : 80;
+  const pPos = new Float32Array(N * 3);
+  const seeds = [];
+  const rnd = rng(808);
+  for (let i = 0; i < N; i++) seeds.push({ a: rnd() * Math.PI * 2, t: rnd(), v: 0.25 + rnd() * 0.35, k: rnd() });
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+  const sparks = new THREE.Points(pGeo, new THREE.PointsMaterial({ map: DOT, color: 0xbff0ff, size: 0.07, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
+  sparks.frustumCulled = false;
+  scene.add(sparks);
+
+  // 5 · two energy columns with light cables to the stage
+  const column = fxMat(`
+    void main(){
+      float edge = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 1.3);
+      float band = pow(fract(vUv.y * 5.0 - uTime * 0.55), 7.0);
+      float fine = 0.6 + 0.4 * sin(vUv.y * 140.0 - uTime * 6.0);
+      float a = (0.12 + 0.55 * edge) * fine + band * 0.75;
+      a *= smoothstep(0.0, 0.06, vUv.y) * smoothstep(1.0, 0.9, vUv.y);
+      gl_FragColor = vec4(mix(uColor, vec3(1.0), band * 0.5), a);
+    }`);
+  const cable = fxMat(`
+    void main(){
+      float pulse = pow(fract(vUv.x * 3.0 - uTime * 0.9), 10.0);
+      float core = 1.0 - abs(vUv.y - 0.5) * 2.0;
+      gl_FragColor = vec4(mix(uColor, vec3(1.0), pulse * 0.6), core * (0.22 + pulse * 0.9));
+    }`);
+  const H = r.h - 0.6;
+  for (const sx of [-1, 1]) {
+    const x = C.x + sx * 3.7, z = C.z + 1.3;
+    const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, H, 32, 1, true), column);
+    tube.position.set(x, H / 2 + 0.2, z);
+    scene.add(tube);
+    for (const y of [0.1, H + 0.3]) {
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.34, 0.24, 24), MAT.plinth);
+      cap.position.set(x, y, z);
+      scene.add(cap);
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.012, 6, 48), glowMat(color, 0.9));
+      rim.rotation.x = Math.PI / 2;
+      rim.position.set(x, y + (y < 1 ? 0.13 : -0.13), z);
+      scene.add(rim);
+    }
+    obstacles.push({ x, z, r: 0.5 });
+    // the cable runs over the floor to the edge of the stage
+    const dx = C.x - x, dz = C.z - z;
+    const len = Math.hypot(dx, dz) - 2.35 - 0.3;
+    const wire = new THREE.Mesh(new THREE.PlaneGeometry(len, 0.09), cable);
+    wire.rotation.x = -Math.PI / 2;
+    wire.rotation.z = Math.atan2(-dz, dx);
+    const m = 0.3 + len / 2;
+    const L = Math.hypot(dx, dz);
+    wire.position.set(x + (dx / L) * m, 0.014, z + (dz / L) * m);
+    scene.add(wire);
+  }
+
+  // 6 · a ring of light turning high above the stage
+  const crownTex = (() => {
+    const S = 1024;
+    const c = makeCanvas(S, S);
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, S, S);
+    ctx.translate(S / 2, S / 2);
+    ctx.strokeStyle = 'rgba(255,255,255,.9)';
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(0, 0, S * 0.47, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0, 0, S * 0.36, 0, Math.PI * 2); ctx.stroke();
+    for (let k = 0; k < 120; k++) {
+      const a = (k / 120) * Math.PI * 2, long = k % 10 === 0;
+      ctx.lineWidth = long ? 4 : 2;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * S * 0.44, Math.sin(a) * S * 0.44);
+      ctx.lineTo(Math.cos(a) * S * (long ? 0.395 : 0.42), Math.sin(a) * S * (long ? 0.395 : 0.42));
+      ctx.stroke();
+    }
+    // arcs that look like data
+    ctx.lineWidth = 10;
+    for (let k = 0; k < 7; k++) {
+      ctx.strokeStyle = `rgba(255,255,255,${0.25 + (k % 3) * 0.2})`;
+      const a0 = k * 0.9;
+      ctx.beginPath(); ctx.arc(0, 0, S * 0.38, a0, a0 + 0.35 + (k % 2) * 0.3); ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    ctx.font = `700 ${Math.round(S * 0.03)}px ${FONT}`;
+    ctx.textAlign = 'center';
+    const words = 'ONE PLANET · ONE HUMANITY · ONEHUMANITY R1 · YUSU · ';
+    const chars = (words + words).split('');
+    chars.forEach((ch, i) => {
+      ctx.save();
+      ctx.rotate((i / chars.length) * Math.PI * 2);
+      ctx.fillText(ch, 0, -S * 0.325);
+      ctx.restore();
+    });
+    const tx = new THREE.CanvasTexture(c);
+    tx.colorSpace = THREE.SRGBColorSpace;
+    tx.anisotropy = ANISO;
+    return tx;
+  })();
+  const crown = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 5.6), new THREE.MeshBasicMaterial({
+    map: crownTex, color, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false
+  }));
+  crown.rotation.x = Math.PI / 2;
+  crown.position.set(C.x, r.h - 0.4, C.z);
+  scene.add(crown);
+
+  const tmp = new THREE.Vector3();
+  animated.push((dt, time) => {
+    uTime.value = time;
+    for (const g of rings) {
+      g.a += dt * g.speed * 3;
+      g.node.position.set(Math.cos(g.a) * g.rad, Math.sin(g.a) * g.rad, 0);
+      g.holder.rotation.z += dt * g.speed * 0.4;
+    }
+    orbit.rotation.y = time * 0.05;
+    // scan: three seconds up and down, then a short rest
+    const cyc = (time % 6) / 3;
+    const on = cyc < 1;
+    const k = on ? 0.5 - 0.5 * Math.cos(cyc * Math.PI * 2) : 0;
+    scan.position.y = HEAD_Y - 0.95 + k * 1.9;
+    const fade = on ? Math.sin(cyc * Math.PI) : 0;
+    scanRing.material = glowMat(color, Math.round((0.15 + 0.8 * fade) * 20) / 20);
+    scanDisc.material.uniforms.uFade.value = fade;
+    scan.visible = fade > 0.02;
+    // sparks rise from the lens and widen with the beam
+    for (let i = 0; i < N; i++) {
+      const sd = seeds[i];
+      sd.t += dt * sd.v * 0.6;
+      if (sd.t > 1) { sd.t -= 1; sd.a = rnd() * Math.PI * 2; }
+      const y = 1.02 + sd.t * 1.35;
+      const rad = (0.4 + sd.t * 0.7) * (0.3 + 0.7 * sd.k);
+      const a = sd.a + time * 0.4;
+      tmp.set(C.x + Math.cos(a) * rad, y, C.z + Math.sin(a) * rad);
+      pPos[i * 3] = tmp.x; pPos[i * 3 + 1] = tmp.y; pPos[i * 3 + 2] = tmp.z;
+    }
+    pGeo.attributes.position.needsUpdate = true;
+    crown.rotation.z = time * 0.04;
+  });
 }
 
 /* A heading painted straight onto a wall. */
@@ -1941,6 +2162,582 @@ function buildApps() {
     holo.rotation.y = time * 0.35;
     holo.position.y = 3.55 + Math.sin(time * 0.8) * 0.08;
   });
+
+  buildForest();
+}
+
+/* --------------------------------------------------------------------------
+   Apps room as a little forest: soft forest floor with moss and leaves,
+   ferns, grass, two slender trees, glowing mushrooms and fireflies.
+   Everything of one kind is merged into one mesh, so it stays light.
+   -------------------------------------------------------------------------- */
+function mergeInto(list) {
+  // list: [geometry, matrix] → one non-indexed geometry with position/normal/uv
+  const pos = [], nor = [], uv = [];
+  for (const [g0, m] of list) {
+    const g = (g0.index ? g0.toNonIndexed() : g0.clone()).applyMatrix4(m);
+    if (!g.attributes.normal) g.computeVertexNormals();
+    pos.push(...g.attributes.position.array);
+    nor.push(...g.attributes.normal.array);
+    if (g.attributes.uv) uv.push(...g.attributes.uv.array);
+    else for (let i = 0; i < g.attributes.position.count; i++) uv.push(0, 0);
+    g.dispose();
+  }
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  out.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  return out;
+}
+const mtx = (x, y, z, ry = 0, rx = 0, sx = 1, sy = sx, sz = sx) => new THREE.Matrix4().compose(
+  new THREE.Vector3(x, y, z),
+  new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, 0, 'YXZ')),
+  new THREE.Vector3(sx, sy, sz));
+
+function forestFloorTexture(w, h) {
+  const c = makeCanvas(w, h);
+  const ctx = c.getContext('2d');
+  const rnd = rng(77);
+  ctx.fillStyle = '#1d170f';
+  ctx.fillRect(0, 0, w, h);
+  // soil, lighter and darker
+  for (let i = 0; i < 900; i++) {
+    const x = rnd() * w, y = rnd() * h, r = 6 + rnd() * 40;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    const light = rnd() < 0.5;
+    g.addColorStop(0, light ? 'rgba(74,56,34,.35)' : 'rgba(8,6,3,.35)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  // moss patches
+  for (let i = 0; i < 70; i++) {
+    const x = rnd() * w, y = rnd() * h, r = 30 + rnd() * 110;
+    for (let k = 0; k < 60; k++) {
+      const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()) * r;
+      const px = x + Math.cos(a) * d, py = y + Math.sin(a) * d, pr = 4 + rnd() * 12;
+      const g = ctx.createRadialGradient(px, py, 0, px, py, pr);
+      const gr = 70 + rnd() * 50;
+      g.addColorStop(0, `rgba(${40 + rnd() * 30},${gr},${22 + rnd() * 16},.55)`);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(px - pr, py - pr, pr * 2, pr * 2);
+    }
+  }
+  // needles and twigs
+  ctx.lineCap = 'round';
+  for (let i = 0; i < 1600; i++) {
+    const x = rnd() * w, y = rnd() * h, a = rnd() * Math.PI, l = 4 + rnd() * 9;
+    ctx.strokeStyle = `rgba(${90 + rnd() * 60},${60 + rnd() * 40},${30 + rnd() * 20},.5)`;
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); ctx.stroke();
+  }
+  for (let i = 0; i < 70; i++) {
+    const x = rnd() * w, y = rnd() * h, a = rnd() * Math.PI, l = 20 + rnd() * 50;
+    ctx.strokeStyle = 'rgba(60,42,26,.8)';
+    ctx.lineWidth = 2 + rnd() * 2;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); ctx.stroke();
+  }
+  // fallen leaves
+  const leafCols = ['#7a4a1c', '#8e5a22', '#5e3a18', '#6d6a26', '#9a6b2a', '#4c3216'];
+  for (let i = 0; i < 520; i++) {
+    const x = rnd() * w, y = rnd() * h, s = 4 + rnd() * 7;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rnd() * Math.PI * 2);
+    ctx.globalAlpha = 0.55 + rnd() * 0.4;
+    ctx.fillStyle = leafCols[Math.floor(rnd() * leafCols.length)];
+    ctx.beginPath(); ctx.ellipse(0, 0, s, s * 0.5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.25)';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath(); ctx.moveTo(-s, 0); ctx.lineTo(s, 0); ctx.stroke();
+    ctx.restore();
+  }
+  // a few spots of glowing moss
+  for (let i = 0; i < 26; i++) {
+    const x = rnd() * w, y = rnd() * h, r = 3 + rnd() * 6;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r * 3);
+    g.addColorStop(0, 'rgba(150,255,200,.55)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r * 3, y - r * 3, r * 6, r * 6);
+  }
+  return c;
+}
+
+function frondTexture() {
+  const c = makeCanvas(128, 512);
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, 128, 512);
+  ctx.strokeStyle = '#3e6a2a';
+  ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(64, 512); ctx.lineTo(64, 8); ctx.stroke();
+  for (let y = 490; y > 20; y -= 14) {
+    const t = 1 - y / 512;             // 0 at the base, 1 at the tip
+    const len = 58 * Math.sin(Math.min(1, (1 - t) * 1.25) * Math.PI * 0.5) * (t < 0.08 ? t / 0.08 : 1);
+    const g = 90 + t * 70;
+    ctx.fillStyle = `rgb(${40 + t * 30},${g},${34 + t * 10})`;
+    for (const d of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(64, y);
+      ctx.quadraticCurveTo(64 + d * len * 0.6, y - 10, 64 + d * len, y - 16);
+      ctx.quadraticCurveTo(64 + d * len * 0.5, y + 2, 64, y + 6);
+      ctx.fill();
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = ANISO;
+  return tex;
+}
+
+function grassTexture() {
+  const c = makeCanvas(256, 256);
+  const ctx = c.getContext('2d');
+  const rnd = rng(31);
+  ctx.clearRect(0, 0, 256, 256);
+  for (let i = 0; i < 46; i++) {
+    const x = 20 + rnd() * 216, h = 120 + rnd() * 130, bend = (rnd() - 0.5) * 70;
+    ctx.fillStyle = `rgb(${50 + rnd() * 40},${100 + rnd() * 70},${36 + rnd() * 20})`;
+    ctx.beginPath();
+    ctx.moveTo(x - 4, 256);
+    ctx.quadraticCurveTo(x + bend * 0.4, 256 - h * 0.6, x + bend, 256 - h);
+    ctx.quadraticCurveTo(x + bend * 0.4 + 2, 256 - h * 0.55, x + 4, 256);
+    ctx.fill();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function buildForest() {
+  const r = ROOMS.apps;
+  const x0 = r.x - r.w / 2, x1 = r.x + r.w / 2, z0 = r.z - r.d / 2, z1 = r.z + r.d / 2;
+  const rnd = rng(2024);
+  const group = new THREE.Group();
+
+  // the forest floor lies just above the glass, leaving the glowing rim free
+  const ftex = new THREE.CanvasTexture(forestFloorTexture(1024, Math.round(1024 * r.d / r.w)));
+  ftex.colorSpace = THREE.SRGBColorSpace;
+  ftex.anisotropy = ANISO;
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(r.w - 0.12, r.d - 0.12), new THREE.MeshStandardMaterial({
+    map: ftex, roughness: 1, metalness: 0, emissive: 0x6a6a6a, emissiveMap: ftex
+  }));
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.set(r.x, 0.003, r.z);
+  group.add(ground);
+
+  // where plants may grow: along the walls but not in front of the screens,
+  // never in the doorway or in the middle
+  const screens = [];
+  for (const ex of exhibits) {
+    if (ex.room !== 'apps' || !ex.root) continue;
+    const v = new THREE.Vector3();
+    ex.root.getWorldPosition(v);
+    screens.push(v);
+  }
+  const freeOfScreens = (x, z, pad) => screens.every((v) => Math.hypot(v.x - x, v.z - z) > pad);
+  const inDoor = (x, z) => x > x1 - 2.2 && Math.abs(z - r.z) < 1.8;
+  const inMiddle = (x, z) => Math.hypot(x - r.x, z - r.z) < 2.4;
+
+  // ferns
+  const fronds = [];
+  const frondGeo = (len) => {
+    const g = new THREE.PlaneGeometry(0.34, len, 1, 8);
+    g.translate(0, len / 2, 0);
+    const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const tt = p.getY(i) / len;
+      p.setZ(i, tt * tt * len * 0.55);
+      p.setY(i, p.getY(i) * (1 - tt * 0.25));
+    }
+    g.computeVertexNormals();
+    return g;
+  };
+  const addFern = (x, z, size) => {
+    const n = 7 + Math.floor(rnd() * 4);
+    for (let k = 0; k < n; k++) {
+      const len = size * (0.75 + rnd() * 0.4);
+      fronds.push([frondGeo(len), mtx(x, 0, z, (k / n) * Math.PI * 2 + rnd() * 0.4, 0.35 + rnd() * 0.35)]);
+    }
+    if (size > 0.8) obstacles.push({ x, z, r: size * 0.5 });
+  };
+  const wallSpots = [];
+  for (let k = 0; k < 80; k++) {
+    const side = Math.floor(rnd() * 4);
+    const t = rnd();
+    const inset = 0.45 + rnd() * 0.5;
+    let x, z;
+    if (side === 0) { x = x0 + inset; z = z0 + 0.6 + t * (r.d - 1.2); }
+    else if (side === 1) { x = x1 - inset; z = z0 + 0.6 + t * (r.d - 1.2); }
+    else if (side === 2) { z = z0 + inset; x = x0 + 0.6 + t * (r.w - 1.2); }
+    else { z = z1 - inset; x = x0 + 0.6 + t * (r.w - 1.2); }
+    if (inDoor(x, z) || !freeOfScreens(x, z, 1.75)) continue;
+    if (wallSpots.some(([a, b]) => Math.hypot(a - x, b - z) < 0.8)) continue;
+    wallSpots.push([x, z]);
+    addFern(x, z, 0.8 + rnd() * 0.55);
+  }
+
+  // grass tufts all over, low enough not to hide anything
+  const tufts = [];
+  for (let k = 0; k < (coarse ? 70 : 120); k++) {
+    const x = x0 + 0.4 + rnd() * (r.w - 0.8), z = z0 + 0.4 + rnd() * (r.d - 0.8);
+    if (inMiddle(x, z) || inDoor(x, z)) continue;
+    const h = 0.18 + rnd() * 0.22;
+    const ry = rnd() * Math.PI;
+    for (let q = 0; q < 3; q++) {
+      const g = new THREE.PlaneGeometry(0.5, 0.5);
+      g.translate(0, 0.25, 0);
+      tufts.push([g, mtx(x, 0, z, ry + (q * Math.PI) / 3, 0, h * 1.6, h * 2, 1)]);
+    }
+  }
+
+  // two slender trees in the far corners, low-poly like the rest of the lab
+  const trunks = [], crowns = [];
+  for (const [x, z] of [[x0 + 0.95, z0 + 0.95], [x0 + 0.95, z1 - 0.95], [x1 - 0.95, z0 + 0.95], [x1 - 0.95, z1 - 0.95]]) {
+    if (!freeOfScreens(x, z, 1.4)) continue;
+    const h = 2.4 + rnd() * 0.6;
+    trunks.push([new THREE.CylinderGeometry(0.06, 0.12, h, 6), mtx(x, h / 2, z, rnd() * 3)]);
+    for (let q = 0; q < 5; q++) {
+      const s = 0.45 + rnd() * 0.3;
+      crowns.push([new THREE.IcosahedronGeometry(1, 0), mtx(x + (rnd() - 0.5) * 0.6, h - 0.2 + q * 0.28, z + (rnd() - 0.5) * 0.6, rnd() * 6, rnd() * 2, s, s * 0.9, s)]);
+    }
+    obstacles.push({ x, z, r: 0.45 });
+  }
+
+  // mushrooms that glow softly, in little groups
+  const stems = [], caps = [];
+  const glowSpots = [];
+  for (let k = 0; k < 9; k++) {
+    const [bx, bz] = wallSpots[Math.floor(rnd() * wallSpots.length)] || [x0 + 1, z0 + 1];
+    for (let q = 0; q < 3 + Math.floor(rnd() * 3); q++) {
+      const x = bx + (rnd() - 0.5) * 0.7, z = bz + (rnd() - 0.5) * 0.7;
+      const h = 0.06 + rnd() * 0.12, cr = 0.035 + rnd() * 0.05;
+      stems.push([new THREE.CylinderGeometry(cr * 0.3, cr * 0.4, h, 6), mtx(x, h / 2, z)]);
+      const cap = new THREE.SphereGeometry(cr, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2);
+      caps.push([cap, mtx(x, h, z, 0, 0, 1, 0.7, 1)]);
+    }
+    glowSpots.push([bx, bz]);
+  }
+
+  // a few mossy stones
+  const stones = [];
+  for (let k = 0; k < 8; k++) {
+    const [bx, bz] = wallSpots[Math.floor(rnd() * wallSpots.length)] || [x0 + 1, z0 + 1];
+    const s = 0.12 + rnd() * 0.2;
+    stones.push([new THREE.DodecahedronGeometry(1, 0), mtx(bx + (rnd() - 0.5) * 0.9, s * 0.35, bz + (rnd() - 0.5) * 0.9, rnd() * 6, rnd(), s * 1.3, s * 0.7, s)]);
+  }
+
+  const leafy = (map, color) => new THREE.MeshStandardMaterial({
+    map, color, roughness: 0.85, side: THREE.DoubleSide, alphaTest: 0.45, emissive: color, emissiveMap: map, emissiveIntensity: 0.28
+  });
+  if (fronds.length) group.add(new THREE.Mesh(mergeInto(fronds), leafy(frondTexture(), 0xbfe3a0)));
+  if (tufts.length) group.add(new THREE.Mesh(mergeInto(tufts), leafy(grassTexture(), 0x9cb886)));
+  if (trunks.length) group.add(new THREE.Mesh(mergeInto(trunks), new THREE.MeshStandardMaterial({ color: 0x4a3524, roughness: 0.9, emissive: 0x1a120a, flatShading: true })));
+  if (crowns.length) group.add(new THREE.Mesh(mergeInto(crowns), new THREE.MeshStandardMaterial({ color: 0x2f5e30, roughness: 0.8, emissive: 0x10261a, flatShading: true })));
+  if (stems.length) group.add(new THREE.Mesh(mergeInto(stems), new THREE.MeshBasicMaterial({ color: 0xcfe8d8 })));
+  if (caps.length) group.add(new THREE.Mesh(mergeInto(caps), new THREE.MeshBasicMaterial({ color: 0x7dffd0 })));
+  if (stones.length) group.add(new THREE.Mesh(mergeInto(stones), new THREE.MeshStandardMaterial({ color: 0x4d5a4a, roughness: 0.95, emissive: 0x141a12, flatShading: true })));
+  // soft glow over each mushroom group (sprites instead of lamps)
+  for (const [x, z] of glowSpots) {
+    const g = new THREE.Sprite(new THREE.SpriteMaterial({ map: DOT, color: 0x7dffd0, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false }));
+    g.scale.setScalar(1.1);
+    g.position.set(x, 0.18, z);
+    group.add(g);
+  }
+  scene.add(group);
+
+  // fireflies drifting slowly through the room
+  const flies = [];
+  for (let k = 0; k < (coarse ? 14 : 24); k++) {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: DOT, color: 0xd8ff8a, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false }));
+    sp.scale.setScalar(0.09);
+    const f = { sp, x: x0 + 0.8 + rnd() * (r.w - 1.6), z: z0 + 0.8 + rnd() * (r.d - 1.6), y: 0.4 + rnd() * 2.2, ph: rnd() * 10, sp2: 0.2 + rnd() * 0.3 };
+    flies.push(f);
+    scene.add(sp);
+  }
+  animated.push((dt, time) => {
+    if (state.room !== 'apps' && state.started) return;
+    for (const f of flies) {
+      const t = time * f.sp2 + f.ph;
+      f.sp.position.set(f.x + Math.sin(t) * 0.8, f.y + Math.sin(t * 1.7) * 0.3, f.z + Math.cos(t * 0.8) * 0.8);
+      f.sp.material.opacity = 0.35 + 0.5 * Math.max(0, Math.sin(t * 2.3 + f.ph));
+    }
+  });
+}
+
+/* --------------------------------------------------------------------------
+   Workshop kit: a warm wooden workshop under the stars – plank floor, a rug,
+   wood panelling, roof beams, hanging lamps, sturdy workbenches with drawers,
+   a vice and tools, an assembly table with a 3D printer. Parts that share a
+   material are merged into one mesh at the end, so it stays light.
+   -------------------------------------------------------------------------- */
+function plankTexture(seed, base = [122, 82, 48], rows = 8, vertical = false) {
+  const S = 1024;
+  const c = makeCanvas(S, S);
+  const ctx = c.getContext('2d');
+  const rnd = rng(seed);
+  const rowH = S / rows;
+  for (let rI = 0; rI < rows; rI++) {
+    let x = -rnd() * 400;
+    while (x < S) {
+      const len = 300 + rnd() * 420;
+      const k = 0.78 + rnd() * 0.38;
+      const col = `rgb(${base[0] * k | 0},${base[1] * k | 0},${base[2] * k | 0})`;
+      ctx.fillStyle = col;
+      ctx.fillRect(x, rI * rowH, len, rowH);
+      // grain
+      for (let gI = 0; gI < 14; gI++) {
+        ctx.strokeStyle = `rgba(${rnd() < 0.5 ? '40,22,10' : '255,220,170'},${0.05 + rnd() * 0.09})`;
+        ctx.lineWidth = 1 + rnd() * 2;
+        const y = rI * rowH + rnd() * rowH;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.bezierCurveTo(x + len * 0.3, y + (rnd() - 0.5) * 10, x + len * 0.7, y + (rnd() - 0.5) * 10, x + len, y + (rnd() - 0.5) * 6);
+        ctx.stroke();
+      }
+      if (rnd() < 0.35) { // a knot
+        const kx = x + rnd() * len, ky = rI * rowH + rowH * (0.3 + rnd() * 0.4);
+        ctx.strokeStyle = 'rgba(50,28,12,.45)';
+        for (let q = 1; q < 5; q++) { ctx.beginPath(); ctx.ellipse(kx, ky, q * 5, q * 2.4, 0, 0, Math.PI * 2); ctx.stroke(); }
+      }
+      // seam and nails
+      ctx.fillStyle = 'rgba(20,10,4,.75)';
+      ctx.fillRect(x, rI * rowH, 3, rowH);
+      ctx.fillStyle = 'rgba(30,20,12,.8)';
+      ctx.fillRect(x + 12, rI * rowH + rowH * 0.25, 4, 4);
+      ctx.fillRect(x + 12, rI * rowH + rowH * 0.7, 4, 4);
+      x += len;
+    }
+    ctx.fillStyle = 'rgba(20,10,4,.8)';
+    ctx.fillRect(0, rI * rowH, S, 3);
+  }
+  if (vertical) {
+    const c2 = makeCanvas(S, S);
+    const x2 = c2.getContext('2d');
+    x2.translate(S / 2, S / 2); x2.rotate(Math.PI / 2); x2.drawImage(c, -S / 2, -S / 2);
+    return c2;
+  }
+  return c;
+}
+
+function rugTexture() {
+  const S = 1024;
+  const c = makeCanvas(S, S);
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, S, S);
+  const rings = ['#5e2419', '#a8783a', '#3b2230', '#7e3a22', '#cdbb92', '#2b434c', '#a8783a', '#5e2419'];
+  rings.forEach((col, i) => {
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.ellipse(S / 2, S / 2, S * 0.5 - i * 46, S * 0.5 - i * 46, 0, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  // a star in the middle, like a compass, and little diamonds around
+  ctx.fillStyle = '#efe0b8';
+  ctx.beginPath();
+  for (let k = 0; k < 16; k++) {
+    const a = (k / 16) * Math.PI * 2 - Math.PI / 2, rr = k % 2 ? 60 : 150;
+    ctx.lineTo(S / 2 + Math.cos(a) * rr, S / 2 + Math.sin(a) * rr);
+  }
+  ctx.fill();
+  for (let k = 0; k < 24; k++) {
+    const a = (k / 24) * Math.PI * 2, rr = S * 0.5 - 70;
+    ctx.save();
+    ctx.translate(S / 2 + Math.cos(a) * rr, S / 2 + Math.sin(a) * rr);
+    ctx.rotate(a);
+    ctx.fillStyle = k % 2 ? '#efe0b8' : '#2f4d5a';
+    ctx.beginPath(); ctx.moveTo(0, -14); ctx.lineTo(10, 0); ctx.lineTo(0, 14); ctx.lineTo(-10, 0); ctx.fill();
+    ctx.restore();
+  }
+  // woven texture
+  const rnd = rng(9);
+  for (let i = 0; i < 9000; i++) {
+    ctx.fillStyle = `rgba(${rnd() < 0.5 ? '0,0,0' : '255,240,210'},${0.04 + rnd() * 0.06})`;
+    ctx.fillRect(rnd() * S, rnd() * S, 2, 2);
+  }
+  ctx.globalCompositeOperation = 'destination-in';
+  ctx.fillStyle = '#000';
+  ctx.beginPath(); ctx.ellipse(S / 2, S / 2, S * 0.5 - 2, S * 0.5 - 2, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.globalCompositeOperation = 'source-over';
+  return c;
+}
+
+function workshopKit(r) {
+  const tex = (canvas, repeat) => {
+    const t2 = new THREE.CanvasTexture(canvas);
+    t2.colorSpace = THREE.SRGBColorSpace;
+    t2.anisotropy = ANISO;
+    if (repeat) { t2.wrapS = t2.wrapT = THREE.RepeatWrapping; t2.repeat.set(repeat[0], repeat[1]); }
+    return t2;
+  };
+  // warm, slightly self-lit materials so the wood reads under the night sky
+  const wood = (map, color = 0xffffff, glow = 0.32) => new THREE.MeshStandardMaterial({ map, color, roughness: 0.75, metalness: 0, emissive: 0xffd9a8, emissiveMap: map, emissiveIntensity: glow });
+  const plain = (color, rough = 0.7, metal = 0, glow = 0x000000) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, emissive: glow });
+  const planks = plankTexture(41);
+  const M = {
+    top: wood(tex(plankTexture(43, [168, 118, 70], 10))),
+    frame: wood(tex(planks), 0x9a6e48, 0.22),
+    panel: wood(tex(plankTexture(47, [104, 66, 38], 6, true)), 0xffffff, 0.24),
+    beam: wood(tex(plankTexture(53, [92, 58, 34], 3)), 0xffffff, 0.2),
+    drawer: wood(tex(plankTexture(59, [150, 100, 58], 4)), 0xffffff, 0.3),
+    metal: plain(0x8a929c, 0.35, 0.75, 0x1a1d22),
+    dark: plain(0x24272d, 0.5, 0.4, 0x08090b),
+    red: plain(0xc8402e, 0.45, 0.2, 0x3a0d08),
+    teal: plain(0x2f7f86, 0.45, 0.2, 0x0b2426),
+    amber: plain(0xffbb73, 0.5, 0.1, 0x553311),
+    cream: plain(0xefe6d4, 0.6, 0, 0x2a2620),
+    lampShade: plain(0x2f5a46, 0.4, 0.5, 0x0d1a14)
+  };
+  const parts = new Map();
+  const add = (mat, geo, m) => { if (!parts.has(mat)) parts.set(mat, []); parts.get(mat).push([geo, m]); };
+  const spotMatrix = (spot) => new THREE.Matrix4().compose(spot.pos.clone().setY(0), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, spot.rotY, 0)), new THREE.Vector3(1, 1, 1));
+  const B = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+  const at = (base, x, y, z, ry = 0, rx = 0, rz = 0) => base.clone().multiply(new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(1, 1, 1)));
+  const glows = [];
+  const glow = (pos, color, size, opacity) => glows.push([pos, color, size, opacity]);
+
+  // floor, rug, panelling, beams
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(r.w - 0.12, r.d - 0.12), wood(tex(planks, [r.w / 2.4, r.d / 2.4]), 0xffffff, 0.26));
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.set(r.x, 0.003, r.z);
+  scene.add(floor);
+  const rug = new THREE.Mesh(new THREE.CircleGeometry(2.6, 48), new THREE.MeshStandardMaterial({ map: tex(rugTexture()), transparent: true, roughness: 1, emissive: 0xffffff, emissiveMap: tex(rugTexture()), emissiveIntensity: 0.22 }));
+  rug.rotation.x = -Math.PI / 2;
+  rug.position.set(r.x, 0.0045, r.z + 0.5);
+  scene.add(rug);
+  const PANEL_H = 0.85;
+  const I = new THREE.Matrix4();
+  for (const side of ['n', 's', 'e', 'w']) {
+    const len = side === 'n' || side === 's' ? r.w : r.d;
+    // leave the doorway free, and the pegboard on the south wall
+    const pegHalf = (r.w - 2.2) / 2 + 0.05;
+    const spans = side === 'n' ? [[-len / 2, -DOOR_W / 2 - 0.1], [DOOR_W / 2 + 0.1, len / 2]]
+      : side === 's' ? [[-len / 2, -pegHalf], [pegHalf, len / 2]] : [[-len / 2, len / 2]];
+    for (const [a, b] of spans) {
+      const mid = (a + b) / 2, w = b - a;
+      const base = spotMatrix(wallSpot('werkstatt', side, mid, 0, 0.006));
+      add(M.panel, B(w, PANEL_H, 0.012), at(base, 0, PANEL_H / 2, 0));
+      add(M.beam, B(w, 0.07, 0.05), at(base, 0, PANEL_H + 0.02, 0.012));
+      add(M.beam, B(w, 0.1, 0.03), at(base, 0, 0.05, 0.01));
+    }
+  }
+  { // a low panel under the pegboard, so no gap shows
+    const base = spotMatrix(wallSpot('werkstatt', 's', 0, 0, 0.006));
+    const w = r.w - 2.2;
+    add(M.panel, B(w, 0.52, 0.012), at(base, 0, 0.26, 0));
+    add(M.beam, B(w, 0.1, 0.03), at(base, 0, 0.05, 0.01));
+  }
+  for (const dz of [-4.2, 0, 4.2]) {
+    add(M.beam, B(r.w - 0.3, 0.24, 0.2), at(I, r.x, r.h - 0.14, r.z + dz));
+  }
+  for (const dx of [-r.w / 2 + 0.25, r.w / 2 - 0.25]) {
+    add(M.beam, B(0.2, 0.2, r.d - 0.3), at(I, r.x + dx, r.h - 0.36, r.z));
+  }
+
+  const kit = {
+    bench(spot, seed) {
+      const rnd = rng(100 + seed);
+      const m = spotMatrix(spot);
+      const W = 1.8, D = 0.76, H = 0.88;
+      add(M.top, B(W, 0.08, D), at(m, 0, H - 0.04, 0));
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(M.frame, B(0.08, H - 0.08, 0.08), at(m, sx * (W / 2 - 0.08), (H - 0.08) / 2, sz * (D / 2 - 0.07)));
+      for (const sz of [-1, 1]) add(M.frame, B(W - 0.16, 0.07, 0.05), at(m, 0, 0.2, sz * (D / 2 - 0.07)));
+      for (const sx of [-1, 1]) add(M.frame, B(0.05, 0.07, D - 0.14), at(m, sx * (W / 2 - 0.08), 0.2, 0));
+      add(M.frame, B(W - 0.2, 0.025, D - 0.16), at(m, 0, 0.245, 0));
+      add(M.frame, B(W - 0.16, 0.1, 0.04), at(m, 0, H - 0.13, D / 2 - 0.05));
+      // drawer block with two drawers and metal handles
+      const dx = -W / 2 + 0.38;
+      add(M.frame, B(0.56, 0.44, D - 0.12), at(m, dx, H - 0.36, -0.02));
+      for (const [y, h] of [[H - 0.25, 0.17], [H - 0.47, 0.22]]) {
+        add(M.drawer, B(0.5, h, 0.03), at(m, dx, y, D / 2 - 0.06));
+        add(M.metal, B(0.16, 0.022, 0.03), at(m, dx, y, D / 2 - 0.03));
+      }
+      // a vice on the front right corner
+      const vx = W / 2 - 0.26;
+      add(M.teal, B(0.2, 0.1, 0.16), at(m, vx, H + 0.05, D / 2 - 0.12));
+      add(M.teal, B(0.2, 0.12, 0.04), at(m, vx, H + 0.06, D / 2 + 0.0));
+      add(M.metal, B(0.18, 0.05, 0.012), at(m, vx, H + 0.1, D / 2 - 0.035));
+      add(M.metal, new THREE.CylinderGeometry(0.012, 0.012, 0.3, 8), at(m, vx, H + 0.03, D / 2 + 0.06, 0, 0, Math.PI / 2));
+      add(M.metal, new THREE.CylinderGeometry(0.014, 0.014, 0.2, 8), at(m, vx, H + 0.03, D / 2 - 0.02, 0, Math.PI / 2, 0));
+      // things on the bench: a toolbox, a mug, blocks, a filament spool, a screwdriver
+      const tx = -0.6 + (rnd() - 0.5) * 0.1;
+      add(rnd() < 0.5 ? M.red : M.teal, B(0.42, 0.16, 0.2), at(m, tx, H + 0.08, -0.18));
+      add(M.metal, B(0.26, 0.03, 0.03), at(m, tx, H + 0.19, -0.18));
+      add(M.cream, new THREE.CylinderGeometry(0.04, 0.036, 0.1, 12), at(m, 0.25 + rnd() * 0.2, H + 0.05, 0.12));
+      add(M.top, B(0.18, 0.06, 0.09), at(m, 0.1, H + 0.03, 0.15, rnd() * 2));
+      add(M.drawer, B(0.12, 0.05, 0.07), at(m, 0.12, H + 0.085, 0.15, rnd() * 2));
+      const spoolMat = [M.amber, M.red, M.teal, M.cream][Math.floor(rnd() * 4)];
+      add(spoolMat, new THREE.CylinderGeometry(0.1, 0.1, 0.07, 16), at(m, 0.62, H + 0.1, -0.2, 0, Math.PI / 2, 0));
+      add(M.dark, new THREE.CylinderGeometry(0.115, 0.115, 0.012, 16), at(m, 0.62, H + 0.1, -0.162, 0, Math.PI / 2, 0));
+      add(M.dark, new THREE.CylinderGeometry(0.115, 0.115, 0.012, 16), at(m, 0.62, H + 0.1, -0.238, 0, Math.PI / 2, 0));
+      add(M.red, new THREE.CylinderGeometry(0.015, 0.015, 0.1, 8), at(m, -0.6, H + 0.015, 0.2, 0.7, 0, Math.PI / 2));
+      add(M.metal, new THREE.CylinderGeometry(0.004, 0.004, 0.1, 6), at(m, -0.6 + Math.cos(0.7) * 0.1, H + 0.015, 0.2 - Math.sin(0.7) * 0.1, 0.7, 0, Math.PI / 2));
+      // a soft pool of lamp light on the top
+      glow(new THREE.Vector3(0, H + 0.01, 0.05).applyMatrix4(m), 0xffc27a, 1.8, 0.22);
+    },
+    lamp(spot) {
+      const m = spotMatrix(spot);
+      const y = 2.85;
+      add(M.dark, new THREE.CylinderGeometry(0.006, 0.006, r.h - 0.25 - y, 4), at(m, 0, (r.h - 0.25 + y) / 2, 0));
+      add(M.lampShade, new THREE.ConeGeometry(0.22, 0.18, 16, 1, true), at(m, 0, y, 0));
+      add(M.lampShade, new THREE.CylinderGeometry(0.03, 0.03, 0.06, 8), at(m, 0, y + 0.11, 0));
+      add(M.amber, new THREE.SphereGeometry(0.05, 10, 6), at(m, 0, y - 0.07, 0));
+      glow(new THREE.Vector3(0, y - 0.1, 0).applyMatrix4(m), 0xffc27a, 1.4, 0.55);
+    },
+    table(x, z) {
+      const m = at(I, x, 0, z);
+      const W = 3.2, D = 1.3, H = 0.9;
+      add(M.top, B(W, 0.09, D), at(m, 0, H - 0.045, 0));
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(M.frame, B(0.1, H - 0.09, 0.1), at(m, sx * (W / 2 - 0.12), (H - 0.09) / 2, sz * (D / 2 - 0.1)));
+      for (const sz of [-1, 1]) add(M.frame, B(W - 0.24, 0.08, 0.06), at(m, 0, 0.22, sz * (D / 2 - 0.1)));
+      add(M.frame, B(W - 0.3, 0.03, D - 0.25), at(m, 0, 0.27, 0));
+      // boxes on the shelf below
+      add(M.drawer, B(0.5, 0.25, 0.4), at(m, -0.8, 0.41, 0));
+      add(M.teal, B(0.45, 0.2, 0.35), at(m, 0.6, 0.385, 0.1, 0.2));
+      // the 3D printer: frame, bed, a print growing, glowing nozzle
+      const px = -0.55;
+      const pw = 0.6, ph = 0.62;
+      add(M.dark, B(pw, 0.06, pw), at(m, px, H + 0.03, 0));
+      for (const sx of [-1, 1]) add(M.dark, B(0.04, ph, 0.04), at(m, px + sx * (pw / 2 - 0.02), H + ph / 2, -pw / 2 + 0.04));
+      add(M.dark, B(pw, 0.05, 0.05), at(m, px, H + ph, -pw / 2 + 0.04));
+      add(M.metal, B(pw - 0.1, 0.012, pw - 0.12), at(m, px, H + 0.09, 0.02));
+      add(M.metal, B(pw - 0.04, 0.03, 0.03), at(m, px, H + 0.34, -pw / 2 + 0.08));
+      add(M.amber, B(0.07, 0.08, 0.07), at(m, px + 0.06, H + 0.31, -pw / 2 + 0.12));
+      add(M.cream, B(0.14, 0.12, 0.14), at(m, px + 0.06, H + 0.16, 0.0));
+      glow(new THREE.Vector3(px + 0.06, H + 0.26, -pw / 2 + 0.14).applyMatrix4(m), 0xff9a40, 0.35, 0.9);
+      // a spool, a laptop and a soldering station
+      add(M.red, new THREE.CylinderGeometry(0.12, 0.12, 0.08, 18), at(m, px - 0.48, H + 0.12, -0.25, 0, Math.PI / 2, 0));
+      add(M.dark, B(0.42, 0.015, 0.3), at(m, 0.45, H + 0.008, 0.15, -0.2));
+      add(M.dark, B(0.42, 0.28, 0.012), at(m, 0.45 + Math.sin(-0.2) * -0.15, H + 0.14, 0.15 - 0.15, -0.2, -0.25, 0));
+      glow(new THREE.Vector3(0.45 + 0.03, H + 0.15, 0.02).applyMatrix4(m), 0x8fd8ff, 0.5, 0.35);
+      add(M.red, B(0.18, 0.09, 0.14), at(m, 1.15, H + 0.045, -0.25));
+      add(M.metal, new THREE.CylinderGeometry(0.008, 0.008, 0.22, 6), at(m, 1.15, H + 0.18, -0.1, 0, 0.6, 0));
+      glow(new THREE.Vector3(1.15, H + 0.09, 0.0).applyMatrix4(m), 0xff7a3a, 0.18, 0.9);
+      glow(new THREE.Vector3(0, H + 0.01, 0).applyMatrix4(m), 0xffc27a, 3.0, 0.16);
+      // two lamps over the table
+      for (const dx of [-0.8, 0.8]) kit.lamp({ pos: new THREE.Vector3(x + dx, 0, z), rotY: 0 });
+    },
+    dress() {
+      // a few crates and a broom near the corners
+      const rnd = rng(5);
+      for (const [cx, cz] of [[r.x - r.w / 2 + 0.6, r.z + r.d / 2 - 0.6], [r.x + r.w / 2 - 0.6, r.z + r.d / 2 - 0.6]]) {
+        add(M.frame, B(0.6, 0.45, 0.6), at(I, cx, 0.225, cz, rnd() * 0.4));
+        add(M.drawer, B(0.45, 0.35, 0.45), at(I, cx + 0.05, 0.625, cz - 0.02, rnd() * 0.6));
+        obstacles.push({ x: cx, z: cz, r: 0.5 });
+      }
+    },
+    finish() {
+      for (const [mat, list] of parts) scene.add(new THREE.Mesh(mergeInto(list), mat));
+      for (const [pos, color, size, opacity] of glows) {
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: DOT, color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false }));
+        sp.scale.setScalar(size);
+        sp.position.copy(pos);
+        scene.add(sp);
+      }
+    }
+  };
+  return kit;
 }
 
 /* --------------------------------------------------------------------------
@@ -1954,20 +2751,16 @@ function buildWorkshop() {
   const west = tools.slice(Math.ceil(tools.length / 2));
   wallTitle('werkstatt', 'e', 0, r.h - 0.75, () => t('toolsTitle'));
   wallTitle('werkstatt', 'w', 0, r.h - 0.75, () => t('benchTitle'));
+  const shop = workshopKit(r);
   [['e', east], ['w', west]].forEach(([side, list]) => {
     const n = list.length;
     list.forEach((p, i) => {
       const along = n > 1 ? -4.2 + (8.4 / (n - 1)) * i : 0;
-      const desk = box(1.7, 0.06, 0.75, MAT.wood);
-      const spot = wallSpot('werkstatt', side, along, 0.76, 0.42);
-      place(desk, spot);
-      for (const k of [-1, 1]) {
-        const leg = box(0.05, 0.74, 0.65, MAT.trim);
-        leg.position.set(k * 0.8, -0.38, 0);
-        desk.add(leg);
-      }
+      const spot = wallSpot('werkstatt', side, along, 0, 0.42);
+      shop.bench(spot, i + (side === 'e' ? 0 : 7));
+      shop.lamp(wallSpot('werkstatt', side, along, 0, 0.62));
       obstacles.push({ x: spot.pos.x, z: spot.pos.z, r: 0.95 });
-      projectFrame(p, 'werkstatt', side, along, { y: 1.85, maxW: 1.6, maxH: 1.05, style: 'screen' });
+      projectFrame(p, 'werkstatt', side, along, { y: 2.12, maxW: 1.6, maxH: 1.05, style: 'screen' });
     });
   });
 
@@ -1975,17 +2768,26 @@ function buildWorkshop() {
   const designs = projectsIn('design');
   wallTitle('werkstatt', 's', 0, r.h - 0.7, () => t('designTitle') + ' · ' + t('designSub'));
   const peg = board(r.w - 2.2, 2.9, (ctx, w, h) => {
-    ctx.fillStyle = '#15131b';
+    // warm hardboard in a wooden frame
+    ctx.fillStyle = '#6e4a2c';
     ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = css(ROOMS.werkstatt.accent, 0.4);
-    ctx.lineWidth = 4;
-    ctx.strokeRect(2, 2, w - 4, h - 4);
-    ctx.fillStyle = css(ROOMS.werkstatt.accent, 0.22);
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, 'rgba(255,214,150,.10)');
+    g.addColorStop(1, 'rgba(0,0,0,.18)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(28,16,8,.75)';
     for (let x = 18; x < w; x += 36) for (let y = 18; y < h; y += 36) {
       ctx.beginPath();
-      ctx.arc(x, y, 4, 0, Math.PI * 2);
+      ctx.arc(x, y, 4.5, 0, Math.PI * 2);
       ctx.fill();
     }
+    ctx.strokeStyle = '#3e2715';
+    ctx.lineWidth = 22;
+    ctx.strokeRect(11, 11, w - 22, h - 22);
+    ctx.strokeStyle = css(ROOMS.werkstatt.accent, 0.5);
+    ctx.lineWidth = 3;
+    ctx.strokeRect(24, 24, w - 48, h - 48);
   }, { px: 2048 });
   place(peg, wallSpot('werkstatt', 's', 0, 2.0, 0.01));
   const n = designs.length;
@@ -2021,19 +2823,11 @@ function buildWorkshop() {
   }, { px: 900 });
   place(note, wallSpot('werkstatt', 'n', 6.0, 1.9));
 
-  // a work table in the middle
-  const table = box(3.2, 0.08, 1.3, MAT.wood);
-  table.position.set(r.x, 0.9, r.z + 0.5);
-  scene.add(table);
-  for (const k of [-1, 1]) for (const j of [-1, 1]) {
-    const leg = box(0.08, 0.86, 0.08, MAT.trim);
-    leg.position.set(r.x + k * 1.45, 0.43, r.z + 0.5 + j * 0.5);
-    scene.add(leg);
-  }
-  const shelf = box(2.9, 0.04, 1.0, MAT.wood);
-  shelf.position.set(r.x, 0.22, r.z + 0.5);
-  scene.add(shelf);
+  // the assembly table in the middle, with a 3D printer at work
+  shop.table(r.x, r.z + 0.5);
+  shop.dress();
   obstacles.push({ x: r.x - 0.9, z: r.z + 0.5, r: 1.0 }, { x: r.x + 0.9, z: r.z + 0.5, r: 1.0 });
+  shop.finish();
 }
 
 /* --------------------------------------------------------------------------
@@ -3629,7 +4423,7 @@ document.querySelectorAll('[data-room-link]').forEach((a) => a.addEventListener(
    -------------------------------------------------------------------------- */
 const HASH_ROOMS = {
   robotics: 'robotics', projekte: 'robotics', games: 'games', tools: 'werkstatt', design: 'werkstatt',
-  werkstatt: 'werkstatt', workshop: 'werkstatt', kunst: 'kunst', art: 'kunst', foyer: 'foyer', haltung: 'foyer', ueber: 'foyer',
+  werkstatt: 'werkstatt', workshop: 'werkstatt', kunst: 'kunst', art: 'kunst', foyer: 'foyer', start: 'foyer', home: 'foyer', haltung: 'foyer', ueber: 'foyer',
   apps: 'apps', online: 'apps'
 };
 /* Where a link points: a room, and maybe an exhibit in it. */
