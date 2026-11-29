@@ -85,6 +85,10 @@ const TEXT = {
     hintRelock: 'Ins Bild klicken, um wieder mit der Maus zu schauen',
     beamPrep: 'Gleich geht’s los – der Beam wird vorbereitet …',
     greet1: 'Hallo! Schön, dass du da bist.',
+    summit1: 'Du hast es nach oben geschafft! Jetzt sind wir auf Augenhöhe.',
+    summit2: 'Links und rechts siehst du, wie es in meinem Kopf aussieht.',
+    jumpHint: 'Spring rauf – oben triffst du Yusu auf Augenhöhe',
+    insideTitle: 'Blick in den Kopf',
     greet2: 'Mein Kopf läuft schon – gerade lerne ich neue Sachen dazu. Schau dich um!',
     hintTouch: 'Stick links zum Laufen · wischen zum Umsehen · Bild antippen für mehr',
     ready: 'Bereit.', loading: 'Galerie wird geladen …',
@@ -133,6 +137,10 @@ const TEXT = {
     hintRelock: 'Click the view to look around with the mouse again',
     beamPrep: 'Almost there – preparing the beam …',
     greet1: 'Hi! Nice to have you here.',
+    summit1: 'You made it to the top! Now we are eye to eye.',
+    summit2: 'Left and right you can see what my head looks like inside.',
+    jumpHint: 'Jump up – at the top you meet Yusu eye to eye',
+    insideTitle: 'A look inside the head',
     greet2: 'My head already works – and I’m learning new things. Have a look around!',
     hintTouch: 'Stick on the left to walk · swipe to look around · tap a picture for more',
     ready: 'Ready.', loading: 'Loading the gallery …',
@@ -298,6 +306,7 @@ const pickables = [];     // exhibit meshes
 const exhibits = [];      // { id, root, meshes, center, normal, view, room, open, onPick }
 const walkRects = [];     // [minX, maxX, minZ, maxZ]
 const obstacles = [];     // { x, z, r } circles
+const platforms = [];     // { x, z, r, top, thick } floating discs you can jump onto
 const labels = [];        // canvas textures that depend on the language
 const animated = [];      // per-frame callbacks (dt, time)
 // extras the automatic quality may switch off: level 1 = first to go, 2 = next
@@ -1180,7 +1189,9 @@ function mapRoomAt(uv) {
    state on the east wall, the plan on the north wall, other robots south
    -------------------------------------------------------------------------- */
 const HEAD_SPOT = new THREE.Vector3(0, 0, ROOMS.robotics.z - 1.3);
-const HEAD_Y = 2.5;
+const HEAD_Y = 3.07;
+const HEAD_SQUASH = 0.92;
+const HEAD_ZC = -11.65;  // centre of the head model in CAD z (mm)
 let head = null;
 
 function buildRobotics() {
@@ -1188,33 +1199,33 @@ function buildRobotics() {
   const r = ROOMS.robotics;
   const cyan = r.accent;
 
-  // low round stage with glowing rings, an emitter in the middle
-  const stageMesh = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.4, 0.1, 64), MAT.plinth);
+  // a wide round stage with glowing rings, a low projector in the middle
+  const stageMesh = new THREE.Mesh(new THREE.CylinderGeometry(2.9, 3.0, 0.1, 72), MAT.plinth);
   stageMesh.position.set(HEAD_SPOT.x, 0.05, HEAD_SPOT.z);
   scene.add(stageMesh);
-  for (const [radius, op] of [[2.33, 1], [1.7, 0.45]]) {
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.016, 8, 96), glowMat(cyan, op));
+  for (const [radius, op] of [[2.93, 1], [2.1, 0.45], [1.05, 0.7]]) {
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.016, 8, 112), glowMat(cyan, op));
     rim.rotation.x = Math.PI / 2;
     rim.position.set(HEAD_SPOT.x, 0.11, HEAD_SPOT.z);
     scene.add(rim);
   }
-  const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.62, 0.9, 48), MAT.plinth);
-  plinth.position.set(HEAD_SPOT.x, 0.1 + 0.45, HEAD_SPOT.z);
+  const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.68, 0.26, 48), MAT.plinth);
+  plinth.position.set(HEAD_SPOT.x, 0.1 + 0.13, HEAD_SPOT.z);
   scene.add(plinth);
-  const lens = new THREE.Mesh(new THREE.CircleGeometry(0.42, 48), glowMat(cyan, 0.9));
+  const lens = new THREE.Mesh(new THREE.CircleGeometry(0.47, 48), glowMat(cyan, 0.9));
   lens.rotation.x = -Math.PI / 2;
-  lens.position.set(HEAD_SPOT.x, 1.006, HEAD_SPOT.z);
+  lens.position.set(HEAD_SPOT.x, 0.366, HEAD_SPOT.z);
   scene.add(lens);
   obstacles.push({ x: HEAD_SPOT.x, z: HEAD_SPOT.z, r: 1.3 });
 
-  // the light beam that carries the projection
-  const beam = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 0.42, 1.25, 48, 1, true), beamMaterial(cyan, 0.5));
-  beam.position.set(HEAD_SPOT.x, 1.0 + 0.625, HEAD_SPOT.z);
+  // the light beam the hologram rises out of
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 0.47, 1.0, 48, 1, true), beamMaterial(cyan, 0.5));
+  beam.position.set(HEAD_SPOT.x, 0.37 + 0.5, HEAD_SPOT.z);
   scene.add(beam);
 
-  const spot = new THREE.SpotLight(0xe8f4ff, 45, 0, 0.42, 0.8, 1.6);
-  spot.position.set(HEAD_SPOT.x, r.h + 1, HEAD_SPOT.z + 3);
-  spot.target.position.set(HEAD_SPOT.x, 2.4, HEAD_SPOT.z);
+  const spot = new THREE.SpotLight(0xe8f4ff, 55, 0, 0.5, 0.8, 1.6);
+  spot.position.set(HEAD_SPOT.x, r.h + 1, HEAD_SPOT.z + 4);
+  spot.target.position.set(HEAD_SPOT.x, 2.0, HEAD_SPOT.z);
   scene.add(spot, spot.target);
 
   head = new THREE.Group();
@@ -1226,26 +1237,35 @@ function buildRobotics() {
   loadYusuHead(head)
     .catch(() => buildYusuFace(head))
     .finally(() => { pendingImages--; });
+  // the torso below it, after the CAD design (style A); it does not turn
+  const torso = buildYusuTorso(cyan);
+  animated.push(() => { torso.position.y = head.position.y; });
 
   const headExhibit = addExhibit({
     id: 'project-yusu', root: plinth, meshes: [plinth, stageMesh], room: 'robotics',
-    open: () => openProject(yusu), viewDist: 5.2
+    open: () => openProject(yusu), viewDist: 6.2
   });
-  headExhibit.center.set(HEAD_SPOT.x, HEAD_Y - 0.2, HEAD_SPOT.z);
+  headExhibit.center.set(HEAD_SPOT.x, HEAD_Y - 1.0, HEAD_SPOT.z);
   headExhibit.normal.set(0, 0, 1);
-  const pickBox = box(2.0, 1.7, 1.0, new THREE.MeshBasicMaterial());
+  const pickBox = box(1.2, 1.3, 1.0, new THREE.MeshBasicMaterial());
   pickBox.visible = false;
   head.add(pickBox);
-  pickBox.userData.exhibit = headExhibit;
-  pickables.push(pickBox);
+  const pickBody = box(1.6, 2.4, 1.0, new THREE.MeshBasicMaterial());
+  pickBody.visible = false;
+  pickBody.position.y = -1.85;
+  torso.add(pickBody);
+  for (const pb of [pickBox, pickBody]) { pb.userData.exhibit = headExhibit; pickables.push(pb); }
   headExhibit.noHover = true;
 
   const label = plaque(yusu ? { de: (yusu.de || yusu.en || {}).title || 'Yusu', en: (yusu.en || yusu.de || {}).title || 'Yusu' } : 'Yusu',
-    () => pick({ de: 'Das Gesicht – wie auf seinem echten Display', en: 'The face – as on its real display' }),
-    { width: 1.1, accent: cyan });
-  label.position.set(HEAD_SPOT.x, 0.66, HEAD_SPOT.z + 0.68);
+    () => pick({ de: 'Echter Kopf aus dem CAD, Rumpf nach dem CAD-Stand', en: 'Real head from the CAD, torso after the CAD design' }),
+    { width: 1.3, accent: cyan });
+  label.position.set(HEAD_SPOT.x, 0.62, HEAD_SPOT.z + 3.45);
   label.rotation.x = -0.35;
   scene.add(label);
+  const post = box(0.08, 0.5, 0.08, MAT.plinth);
+  post.position.set(HEAD_SPOT.x, 0.25, HEAD_SPOT.z + 3.5);
+  scene.add(post);
   label.userData.exhibit = headExhibit;
   pickables.push(label);
   buildRoboticsFx(r, cyan);
@@ -1297,7 +1317,7 @@ function buildRobotics() {
     ctx.font = `700 ${Math.round(h * 0.05)}px ${FONT}`;
     ctx.fillText(t('openMore'), w * 0.07, h * 0.84, w * 0.86);
   }, { px: 1400 });
-  place(intro, wallSpot('robotics', 'n', -4.4, 2.6));
+  place(intro, wallSpot('robotics', 'n', -6.3, 2.6));
   addExhibit({ id: 'yusu-plan', root: intro, meshes: [intro], room: 'robotics', open: () => openProject(yusu) });
 
   const plan = board(4.2, 3.0, (ctx, w, h) => {
@@ -1334,10 +1354,305 @@ function buildRobotics() {
     ctx.font = `700 ${Math.round(h * 0.045)}px ${FONT}`;
     ctx.fillText(t('openMore'), w * 0.07, h * 0.9, w * 0.86);
   }, { px: 1400 });
-  place(plan, wallSpot('robotics', 'n', 4.4, 2.6));
+  place(plan, wallSpot('robotics', 'n', 6.3, 2.6));
   addExhibit({ id: 'yusu-steps', root: plan, meshes: [plan], room: 'robotics', open: () => openProject(yusu) });
 
+  // where it is going: concept wall on the south wall, left and right of the door
+  if (yusu.concept) buildConceptWall(yusu, r);
+  // jump up the light steps to meet Yusu eye to eye
+  buildYusuSteps(yusu, cyan);
   // the hall belongs to Yusu alone; other robot ideas live in the workshop
+}
+
+/* Yusu's torso as in the CAD (torso v4, style A): a black core with white
+   plates, triangle facets (every second ring turned half a step), round
+   shoulder ports with a glowing ring and the three camera LEDs at heart height.
+   Built in CAD millimetres (z up, face towards −y), placed like the head. */
+function buildYusuTorso(color) {
+  const holder = new THREE.Group();
+  holder.position.set(HEAD_SPOT.x, HEAD_Y, HEAD_SPOT.z);
+  scene.add(holder);
+  const g = new THREE.Group();
+  g.rotation.x = -Math.PI / 2;
+  g.scale.set(HEAD_SCALE, HEAD_SCALE, HEAD_SCALE * HEAD_SQUASH);
+  g.position.y = -HEAD_ZC * HEAD_SCALE * HEAD_SQUASH;
+  holder.add(g);
+  const white = new THREE.MeshStandardMaterial({ color: 0xe4e2dd, roughness: 0.6, metalness: 0.02, flatShading: true, envMapIntensity: 0.55, side: THREE.DoubleSide });
+  const black = new THREE.MeshStandardMaterial({ color: 0x1a1d22, roughness: 0.5, flatShading: true, side: THREE.DoubleSide });
+
+  // profile: z, half width, half depth (mm), from the renders and the README
+  const P = [[-112, 66, 54], [-150, 100, 68], [-196, 112, 77], [-250, 108, 76], [-298, 94, 71],
+    [-312, 78, 66], [-334, 73, 66], [-376, 88, 74], [-420, 93, 75], [-460, 108, 72], [-500, 90, 60]];
+  const prof = (z) => {
+    if (z >= P[0][0]) return P[0];
+    for (let i = 0; i < P.length - 1; i++) {
+      const [z0, w0, d0] = P[i], [z1, w1, d1] = P[i + 1];
+      if (z <= z0 && z >= z1) { const k = (z0 - z) / (z0 - z1); return [z, w0 + (w1 - w0) * k, d0 + (d1 - d0) * k]; }
+    }
+    return P[P.length - 1];
+  };
+  const N = 2.6; // a little square, like the shell
+  const sp = (v) => Math.sign(v) * Math.pow(Math.abs(v), 2 / N);
+  const surf = (a, z, out = 1) => {
+    const [, w, d] = prof(z);
+    return new THREE.Vector3(w * out * sp(Math.sin(a)), -d * out * sp(Math.cos(a)), z);
+  };
+  // a faceted patch: angles a0…a1 (0 = front), heights z0…z1, every second row shifted
+  function patch(a0, a1, z0, z1, cols, rows, out, closed = false) {
+    const pos = [];
+    const step = (a1 - a0) / cols;
+    const ring = (i) => {
+      const z = z0 + (z1 - z0) * (i / rows);
+      const shift = (i % 2) * 0.5 * step;
+      const pts = [];
+      for (let j = 0; j <= cols; j++) {
+        let a = a0 + j * step + shift;
+        if (!closed) a = Math.min(Math.max(a, a0), a1);
+        pts.push(surf(a, z, out));
+      }
+      return pts;
+    };
+    let prev = ring(0);
+    for (let i = 1; i <= rows; i++) {
+      const cur = ring(i);
+      for (let j = 0; j < cols; j++) {
+        const odd = i % 2 === 1;
+        const A = prev[j], B = prev[j + 1], C = cur[j], D = cur[j + 1];
+        // keep the triangles facing outwards (z runs downwards here)
+        if (odd) { pos.push(A, C, B, B, C, D); } else { pos.push(A, C, D, A, D, B); }
+      }
+      prev = cur;
+    }
+    const geo = new THREE.BufferGeometry().setFromPoints(pos);
+    geo.computeVertexNormals();
+    return geo;
+  }
+  const TAU = Math.PI * 2;
+  const meshes = [];
+  const add = (geo, mat) => { const m = new THREE.Mesh(geo, mat); g.add(m); meshes.push(m); return m; };
+  // black core: chest and belly/pelvis, with the waist gap between them
+  add(patch(0, TAU, -112, -304, 12, 6, 1, true), black);
+  add(patch(0, TAU, -308, -500, 12, 6, 1, true), black);
+  // caps top and bottom
+  for (const [z, flip] of [[-112, 1], [-500, -1]]) {
+    const [, w, d] = prof(z);
+    const cap = new THREE.Mesh(new THREE.CircleGeometry(1, 24), black);
+    cap.scale.set(w, d, 1);
+    cap.position.z = z;
+    if (flip < 0) cap.rotation.x = Math.PI;
+    g.add(cap);
+  }
+  // white plates with gaps between them
+  const D = Math.PI / 180;
+  const plates = [
+    [-118 * D, 118 * D, -116, -148, 8, 1],   // collar
+    [5 * D, 84 * D, -156, -292, 4, 4],        // chest left
+    [-84 * D, -5 * D, -156, -292, 4, 4],      // chest right
+    [102 * D, 168 * D, -156, -288, 3, 4],     // back left
+    [-168 * D, -102 * D, -156, -288, 3, 4],   // back right
+    [-52 * D, 52 * D, -344, -424, 5, 3],      // belly
+    [-34 * D, 34 * D, -440, -468, 3, 1]       // hip
+  ];
+  for (const [a0, a1, z0, z1, c, rws] of plates) add(patch(a0, a1, z0, z1, c, rws, 1.035), white);
+
+  // neck: the black tube up into the head
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(42, 42, 70, 24), black);
+  neck.rotation.x = Math.PI / 2;
+  neck.position.z = -125;
+  g.add(neck);
+  // shoulder ports: white caps with a glowing ring
+  for (const sx of [-1, 1]) {
+    const capM = new THREE.Mesh(new THREE.CylinderGeometry(40, 40, 26, 20), white);
+    capM.rotation.z = Math.PI / 2;
+    capM.position.set(sx * 124, 0, -200);
+    g.add(capM);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(38, 3.2, 8, 40), glowMat(color, 0.95));
+    ring.rotation.y = Math.PI / 2;
+    ring.position.set(sx * 112, 0, -200);
+    g.add(ring);
+    // hip ports underneath
+    const hip = new THREE.Mesh(new THREE.CylinderGeometry(36, 36, 14, 20), black);
+    hip.rotation.x = Math.PI / 2;
+    hip.position.set(sx * 60, 0, -506);
+    g.add(hip);
+    const hipRing = new THREE.Mesh(new THREE.TorusGeometry(34, 2.4, 8, 36), glowMat(color, 0.8));
+    hipRing.position.set(sx * 60, 0, -514);
+    g.add(hipRing);
+  }
+  // stop button (red) on the right shoulder, power on the left
+  const stop = new THREE.Mesh(new THREE.CylinderGeometry(17, 17, 6, 20), new THREE.MeshBasicMaterial({ color: 0xd8333a }));
+  stop.position.set(-80, 30, -162);
+  stop.rotation.x = Math.PI / 2;
+  g.add(stop);
+  const power = new THREE.Mesh(new THREE.CylinderGeometry(10, 10, 5, 16), new THREE.MeshBasicMaterial({ color: 0x8fd8ff }));
+  power.position.set(80, 30, -160);
+  power.rotation.x = Math.PI / 2;
+  g.add(power);
+  // camera LEDs: three at heart height on the robot's left (x 34, z −230)
+  const ledMat = new THREE.MeshBasicMaterial({ color: 0x4f8bff, toneMapped: false });
+  const [, , dz] = prof(-230);
+  for (let k = -1; k <= 1; k++) {
+    const led = new THREE.Mesh(new THREE.BoxGeometry(7, 3, 9), ledMat);
+    led.position.set(34 + k * 9, -dz * 1.06, -230);
+    g.add(led);
+  }
+  // a soft glow behind the body
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: DOT, color, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+  glow.scale.set(3.4, 3.6, 1);
+  glow.position.set(0, -1.6, -0.5);
+  holder.add(glow);
+  return holder;
+}
+
+/* The concept wall: torso renders, the styles, the exploded view and the key
+   facts, left and right of the door on the south wall. */
+function buildConceptWall(yusu, r) {
+  const c = yusu.concept;
+  wallTitle('robotics', 's', 0, r.h - 1.1, () => pick(c.title), true);
+  const items = c.items || [];
+  const facts = board(3.4, 2.7, (ctx, w, h) => {
+    ctx.fillStyle = '#121820';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(143,216,255,.85)';
+    ctx.font = `700 ${Math.round(h * 0.055)}px ${FONT}`;
+    ctx.fillText(pick({ de: 'KONZEPT · CAD-STAND NOVEMBER 2026', en: 'CONCEPT · CAD STATE NOVEMBER 2026' }), w * 0.07, h * 0.08, w * 0.86);
+    ctx.fillStyle = '#f2f7f8';
+    ctx.font = `800 ${Math.round(h * 0.1)}px ${FONT}`;
+    ctx.fillText(pick(c.title), w * 0.07, h * 0.16, w * 0.86);
+    let y = h * 0.31;
+    for (const line of pick(c.facts) || []) {
+      ctx.beginPath();
+      ctx.arc(w * 0.085, y + h * 0.025, h * 0.013, 0, Math.PI * 2);
+      ctx.fillStyle = '#8fd8ff';
+      ctx.fill();
+      ctx.fillStyle = 'rgba(242,247,248,.88)';
+      ctx.font = `500 ${Math.round(h * 0.045)}px ${FONT}`;
+      y = wrapText(ctx, line, w * 0.12, y, w * 0.81, h * 0.055, 2) + h * 0.026;
+    }
+  }, { px: 1400 });
+  place(facts, wallSpot('robotics', 's', -4.3, 2.35));
+  addExhibit({ id: 'yusu-concept', root: facts, meshes: [facts], room: 'robotics', open: () => openProject(yusu) });
+  const open = (item) => () => openMedia(item, { kicker: pick(c.title), back: yusu });
+  rowOnWall('robotics', 's', items.slice(0, 1), { y: 2.45, from: -7.9, to: -7.9, maxW: 2.2, maxH: 2.4, style: 'dark', dark: true }, open);
+  rowOnWall('robotics', 's', items.slice(1), { y: 2.45, from: 3.4, to: 8.5, maxW: 2.2, maxH: 2.4, style: 'dark', dark: true }, open);
+}
+
+/* Light steps up to Yusu: floating discs, each a jump higher, and at the top
+   a disc right in front of the face. Up there Yusu says hello, and two
+   pictures from inside the head appear left and right. */
+let summit = null;
+function buildYusuSteps(yusu, color) {
+  const C = HEAD_SPOT;
+  const discMat = new THREE.MeshStandardMaterial({ color: 0x0d1626, roughness: 0.35, metalness: 0.3, emissive: color, emissiveIntensity: 0.08 });
+  const discs = [];
+  const make = (x, z, r, top, isTop = false) => {
+    const thick = 0.12;
+    const grp = new THREE.Group();
+    grp.position.set(x, top - thick / 2, z);
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 0.92, thick, 40), discMat);
+    grp.add(disc);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(r - 0.02, 0.018, 8, 64), glowMat(color, 0.95));
+    rim.rotation.x = Math.PI / 2;
+    rim.position.y = thick / 2 + 0.004;
+    grp.add(rim);
+    const inner = new THREE.Mesh(new THREE.RingGeometry(r * 0.35, r * 0.42, 40), glowMat(color, 0.5));
+    inner.rotation.x = -Math.PI / 2;
+    inner.position.y = thick / 2 + 0.003;
+    grp.add(inner);
+    const under = new THREE.Sprite(new THREE.SpriteMaterial({ map: DOT, color, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+    under.scale.set(r * 2.6, r * 1.2, 1);
+    under.position.y = -0.12;
+    grp.add(under);
+    scene.add(grp);
+    const pl = { x, z, r, top, thick, summit: isTop, grp, rim };
+    platforms.push(pl);
+    discs.push(pl);
+    return pl;
+  };
+  // one way up, on the left, so nothing stands between you and Yusu from the front
+  // the top can't be reached from the floor in one jump
+  make(C.x - 3.5, C.z + 3.4, 0.82, 0.6);
+  make(C.x - 3.0, C.z + 1.85, 0.8, 1.15);
+  summit = make(C.x - 1.85, C.z + 0.95, 0.9, 1.7, true);
+  summit.reached = false;
+
+  // a hint by the first steps
+  const hint = board(3.0, 0.42, (ctx, w, h) => {
+    ctx.clearRect(0, 0, w, h);
+    ctx.textAlign = 'center';
+    ctx.shadowColor = 'rgba(143,216,255,.9)';
+    ctx.shadowBlur = h * 0.3;
+    ctx.fillStyle = 'rgba(242,247,248,.95)';
+    ctx.font = `700 ${Math.round(h * 0.42)}px ${FONT}`;
+    ctx.fillText('↑ ' + t('jumpHint') + ' ↑', w / 2, h * 0.24, w * 0.98);
+  }, { px: 1400, transparent: true });
+  // lying on the floor in front of the first step
+  hint.position.set(C.x - 3.0, 0.02, C.z + 4.75);
+  hint.rotation.x = -Math.PI / 2;
+  hint.scale.setScalar(0.85);
+  scene.add(hint);
+
+  // the pictures from inside the head, hidden until you reach the top
+  const inside = ((yusu.concept || {}).inside || []).slice(0, 2);
+  // left and right of Yusu's face, as seen from the top disc
+  const toHead = new THREE.Vector3(C.x - summit.x, 0, C.z - summit.z).normalize();
+  const side = new THREE.Vector3(-toHead.z, 0, toHead.x);
+  const eye = new THREE.Vector3(summit.x, HEAD_Y, summit.z);
+  const shown = inside.map((item, i) => {
+    const sx = i === 0 ? -1 : 1;
+    const f = framed({ src: item.src, w: item.w, h: item.h, maxW: 1.25, maxH: 1.15, style: 'screen' });
+    const at = new THREE.Vector3(C.x, HEAD_Y - 0.1, C.z).addScaledVector(side, sx * 2.05).addScaledVector(toHead, 0.1);
+    f.group.position.copy(at);
+    f.group.lookAt(eye);
+    f.group.visible = false;
+    f.group.scale.setScalar(0.01);
+    scene.add(f.group);
+    return { f, item };
+  });
+  const title = board(1.9, 0.24, (ctx, w, h) => {
+    ctx.clearRect(0, 0, w, h);
+    ctx.textAlign = 'center';
+    ctx.shadowColor = 'rgba(143,216,255,.9)';
+    ctx.shadowBlur = h * 0.3;
+    ctx.fillStyle = '#e8f8ff';
+    ctx.font = `800 ${Math.round(h * 0.6)}px ${FONT}`;
+    ctx.fillText(t('insideTitle'), w / 2, h * 0.12, w * 0.98);
+  }, { px: 1000, transparent: true });
+  title.position.set(C.x, HEAD_Y + 1.15, C.z).addScaledVector(toHead, 0.2);
+  title.lookAt(eye.x, HEAD_Y + 1.15, eye.z);
+  title.visible = false;
+  scene.add(title);
+
+  summit.reveal = () => {
+    if (summit.reached) return;
+    summit.reached = true;
+    title.visible = true;
+    shown.forEach(({ f, item }) => {
+      f.group.visible = true;
+      addExhibit({ id: item.src, root: f.group, meshes: f.meshes, room: 'robotics', open: () => openMedia(item, { kicker: t('insideTitle'), back: yusu }) });
+    });
+    let k = 0;
+    animated.push((dt) => {
+      if (k >= 1) return;
+      k = Math.min(1, k + dt * 1.6);
+      const e = 1 - Math.pow(1 - k, 3);
+      shown.forEach(({ f }) => f.group.scale.setScalar(Math.max(0.01, e)));
+    });
+    if (eyes) eyes.greet('happy');
+    sound.chatter(1.6);
+    subtitle('<b>Yusu:</b> ' + esc(t('summit1')));
+    setTimeout(() => {
+      if (eyes) eyes.greet('happy');
+      sound.chatter(2.0);
+      subtitle('<b>Yusu:</b> ' + esc(t('summit2')), 4200);
+    }, 3200);
+  };
+
+  // the steps breathe; the top one shines brighter
+  animated.push((dt, time) => {
+    if (state.room !== 'robotics') return;
+    summit.rim.scale.setScalar(1 + Math.sin(time * 2.4) * 0.03);
+  });
 }
 
 /* --------------------------------------------------------------------------
@@ -1380,9 +1695,9 @@ function buildRoboticsFx(r, color) {
       float d = distance(vW.xz, uCenter);
       float wave = mod(uTime * 2.4, 16.0);
       float pulse = exp(-pow((d - wave) * 1.6, 2.0)) * (1.0 - wave / 16.0);
-      float near = exp(-max(d - 2.4, 0.0) * 0.35);
+      float near = exp(-max(d - 3.0, 0.0) * 0.35);
       float a = line * (0.05 + 0.10 * near + 0.75 * pulse) + pulse * 0.05;
-      a *= smoothstep(2.35, 2.6, d);
+      a *= smoothstep(2.95, 3.2, d);
       gl_FragColor = vec4(uColor, a);
     }`, { uCenter: { value: new THREE.Vector2(C.x, C.z) } }));
   grid.rotation.x = -Math.PI / 2;
@@ -1395,7 +1710,7 @@ function buildRoboticsFx(r, color) {
   orbit.position.set(C.x, HEAD_Y, C.z);
   scene.add(orbit);
   const rings = [];
-  [[1.55, 0.35, 0.0, 0.22], [1.75, -0.5, 1.1, -0.16], [1.95, 0.15, 2.2, 0.11]].forEach(([rad, tilt, spin, speed]) => {
+  [[1.05, 0.35, 0.0, 0.22], [1.2, -0.5, 1.1, -0.16], [1.35, 0.15, 2.2, 0.11]].forEach(([rad, tilt, spin, speed]) => {
     const holder = new THREE.Group();
     holder.rotation.set(Math.PI / 2 + tilt, spin, 0);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.006, 6, 160), glowMat(color, 0.45));
@@ -1411,10 +1726,10 @@ function buildRoboticsFx(r, color) {
   const scan = new THREE.Group();
   scan.position.set(C.x, HEAD_Y, C.z);
   scene.add(scan);
-  const scanRing = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.01, 6, 120), glowMat(color, 0.9));
+  const scanRing = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.01, 6, 120), glowMat(color, 0.9));
   scanRing.rotation.x = Math.PI / 2;
   scan.add(scanRing);
-  const scanDisc = new THREE.Mesh(new THREE.CircleGeometry(1.2, 64), fxMat(`
+  const scanDisc = new THREE.Mesh(new THREE.CircleGeometry(1.0, 64), fxMat(`
     uniform float uFade;
     void main(){ float d = length(vUv - 0.5) * 2.0; gl_FragColor = vec4(uColor, pow(d, 4.0) * 0.18 * uFade); }`, { uFade: { value: 0 } }));
   scanDisc.rotation.x = -Math.PI / 2;
@@ -1431,50 +1746,6 @@ function buildRoboticsFx(r, color) {
   const sparks = new THREE.Points(pGeo, new THREE.PointsMaterial({ map: DOT, color: 0xbff0ff, size: 0.07, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
   sparks.frustumCulled = false;
   scene.add(qfx(1, sparks));
-
-  // 5 · two energy columns with light cables to the stage
-  const column = fxMat(`
-    void main(){
-      float edge = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 1.3);
-      float band = pow(fract(vUv.y * 5.0 - uTime * 0.55), 7.0);
-      float fine = 0.6 + 0.4 * sin(vUv.y * 140.0 - uTime * 6.0);
-      float a = (0.12 + 0.55 * edge) * fine + band * 0.75;
-      a *= smoothstep(0.0, 0.06, vUv.y) * smoothstep(1.0, 0.9, vUv.y);
-      gl_FragColor = vec4(mix(uColor, vec3(1.0), band * 0.5), a);
-    }`);
-  const cable = fxMat(`
-    void main(){
-      float pulse = pow(fract(vUv.x * 3.0 - uTime * 0.9), 10.0);
-      float core = 1.0 - abs(vUv.y - 0.5) * 2.0;
-      gl_FragColor = vec4(mix(uColor, vec3(1.0), pulse * 0.6), core * (0.22 + pulse * 0.9));
-    }`);
-  const H = r.h - 0.6;
-  for (const sx of [-1, 1]) {
-    const x = C.x + sx * 3.7, z = C.z + 1.3;
-    const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, H, 32, 1, true), column);
-    tube.position.set(x, H / 2 + 0.2, z);
-    scene.add(tube);
-    for (const y of [0.1, H + 0.3]) {
-      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.34, 0.24, 24), MAT.plinth);
-      cap.position.set(x, y, z);
-      scene.add(cap);
-      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.012, 6, 48), glowMat(color, 0.9));
-      rim.rotation.x = Math.PI / 2;
-      rim.position.set(x, y + (y < 1 ? 0.13 : -0.13), z);
-      scene.add(rim);
-    }
-    obstacles.push({ x, z, r: 0.5 });
-    // the cable runs over the floor to the edge of the stage
-    const dx = C.x - x, dz = C.z - z;
-    const len = Math.hypot(dx, dz) - 2.35 - 0.3;
-    const wire = new THREE.Mesh(new THREE.PlaneGeometry(len, 0.09), cable);
-    wire.rotation.x = -Math.PI / 2;
-    wire.rotation.z = Math.atan2(-dz, dx);
-    const m = 0.3 + len / 2;
-    const L = Math.hypot(dx, dz);
-    wire.position.set(x + (dx / L) * m, 0.014, z + (dz / L) * m);
-    scene.add(wire);
-  }
 
   // 6 · a ring of light turning high above the stage
   const crownTex = (() => {
@@ -1539,7 +1810,7 @@ function buildRoboticsFx(r, color) {
     const cyc = (time % 6) / 3;
     const on = cyc < 1;
     const k = on ? 0.5 - 0.5 * Math.cos(cyc * Math.PI * 2) : 0;
-    scan.position.y = HEAD_Y - 0.95 + k * 1.9;
+    scan.position.y = 0.7 + k * (HEAD_Y + 0.55 - 0.7);
     const fade = on ? Math.sin(cyc * Math.PI) : 0;
     scanRing.material = glowMat(color, Math.round((0.15 + 0.8 * fade) * 20) / 20);
     scanDisc.material.uniforms.uFade.value = fade;
@@ -1549,8 +1820,8 @@ function buildRoboticsFx(r, color) {
       const sd = seeds[i];
       sd.t += dt * sd.v * 0.6;
       if (sd.t > 1) { sd.t -= 1; sd.a = rnd() * Math.PI * 2; }
-      const y = 1.02 + sd.t * 1.35;
-      const rad = (0.4 + sd.t * 0.7) * (0.3 + 0.7 * sd.k);
+      const y = 0.38 + sd.t * 1.1;
+      const rad = (0.4 + sd.t * 0.55) * (0.3 + 0.7 * sd.k);
       const a = sd.a + time * 0.4;
       tmp.set(C.x + Math.cos(a) * rad, y, C.z + Math.sin(a) * rad);
       pPos[i * 3] = tmp.x; pPos[i * 3 + 1] = tmp.y; pPos[i * 3 + 2] = tmp.z;
@@ -1661,7 +1932,7 @@ function beamMaterial(color, strength = 0.6) {
    low-poly shell, black parts, the frosted visor. Eyes and LED mouth glow
    on the visor itself, mapped straight from the front, so they always sit
    where the display is. */
-const HEAD_SCALE = 0.0074; // mm → m: a hologram about 1.9 m tall
+const HEAD_SCALE = 0.0056; // mm → m: head and torso together about 3.4 m tall
 async function loadYusuHead(group) {
   const res = await fetch('assets/models/yusu-head.bin?v=1');
   if (!res.ok) throw new Error('head model missing');
@@ -1686,7 +1957,7 @@ async function loadYusuHead(group) {
   const model = new THREE.Group();
   model.rotation.x = -Math.PI / 2;
   // CAD z is up: a touch shorter, so it matches the photos of the real head
-  const SQUASH = 0.92;
+  const SQUASH = HEAD_SQUASH;
   model.scale.set(HEAD_SCALE, HEAD_SCALE, HEAD_SCALE * SQUASH);
   model.position.y = -((header.min[2] + header.max[2]) / 2) * HEAD_SCALE * SQUASH;
   group.add(model);
@@ -1779,7 +2050,7 @@ function buildYusuFace(group) {
 function buildYusuHalo(group, color) {
   // hologram rings around the head
   const rings = [];
-  for (const [radius, tilt, speed] of [[1.45, 0.35, 0.4], [1.6, -0.5, -0.28]]) {
+  for (const [radius, tilt, speed] of [[0.95, 0.35, 0.4], [1.07, -0.5, -0.28]]) {
     const ring = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.008, 6, 128), glowMat(color, 0.6));
     ring.rotation.x = Math.PI / 2 + tilt;
     ring.userData.speed = speed;
@@ -1787,7 +2058,7 @@ function buildYusuHalo(group, color) {
     rings.push(ring);
   }
   const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: DOT, color, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
-  glow.scale.set(4.2, 3.4, 1);
+  glow.scale.set(3.0, 2.6, 1);
   glow.position.z = -0.4;
   group.add(glow);
 
@@ -3645,7 +3916,7 @@ function stepViewmodel(dt, time) {
   if (body.group.visible) {
     body.group.position.set(state.pos.x, state.pos.y - 1.6 + state.jumpY + state.bob * 0.6, state.pos.z);
     body.group.rotation.y = state.yaw;
-    const air = clamp01(state.jumpY * 2);
+    const air = clamp01((state.jumpY - groundAt(state.pos.x, state.pos.z)) * 2);
     for (const l of body.legs) {
       const ph = vm.walk + (l.sx > 0 ? Math.PI : 0);
       l.hip.rotation.x = Math.sin(ph) * 0.55 * amt * (1 - air) - air * 0.35;
@@ -3802,7 +4073,7 @@ function beamTo(id, then) {
   hidePanel();
   if (reduceMotion) {
     const e = entryOf(id);
-    state.pos.copy(e.pos); state.yaw = e.yaw; state.pitch = e.pitch; state.glide = null;
+    state.pos.copy(e.pos); state.yaw = e.yaw; state.pitch = e.pitch; state.glide = null; state.jumpY = 0; state.jumpV = 0;
     if (then) then();
     return;
   }
@@ -3819,6 +4090,7 @@ function stepBeam(dt) {
   if (!b.jumped && b.t >= 0.16) {
     const e = entryOf(b.id);
     state.pos.copy(e.pos); state.yaw = e.yaw; state.pitch = e.pitch;
+    state.jumpY = 0; state.jumpV = 0;
     b.jumped = true;
     state.glide = null; // a walk planned in the old room must not continue here
     state.vel.set(0, 0, 0);
@@ -4268,7 +4540,23 @@ document.querySelector('[data-panel-close]').addEventListener('click', hidePanel
 function canStand(x, z) {
   const inside = walkRects.some(([a, b, c, d]) => x >= a && x <= b && z >= c && z <= d);
   if (!inside) return false;
-  return !obstacles.some((o) => (x - o.x) ** 2 + (z - o.z) ** 2 < o.r * o.r);
+  if (obstacles.some((o) => (x - o.x) ** 2 + (z - o.z) ** 2 < o.r * o.r)) return false;
+  // a floating disc is a wall unless you are (nearly) on top of it
+  const y = state.jumpY;
+  const tol = stepTol();
+  return !platforms.some((p) => (x - p.x) ** 2 + (z - p.z) ** 2 < p.r * p.r && y < p.top - tol && y + 1.75 > p.top - p.thick);
+}
+
+/* Height of whatever you stand on: the floor, or a disc you are above. */
+// walking you can step up a little; in the air you only land on what you are above
+const stepTol = () => (state.jumpV === 0 ? 0.35 : 0.12);
+function groundAt(x, z, y = state.jumpY) {
+  let g = 0;
+  const tol = stepTol();
+  for (const p of platforms) {
+    if ((x - p.x) ** 2 + (z - p.z) ** 2 < p.r * p.r && p.top <= y + tol && p.top > g) g = p.top;
+  }
+  return g;
 }
 
 function tryMove(dx, dz) {
@@ -4523,7 +4811,7 @@ renderer.domElement.addEventListener('wheel', (e) => {
 
 const MOVE_KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight'];
 function jump() {
-  if (state.jumpY > 0.001 || state.jumpV !== 0) return;
+  if (state.jumpY > groundAt(state.pos.x, state.pos.z) + 0.001 || state.jumpV !== 0) return;
   state.jumpV = 4.4;
 }
 /* Touch joystick: a round knob you drag, as known from games. Left thumb
@@ -4824,7 +5112,11 @@ function stepKeys(dt) {
   }
   const v = state.vel;
   const moving = k.size || stickOn;
-  const rate = moving ? 5 : 2.6; // speeds up quickly, drifts out slowly
+  // up on the light steps (or in the air above them) slower and without drifting,
+  // so you can land where you aim
+  const high = state.jumpY > 0.05 && platforms.length && state.room === 'robotics';
+  if (high) { wx *= 0.55; wz *= 0.55; }
+  const rate = moving ? 5 : high ? 12 : 2.6; // speeds up quickly, drifts out slowly
   v.x += (wx - v.x) * Math.min(1, dt * rate);
   v.z += (wz - v.z) * Math.min(1, dt * rate);
   if (Math.abs(v.x) < 0.01 && Math.abs(v.z) < 0.01) { v.x = 0; v.z = 0; return; }
@@ -4931,11 +5223,15 @@ function frame(dt, time) {
   stepViewmodel(dt, time);
 
   // low gravity: jumps float up and sink back down slowly
-  if (state.jumpV !== 0 || state.jumpY > 0) {
+  const ground = groundAt(state.pos.x, state.pos.z);
+  if (state.jumpV !== 0 || state.jumpY > ground) {
     state.jumpV -= (state.jumpV > 0 ? 6.5 : 4.2) * dt;
     state.jumpY += state.jumpV * dt;
-    if (state.jumpY <= 0) { state.jumpY = 0; state.jumpV = 0; state.bob = -0.04; }
+    const land = groundAt(state.pos.x, state.pos.z, state.jumpY - state.jumpV * dt);
+    if (state.jumpV <= 0 && state.jumpY <= land) { state.jumpY = land; state.jumpV = 0; state.bob = -0.04; }
   }
+  if (summit && !summit.reached && state.room === 'robotics' && state.jumpV === 0 && Math.abs(state.jumpY - summit.top) < 0.01 &&
+      (state.pos.x - summit.x) ** 2 + (state.pos.z - summit.z) ** 2 < summit.r * summit.r) summit.reveal();
   // and even standing still you hover a little, like in water
   const hover = state.started && !reduceMotion ? Math.sin(time * 0.7) * 0.035 + Math.sin(time * 0.31) * 0.02 : 0;
   state.bob += (hover - state.bob) * Math.min(1, dt * 3);
