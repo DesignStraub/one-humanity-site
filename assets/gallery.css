@@ -31,6 +31,8 @@
 .g-stage.is-pointing{ cursor: pointer; }
 .g-stage canvas{ display: block; width: 100%; height: 100%; outline: none; }
 /* no blue selection or focus frame when you click or drag around the scene */
+/* no pinch or double-tap zoom: a zoomed page warps the whole view (iPad) */
+html:has(.gallery-page), .gallery-page{ touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .gallery-page{ -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 .gallery-page .g-panel{ -webkit-user-select: text; user-select: text; }
 .gallery-page :focus:not(:focus-visible){ outline: none; }

@@ -4814,6 +4814,21 @@ function jump() {
   if (state.jumpY > groundAt(state.pos.x, state.pos.z) + 0.001 || state.jumpV !== 0) return;
   state.jumpV = 4.4;
 }
+/* Touch bookkeeping and zoom lock: iOS ignores user-scalable=no, so pinch
+   and double-tap zoom are stopped here; a zoomed page warps the whole view. */
+let stickTouches = 0;
+let lastTouchEnd = 0;
+['touchstart', 'touchend', 'touchcancel'].forEach((type) => document.addEventListener(type, (e) => { stickTouches = e.touches.length; }, { passive: true, capture: true }));
+['gesturestart', 'gesturechange', 'gestureend'].forEach((type) => document.addEventListener(type, (e) => e.preventDefault(), { passive: false }));
+document.addEventListener('touchmove', (e) => {
+  if (e.touches.length > 1 || (e.scale !== undefined && e.scale !== 1)) e.preventDefault();
+}, { passive: false });
+document.addEventListener('touchend', (e) => {
+  const now = performance.now();
+  // a quick second tap would zoom in; buttons and links still get their click
+  if (now - lastTouchEnd < 320 && !e.target.closest('a, button, input, textarea, select, .g-panel')) e.preventDefault();
+  lastTouchEnd = now;
+}, { passive: false });
 /* Touch joystick: a round knob you drag, as known from games. Left thumb
    walks, the right thumb swipes the view and taps the jump button. */
 const stickEl = document.querySelector('[data-stick]');
@@ -4861,7 +4876,27 @@ if (stickEl) {
     setStick(e.clientX - pad.cx, e.clientY - pad.cy);
   });
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((type) => stickEl.addEventListener(type, (e) => { if (e.pointerId === pad.id) release(); }));
+  // Safety nets so the stick never stays held ("stick drift"): Safari can
+  // drop the pointerup when a second finger starts a system gesture, when the
+  // app switcher opens or the pointer capture gets lost on the way.
+  ['pointerup', 'pointercancel'].forEach((type) => window.addEventListener(type, (e) => { if (e.pointerId === pad.id) release(); }, true));
   window.addEventListener('blur', release);
+  window.addEventListener('pagehide', release);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) release(); });
+  // on touch end, check that a finger really still rests on the stick
+  const fingerOnStick = (touches) => {
+    const rect = stickEl.getBoundingClientRect();
+    const m = rect.width * 0.6; // the thumb may wander a bit outside the ring
+    for (const t of touches) {
+      if (t.clientX > rect.left - m && t.clientX < rect.right + m && t.clientY > rect.top - m && t.clientY < rect.bottom + m) return true;
+    }
+    return false;
+  };
+  ['touchend', 'touchcancel'].forEach((type) => window.addEventListener(type, (e) => {
+    if (pad.id !== null && !fingerOnStick(e.touches)) release();
+  }, true));
+  // last resort: no finger on the screen at all, but the stick still pushes
+  setInterval(() => { if (pad.id !== null && !stickTouches) release(); }, 400);
 }
 if (jumpBtn) {
   jumpBtn.addEventListener('pointerdown', (e) => {
