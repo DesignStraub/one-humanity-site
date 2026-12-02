@@ -149,7 +149,7 @@ window.OH_PROJECTS = [
       href: 'https://www.youtube.com/@marcelloswigswag',
       label: { de: 'Updates auf YouTube', en: 'Updates on YouTube' }
     },
-    // the concept wall and the bonus at the top of the light steps in the 3D gallery
+    // the concept wall in the 3D gallery; `inside` is shown when you ask Yusu about the head
     concept: {
       title: { de: 'So wird Yusu', en: 'Where Yusu is going' },
       facts: {
