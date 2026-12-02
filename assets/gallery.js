@@ -13,8 +13,9 @@
    flight, a flash, and a look at your own (holographic) hands.
 
    Moving: drag to look, click/tap the floor to walk there, click a picture
-   or object for its info panel, WASD/arrows to walk (Shift runs), space to
-   jump, room bar at the top to beam between rooms.
+   or object for its info panel, WASD/arrows to walk (Shift runs), space or
+   the round button (touch) points at the crosshair, a click on Yusu starts a
+   little conversation, room bar at the top to beam between rooms.
    ========================================================================== */
 import * as THREE from './vendor/three.module.min.js';
 import WORLD_HEART from './models/world-heart.js?v=20261126i';
@@ -79,18 +80,29 @@ const TEXT = {
     allStages: 'Alle Etappen auf der Projektseite →', toProject: '← Zurück zu Yusu',
     onInstagram: 'Auf Instagram ansehen', clickHint: 'Anklicken für mehr',
     renderCaption: 'Der erste Entwurf als Render',
-    hintMouse: 'Klicken, dann mit der Maus umsehen · WASD zum Laufen · Leertaste zum Springen',
-    hintDrag: 'Ziehen zum Umsehen · Boden anklicken zum Hingehen · WASD zum Laufen · Leertaste zum Springen',
-    hintLook: 'Maus bewegen zum Umsehen · Klick öffnet, was im Fadenkreuz ist · WASD zum Laufen · Esc gibt die Maus frei',
+    hintMouse: 'Klicken, dann mit der Maus umsehen · WASD zum Laufen · Yusu anklicken zum Reden',
+    hintDrag: 'Ziehen zum Umsehen · Boden anklicken zum Hingehen · WASD zum Laufen · Yusu anklicken zum Reden',
+    hintLook: 'Maus bewegen zum Umsehen · Klick oder Leertaste zeigt auf das Fadenkreuz · WASD zum Laufen · Esc gibt die Maus frei',
     hintRelock: 'Ins Bild klicken, um wieder mit der Maus zu schauen',
     beamPrep: 'Gleich geht’s los – der Beam wird vorbereitet …',
-    greet1: 'Hallo! Schön, dass du da bist.',
-    summit1: 'Du hast es nach oben geschafft! Jetzt sind wir auf Augenhöhe.',
-    summit2: 'Links und rechts siehst du, wie es in meinem Kopf aussieht.',
-    jumpHint: 'Spring rauf – oben triffst du Yusu auf Augenhöhe',
+    talkKicker: 'Gespräch mit Yusu',
+    talkHello: 'Hallo! Ich bin Yusu. Frag mich ruhig etwas.',
+    talkAgain: 'Noch eine Frage?',
+    talkQWho: 'Wer bist du?',
+    talkWho: 'Ich bin der erste große Roboter von OneHumanity Labs – ein Begleiter, kein Diener. Mein Kopf ist schon gedruckt, mein Rumpf entsteht gerade im CAD.',
+    talkQCan: 'Was kannst du schon?',
+    talkCan: 'Meine Augen und mein LED-Mund zeigen, wie ich mich fühle, und mein Hals dreht den Kopf zu dir. Am Rechner laufen schon Stimmung, Sprache und ein Gedächtnis – das aber nur, wenn du einverstanden bist.',
+    talkQHear: 'Hörst du mich gerade?',
+    talkHear: 'Nein. Hier in der Galerie bin ich nur ein Hologramm. Und der echte Yusu arbeitet ganz ohne Funk und ohne Cloud – alles bleibt bei ihm.',
+    talkQInside: 'Wie sieht es in deinem Kopf aus?',
+    talkInside: 'Schau mal – so sieht es in mir aus:',
+    talkQNext: 'Wie geht es weiter?',
+    talkNextNow: 'Gerade dran: {now}.',
+    talkQMore: 'Alles über das Projekt',
+    talkQBye: 'Tschüss!',
+    talkBye: 'Bis bald! Schau dich ruhig weiter um.',
     insideTitle: 'Blick in den Kopf',
-    greet2: 'Mein Kopf läuft schon – gerade lerne ich neue Sachen dazu. Schau dich um!',
-    hintTouch: 'Stick links zum Laufen · wischen zum Umsehen · Bild antippen für mehr',
+    hintTouch: 'Stick links zum Laufen · wischen zum Umsehen · Knopf rechts zeigt auf das Fadenkreuz · Yusu antippen zum Reden',
     ready: 'Bereit.', loading: 'Galerie wird geladen …',
     noWebgl: 'Dein Browser kann die 3D-Galerie leider nicht anzeigen – die Übersicht funktioniert überall.',
     ytHint: 'Walkthroughs und Fortschritte zu Robotern, Spielen und allem anderen auf der Werkbank.',
@@ -131,18 +143,29 @@ const TEXT = {
     allStages: 'Every stage on the project page →', toProject: '← Back to Yusu',
     onInstagram: 'View on Instagram', clickHint: 'Click for more',
     renderCaption: 'The first design as a render',
-    hintMouse: 'Click, then look around with the mouse · WASD to move · space to jump',
-    hintDrag: 'Drag to look around · click the floor to walk there · WASD to move · space to jump',
-    hintLook: 'Move the mouse to look around · click opens what is in the crosshair · WASD to move · Esc frees the mouse',
+    hintMouse: 'Click, then look around with the mouse · WASD to move · click Yusu to talk',
+    hintDrag: 'Drag to look around · click the floor to walk there · WASD to move · click Yusu to talk',
+    hintLook: 'Move the mouse to look around · click or space points at the crosshair · WASD to move · Esc frees the mouse',
     hintRelock: 'Click the view to look around with the mouse again',
     beamPrep: 'Almost there – preparing the beam …',
-    greet1: 'Hi! Nice to have you here.',
-    summit1: 'You made it to the top! Now we are eye to eye.',
-    summit2: 'Left and right you can see what my head looks like inside.',
-    jumpHint: 'Jump up – at the top you meet Yusu eye to eye',
+    talkKicker: 'Talking to Yusu',
+    talkHello: 'Hi! I’m Yusu. Go ahead, ask me something.',
+    talkAgain: 'Anything else?',
+    talkQWho: 'Who are you?',
+    talkWho: 'I’m the first large robot from OneHumanity Labs – a companion, not a servant. My head is already printed, my torso is taking shape in CAD.',
+    talkQCan: 'What can you do already?',
+    talkCan: 'My eyes and my LED mouth show how I feel, and my neck turns my head towards you. On the computer, mood, speech and a memory already run – the memory only if you agree.',
+    talkQHear: 'Can you hear me right now?',
+    talkHear: 'No. Here in the gallery I’m just a hologram. And the real Yusu works without any radio or cloud – everything stays with him.',
+    talkQInside: 'What does your head look like inside?',
+    talkInside: 'Have a look – this is what’s inside me:',
+    talkQNext: 'What’s next?',
+    talkNextNow: 'Working on right now: {now}.',
+    talkQMore: 'All about the project',
+    talkQBye: 'Bye!',
+    talkBye: 'See you! Feel free to keep looking around.',
     insideTitle: 'A look inside the head',
-    greet2: 'My head already works – and I’m learning new things. Have a look around!',
-    hintTouch: 'Stick on the left to walk · swipe to look around · tap a picture for more',
+    hintTouch: 'Stick on the left to walk · swipe to look around · the button on the right points at the crosshair · tap Yusu to talk',
     ready: 'Ready.', loading: 'Loading the gallery …',
     noWebgl: 'Your browser can’t show the 3D gallery – the overview works everywhere.',
     ytHint: 'Walkthroughs and progress on robots, games and everything else on the bench.',
@@ -267,8 +290,6 @@ const state = {
   hovered: null,
   viewShift: 0,
   viewShiftY: 0,
-  jumpY: 0,
-  jumpV: 0,
   bob: 0,
   vel: new THREE.Vector3(),
   fovKick: 0,
@@ -306,7 +327,6 @@ const pickables = [];     // exhibit meshes
 const exhibits = [];      // { id, root, meshes, center, normal, view, room, open, onPick }
 const walkRects = [];     // [minX, maxX, minZ, maxZ]
 const obstacles = [];     // { x, z, r } circles
-const platforms = [];     // { x, z, r, top, thick } floating discs you can jump onto
 const labels = [];        // canvas textures that depend on the language
 const animated = [];      // per-frame callbacks (dt, time)
 // extras the automatic quality may switch off: level 1 = first to go, 2 = next
@@ -1254,7 +1274,9 @@ function buildRobotics() {
   pickBody.visible = false;
   pickBody.position.y = -1.85;
   torso.add(pickBody);
-  for (const pb of [pickBox, pickBody]) { pb.userData.exhibit = headExhibit; pickables.push(pb); }
+  // talking to Yusu: head and torso start a conversation instead of the info panel
+  const talkEx = { id: 'yusu-talk', onPick: () => openTalk() };
+  for (const pb of [pickBox, pickBody]) { pb.userData.exhibit = talkEx; pickables.push(pb); }
   headExhibit.noHover = true;
 
   const label = plaque(yusu ? { de: (yusu.de || yusu.en || {}).title || 'Yusu', en: (yusu.en || yusu.de || {}).title || 'Yusu' } : 'Yusu',
@@ -1359,8 +1381,6 @@ function buildRobotics() {
 
   // where it is going: concept wall on the south wall, left and right of the door
   if (yusu.concept) buildConceptWall(yusu, r);
-  // jump up the light steps to meet Yusu eye to eye
-  buildYusuSteps(yusu, cyan);
   // the hall belongs to Yusu alone; other robot ideas live in the workshop
 }
 
@@ -1535,124 +1555,6 @@ function buildConceptWall(yusu, r) {
   const open = (item) => () => openMedia(item, { kicker: pick(c.title), back: yusu });
   rowOnWall('robotics', 's', items.slice(0, 1), { y: 2.45, from: -7.9, to: -7.9, maxW: 2.2, maxH: 2.4, style: 'dark', dark: true }, open);
   rowOnWall('robotics', 's', items.slice(1), { y: 2.45, from: 3.4, to: 8.5, maxW: 2.2, maxH: 2.4, style: 'dark', dark: true }, open);
-}
-
-/* Light steps up to Yusu: floating discs, each a jump higher, and at the top
-   a disc right in front of the face. Up there Yusu says hello, and two
-   pictures from inside the head appear left and right. */
-let summit = null;
-function buildYusuSteps(yusu, color) {
-  const C = HEAD_SPOT;
-  const discMat = new THREE.MeshStandardMaterial({ color: 0x0d1626, roughness: 0.35, metalness: 0.3, emissive: color, emissiveIntensity: 0.08 });
-  const discs = [];
-  const make = (x, z, r, top, isTop = false) => {
-    const thick = 0.12;
-    const grp = new THREE.Group();
-    grp.position.set(x, top - thick / 2, z);
-    const disc = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 0.92, thick, 40), discMat);
-    grp.add(disc);
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(r - 0.02, 0.018, 8, 64), glowMat(color, 0.95));
-    rim.rotation.x = Math.PI / 2;
-    rim.position.y = thick / 2 + 0.004;
-    grp.add(rim);
-    const inner = new THREE.Mesh(new THREE.RingGeometry(r * 0.35, r * 0.42, 40), glowMat(color, 0.5));
-    inner.rotation.x = -Math.PI / 2;
-    inner.position.y = thick / 2 + 0.003;
-    grp.add(inner);
-    const under = new THREE.Sprite(new THREE.SpriteMaterial({ map: DOT, color, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
-    under.scale.set(r * 2.6, r * 1.2, 1);
-    under.position.y = -0.12;
-    grp.add(under);
-    scene.add(grp);
-    const pl = { x, z, r, top, thick, summit: isTop, grp, rim };
-    platforms.push(pl);
-    discs.push(pl);
-    return pl;
-  };
-  // one way up, on the left, so nothing stands between you and Yusu from the front
-  // the top can't be reached from the floor in one jump
-  make(C.x - 3.5, C.z + 3.4, 0.82, 0.6);
-  make(C.x - 3.0, C.z + 1.85, 0.8, 1.15);
-  summit = make(C.x - 1.85, C.z + 0.95, 0.9, 1.7, true);
-  summit.reached = false;
-
-  // a hint by the first steps
-  const hint = board(3.0, 0.42, (ctx, w, h) => {
-    ctx.clearRect(0, 0, w, h);
-    ctx.textAlign = 'center';
-    ctx.shadowColor = 'rgba(143,216,255,.9)';
-    ctx.shadowBlur = h * 0.3;
-    ctx.fillStyle = 'rgba(242,247,248,.95)';
-    ctx.font = `700 ${Math.round(h * 0.42)}px ${FONT}`;
-    ctx.fillText('↑ ' + t('jumpHint') + ' ↑', w / 2, h * 0.24, w * 0.98);
-  }, { px: 1400, transparent: true });
-  // lying on the floor in front of the first step
-  hint.position.set(C.x - 3.0, 0.02, C.z + 4.75);
-  hint.rotation.x = -Math.PI / 2;
-  hint.scale.setScalar(0.85);
-  scene.add(hint);
-
-  // the pictures from inside the head, hidden until you reach the top
-  const inside = ((yusu.concept || {}).inside || []).slice(0, 2);
-  // left and right of Yusu's face, as seen from the top disc
-  const toHead = new THREE.Vector3(C.x - summit.x, 0, C.z - summit.z).normalize();
-  const side = new THREE.Vector3(-toHead.z, 0, toHead.x);
-  const eye = new THREE.Vector3(summit.x, HEAD_Y, summit.z);
-  const shown = inside.map((item, i) => {
-    const sx = i === 0 ? -1 : 1;
-    const f = framed({ src: item.src, w: item.w, h: item.h, maxW: 1.25, maxH: 1.15, style: 'screen' });
-    const at = new THREE.Vector3(C.x, HEAD_Y - 0.1, C.z).addScaledVector(side, sx * 2.05).addScaledVector(toHead, 0.1);
-    f.group.position.copy(at);
-    f.group.lookAt(eye);
-    f.group.visible = false;
-    f.group.scale.setScalar(0.01);
-    scene.add(f.group);
-    return { f, item };
-  });
-  const title = board(1.9, 0.24, (ctx, w, h) => {
-    ctx.clearRect(0, 0, w, h);
-    ctx.textAlign = 'center';
-    ctx.shadowColor = 'rgba(143,216,255,.9)';
-    ctx.shadowBlur = h * 0.3;
-    ctx.fillStyle = '#e8f8ff';
-    ctx.font = `800 ${Math.round(h * 0.6)}px ${FONT}`;
-    ctx.fillText(t('insideTitle'), w / 2, h * 0.12, w * 0.98);
-  }, { px: 1000, transparent: true });
-  title.position.set(C.x, HEAD_Y + 1.15, C.z).addScaledVector(toHead, 0.2);
-  title.lookAt(eye.x, HEAD_Y + 1.15, eye.z);
-  title.visible = false;
-  scene.add(title);
-
-  summit.reveal = () => {
-    if (summit.reached) return;
-    summit.reached = true;
-    title.visible = true;
-    shown.forEach(({ f, item }) => {
-      f.group.visible = true;
-      addExhibit({ id: item.src, root: f.group, meshes: f.meshes, room: 'robotics', open: () => openMedia(item, { kicker: t('insideTitle'), back: yusu }) });
-    });
-    let k = 0;
-    animated.push((dt) => {
-      if (k >= 1) return;
-      k = Math.min(1, k + dt * 1.6);
-      const e = 1 - Math.pow(1 - k, 3);
-      shown.forEach(({ f }) => f.group.scale.setScalar(Math.max(0.01, e)));
-    });
-    if (eyes) eyes.greet('happy');
-    sound.chatter(1.6);
-    subtitle('<b>Yusu:</b> ' + esc(t('summit1')));
-    setTimeout(() => {
-      if (eyes) eyes.greet('happy');
-      sound.chatter(2.0);
-      subtitle('<b>Yusu:</b> ' + esc(t('summit2')), 4200);
-    }, 3200);
-  };
-
-  // the steps breathe; the top one shines brighter
-  animated.push((dt, time) => {
-    if (state.room !== 'robotics') return;
-    summit.rim.scale.setScalar(1 + Math.sin(time * 2.4) * 0.03);
-  });
 }
 
 /* --------------------------------------------------------------------------
@@ -3914,13 +3816,12 @@ function stepViewmodel(dt, time) {
   // the body below you: follows position and heading, legs swing
   body.group.visible = state.started || (state.arriving && state.arriving.phase === 'hands');
   if (body.group.visible) {
-    body.group.position.set(state.pos.x, state.pos.y - 1.6 + state.jumpY + state.bob * 0.6, state.pos.z);
+    body.group.position.set(state.pos.x, state.pos.y - 1.6 + state.bob * 0.6, state.pos.z);
     body.group.rotation.y = state.yaw;
-    const air = clamp01((state.jumpY - groundAt(state.pos.x, state.pos.z)) * 2);
     for (const l of body.legs) {
       const ph = vm.walk + (l.sx > 0 ? Math.PI : 0);
-      l.hip.rotation.x = Math.sin(ph) * 0.55 * amt * (1 - air) - air * 0.35;
-      l.knee.rotation.x = (Math.max(0, -Math.cos(ph)) * 0.7 * amt) * (1 - air) + air * 0.6;
+      l.hip.rotation.x = Math.sin(ph) * 0.55 * amt;
+      l.knee.rotation.x = Math.max(0, -Math.cos(ph)) * 0.7 * amt;
     }
   }
   if (state.arriving) return; // the arrival poses the hands itself
@@ -4073,7 +3974,7 @@ function beamTo(id, then) {
   hidePanel();
   if (reduceMotion) {
     const e = entryOf(id);
-    state.pos.copy(e.pos); state.yaw = e.yaw; state.pitch = e.pitch; state.glide = null; state.jumpY = 0; state.jumpV = 0;
+    state.pos.copy(e.pos); state.yaw = e.yaw; state.pitch = e.pitch; state.glide = null;
     if (then) then();
     return;
   }
@@ -4090,7 +3991,6 @@ function stepBeam(dt) {
   if (!b.jumped && b.t >= 0.16) {
     const e = entryOf(b.id);
     state.pos.copy(e.pos); state.yaw = e.yaw; state.pitch = e.pitch;
-    state.jumpY = 0; state.jumpV = 0;
     b.jumped = true;
     state.glide = null; // a walk planned in the old room must not continue here
     state.vel.set(0, 0, 0);
@@ -4237,22 +4137,18 @@ function finishArrival(then) {
   if (next) next();
 }
 
-/* Yusu notices you and says hello. */
+/* Yusu notices you and says hello – without words. */
 let greeted = false;
 function greet() {
   if (greeted) { showHint(); return; }
   greeted = true;
-  const lines = [t('greet1'), t('greet2')];
-  let i = 0;
-  const say = () => {
-    if (i >= lines.length) { subtitle(''); showHint(); return; }
-    if (eyes) eyes.greet(i === 0 ? 'happy' : 'neutral');
-    sound.chatter(i === 0 ? 1.6 : 2.2);
-    subtitle('<b>Yusu:</b> ' + esc(lines[i]));
-    i++;
-    setTimeout(say, i === 1 ? 3000 : 4400);
-  };
-  setTimeout(say, 450);
+  // no subtitles (they would cover the view on phones): a happy look and a
+  // little chirp; what Yusu has to say comes when you talk to the head
+  setTimeout(() => {
+    if (eyes) eyes.greet('happy');
+    sound.chatter(1.4);
+    setTimeout(showHint, 1600);
+  }, 450);
 }
 
 /* Name of the room, like a location card in a film. */
@@ -4521,7 +4417,55 @@ function openArt(art) {
   });
 }
 
+/* A little conversation with Yusu in the panel: Yusu says something, you pick
+   a question, Yusu answers (eyes and chirp in the hologram). No subtitles
+   over the view – the talk happens only when you address the head. */
+const TALK_TOPICS = ['who', 'can', 'hear', 'inside', 'next'];
+const talk = { topic: 'hello' };
+function talkLine(topic, yusu) {
+  const copy = (yusu && (yusu[lang()] || yusu.en)) || {};
+  if (topic === 'next') {
+    const tl = copy.timeline || [];
+    const now = tl.find((x) => x.state === 'now');
+    const next = tl.find((x) => x.state === 'next');
+    return [now ? t('talkNextNow').replace('{now}', now.text) : '', next ? next.text + '.' : ''].filter(Boolean).join(' ');
+  }
+  const key = { hello: 'talkHello', who: 'talkWho', can: 'talkCan', hear: 'talkHear', inside: 'talkInside', bye: 'talkBye' }[topic];
+  return t(key);
+}
+const TALK_MOOD = { hello: 'happy', who: 'happy', can: 'neutral', hear: 'surprised', inside: 'blush', next: 'neutral', bye: 'happy' };
+function talkSay(topic) {
+  talk.topic = topic;
+  const yusu = projectById('yusu');
+  if (eyes) eyes.greet(TALK_MOOD[topic] || 'neutral');
+  sound.chatter(Math.min(2.6, 0.8 + talkLine(topic, yusu).length / 90));
+}
+function openTalk(topic = 'hello') {
+  talkSay(topic);
+  showPanel(() => {
+    const yusu = projectById('yusu');
+    const tp = talk.topic;
+    const inside = tp === 'inside' ? ((yusu && yusu.concept && yusu.concept.inside) || []).slice(0, 2) : [];
+    const pics = inside.length ? `<div class="g-talk-pics">${inside.map((it) =>
+      `<figure><img src="${esc(it.src)}" alt="${esc(pick(it.alt))}" loading="lazy"><figcaption>${esc(pick(it.caption))}</figcaption></figure>`).join('')}</div>` : '';
+    const asks = tp === 'bye' ? '' : TALK_TOPICS.filter((x) => x !== tp).map((x) =>
+      `<button class="g-talk-ask" type="button" data-talk="${x}">${esc(t('talkQ' + x[0].toUpperCase() + x.slice(1)))}</button>`).join('') +
+      `<button class="g-talk-ask" type="button" data-open-project="yusu">${esc(t('talkQMore'))}</button>` +
+      `<button class="g-talk-ask is-bye" type="button" data-talk="bye">${esc(t('talkQBye'))}</button>`;
+    return `<p class="g-panel-kicker">${esc(t('talkKicker'))}</p>` +
+      `<h2 id="panel-title" class="g-talk-say"><span>Yusu</span>${esc(talkLine(tp, yusu))}</h2>` + pics +
+      (asks ? (tp === 'hello' ? '' : `<p class="g-talk-hint">${esc(t('talkAgain'))}</p>`) + `<div class="g-talk-asks">${asks}</div>` : '');
+  });
+}
+
 panel.addEventListener('click', (e) => {
+  const talkBtn = e.target.closest('[data-talk]');
+  if (talkBtn) {
+    const topic = talkBtn.getAttribute('data-talk');
+    openTalk(topic);
+    if (topic === 'bye') setTimeout(() => { if (talk.topic === 'bye' && panelBuilder) hidePanel(); }, 1800);
+    return;
+  }
   const projectBtn = e.target.closest('[data-open-project]');
   if (projectBtn) {
     const p = projectById(projectBtn.getAttribute('data-open-project'));
@@ -4541,22 +4485,7 @@ function canStand(x, z) {
   const inside = walkRects.some(([a, b, c, d]) => x >= a && x <= b && z >= c && z <= d);
   if (!inside) return false;
   if (obstacles.some((o) => (x - o.x) ** 2 + (z - o.z) ** 2 < o.r * o.r)) return false;
-  // a floating disc is a wall unless you are (nearly) on top of it
-  const y = state.jumpY;
-  const tol = stepTol();
-  return !platforms.some((p) => (x - p.x) ** 2 + (z - p.z) ** 2 < p.r * p.r && y < p.top - tol && y + 1.75 > p.top - p.thick);
-}
-
-/* Height of whatever you stand on: the floor, or a disc you are above. */
-// walking you can step up a little; in the air you only land on what you are above
-const stepTol = () => (state.jumpV === 0 ? 0.35 : 0.12);
-function groundAt(x, z, y = state.jumpY) {
-  let g = 0;
-  const tol = stepTol();
-  for (const p of platforms) {
-    if ((x - p.x) ** 2 + (z - p.z) ** 2 < p.r * p.r && p.top <= y + tol && p.top > g) g = p.top;
-  }
-  return g;
+  return true;
 }
 
 function tryMove(dx, dz) {
@@ -4810,9 +4739,13 @@ renderer.domElement.addEventListener('wheel', (e) => {
 }, { passive: false });
 
 const MOVE_KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight'];
-function jump() {
-  if (state.jumpY > groundAt(state.pos.x, state.pos.z) + 0.001 || state.jumpV !== 0) return;
-  state.jumpV = 4.4;
+/* Point at what is in the crosshair in the middle of the view: the button
+   on the right (touch) and the space bar do what a click on that spot does. */
+function pointCenter() {
+  if (state.beam) return;
+  const hit = hitAt(...centerXY());
+  pointAt(hit);
+  pickHit(hit);
 }
 /* Touch bookkeeping and zoom lock: iOS ignores user-scalable=no, so pinch
    and double-tap zoom are stopped here; a zoomed page warps the whole view. */
@@ -4830,7 +4763,7 @@ document.addEventListener('touchend', (e) => {
   lastTouchEnd = now;
 }, { passive: false });
 /* Touch joystick: a round knob you drag, as known from games. Left thumb
-   walks, the right thumb swipes the view and taps the jump button. */
+   walks, the right thumb swipes the view and taps the point button. */
 const stickEl = document.querySelector('[data-stick]');
 const jumpBtn = document.querySelector('[data-jump]');
 if (stickEl) {
@@ -4902,7 +4835,7 @@ if (jumpBtn) {
   jumpBtn.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     if (canSkip()) { finishArrival(); return; }
-    if (state.started) jump();
+    if (state.started) pointCenter();
   });
 }
 
@@ -4917,11 +4850,11 @@ window.addEventListener('keydown', (e) => {
   if (!state.started || e.metaKey || e.ctrlKey || e.altKey) return;
   if (inField(e.target)) return;
   if (e.code === 'Space') {
-    // space jumps – unless it is pressing a link or button in the panel
+    // space points at the crosshair – unless it is pressing a link or button in the panel
     if (e.target.closest && e.target.closest('.g-panel a, .g-panel button, .g-hud-top a, .g-hud-top button, video')) return;
     e.preventDefault();
     if (document.activeElement && document.activeElement !== document.body && !panel.contains(document.activeElement)) document.activeElement.blur();
-    jump();
+    pointCenter();
     return;
   }
   if (!MOVE_KEYS.includes(e.code)) return;
@@ -5147,11 +5080,7 @@ function stepKeys(dt) {
   }
   const v = state.vel;
   const moving = k.size || stickOn;
-  // up on the light steps (or in the air above them) slower and without drifting,
-  // so you can land where you aim
-  const high = state.jumpY > 0.05 && platforms.length && state.room === 'robotics';
-  if (high) { wx *= 0.55; wz *= 0.55; }
-  const rate = moving ? 5 : high ? 12 : 2.6; // speeds up quickly, drifts out slowly
+  const rate = moving ? 5 : 2.6; // speeds up quickly, drifts out slowly
   v.x += (wx - v.x) * Math.min(1, dt * rate);
   v.z += (wz - v.z) * Math.min(1, dt * rate);
   if (Math.abs(v.x) < 0.01 && Math.abs(v.z) < 0.01) { v.x = 0; v.z = 0; return; }
@@ -5159,7 +5088,7 @@ function stepKeys(dt) {
 }
 
 function stepHover() {
-  const at = isLocked() ? centerXY() : state.hoverAt;
+  const at = isLocked() || coarse ? centerXY() : state.hoverAt;
   if (!at || drag.active) return;
   const hit = hitAt(at[0], at[1]);
   const ex = hit && hit.object.userData.exhibit;
@@ -5257,16 +5186,6 @@ function frame(dt, time) {
   if (state.started && !state.arriving) updateRoom();
   stepViewmodel(dt, time);
 
-  // low gravity: jumps float up and sink back down slowly
-  const ground = groundAt(state.pos.x, state.pos.z);
-  if (state.jumpV !== 0 || state.jumpY > ground) {
-    state.jumpV -= (state.jumpV > 0 ? 6.5 : 4.2) * dt;
-    state.jumpY += state.jumpV * dt;
-    const land = groundAt(state.pos.x, state.pos.z, state.jumpY - state.jumpV * dt);
-    if (state.jumpV <= 0 && state.jumpY <= land) { state.jumpY = land; state.jumpV = 0; state.bob = -0.04; }
-  }
-  if (summit && !summit.reached && state.room === 'robotics' && state.jumpV === 0 && Math.abs(state.jumpY - summit.top) < 0.01 &&
-      (state.pos.x - summit.x) ** 2 + (state.pos.z - summit.z) ** 2 < summit.r * summit.r) summit.reveal();
   // and even standing still you hover a little, like in water
   const hover = state.started && !reduceMotion ? Math.sin(time * 0.7) * 0.035 + Math.sin(time * 0.31) * 0.02 : 0;
   state.bob += (hover - state.bob) * Math.min(1, dt * 3);
@@ -5328,7 +5247,7 @@ function frame(dt, time) {
     else camera.clearViewOffset();
   }
 
-  camera.position.set(state.pos.x, state.pos.y + state.jumpY + state.bob, state.pos.z);
+  camera.position.set(state.pos.x, state.pos.y + state.bob, state.pos.z);
   const roll = state.started && !reduceMotion && !state.arriving ? Math.sin(time * 0.4) * 0.006 - state.vel.x * Math.cos(state.yaw) * 0.002 + state.vel.z * Math.sin(state.yaw) * 0.002 : 0;
   // a jolt that dies away (landing, the rush into the planet)
   state.shake *= Math.exp(-dt * 3.2);
