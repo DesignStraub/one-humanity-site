@@ -625,8 +625,13 @@ html:has(.gallery-page), .gallery-page{ touch-action: pan-x pan-y; -webkit-text-
   }
   .g-jump:active{ background: rgba(143, 216, 255, .3); }
   /* hints and subtitles move up, above the thumbs */
+  /* hints and room names sit at the top, under the room bar – never over the
+     thumbs, and touches go straight through them */
+  .g-subtitle, .g-toast{ pointer-events: none; }
   .gallery-page.is-touring:not(.is-cinematic) .g-subtitle,
-  .g-toast{ bottom: max(176px, calc(env(safe-area-inset-bottom) + 168px)); }
+  .g-toast{ top: calc(env(safe-area-inset-top) + 112px); bottom: auto; }
+  .g-toast{ max-width: calc(100vw - 48px); font-size: 12px; padding: 7px 13px; }
+  .gallery-page.is-touring:not(.is-cinematic) .g-subtitle{ font-size: 15px; }
 }
 @media (pointer: coarse) and (prefers-reduced-motion: reduce){
   .g-touch, .g-stick i{ transition: none; }

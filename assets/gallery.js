@@ -4741,11 +4741,16 @@ renderer.domElement.addEventListener('wheel', (e) => {
 const MOVE_KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight'];
 /* Point at what is in the crosshair in the middle of the view: the button
    on the right (touch) and the space bar do what a click on that spot does. */
+// It only points and opens – it never walks you anywhere (no jumping around).
 function pointCenter() {
   if (state.beam) return;
   const hit = hitAt(...centerXY());
   pointAt(hit);
-  pickHit(hit);
+  const ex = hit && hit.object.userData.exhibit;
+  if (!ex) return;
+  if (ex.onPick) { ex.onPick(hit); return; }
+  if (ex.open) ex.open();
+  if (ex.id.startsWith('project-')) history.replaceState(null, '', '#' + ex.id);
 }
 /* Touch bookkeeping and zoom lock: iOS ignores user-scalable=no, so pinch
    and double-tap zoom are stopped here; a zoomed page warps the whole view. */
@@ -5094,6 +5099,8 @@ function stepHover() {
   const ex = hit && hit.object.userData.exhibit;
   stage.classList.toggle('is-pointing', !!ex);
   crossEl.classList.toggle('is-on', !!ex);
+  // on touch only the crosshair lights up; pictures don't grow and shrink while you look around
+  if (coarse) return;
   if (ex !== state.hovered) {
     if (state.hovered) state.hovered.hoverTarget = 1;
     state.hovered = ex || null;
