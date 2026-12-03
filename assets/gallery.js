@@ -261,7 +261,7 @@ if (!renderer) {
 }
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
-const ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+const ANISO = Math.min(16, renderer.capabilities.getMaxAnisotropy()); // sharp at grazing angles, no shimmer
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 stage.appendChild(renderer.domElement);
@@ -269,7 +269,7 @@ stage.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x03050c);
 scene.fog = new THREE.FogExp2(0x02040d, 0.012);
-const camera = new THREE.PerspectiveCamera(coarse ? 70 : 62, window.innerWidth / window.innerHeight, 0.05, 400);
+const camera = new THREE.PerspectiveCamera(coarse ? 70 : 62, window.innerWidth / window.innerHeight, 0.1, 400);
 scene.add(camera); // the hands for the arrival hang on the camera
 
 /* Where the welcome card floats: outside, south of the building, looking
@@ -330,7 +330,7 @@ const obstacles = [];     // { x, z, r } circles
 const labels = [];        // canvas textures that depend on the language
 const animated = [];      // per-frame callbacks (dt, time)
 // extras the automatic quality may switch off: level 1 = first to go, 2 = next
-const QFX = { 1: [], 2: [] };
+const QFX = { 0: [], 1: [], 2: [] }; // 0: extras only on the high level (qLevel -1)
 const qfx = (level, obj) => { QFX[level].push(obj); return obj; };
 
 /* --------------------------------------------------------------------------
@@ -3368,7 +3368,7 @@ function buildStars() {
     vertexShader: `attribute vec3 tint; attribute float size; attribute float phase; uniform float uTime; uniform float uPixel;
       varying vec3 vC; varying float vA;
       void main(){ vC = tint; vA = 0.6 + 0.4 * sin(uTime * (0.7 + fract(phase) * 1.6) + phase * 3.0);
-        vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = size * uPixel; gl_Position = projectionMatrix * mv; }`,
+        vec4 mv = modelViewMatrix * vec4(position, 1.0); float ps = size * uPixel; vA *= clamp(ps / 1.6, 0.35, 1.0); gl_PointSize = max(ps, 1.6); gl_Position = projectionMatrix * mv; }`,
     fragmentShader: `varying vec3 vC; varying float vA;
       void main(){ vec2 d = gl_PointCoord - 0.5; float r = length(d); float a = smoothstep(0.5, 0.0, r); a = a * a;
         float cross = max(0.0, 1.0 - abs(d.x) * 14.0) * max(0.0, 1.0 - abs(d.y) * 2.2) + max(0.0, 1.0 - abs(d.y) * 14.0) * max(0.0, 1.0 - abs(d.x) * 2.2);
@@ -3380,6 +3380,29 @@ function buildStars() {
   const stars = new THREE.Points(geo, mat);
   stars.frustumCulled = false;
   sky.add(stars);
+  // high level: a second, finer layer of faint stars along the band
+  const m = coarse ? 1400 : 2600;
+  const p2 = new Float32Array(m * 3);
+  const t2 = new Float32Array(m * 3);
+  const s2 = new Float32Array(m);
+  const f2 = new Float32Array(m);
+  for (let i = 0; i < m; i++) {
+    const a = rnd() * Math.PI * 2;
+    const u = rnd() < 0.6 ? Math.sin(a * 2 + 0.8) * 0.25 + (rnd() - 0.5) * 0.3 : rnd() * 2 - 1;
+    const rr = Math.sqrt(Math.max(0, 1 - u * u));
+    p2.set([Math.cos(a) * rr * 185, u * 185, Math.sin(a) * rr * 185], i * 3);
+    t2.set(palette[Math.floor(rnd() * palette.length)], i * 3);
+    s2[i] = 1.2 + rnd() * 1.1;
+    f2[i] = rnd() * 6.28;
+  }
+  const g2 = new THREE.BufferGeometry();
+  g2.setAttribute('position', new THREE.BufferAttribute(p2, 3));
+  g2.setAttribute('tint', new THREE.BufferAttribute(t2, 3));
+  g2.setAttribute('size', new THREE.BufferAttribute(s2, 1));
+  g2.setAttribute('phase', new THREE.BufferAttribute(f2, 1));
+  const fine = new THREE.Points(g2, mat);
+  fine.frustumCulled = false;
+  sky.add(qfx(0, fine));
 }
 
 const NOISE_GLSL = `
@@ -5111,23 +5134,33 @@ function stepHover() {
 let debugTime = 0;
 /* Keep it smooth: on a device that cannot keep up, render a little coarser;
    when there is room again, sharpen back up. */
-const MAX_PR = Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2);
+const DPR = window.devicePixelRatio || 1;
+const MAX_PR = Math.min(DPR, coarse ? 1.5 : 2);
 const BASE_MIN_PR = Math.min(MAX_PR, coarse ? 0.8 : 1);
-const perf = { sum: 0, n: 0, good: 0, slow: 0, fast: 0, told: false };
+/* With power to spare it gets sharper than that: the full screen resolution
+   on tablets and phones, a little supersampling on plain screens (smoother
+   edges, thin lines and text no longer shimmer). Only at a steady ~60 fps. */
+const HI_PR = coarse ? Math.max(MAX_PR, Math.min(DPR, 2)) : Math.max(MAX_PR, Math.min(2, DPR < 1.5 ? 1.5 : DPR));
+const perf = { sum: 0, n: 0, good: 0, slow: 0, fast: 0, told: false, hold: 0 };
 /* Automatic graphics level: if it stays slow even at the coarsest
    resolution, switch off extras step by step (and allow a coarser
    resolution); if it runs freely for a long while, bring them back.
    Antialiasing always stays on. The level is remembered per browser. */
+// -1 high (extras on, sharper), 0 normal, 1 and 2 reduced; the high level is
+// never remembered – it has to prove itself on every visit
 let qLevel = 0;
 try { qLevel = Math.max(0, Math.min(2, parseInt(localStorage.getItem('oh-quality') || '0', 10) || 0)); } catch (e) { /* private mode */ }
-const minPr = () => Math.max(0.6, BASE_MIN_PR - qLevel * 0.15);
+const minPr = () => Math.max(0.6, BASE_MIN_PR - Math.max(0, qLevel) * 0.15);
+const maxPr = () => (qLevel < 0 ? HI_PR : MAX_PR);
 function setPr(v) {
   renderer.setPixelRatio(v);
   skyUniforms.uPixel.value = v;
 }
 function applyQuality() {
+  for (const o of QFX[0]) o.visible = qLevel < 0;
   for (const lvl of [1, 2]) for (const o of QFX[lvl]) o.visible = qLevel < lvl;
-  try { localStorage.setItem('oh-quality', String(qLevel)); } catch (e) { /* private mode */ }
+  if (renderer.getPixelRatio() > maxPr()) setPr(maxPr());
+  try { localStorage.setItem('oh-quality', String(Math.max(0, qLevel))); } catch (e) { /* private mode */ }
 }
 function adaptQuality(raw) {
   if (document.hidden || raw > 0.25 || state.arriving) return;
@@ -5140,11 +5173,23 @@ function adaptQuality(raw) {
   perf.n = 0;
   const pr = renderer.getPixelRatio();
   const lo = minPr();
-  if (avg > 1 / 40 && pr > lo + 0.01) {
+  const hi = maxPr();
+  // No back-and-forth: after a step down, wait a while before going up
+  // again – a resolution that keeps changing looks like flickering.
+  perf.hold = Math.max(0, perf.hold - span);
+  const high = qLevel < 0;
+  if (high && avg > 1 / 48) {
+    // the high level only stays while it runs smoothly
+    qLevel = 0;
+    applyQuality();
+    perf.hold = 20;
+    perf.good = 0;
+  } else if (avg > 1 / 40 && pr > lo + 0.01) {
     setPr(Math.max(lo, pr - 0.2));
     perf.good = 0;
-  } else if (avg < 1 / 56 && pr < MAX_PR - 0.01) {
-    if (++perf.good >= 3) { setPr(Math.min(MAX_PR, pr + 0.2)); perf.good = 0; }
+    perf.hold = 12;
+  } else if (avg < 1 / 56 && pr < hi - 0.01 && !perf.hold) {
+    if (++perf.good >= 3) { setPr(Math.min(hi, pr + 0.2)); perf.good = 0; }
   } else {
     perf.good = 0;
   }
@@ -5158,11 +5203,11 @@ function adaptQuality(raw) {
       applyQuality();
       if (!perf.told) { perf.told = true; toast(pick({ de: 'Grafik automatisch etwas reduziert, damit es flüssig bleibt.', en: 'Graphics turned down a little to keep it smooth.' }), 4200); }
     }
-  } else if (avg < 1 / 58 && pr >= MAX_PR - 0.01 && qLevel > 0) {
-    // runs freely at full resolution for 25 s: one level back up
+  } else if (avg < 1 / 58 && pr >= hi - 0.01 && qLevel >= 0 && !perf.hold) {
+    // runs freely at full resolution for 25 s (to the high level: 15 s): one level up
     perf.fast += span;
     perf.slow = 0;
-    if (perf.fast >= 25) { qLevel--; perf.fast = 0; applyQuality(); }
+    if (perf.fast >= (qLevel > 0 ? 25 : 15)) { qLevel--; perf.fast = 0; applyQuality(); }
   } else {
     perf.slow = Math.max(0, perf.slow - span * 0.5);
     perf.fast = 0;
@@ -5311,6 +5356,7 @@ renderer.setAnimationLoop(tick);
 // ?debug in the address: handles for testing in the browser console
 if (/[?&]debug\b/.test(location.search)) window.OH_GALLERY = { THREE, renderer, scene, camera, state, exhibits, goToRoom, visit, beamTo, arrive, finishArrival, hands, handUniforms, poseHands, vm, VM, body, pointAt,
   quality(l) { if (l === undefined) return qLevel; qLevel = l; applyQuality(); return qLevel; },
+  pr: () => renderer.getPixelRatio(), HI_PR, MAX_PR,
   adapt: (raw) => adaptQuality(raw),
   // run the scene forward by `sec` seconds at once (hidden tabs barely animate)
   advance(sec, step = 1 / 30) { for (let x = 0; x < sec; x += step) { debugTime += step; frame(step, clock.elapsedTime + debugTime); } }
