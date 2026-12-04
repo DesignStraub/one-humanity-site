@@ -1209,9 +1209,8 @@ function mapRoomAt(uv) {
    state on the east wall, the plan on the north wall, other robots south
    -------------------------------------------------------------------------- */
 const HEAD_SPOT = new THREE.Vector3(0, 0, ROOMS.robotics.z - 1.3);
-const HEAD_Y = 3.07;
+const HEAD_Y = 2.5;
 const HEAD_SQUASH = 0.92;
-const HEAD_ZC = -11.65;  // centre of the head model in CAD z (mm)
 let head = null;
 
 function buildRobotics() {
@@ -1219,7 +1218,7 @@ function buildRobotics() {
   const r = ROOMS.robotics;
   const cyan = r.accent;
 
-  // a wide round stage with glowing rings, a low projector in the middle
+  // a wide round stage with glowing rings, the projector in the middle
   const stageMesh = new THREE.Mesh(new THREE.CylinderGeometry(2.9, 3.0, 0.1, 72), MAT.plinth);
   stageMesh.position.set(HEAD_SPOT.x, 0.05, HEAD_SPOT.z);
   scene.add(stageMesh);
@@ -1229,23 +1228,23 @@ function buildRobotics() {
     rim.position.set(HEAD_SPOT.x, 0.11, HEAD_SPOT.z);
     scene.add(rim);
   }
-  const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.68, 0.26, 48), MAT.plinth);
-  plinth.position.set(HEAD_SPOT.x, 0.1 + 0.13, HEAD_SPOT.z);
+  const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.62, 0.9, 48), MAT.plinth);
+  plinth.position.set(HEAD_SPOT.x, 0.1 + 0.45, HEAD_SPOT.z);
   scene.add(plinth);
-  const lens = new THREE.Mesh(new THREE.CircleGeometry(0.47, 48), glowMat(cyan, 0.9));
+  const lens = new THREE.Mesh(new THREE.CircleGeometry(0.42, 48), glowMat(cyan, 0.9));
   lens.rotation.x = -Math.PI / 2;
-  lens.position.set(HEAD_SPOT.x, 0.366, HEAD_SPOT.z);
+  lens.position.set(HEAD_SPOT.x, 1.006, HEAD_SPOT.z);
   scene.add(lens);
   obstacles.push({ x: HEAD_SPOT.x, z: HEAD_SPOT.z, r: 1.3 });
 
   // the light beam the hologram rises out of
-  const beam = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 0.47, 1.0, 48, 1, true), beamMaterial(cyan, 0.5));
-  beam.position.set(HEAD_SPOT.x, 0.37 + 0.5, HEAD_SPOT.z);
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 0.42, 1.25, 48, 1, true), beamMaterial(cyan, 0.5));
+  beam.position.set(HEAD_SPOT.x, 1.0 + 0.625, HEAD_SPOT.z);
   scene.add(beam);
 
   const spot = new THREE.SpotLight(0xe8f4ff, 55, 0, 0.5, 0.8, 1.6);
   spot.position.set(HEAD_SPOT.x, r.h + 1, HEAD_SPOT.z + 4);
-  spot.target.position.set(HEAD_SPOT.x, 2.0, HEAD_SPOT.z);
+  spot.target.position.set(HEAD_SPOT.x, 2.4, HEAD_SPOT.z);
   scene.add(spot, spot.target);
 
   head = new THREE.Group();
@@ -1257,30 +1256,23 @@ function buildRobotics() {
   loadYusuHead(head)
     .catch(() => buildYusuFace(head))
     .finally(() => { pendingImages--; });
-  // the torso below it, after the CAD design (style A); it does not turn
-  const torso = buildYusuTorso(cyan);
-  animated.push(() => { torso.position.y = head.position.y; });
 
   const headExhibit = addExhibit({
     id: 'project-yusu', root: plinth, meshes: [plinth, stageMesh], room: 'robotics',
-    open: () => openProject(yusu), viewDist: 6.2
+    open: () => openProject(yusu), viewDist: 5.2
   });
-  headExhibit.center.set(HEAD_SPOT.x, HEAD_Y - 1.0, HEAD_SPOT.z);
+  headExhibit.center.set(HEAD_SPOT.x, HEAD_Y - 0.2, HEAD_SPOT.z);
   headExhibit.normal.set(0, 0, 1);
-  const pickBox = box(1.2, 1.3, 1.0, new THREE.MeshBasicMaterial());
+  const pickBox = box(1.6, 1.7, 1.2, new THREE.MeshBasicMaterial());
   pickBox.visible = false;
   head.add(pickBox);
-  const pickBody = box(1.6, 2.4, 1.0, new THREE.MeshBasicMaterial());
-  pickBody.visible = false;
-  pickBody.position.y = -1.85;
-  torso.add(pickBody);
-  // talking to Yusu: head and torso start a conversation instead of the info panel
-  const talkEx = { id: 'yusu-talk', onPick: () => openTalk() };
-  for (const pb of [pickBox, pickBody]) { pb.userData.exhibit = talkEx; pickables.push(pb); }
+  // talking to Yusu: the head starts a conversation instead of the info panel
+  pickBox.userData.exhibit = { id: 'yusu-talk', onPick: () => openTalk() };
+  pickables.push(pickBox);
   headExhibit.noHover = true;
 
   const label = plaque(yusu ? { de: (yusu.de || yusu.en || {}).title || 'Yusu', en: (yusu.en || yusu.de || {}).title || 'Yusu' } : 'Yusu',
-    () => pick({ de: 'Echter Kopf aus dem CAD, Rumpf nach dem CAD-Stand', en: 'Real head from the CAD, torso after the CAD design' }),
+    () => pick({ de: 'Echter Kopf aus dem CAD', en: 'Real head from the CAD' }),
     { width: 1.3, accent: cyan });
   label.position.set(HEAD_SPOT.x, 0.62, HEAD_SPOT.z + 3.45);
   label.rotation.x = -0.35;
@@ -1384,146 +1376,6 @@ function buildRobotics() {
   // the hall belongs to Yusu alone; other robot ideas live in the workshop
 }
 
-/* Yusu's torso as in the CAD (torso v4, style A): a black core with white
-   plates, triangle facets (every second ring turned half a step), round
-   shoulder ports with a glowing ring and the three camera LEDs at heart height.
-   Built in CAD millimetres (z up, face towards −y), placed like the head. */
-function buildYusuTorso(color) {
-  const holder = new THREE.Group();
-  holder.position.set(HEAD_SPOT.x, HEAD_Y, HEAD_SPOT.z);
-  scene.add(holder);
-  const g = new THREE.Group();
-  g.rotation.x = -Math.PI / 2;
-  g.scale.set(HEAD_SCALE, HEAD_SCALE, HEAD_SCALE * HEAD_SQUASH);
-  g.position.y = -HEAD_ZC * HEAD_SCALE * HEAD_SQUASH;
-  holder.add(g);
-  const white = new THREE.MeshStandardMaterial({ color: 0xe4e2dd, roughness: 0.6, metalness: 0.02, flatShading: true, envMapIntensity: 0.55, side: THREE.DoubleSide });
-  const black = new THREE.MeshStandardMaterial({ color: 0x1a1d22, roughness: 0.5, flatShading: true, side: THREE.DoubleSide });
-
-  // profile: z, half width, half depth (mm), from the renders and the README
-  const P = [[-112, 66, 54], [-150, 100, 68], [-196, 112, 77], [-250, 108, 76], [-298, 94, 71],
-    [-312, 78, 66], [-334, 73, 66], [-376, 88, 74], [-420, 93, 75], [-460, 108, 72], [-500, 90, 60]];
-  const prof = (z) => {
-    if (z >= P[0][0]) return P[0];
-    for (let i = 0; i < P.length - 1; i++) {
-      const [z0, w0, d0] = P[i], [z1, w1, d1] = P[i + 1];
-      if (z <= z0 && z >= z1) { const k = (z0 - z) / (z0 - z1); return [z, w0 + (w1 - w0) * k, d0 + (d1 - d0) * k]; }
-    }
-    return P[P.length - 1];
-  };
-  const N = 2.6; // a little square, like the shell
-  const sp = (v) => Math.sign(v) * Math.pow(Math.abs(v), 2 / N);
-  const surf = (a, z, out = 1) => {
-    const [, w, d] = prof(z);
-    return new THREE.Vector3(w * out * sp(Math.sin(a)), -d * out * sp(Math.cos(a)), z);
-  };
-  // a faceted patch: angles a0…a1 (0 = front), heights z0…z1, every second row shifted
-  function patch(a0, a1, z0, z1, cols, rows, out, closed = false) {
-    const pos = [];
-    const step = (a1 - a0) / cols;
-    const ring = (i) => {
-      const z = z0 + (z1 - z0) * (i / rows);
-      const shift = (i % 2) * 0.5 * step;
-      const pts = [];
-      for (let j = 0; j <= cols; j++) {
-        let a = a0 + j * step + shift;
-        if (!closed) a = Math.min(Math.max(a, a0), a1);
-        pts.push(surf(a, z, out));
-      }
-      return pts;
-    };
-    let prev = ring(0);
-    for (let i = 1; i <= rows; i++) {
-      const cur = ring(i);
-      for (let j = 0; j < cols; j++) {
-        const odd = i % 2 === 1;
-        const A = prev[j], B = prev[j + 1], C = cur[j], D = cur[j + 1];
-        // keep the triangles facing outwards (z runs downwards here)
-        if (odd) { pos.push(A, C, B, B, C, D); } else { pos.push(A, C, D, A, D, B); }
-      }
-      prev = cur;
-    }
-    const geo = new THREE.BufferGeometry().setFromPoints(pos);
-    geo.computeVertexNormals();
-    return geo;
-  }
-  const TAU = Math.PI * 2;
-  const meshes = [];
-  const add = (geo, mat) => { const m = new THREE.Mesh(geo, mat); g.add(m); meshes.push(m); return m; };
-  // black core: chest and belly/pelvis, with the waist gap between them
-  add(patch(0, TAU, -112, -304, 12, 6, 1, true), black);
-  add(patch(0, TAU, -308, -500, 12, 6, 1, true), black);
-  // caps top and bottom
-  for (const [z, flip] of [[-112, 1], [-500, -1]]) {
-    const [, w, d] = prof(z);
-    const cap = new THREE.Mesh(new THREE.CircleGeometry(1, 24), black);
-    cap.scale.set(w, d, 1);
-    cap.position.z = z;
-    if (flip < 0) cap.rotation.x = Math.PI;
-    g.add(cap);
-  }
-  // white plates with gaps between them
-  const D = Math.PI / 180;
-  const plates = [
-    [-118 * D, 118 * D, -116, -148, 8, 1],   // collar
-    [5 * D, 84 * D, -156, -292, 4, 4],        // chest left
-    [-84 * D, -5 * D, -156, -292, 4, 4],      // chest right
-    [102 * D, 168 * D, -156, -288, 3, 4],     // back left
-    [-168 * D, -102 * D, -156, -288, 3, 4],   // back right
-    [-52 * D, 52 * D, -344, -424, 5, 3],      // belly
-    [-34 * D, 34 * D, -440, -468, 3, 1]       // hip
-  ];
-  for (const [a0, a1, z0, z1, c, rws] of plates) add(patch(a0, a1, z0, z1, c, rws, 1.035), white);
-
-  // neck: the black tube up into the head
-  const neck = new THREE.Mesh(new THREE.CylinderGeometry(42, 42, 70, 24), black);
-  neck.rotation.x = Math.PI / 2;
-  neck.position.z = -125;
-  g.add(neck);
-  // shoulder ports: white caps with a glowing ring
-  for (const sx of [-1, 1]) {
-    const capM = new THREE.Mesh(new THREE.CylinderGeometry(40, 40, 26, 20), white);
-    capM.rotation.z = Math.PI / 2;
-    capM.position.set(sx * 124, 0, -200);
-    g.add(capM);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(38, 3.2, 8, 40), glowMat(color, 0.95));
-    ring.rotation.y = Math.PI / 2;
-    ring.position.set(sx * 112, 0, -200);
-    g.add(ring);
-    // hip ports underneath
-    const hip = new THREE.Mesh(new THREE.CylinderGeometry(36, 36, 14, 20), black);
-    hip.rotation.x = Math.PI / 2;
-    hip.position.set(sx * 60, 0, -506);
-    g.add(hip);
-    const hipRing = new THREE.Mesh(new THREE.TorusGeometry(34, 2.4, 8, 36), glowMat(color, 0.8));
-    hipRing.position.set(sx * 60, 0, -514);
-    g.add(hipRing);
-  }
-  // stop button (red) on the right shoulder, power on the left
-  const stop = new THREE.Mesh(new THREE.CylinderGeometry(17, 17, 6, 20), new THREE.MeshBasicMaterial({ color: 0xd8333a }));
-  stop.position.set(-80, 30, -162);
-  stop.rotation.x = Math.PI / 2;
-  g.add(stop);
-  const power = new THREE.Mesh(new THREE.CylinderGeometry(10, 10, 5, 16), new THREE.MeshBasicMaterial({ color: 0x8fd8ff }));
-  power.position.set(80, 30, -160);
-  power.rotation.x = Math.PI / 2;
-  g.add(power);
-  // camera LEDs: three at heart height on the robot's left (x 34, z −230)
-  const ledMat = new THREE.MeshBasicMaterial({ color: 0x4f8bff, toneMapped: false });
-  const [, , dz] = prof(-230);
-  for (let k = -1; k <= 1; k++) {
-    const led = new THREE.Mesh(new THREE.BoxGeometry(7, 3, 9), ledMat);
-    led.position.set(34 + k * 9, -dz * 1.06, -230);
-    g.add(led);
-  }
-  // a soft glow behind the body
-  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: DOT, color, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
-  glow.scale.set(3.4, 3.6, 1);
-  glow.position.set(0, -1.6, -0.5);
-  holder.add(glow);
-  return holder;
-}
-
 /* The concept wall: torso renders, the styles, the exploded view and the key
    facts, left and right of the door on the south wall. */
 function buildConceptWall(yusu, r) {
@@ -1612,7 +1464,7 @@ function buildRoboticsFx(r, color) {
   orbit.position.set(C.x, HEAD_Y, C.z);
   scene.add(orbit);
   const rings = [];
-  [[1.05, 0.35, 0.0, 0.22], [1.2, -0.5, 1.1, -0.16], [1.35, 0.15, 2.2, 0.11]].forEach(([rad, tilt, spin, speed]) => {
+  [[1.25, 0.35, 0.0, 0.22], [1.4, -0.5, 1.1, -0.16], [1.55, 0.15, 2.2, 0.11]].forEach(([rad, tilt, spin, speed]) => {
     const holder = new THREE.Group();
     holder.rotation.set(Math.PI / 2 + tilt, spin, 0);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.006, 6, 160), glowMat(color, 0.45));
@@ -1624,7 +1476,7 @@ function buildRoboticsFx(r, color) {
     rings.push({ holder, node, rad, speed, a: spin * 2 });
   });
 
-  // 3 · a scan line gliding up and down the head
+  // 3 · a scan line gliding up and down the head, from the lens
   const scan = new THREE.Group();
   scan.position.set(C.x, HEAD_Y, C.z);
   scene.add(scan);
@@ -1712,7 +1564,7 @@ function buildRoboticsFx(r, color) {
     const cyc = (time % 6) / 3;
     const on = cyc < 1;
     const k = on ? 0.5 - 0.5 * Math.cos(cyc * Math.PI * 2) : 0;
-    scan.position.y = 0.7 + k * (HEAD_Y + 0.55 - 0.7);
+    scan.position.y = 1.1 + k * (HEAD_Y + 0.7 - 1.1);
     const fade = on ? Math.sin(cyc * Math.PI) : 0;
     scanRing.material = glowMat(color, Math.round((0.15 + 0.8 * fade) * 20) / 20);
     scanDisc.material.uniforms.uFade.value = fade;
@@ -1722,7 +1574,7 @@ function buildRoboticsFx(r, color) {
       const sd = seeds[i];
       sd.t += dt * sd.v * 0.6;
       if (sd.t > 1) { sd.t -= 1; sd.a = rnd() * Math.PI * 2; }
-      const y = 0.38 + sd.t * 1.1;
+      const y = 1.02 + sd.t * 1.1;
       const rad = (0.4 + sd.t * 0.55) * (0.3 + 0.7 * sd.k);
       const a = sd.a + time * 0.4;
       tmp.set(C.x + Math.cos(a) * rad, y, C.z + Math.sin(a) * rad);
@@ -1834,7 +1686,7 @@ function beamMaterial(color, strength = 0.6) {
    low-poly shell, black parts, the frosted visor. Eyes and LED mouth glow
    on the visor itself, mapped straight from the front, so they always sit
    where the display is. */
-const HEAD_SCALE = 0.0056; // mm → m: head and torso together about 3.4 m tall
+const HEAD_SCALE = 0.0074; // mm → m: a hologram about 1.9 m tall
 async function loadYusuHead(group) {
   const res = await fetch('assets/models/yusu-head.bin?v=1');
   if (!res.ok) throw new Error('head model missing');
