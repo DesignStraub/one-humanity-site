@@ -94,11 +94,11 @@ html:has(.gallery-page), .gallery-page{ touch-action: pan-x pan-y; -webkit-text-
   text-align: center;
   text-shadow: 0 2px 24px rgba(0, 0, 0, .7);
 }
-.g-intro-card > *{ animation: g-rise 1.4s cubic-bezier(.2, .7, .2, 1) both; }
-.g-intro-card > :nth-child(2){ animation-delay: .25s; }
-.g-intro-card > :nth-child(3){ animation-delay: .5s; }
-.g-intro-card > :nth-child(4){ animation-delay: .75s; }
-.g-intro-card > :nth-child(n+5){ animation-delay: 1.05s; }
+.g-intro-card > *{ animation: g-rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+.g-intro-card > :nth-child(2){ animation-delay: .08s; }
+.g-intro-card > :nth-child(3){ animation-delay: .16s; }
+.g-intro-card > :nth-child(4){ animation-delay: .24s; }
+.g-intro-card > :nth-child(n+5){ animation-delay: .34s; }
 @keyframes g-rise{ from{ opacity: 0; transform: translateY(16px); filter: blur(6px); } }
 .g-intro-logo{ color: #f6e7c8; filter: drop-shadow(0 0 18px rgba(243, 215, 162, .7)); }
 .g-intro-title{
