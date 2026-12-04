@@ -513,6 +513,20 @@ const GLOW = glowTexture();
    -------------------------------------------------------------------------- */
 const textures = new Map();
 let pendingImages = 0;
+// the room you land in loads first; pictures of the other rooms wait in this
+// queue and follow once the start is ready, so phones are not flooded
+let deferImages = false;
+const laterImages = [];
+function loadLaterImages() {
+  let i = 0;
+  // a few at a time, so the first room keeps the bandwidth
+  const next = () => {
+    if (i >= laterImages.length) return;
+    const start = laterImages[i++];
+    start(next);
+  };
+  for (let k = 0; k < 4; k++) next();
+}
 
 function imageTexture(src, w, h) {
   if (textures.has(src)) return textures.get(src);
@@ -520,9 +534,11 @@ function imageTexture(src, w, h) {
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = ANISO;
   textures.set(src, tex);
-  pendingImages++;
+  const later = deferImages;
+  if (!later) pendingImages++;
   const img = new Image();
   img.decoding = 'async';
+  let done = () => {};
   img.onload = () => {
     const iw = img.naturalWidth || w || 1024;
     const ih = img.naturalHeight || h || 768;
@@ -531,10 +547,12 @@ function imageTexture(src, w, h) {
     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
     tex.image = c;
     tex.needsUpdate = true;
-    pendingImages--;
+    if (!later) pendingImages--;
+    done();
   };
-  img.onerror = () => { pendingImages--; };
-  img.src = src;
+  img.onerror = () => { if (!later) pendingImages--; done(); };
+  if (later) laterImages.push((next) => { done = next; img.src = src; });
+  else img.src = src;
   return tex;
 }
 
@@ -545,7 +563,7 @@ function videoTexture(item) {
   video.muted = true;
   video.loop = true;
   video.playsInline = true;
-  video.preload = 'metadata';
+  video.preload = 'none'; // loads when its room is visited
   video.setAttribute('playsinline', '');
   video.setAttribute('muted', '');
   const tex = new THREE.VideoTexture(video);
@@ -4872,7 +4890,7 @@ choiceButtons.forEach((el) => el.addEventListener('click', (e) => {
 document.addEventListener('oh:langchange', () => {
   labels.forEach((repaint) => repaint());
   if (panelBuilder) panelBody.innerHTML = panelBuilder();
-  statusEl.textContent = ready ? t('ready') : pendingChoice ? t('beamPrep') : t('loading');
+  statusEl.textContent = ready ? '' : pendingChoice ? t('beamPrep') : t('loading');
 });
 
 /* --------------------------------------------------------------------------
@@ -5194,11 +5212,13 @@ buildFoyer();
 // the floor sign of each room; in the robotics hall just inside the door, in front of Yusu
 floorEmblem('robotics', ROOMS.robotics.x, ROOMS.robotics.z + 6.2, EMBLEMS.robotics);
 for (const id of ['games', 'apps', 'werkstatt', 'kunst']) floorEmblem(id, ROOMS[id].x, ROOMS[id].z, EMBLEMS[id]);
-buildRobotics();
-buildGames();
-buildApps();
-buildWorkshop();
-buildArt();
+// the room you land in first, the others queue their pictures for later
+const firstRoom = HASH_ROOMS[decodeURIComponent(location.hash.slice(1))] || 'robotics';
+for (const [id, build] of [['robotics', buildRobotics], ['games', buildGames], ['apps', buildApps], ['werkstatt', buildWorkshop], ['kunst', buildArt]]) {
+  deferImages = id !== firstRoom;
+  build();
+}
+deferImages = false;
 buildMotes();
 applyQuality();
 
@@ -5217,8 +5237,9 @@ if (/[?&]debug\b/.test(location.search)) window.OH_GALLERY = { THREE, renderer, 
 function markReady() {
   if (ready) return;
   ready = true;
+  loadLaterImages();
   intro.classList.add('is-ready');
-  statusEl.textContent = t('ready');
+  statusEl.textContent = ''; // the button lights up, no need to say so
   if (pendingChoice) { choose(...pendingChoice); return; }
   // arriving through a link like index.html#games: beam straight in
   const target = hashTarget();
