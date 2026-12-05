@@ -1,258 +1,416 @@
-import math, sys, os
-OUT = sys.argv[1]
+#!/usr/bin/env python3
+"""Draws the project pictures img/art-*.svg in the same flat black-and-white
+style as the One Humanity OS pictures (img/os-*.svg):
+
+  background #e8e8ed, white surfaces with a soft drop shadow, black #1d1d1f,
+  greys only as #f5f5f7 / #d2d2d7 or #1d1d1f with opacity, no gradients,
+  2.4–4 px strokes where lines are needed.
+
+Usage: python3 tools-dev/mk_art.py img
+Every picture is 1200 × 900 with the subject inside the middle band, because
+cards crop to 4:3 and 16:10.
+"""
+import math
+import os
+import sys
+
+OUT = sys.argv[1] if len(sys.argv) > 1 else 'img'
+K = '#1d1d1f'
+HEART = ('M20 28c0-5.5 4.5-10 10-10 3.1 0 6 1.5 7.9 4 1.9-2.5 4.8-4 7.9-4 '
+         '5.5 0 10 4.5 10 10 0 11.8-18.1 19.4-18.1 19.4S20 39.8 20 28z')
+
 HEAD = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif">
   <title>{title}</title>
   <defs>
-    <radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#fbfbfd"/><stop offset="1" stop-color="#ececf0"/></radialGradient>
-    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6e6eb"/></linearGradient>
-    <linearGradient id="wl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcdce2"/></linearGradient>
-    <linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3c"/><stop offset="1" stop-color="#111113"/></linearGradient>
-    <linearGradient id="kl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#48484a"/><stop offset="1" stop-color="#151517"/></linearGradient>
-    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8d8de"/><stop offset="1" stop-color="#b8b8c0"/></linearGradient>
-    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
-    <filter id="blur2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
-    <filter id="s" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000" flood-opacity=".14"/></filter>
-    {extra}
+    <filter id="s" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity=".08"/></filter>
+    <filter id="d" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="22" flood-color="#000" flood-opacity=".16"/></filter>
   </defs>
-  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="#e8e8ed"/>
 '''
-def svg(name, title, body, extra=''):
-    open(os.path.join(OUT, name), 'w').write(HEAD.format(title=title, extra=extra) + body + '\n</svg>\n')
-def shadow(cx, cy, rx, ry, o=.18):
-    return f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="#000" opacity="{o}" filter="url(#blur)"/>'
 
-# ---------------------------------------------------------------- sprint
-def wheel(cx, cy, r):
-    spokes = ''.join(f'<path d="M{cx} {cy} L{cx+r*.62*math.cos(a):.1f} {cy+r*.62*math.sin(a):.1f}" stroke="#d8d8de" stroke-width="{r*.16:.1f}" stroke-linecap="round"/>' for a in [i*2*math.pi/5 - math.pi/2 for i in range(5)])
-    return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#k)"/>'
-            f'<circle cx="{cx}" cy="{cy}" r="{r*.7:.1f}" fill="#2c2c2e"/>'
-            f'<circle cx="{cx}" cy="{cy}" r="{r*.66:.1f}" fill="none" stroke="#8e8e93" stroke-width="3"/>'
-            + spokes +
-            f'<circle cx="{cx}" cy="{cy}" r="{r*.14:.1f}" fill="#8e8e93"/>')
-car = '''
-  <g fill="#d9d9df">
-    <rect x="70" y="330" width="90" height="250"/><rect x="170" y="280" width="70" height="300"/><rect x="250" y="360" width="110" height="220"/>
-    <rect x="850" y="300" width="80" height="280"/><rect x="940" y="250" width="70" height="330"/><rect x="1020" y="350" width="120" height="230"/>
+
+def svg(name, title, body):
+    with open(os.path.join(OUT, name), 'w') as f:
+        f.write(HEAD.format(title=title) + body + '\n</svg>\n')
+
+
+def heart(x, y, scale, fill='#fff', opacity=1):
+    return (f'<path transform="translate({x} {y}) scale({scale})" d="{HEART}" '
+            f'fill="{fill}" opacity="{opacity}"/>')
+
+
+def bar(x, y, w, h=12, o=.22, fill=K):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{h/2}" fill="{fill}" opacity="{o}"/>'
+
+
+def floor(cx, cy, rx, ry=14, o=.07):
+    return f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="{K}" opacity="{o}"/>'
+
+
+def toggle(x, y, on=True):
+    return (f'<rect x="{x}" y="{y}" width="52" height="30" rx="15" fill="{K if on else "#d2d2d7"}"/>'
+            f'<circle cx="{x + (37 if on else 15)}" cy="{y + 15}" r="11" fill="#fff"/>')
+
+
+# --- TubeShield: start page without suggestions + popup with switches ----------
+def tubeshield():
+    b = '''
+  <g filter="url(#d)"><rect x="90" y="130" width="1020" height="640" rx="18" fill="#fff"/></g>
+  <line x1="90" y1="194" x2="1110" y2="194" stroke="#e8e8ed" stroke-width="2"/>
+  <g fill="#1d1d1f" opacity=".18"><circle cx="126" cy="162" r="8"/><circle cx="152" cy="162" r="8"/><circle cx="178" cy="162" r="8"/></g>
+  <rect x="430" y="148" width="340" height="28" rx="14" fill="#f5f5f7"/>
+  <rect x="1048" y="146" width="36" height="32" rx="9" fill="#1d1d1f"/>
+  <path d="M1066 152 l11 4 v8 c0 7 -5 11 -11 13 c-6 -2 -11 -6 -11 -13 v-8 z" fill="#fff"/>
+  <rect x="126" y="226" width="96" height="22" rx="8" fill="#1d1d1f"/>
+  <rect x="300" y="430" width="400" height="58" rx="29" fill="#f5f5f7"/>
+  <circle cx="338" cy="459" r="11" fill="none" stroke="#1d1d1f" stroke-width="3"/>
+  <path d="M346 467 l9 9" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round"/>
+''' + bar(370, 453, 150, 12, .2) + bar(390, 530, 220, 10, .12) + '''
+  <g filter="url(#d)"><rect x="740" y="210" width="330" height="430" rx="16" fill="#fff"/></g>
+  <rect x="770" y="240" width="40" height="40" rx="11" fill="#1d1d1f"/>
+  <path d="M790 248 l12 4.5 v9 c0 8 -5.5 12.5 -12 14.5 c-6.5 -2 -12 -6.5 -12 -14.5 v-9 z" fill="#fff"/>
+''' + bar(824, 246, 110, 14, .85) + bar(824, 268, 150, 10, .25)
+    y = 320
+    for w1, w2 in [(150, 110), (128, 150), (160, 96), (120, 140)]:
+        b += bar(770, y, w1, 12, .75) + bar(770, y + 22, w2, 9, .22) + toggle(992, y + 2)
+        y += 76
+    svg('art-tubeshield.svg', 'Drawing of TubeShield: a video start page without suggestions – only a search field – and the TubeShield popup with four switches turned on', b)
+
+
+# --- Room planner: floor plan in the app window ----------------------------------
+def raumplaner():
+    b = '''
+  <g filter="url(#d)"><rect x="70" y="100" width="1060" height="700" rx="18" fill="#fff"/></g>
+  <rect x="92" y="124" width="190" height="652" rx="12" fill="#f5f5f7"/>
+  <rect x="918" y="124" width="190" height="652" rx="12" fill="#f5f5f7"/>
+''' + bar(112, 148, 110, 14, .85) + bar(112, 182, 150, 34, .08) + bar(112, 240, 70, 12, .7)
+    b += ('<rect x="112" y="266" width="44" height="44" rx="10" fill="#1d1d1f"/>'
+          '<rect x="164" y="266" width="44" height="44" rx="10" fill="#fff"/><rect x="216" y="266" width="44" height="44" rx="10" fill="#fff"/>'
+          '<rect x="126" y="280" width="16" height="16" rx="2" fill="none" stroke="#fff" stroke-width="2.4"/>'
+          '<rect x="178" y="280" width="16" height="16" rx="2" fill="none" stroke="#1d1d1f" stroke-width="2.4"/>'
+          '<path d="M230 296 l8 -16 l8 16 z" fill="none" stroke="#1d1d1f" stroke-width="2.4" stroke-linejoin="round"/>')
+    b += bar(112, 340, 120, 10, .22) + bar(112, 362, 140, 10, .22) + bar(112, 420, 90, 12, .7)
+    b += '<rect x="112" y="446" width="70" height="30" rx="8" fill="#fff"/><rect x="190" y="446" width="70" height="30" rx="8" fill="#fff"/>'
+    b += bar(938, 148, 70, 14, .85)
+    for i, w in enumerate([140, 120, 100, 130, 96, 116]):
+        b += f'<circle cx="946" cy="{190 + i * 34}" r="6" fill="#1d1d1f" opacity="{.15 + i * .1:.2f}"/>' + bar(962, 184 + i * 34, w, 12, .35)
+    b += '<rect x="938" y="726" width="150" height="34" rx="10" fill="#1d1d1f"/>' + bar(966, 737, 94, 12, 1, '#fff')
+    b += '''
+  <rect x="320" y="150" width="290" height="300" fill="#f5f5f7"/>
+  <rect x="610" y="150" width="270" height="190" fill="#fff"/>
+  <rect x="610" y="340" width="270" height="110" fill="#e8e8ed"/>
+  <rect x="320" y="450" width="220" height="300" fill="#fff"/>
+  <rect x="540" y="450" width="140" height="300" fill="#e8e8ed"/>
+  <rect x="680" y="450" width="200" height="300" fill="#f5f5f7"/>
+  <g fill="none" stroke="#1d1d1f" stroke-width="12">
+    <rect x="320" y="150" width="560" height="600"/>
+    <path d="M610 150 V450 M610 340 H880 M320 450 H880 M540 450 V750 M680 450 V750"/>
   </g>
-  <g fill="#ececf0"><rect x="186" y="300" width="14" height="18"/><rect x="210" y="300" width="14" height="18"/><rect x="186" y="336" width="14" height="18"/><rect x="956" y="272" width="14" height="18"/><rect x="980" y="272" width="14" height="18"/><rect x="956" y="308" width="14" height="18"/></g>
-  <path d="M0 580 H1200 V900 H0 Z" fill="#e3e3e8"/>
-  <path d="M0 580 H1200" stroke="#d1d1d6" stroke-width="3"/>
-  <g fill="#fff" opacity=".9"><path d="M60 760 h150 l-10 16 h-150z"/><path d="M380 760 h150 l-10 16 h-150z"/><path d="M700 760 h150 l-10 16 h-150z"/><path d="M1020 760 h150 l-10 16 h-150z"/></g>
-  <g stroke="#1d1d1f" stroke-linecap="round" opacity=".16"><path d="M40 470 H220" stroke-width="7"/><path d="M80 520 H250" stroke-width="5"/><path d="M30 420 H170" stroke-width="4"/></g>
-  <ellipse cx="640" cy="664" rx="420" ry="30" fill="#8e8e93" opacity=".35" filter="url(#blur2)"/>
-  ''' + shadow(640, 668, 420, 26, .3) + '''
-  <path d="M248 612 C246 580 258 548 300 534 L452 500 C520 446 590 418 690 414 L800 414 C880 418 930 448 990 498 L1052 512 C1086 520 1104 548 1104 590 L1104 612 C1104 630 1092 640 1074 640 L276 640 C258 640 248 630 248 612 Z" fill="url(#w)"/>
-  <path d="M470 504 C540 456 604 434 690 432 L796 432 C860 436 902 460 946 500 Z" fill="url(#k)"/>
-  <path d="M716 432 L702 504" stroke="#f5f5f7" stroke-width="10"/>
-  <path d="M480 500 C540 470 600 456 640 452" stroke="#8e8e93" stroke-width="4" fill="none" opacity=".6"/>
-  <path d="M300 560 C500 548 800 548 1060 560" stroke="#1d1d1f" stroke-opacity=".08" stroke-width="3" fill="none"/>
-  <path d="M700 512 L700 620" stroke="#1d1d1f" stroke-opacity=".08" stroke-width="3"/>
-  <rect x="760" y="530" width="44" height="8" rx="4" fill="#1d1d1f" opacity=".35"/>
-  <path d="M990 516 C1030 520 1066 528 1086 540 L1086 556 C1060 548 1020 542 986 540 Z" fill="#1d1d1f"/>
-  <path d="M996 524 L1074 538" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-  <path d="M252 560 L300 552 L300 576 L252 584 Z" fill="#1d1d1f" opacity=".75"/>
-  <path d="M1040 620 H1104 V640 H1040 Z" fill="#1d1d1f" opacity=".85"/>
-  <path d="M300 640 H1040" stroke="#1d1d1f" stroke-width="10" opacity=".9"/>
-''' + wheel(420, 636, 64) + wheel(930, 636, 64)
-svg('art-sprint.svg', 'Drawing of Need for Geschwindigkeit: a low white sports car racing along a night street past city blocks, with speed lines behind it', car)
+  <g stroke="#fff" stroke-width="16"><path d="M430 450 H490"/><path d="M610 370 V418"/><path d="M750 450 H806"/><path d="M560 750 H640"/></g>
+  <g fill="none" stroke="#1d1d1f" stroke-width="2.4" opacity=".4"><path d="M430 450 A60 60 0 0 1 490 390"/><path d="M750 450 A56 56 0 0 0 806 394"/></g>
+''' + bar(420, 296, 90, 12, .3) + bar(700, 240, 90, 12, .3) + bar(380, 600, 100, 12, .3) + bar(570, 600, 80, 12, .3) + bar(730, 600, 100, 12, .3)
+    svg('art-raumplaner.svg', 'Drawing of the room planner: a floor plan of a three-room flat with thick walls and doors, tools on the left and the list of rooms on the right', b)
 
-# ---------------------------------------------------------------- pfandpanik
-def bottle(x, y, rot, s=1.0):
-    return (f'<g transform="translate({x} {y}) rotate({rot}) scale({s})">'
-            '<ellipse cx="0" cy="40" rx="26" ry="8" fill="#000" opacity=".12"/>'
-            '<path d="M-20 -14 C-20 -30 -9 -36 -8 -50 V-66 H8 V-50 C9 -36 20 -30 20 -14 V36 C20 42 16 44 10 44 H-10 C-16 44 -20 42 -20 36 Z" fill="url(#wl)" stroke="#1d1d1f" stroke-width="4"/>'
-            '<rect x="-20" y="2" width="40" height="18" fill="#1d1d1f"/>'
-            '<rect x="-10" y="-76" width="20" height="12" rx="3" fill="#1d1d1f"/>'
-            '<path d="M-11 -22 V30" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/></g>')
-def pigeon(x, y, flip=1, s=1.0):
-    return (f'<g transform="translate({x} {y}) scale({flip*s} {s})">'
-            '<ellipse cx="0" cy="44" rx="46" ry="9" fill="#000" opacity=".1"/>'
-            '<path d="M-52 -2 C-30 -30 20 -34 40 -14 C52 -2 46 24 20 30 C-10 36 -36 26 -52 -2 Z" fill="url(#kl)"/>'
-            '<path d="M-52 -2 L-84 -14 L-74 10 Z" fill="#1d1d1f"/>'
-            '<path d="M-20 -6 C0 -18 22 -14 28 4" fill="none" stroke="#8e8e93" stroke-width="5" stroke-linecap="round"/>'
-            '<circle cx="44" cy="-26" r="20" fill="#2c2c2e"/>'
-            '<path d="M62 -28 L80 -22 L62 -18 Z" fill="#8e8e93"/>'
-            '<circle cx="50" cy="-30" r="5" fill="#fff"/><circle cx="51" cy="-30" r="2.4" fill="#1d1d1f"/>'
-            '<path d="M-2 30 V44 M14 30 V44" stroke="#8e8e93" stroke-width="5" stroke-linecap="round"/></g>')
-cob = ''.join(f'<rect x="{x}" y="{y}" width="{w}" height="70" rx="14" fill="#fff" opacity=".55"/>'
-              for row, y in enumerate(range(20, 900, 84))
-              for x, w in [(xx + (40 if row % 2 else 0), 120) for xx in range(-60, 1200, 132)])
-pf = cob + shadow(600, 690, 160, 26, .25) + '''
-  <path d="M500 520 C500 470 540 448 600 448 C660 448 700 470 700 520 L712 660 C712 682 696 692 676 692 L524 692 C504 692 488 682 488 660 Z" fill="url(#k)"/>
-  <path d="M600 470 V690" stroke="#48484a" stroke-width="4"/>
-  <circle cx="584" cy="540" r="7" fill="#8e8e93"/><circle cx="584" cy="590" r="7" fill="#8e8e93"/>
-  <path d="M488 560 C452 580 440 620 452 652" stroke="url(#k)" stroke-width="40" stroke-linecap="round" fill="none"/>
-  <path d="M712 560 C750 572 770 600 772 632" stroke="url(#k)" stroke-width="40" stroke-linecap="round" fill="none"/>
-''' + bottle(782, 650, 18, .8) + '''
-  <circle cx="600" cy="392" r="92" fill="url(#w)"/>
-  <path d="M520 428 C530 500 670 500 680 428 C660 470 540 470 520 428 Z" fill="#c7c7cc"/>
-  <path d="M532 440 C560 486 640 486 668 440 C650 520 550 520 532 440 Z" fill="#8e8e93"/>
-  <circle cx="566" cy="396" r="10" fill="#1d1d1f"/><circle cx="634" cy="396" r="10" fill="#1d1d1f"/>
-  <circle cx="569" cy="392" r="3" fill="#fff"/><circle cx="637" cy="392" r="3" fill="#fff"/>
-  <ellipse cx="600" cy="424" rx="14" ry="10" fill="#d1d1d6"/>
-  <path d="M506 370 C506 290 694 290 694 370 Z" fill="url(#k)"/>
-  <rect x="500" y="356" width="200" height="34" rx="14" fill="#2c2c2e"/>
-  <path d="M520 372 H680" stroke="#48484a" stroke-width="4" stroke-dasharray="10 8"/>
-  <circle cx="600" cy="290" r="14" fill="#2c2c2e"/>
-  <path d="M532 300 L540 222 L572 262 L600 206 L628 262 L660 222 L668 300 Z" fill="url(#w)" stroke="#1d1d1f" stroke-width="7" stroke-linejoin="round"/>
-  <circle cx="540" cy="222" r="9" fill="#1d1d1f"/><circle cx="600" cy="206" r="9" fill="#1d1d1f"/><circle cx="660" cy="222" r="9" fill="#1d1d1f"/>
-  <circle cx="600" cy="272" r="9" fill="#c7c7cc" stroke="#1d1d1f" stroke-width="3"/>
-''' + bottle(330, 560, -22) + bottle(400, 770, 28, .9) + bottle(860, 430, 14, .9) + bottle(250, 360, 40, .8) + bottle(980, 700, -12) + bottle(760, 800, -40, .85) + bottle(470, 230, 18, .7) + \
-     pigeon(230, 200, 1, .9) + pigeon(960, 240, -1, .95) + pigeon(1010, 520, -1, .8) + pigeon(190, 640, 1, .75)
-svg('art-pfandpanik.svg', 'Drawing of Pfandpanik Aachen: a bearded character with a crown on his beanie on the cobblestones, surrounded by deposit bottles and pigeons', pf)
 
-# ---------------------------------------------------------------- kometen
-def mammal(x, y, s=1):
-    return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cx="0" cy="34" rx="22" ry="6" fill="#000" opacity=".12"/>'
-            '<circle cx="-12" cy="-58" r="8" fill="#3a3a3c"/><circle cx="12" cy="-58" r="8" fill="#3a3a3c"/>'
-            '<circle cx="0" cy="-44" r="18" fill="url(#k)"/><rect x="-16" y="-26" width="32" height="44" rx="12" fill="url(#k)"/>'
-            '<rect x="-14" y="14" width="10" height="20" rx="4" fill="#1d1d1f"/><rect x="4" y="14" width="10" height="20" rx="4" fill="#1d1d1f"/>'
-            '<path d="M18 -16 L30 -40" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round"/></g>')
-def alien(x, y, s=1):
-    return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cx="0" cy="34" rx="22" ry="6" fill="#000" opacity=".12"/>'
-            '<path d="M0 -62 V-76" stroke="#8e8e93" stroke-width="4"/><circle cx="0" cy="-80" r="6" fill="#8e8e93"/>'
-            '<ellipse cx="0" cy="-44" rx="20" ry="18" fill="url(#g)"/><ellipse cx="-7" cy="-46" rx="5" ry="7" fill="#1d1d1f"/><ellipse cx="7" cy="-46" rx="5" ry="7" fill="#1d1d1f"/>'
-            '<rect x="-15" y="-26" width="30" height="44" rx="12" fill="url(#g)"/>'
-            '<rect x="-13" y="14" width="10" height="20" rx="4" fill="#8e8e93"/><rect x="3" y="14" width="10" height="20" rx="4" fill="#8e8e93"/></g>')
-def plant(x, y, s=1):
-    return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cx="0" cy="34" rx="22" ry="6" fill="#000" opacity=".12"/>'
-            '<path d="M0 -40 C-30 -60 -30 -90 0 -96 C30 -90 30 -60 0 -40 Z" fill="#fff" stroke="#1d1d1f" stroke-width="4"/>'
-            '<path d="M0 -44 V-90" stroke="#1d1d1f" stroke-width="3"/>'
-            '<rect x="-14" y="-40" width="28" height="58" rx="12" fill="#fff" stroke="#1d1d1f" stroke-width="4"/>'
-            '<path d="M-8 18 V34 M8 18 V34" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round"/></g>')
-stars = ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#1d1d1f" opacity=".25"/>' for x, y, r in [(150,120,3),(260,210,2.5),(420,110,2),(520,190,3),(1020,110,3),(1100,220,2),(960,250,2.5),(90,250,2),(700,90,2)])
-km = stars + '''
-  <linearGradient id="tail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d1d1f" stop-opacity="0"/><stop offset="1" stop-color="#1d1d1f" stop-opacity=".55"/></linearGradient>
-  <path d="M560 90 L880 196 L876 214 Z" fill="url(#tail)"/>
-  <circle cx="886" cy="206" r="20" fill="#1d1d1f"/><circle cx="880" cy="200" r="7" fill="#fff" opacity=".6"/>
-  <path d="M0 600 C200 560 420 556 600 574 C800 594 1000 560 1200 570 V900 H0 Z" fill="#dedee4"/>
-  <path d="M0 650 C260 620 520 640 700 660 C900 680 1060 650 1200 640 V900 H0 Z" fill="#e8e8ed"/>
-  ''' + shadow(290, 588, 150, 16, .2) + shadow(600, 590, 130, 16, .2) + shadow(910, 588, 140, 16, .2) + '''
-  <rect x="190" y="440" width="200" height="146" fill="url(#w)"/>
-  <path d="M168 452 L290 316 L412 452 Z" fill="url(#k)"/>
-  <g stroke="#48484a" stroke-width="3"><path d="M214 424 L290 340 M250 448 L310 374 M330 448 L366 406 M190 440 L230 400"/></g>
+# --- LifeBar: the bar display on its stand ---------------------------------------
+def lifebar():
+    b = floor(600, 640, 420) + '''
+  <path d="M520 560 L680 560 L720 640 L480 640 Z" fill="#fff" filter="url(#s)"/>
+  <g filter="url(#d)"><rect x="170" y="330" width="860" height="240" rx="34" fill="#1d1d1f"/></g>
+  <rect x="214" y="370" width="772" height="160" rx="14" fill="#2c2c2e"/>
+  <text x="250" y="478" font-size="88" font-weight="700" fill="#fff" letter-spacing="-3">16:29</text>
+''' + bar(254, 498, 170, 12, .4, '#fff') + bar(560, 398, 150, 12, .75, '#fff') + bar(560, 424, 110, 10, .35, '#fff')
+    for i in range(8):
+        b += f'<rect x="{560 + i * 40}" y="{462}" width="30" height="40" rx="6" fill="#fff" opacity="{.85 if i < 5 else .18}"/>'
+    b += heart(841, 365, 2.6)
+    svg('art-lifebar.svg', 'Drawing of the LifeBar: a long black bar display with the time, a progress bar of the day and the world heart, on a small white stand', b)
+
+
+# --- GlideSplit: two halves seen from above, each with a mouse grip ---------------
+def glidesplit():
+    def half(cx, rot, accent):
+        g = f'<g transform="translate({cx} 430) rotate({rot})">'
+        g += ('<g filter="url(#d)"><path d="M-96 60 C-96 30 -56 18 0 18 C56 18 96 30 96 60 L108 196 '
+              'C108 246 62 270 0 270 C-62 270 -108 246 -108 196 Z" fill="#fff"/></g>'
+              '<rect x="-8" y="70" width="16" height="44" rx="8" fill="#1d1d1f"/>'
+              '<path d="M0 130 V258" stroke="#e8e8ed" stroke-width="3"/>'
+              '<g filter="url(#d)"><rect x="-200" y="-130" width="400" height="216" rx="26" fill="#fff"/></g>')
+        for j in range(3):
+            for i in range(6):
+                fill = '#d2d2d7' if (accent and j == 1 and i in (2, 3)) else K
+                g += f'<rect x="{-174 + i * 58}" y="{-104 + j * 58}" width="50" height="50" rx="10" fill="{fill}"/>'
+        return g + '</g>'
+    b = (half(345, -7, False) + half(855, 7, True) +
+         '<path d="M530 500 C590 550 610 550 670 500" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round"/>')
+    svg('art-glidesplit.svg', 'Drawing of the GlideSplit: two angled keyboard halves seen from above, each with a mouse grip at the back, joined by a cable', b)
+
+
+# --- Nixie clock -------------------------------------------------------------------
+def nixie():
+    b = '<g filter="url(#d)"><rect x="120" y="290" width="960" height="320" rx="22" fill="#1d1d1f"/></g>'
+    for x, d in [(200, 1), (390, 2), (660, 4), (850, 8)]:
+        b += (f'<rect x="{x}" y="326" width="150" height="248" rx="66" fill="#2c2c2e"/>'
+              + ''.join(f'<path d="M{x + 22} {352 + i * 18} H{x + 128}" stroke="#fff" stroke-opacity=".06" stroke-width="2"/>' for i in range(11)) +
+              f'<text x="{x + 75}" y="502" text-anchor="middle" font-size="140" font-weight="500" fill="#fff">{d}</text>'
+              f'<rect x="{x}" y="326" width="150" height="248" rx="66" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="4"/>'
+              f'<path d="M{x + 28} 388 C{x + 26} 360 {x + 42} 344 {x + 64} 340" stroke="#fff" stroke-opacity=".5" stroke-width="6" stroke-linecap="round" fill="none"/>')
+    b += '<circle cx="600" cy="420" r="8" fill="#fff" opacity=".6"/><circle cx="600" cy="480" r="8" fill="#fff" opacity=".6"/>'
+    svg('art-nixie.svg', 'Drawing of the Nixie clock: four glass tubes on a dark bar, showing the digits 1, 2, 4 and 8', b)
+
+
+# --- Ringwheel drone, seen from above ----------------------------------------------
+def ringwheel():
+    b = ''
+    centers = [(380, 250), (820, 250), (380, 650), (820, 650)]
+    for cx, cy in centers:
+        b += f'<path d="M600 450 L{cx} {cy}" stroke="#fff" stroke-width="34" stroke-linecap="round" filter="url(#s)"/>'
+    for n, (cx, cy) in enumerate(centers):
+        a = math.radians(25 + n * 40)
+        dx, dy = 118 * math.cos(a), 118 * math.sin(a)
+        b += (f'<circle cx="{cx}" cy="{cy}" r="150" fill="#fff" opacity=".55"/>'
+              f'<circle cx="{cx}" cy="{cy}" r="150" fill="none" stroke="#1d1d1f" stroke-width="26" filter="url(#s)"/>'
+              f'<path d="M{cx - dx:.0f} {cy - dy:.0f} L{cx + dx:.0f} {cy + dy:.0f}" stroke="#1d1d1f" stroke-width="16" stroke-linecap="round" opacity=".85"/>'
+              f'<circle cx="{cx}" cy="{cy}" r="26" fill="#1d1d1f"/><circle cx="{cx}" cy="{cy}" r="9" fill="#fff" opacity=".6"/>')
+    b += ('<g filter="url(#d)"><rect x="500" y="340" width="200" height="220" rx="60" fill="#fff"/></g>'
+          '<rect x="550" y="380" width="100" height="56" rx="16" fill="#1d1d1f"/>'
+          '<circle cx="578" cy="408" r="10" fill="#fff" opacity=".7"/>' + bar(598, 402, 36, 12, .5, '#fff') +
+          bar(550, 470, 100, 10, .15) + bar(565, 492, 70, 10, .15))
+    svg('art-ringwheel.svg', 'Drawing of the Ringwheel drone seen from above: a white body with four arms, each carrying a propeller inside a ring', b)
+
+
+# --- Laptop badge: world heart on a laptop lid --------------------------------------
+def badge():
+    b = '''
+  <g filter="url(#d)"><rect x="230" y="170" width="740" height="500" rx="30" fill="#fff"/></g>
+  <rect x="230" y="640" width="740" height="30" rx="0" fill="#f5f5f7"/>
+  <path d="M230 640 H970 V650 C970 662 960 670 948 670 H252 C240 670 230 662 230 650 Z" fill="#f5f5f7"/>
+  <rect x="160" y="670" width="880" height="26" rx="13" fill="#d2d2d7"/>
+  <rect x="520" y="670" width="160" height="12" rx="6" fill="#1d1d1f" opacity=".15"/>
+  <g filter="url(#d)"><circle cx="600" cy="410" r="120" fill="#1d1d1f"/></g>
+  <circle cx="600" cy="410" r="104" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="3"/>
+''' + heart(440, 274, 4.2)
+    svg('art-badge.svg', 'Drawing of the laptop badge: the black-and-white world heart as a round badge on a white laptop lid', b)
+
+
+# --- LifeBar stand -------------------------------------------------------------------
+def lifebar_stand():
+    b = floor(600, 668, 440) + '''
+  <path d="M200 650 L250 340 L950 340 L1000 650 Z" fill="#fff" filter="url(#d)"/>
+  <path d="M250 340 L950 340 L960 372 L240 372 Z" fill="#f5f5f7"/>
+  <rect x="290" y="400" width="620" height="200" rx="16" fill="#1d1d1f"/>
+  <rect x="318" y="426" width="420" height="148" rx="10" fill="#2c2c2e"/>
+  <text x="344" y="518" font-size="72" font-weight="700" fill="#fff" letter-spacing="-2">16:29</text>
+''' + bar(348, 538, 140, 10, .4, '#fff') + bar(560, 452, 150, 10, .7, '#fff') + bar(590, 474, 120, 10, .35, '#fff') + heart(687, 383, 3.6)
+    svg('art-lifebar-stand.svg', 'Drawing of the LifeBar stand: a white printed stand holding the bar display, with the world heart next to the screen', b)
+
+
+# --- Low-profile keycaps ----------------------------------------------------------------
+def keycaps():
+    b = '<g filter="url(#d)"><rect x="110" y="250" width="980" height="400" rx="28" fill="#fff"/></g>'
+    rows = [[1] * 14, [1.5] + [1] * 12 + [1.5], [1.75] + [1] * 11 + [2.25], [2.25] + [1] * 10 + [2.75], [1.25] * 3 + [6.25] + [1.25] * 4]
+    u = 64
+    y = 280
+    for r, row in enumerate(rows):
+        x = 140
+        for i, w in enumerate(row):
+            ww = w * u - 8
+            dark = (r == 0 and i == 0) or (r == 2 and i == len(row) - 1) or (r == 4 and w > 5)
+            b += f'<rect x="{x:.0f}" y="{y}" width="{ww:.0f}" height="{u - 8}" rx="12" fill="{K if dark else "#f5f5f7"}" filter="url(#s)"/>'
+            if not dark and r < 4 and i in (2, 7):
+                b += f'<rect x="{x + 18:.0f}" y="{y + 22}" width="{ww - 36:.0f}" height="8" rx="4" fill="{K}" opacity=".18"/>'
+            x += w * u
+        y += u + 8
+    svg('art-keycaps.svg', 'Drawing of the low-profile keycaps: a white keyboard seen from above with flat light keycaps and three black accent keys', b)
+
+
+# --- Skadis desk wall -------------------------------------------------------------------
+def skadis():
+    b = floor(600, 760, 470, 16, .08)
+    b += '<g filter="url(#d)"><rect x="200" y="120" width="800" height="520" rx="18" fill="#fff"/></g>'
+    for j in range(9):
+        for i in range(19):
+            x = 236 + i * 40 + (20 if j % 2 else 0)
+            if x < 960:
+                b += f'<rect x="{x}" y="{150 + j * 54}" width="10" height="28" rx="5" fill="#e8e8ed"/>'
+    b += '''
+  <rect x="140" y="660" width="920" height="40" rx="10" fill="#fff" filter="url(#s)"/>
+  <rect x="140" y="700" width="920" height="10" fill="#d2d2d7"/>
+  <g fill="#1d1d1f">
+    <rect x="300" y="640" width="40" height="90" rx="6"/><rect x="860" y="640" width="40" height="90" rx="6"/>
+  </g>
+  <rect x="290" y="250" width="170" height="16" rx="8" fill="#1d1d1f"/>
+  <rect x="300" y="196" width="40" height="54" rx="6" fill="#1d1d1f" opacity=".85"/><rect x="350" y="210" width="40" height="40" rx="6" fill="#d2d2d7"/><rect x="400" y="186" width="44" height="64" rx="6" fill="#1d1d1f" opacity=".6"/>
+  <path d="M560 200 v40" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round"/>
+  <rect x="546" y="238" width="28" height="70" rx="12" fill="#1d1d1f"/><rect x="556" y="306" width="8" height="120" rx="4" fill="#1d1d1f" opacity=".6"/>
+  <path d="M650 200 v30" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round"/>
+  <path d="M640 230 C630 300 646 340 660 420 M680 230 C690 300 674 340 660 420" fill="none" stroke="#1d1d1f" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="660" cy="250" r="10" fill="#fff" stroke="#1d1d1f" stroke-width="5"/>
+  <circle cx="800" cy="260" r="62" fill="none" stroke="#1d1d1f" stroke-width="22"/>
+  <path d="M800 190 v12" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round"/>
+  <rect x="290" y="470" width="200" height="16" rx="8" fill="#1d1d1f"/>
+  <rect x="300" y="400" width="80" height="70" rx="8" fill="#f5f5f7" stroke="#1d1d1f" stroke-width="3"/><rect x="390" y="420" width="90" height="50" rx="8" fill="#f5f5f7" stroke="#1d1d1f" stroke-width="3"/>
+  <rect x="720" y="430" width="190" height="130" rx="12" fill="#1d1d1f"/>
+  <rect x="736" y="446" width="158" height="98" rx="6" fill="#2c2c2e"/>
+''' + bar(752, 470, 90, 10, .6, '#fff') + bar(752, 492, 120, 10, .3, '#fff')
+    svg('art-skadis.svg', 'Drawing of the Skadis desk wall: a white pegboard clamped to the desk, with a small shelf, screwdriver, pliers, a cable roll, boxes and a small screen', b)
+
+
+# --- Yellow-bag holder, side view ---------------------------------------------------------
+def trash():
+    b = floor(640, 790, 330, 16, .08) + '''
+  <g filter="url(#d)"><rect x="80" y="250" width="1040" height="56" rx="10" fill="#fff"/></g>
+  <rect x="80" y="296" width="1040" height="10" fill="#d2d2d7"/>
+  <path d="M440 640 C430 760 850 760 840 640 Z" fill="#f5f5f7"/>
+  <path d="M440 640 C450 700 520 740 640 744" fill="none" stroke="#1d1d1f" stroke-opacity=".08" stroke-width="4"/>
+  <rect x="420" y="600" width="440" height="40" rx="10" fill="none" stroke="#1d1d1f" stroke-width="16"/>
+  <path d="M456 600 L470 360 M824 600 L810 360" stroke="#1d1d1f" stroke-width="16" stroke-linecap="round"/>
+'''
+    for cx in (470, 810):
+        b += (f'<rect x="{cx - 50}" y="216" width="100" height="40" rx="10" fill="#1d1d1f"/>'
+              f'<rect x="{cx - 50}" y="216" width="30" height="170" rx="10" fill="#1d1d1f"/>'
+              f'<rect x="{cx - 50}" y="330" width="100" height="56" rx="12" fill="#1d1d1f"/>'
+              f'<rect x="{cx + 12}" y="306" width="14" height="26" fill="#d2d2d7"/>'
+              f'<rect x="{cx - 4}" y="300" width="46" height="14" rx="7" fill="#d2d2d7"/>'
+              + heart(cx - 31, 334, 1.2))
+    svg('art-trash.svg', 'Drawing of the yellow-bag holder from the side: two black clamps under the table top carry a frame with the bag hanging in it', b)
+
+
+# --- Pfandpanik --------------------------------------------------------------------------
+def pfandpanik():
+    def bottle(x, y, rot, s=1.0):
+        return (f'<g transform="translate({x} {y}) rotate({rot}) scale({s})">'
+                '<path d="M-20 -14 C-20 -30 -9 -36 -8 -50 V-66 H8 V-50 C9 -36 20 -30 20 -14 V36 C20 42 16 44 10 44 H-10 C-16 44 -20 42 -20 36 Z" fill="#fff" filter="url(#s)"/>'
+                '<rect x="-20" y="2" width="40" height="18" fill="#1d1d1f"/>'
+                '<rect x="-10" y="-76" width="20" height="12" rx="3" fill="#1d1d1f"/>'
+                '<path d="M-10 -22 V-4" stroke="#1d1d1f" stroke-opacity=".12" stroke-width="5" stroke-linecap="round"/></g>')
+
+    def pigeon(x, y, flip=1, s=1.0):
+        return (f'<g transform="translate({x} {y}) scale({flip * s} {s})">'
+                '<path d="M-52 -2 C-30 -30 20 -34 40 -14 C52 -2 46 24 20 30 C-10 36 -36 26 -52 -2 Z" fill="#1d1d1f"/>'
+                '<path d="M-52 -2 L-84 -14 L-74 10 Z" fill="#1d1d1f"/>'
+                '<path d="M-20 -6 C0 -18 22 -14 28 4" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="5" stroke-linecap="round"/>'
+                '<circle cx="44" cy="-26" r="20" fill="#1d1d1f"/>'
+                '<path d="M62 -28 L80 -22 L62 -18 Z" fill="#1d1d1f" opacity=".6"/>'
+                '<circle cx="50" cy="-30" r="5" fill="#fff"/>'
+                '<path d="M-2 30 V44 M14 30 V44" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round"/></g>')
+    b = floor(600, 700, 170, 18, .08) + '''
+  <path d="M496 530 C496 478 536 456 600 456 C664 456 704 478 704 530 L716 668 C716 688 700 698 680 698 L520 698 C500 698 484 688 484 668 Z" fill="#1d1d1f"/>
+  <path d="M600 478 V696" stroke="#fff" stroke-opacity=".15" stroke-width="4"/>
+  <circle cx="582" cy="548" r="7" fill="#fff" opacity=".4"/><circle cx="582" cy="598" r="7" fill="#fff" opacity=".4"/>
+  <path d="M486 570 C452 590 442 630 452 662" stroke="#1d1d1f" stroke-width="40" stroke-linecap="round" fill="none"/>
+  <path d="M714 570 C752 580 772 608 774 640" stroke="#1d1d1f" stroke-width="40" stroke-linecap="round" fill="none"/>
+''' + bottle(790, 656, 18, .8) + '''
+  <circle cx="600" cy="398" r="92" fill="#fff" filter="url(#d)"/>
+  <path d="M522 430 C540 520 660 520 678 430 C650 474 550 474 522 430 Z" fill="#d2d2d7"/>
+  <circle cx="566" cy="400" r="10" fill="#1d1d1f"/><circle cx="634" cy="400" r="10" fill="#1d1d1f"/>
+  <ellipse cx="600" cy="430" rx="14" ry="10" fill="#e8e8ed"/>
+  <path d="M506 376 C506 296 694 296 694 376 Z" fill="#1d1d1f"/>
+  <rect x="500" y="362" width="200" height="34" rx="14" fill="#1d1d1f"/>
+  <path d="M520 379 H680" stroke="#fff" stroke-opacity=".2" stroke-width="4" stroke-dasharray="10 8"/>
+  <path d="M532 306 L540 228 L572 268 L600 212 L628 268 L660 228 L668 306 Z" fill="#fff" stroke="#1d1d1f" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="540" cy="228" r="9" fill="#1d1d1f"/><circle cx="600" cy="212" r="9" fill="#1d1d1f"/><circle cx="660" cy="228" r="9" fill="#1d1d1f"/>
+'''
+    b += (bottle(330, 560, -22) + bottle(400, 770, 28, .9) + bottle(860, 430, 14, .9) + bottle(250, 360, 40, .8) +
+          bottle(980, 700, -12) + bottle(760, 800, -40, .85) + bottle(470, 230, 18, .7) +
+          pigeon(230, 200, 1, .9) + pigeon(960, 240, -1, .95) + pigeon(1010, 520, -1, .8) + pigeon(190, 650, 1, .75))
+    svg('art-pfandpanik.svg', 'Drawing of Pfandpanik Aachen: a bearded character with a crown on his beanie, surrounded by deposit bottles and pigeons', b)
+
+
+# --- Kometen & Kronen ---------------------------------------------------------------------
+def kometen():
+    def person(x, y, kind, s=1.0):
+        g = f'<g transform="translate({x} {y}) scale({s})">'
+        if kind == 'm':
+            g += '<circle cx="-12" cy="-58" r="8" fill="#1d1d1f"/><circle cx="12" cy="-58" r="8" fill="#1d1d1f"/>'
+            g += '<circle cx="0" cy="-44" r="18" fill="#1d1d1f"/><rect x="-16" y="-26" width="32" height="44" rx="12" fill="#1d1d1f"/>'
+            g += '<rect x="-14" y="14" width="10" height="20" rx="4" fill="#1d1d1f"/><rect x="4" y="14" width="10" height="20" rx="4" fill="#1d1d1f"/>'
+        elif kind == 'a':
+            g += '<path d="M0 -62 V-76" stroke="#1d1d1f" stroke-width="4"/><circle cx="0" cy="-80" r="6" fill="#1d1d1f"/>'
+            g += '<ellipse cx="0" cy="-44" rx="20" ry="18" fill="#fff" filter="url(#s)"/><ellipse cx="-7" cy="-46" rx="5" ry="7" fill="#1d1d1f"/><ellipse cx="7" cy="-46" rx="5" ry="7" fill="#1d1d1f"/>'
+            g += '<rect x="-15" y="-26" width="30" height="44" rx="12" fill="#fff" filter="url(#s)"/>'
+            g += '<rect x="-13" y="14" width="10" height="20" rx="4" fill="#d2d2d7"/><rect x="3" y="14" width="10" height="20" rx="4" fill="#d2d2d7"/>'
+        else:
+            g += '<path d="M0 -40 C-30 -60 -30 -90 0 -96 C30 -90 30 -60 0 -40 Z" fill="#fff" stroke="#1d1d1f" stroke-width="4"/><path d="M0 -44 V-90" stroke="#1d1d1f" stroke-width="3"/>'
+            g += '<rect x="-14" y="-40" width="28" height="58" rx="12" fill="#fff" stroke="#1d1d1f" stroke-width="4"/>'
+            g += '<path d="M-8 18 V34 M8 18 V34" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round"/>'
+        return g + '</g>'
+    b = ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#1d1d1f" opacity=".2"/>' for x, y, r in
+                [(150, 120, 3), (260, 210, 2.5), (420, 110, 2), (520, 190, 3), (1020, 110, 3), (1100, 220, 2), (960, 250, 2.5), (90, 250, 2), (700, 90, 2)])
+    b += ''.join(f'<path d="M{880 - 40 * i} {200 - 13 * i} L{840 - 40 * i} {187 - 13 * i}" stroke="#1d1d1f" stroke-width="{8 - i}" stroke-linecap="round" opacity="{.6 - i * .09:.2f}"/>' for i in range(6))
+    b += '<circle cx="888" cy="204" r="20" fill="#1d1d1f"/>'
+    b += '''
+  <path d="M0 590 C220 560 420 560 600 576 C800 594 1000 566 1200 572 V900 H0 Z" fill="#f5f5f7"/>
+  <g filter="url(#d)">
+    <rect x="190" y="440" width="200" height="146" fill="#fff"/>
+    <rect x="540" y="440" width="120" height="146" rx="6" fill="#fff"/>
+    <rect x="810" y="450" width="200" height="136" fill="#fff"/>
+  </g>
+  <path d="M168 452 L290 316 L412 452 Z" fill="#1d1d1f"/>
+  <g stroke="#fff" stroke-opacity=".15" stroke-width="3"><path d="M214 424 L290 340 M250 448 L310 374 M330 448 L366 406"/></g>
   <rect x="268" y="506" width="44" height="80" rx="22" fill="#1d1d1f"/>
-  <rect x="212" y="476" width="34" height="30" rx="4" fill="#1d1d1f" opacity=".75"/><rect x="334" y="476" width="34" height="30" rx="4" fill="#1d1d1f" opacity=".75"/>
-  <rect x="540" y="430" width="120" height="156" rx="8" fill="#8e8e93"/>
-  <path d="M556 446 V570 M580 446 V570 M620 446 V570 M644 446 V570" stroke="#6e6e73" stroke-width="3"/>
-  <circle cx="530" cy="390" r="70" fill="url(#k)"/><circle cx="670" cy="390" r="70" fill="url(#k)"/><circle cx="600" cy="340" r="88" fill="url(#k)"/>
-  <circle cx="570" cy="310" r="18" fill="#48484a"/><circle cx="640" cy="360" r="12" fill="#48484a"/><circle cx="520" cy="380" r="10" fill="#48484a"/>
+  <rect x="212" y="476" width="34" height="30" rx="4" fill="#1d1d1f" opacity=".2"/><rect x="334" y="476" width="34" height="30" rx="4" fill="#1d1d1f" opacity=".2"/>
+  <circle cx="530" cy="390" r="70" fill="#1d1d1f"/><circle cx="670" cy="390" r="70" fill="#1d1d1f"/><circle cx="600" cy="340" r="88" fill="#1d1d1f"/>
   <rect x="580" y="514" width="40" height="72" rx="20" fill="#1d1d1f"/>
-  <rect x="810" y="450" width="200" height="136" fill="url(#w)"/>
-  <path d="M810 452 A100 100 0 0 1 1010 452 Z" fill="url(#g)"/>
-  <path d="M900 356 L930 356 L922 452 L908 452 Z" fill="#1d1d1f" opacity=".7"/>
+  <path d="M810 452 A100 100 0 0 1 1010 452 Z" fill="#d2d2d7"/>
+  <path d="M902 356 L928 356 L922 452 L908 452 Z" fill="#1d1d1f"/>
   <rect x="890" y="512" width="40" height="74" rx="4" fill="#1d1d1f"/>
-  <path d="M840 480 H990" stroke="#1d1d1f" stroke-opacity=".12" stroke-width="3"/>
   <g stroke="#1d1d1f" stroke-width="4"><path d="M290 318 V262"/><path d="M600 252 V214"/><path d="M970 384 V330"/></g>
   <g fill="#1d1d1f"><path d="M292 262 h30 l-7 10 7 10 h-30z"/><path d="M602 214 h30 l-7 10 7 10 h-30z"/><path d="M972 330 h30 l-7 10 7 10 h-30z"/></g>
-''' + mammal(200, 720) + mammal(280, 780, .9) + mammal(350, 700, .85) + plant(560, 740, .95) + plant(650, 790, .85) + alien(860, 720) + alien(940, 780, .9) + '''
-  <g transform="translate(1060 690)"><ellipse cx="0" cy="70" rx="40" ry="8" fill="#000" opacity=".1"/><ellipse rx="66" ry="18" fill="url(#k)"/><path d="M-30 -8 A30 26 0 0 1 30 -8 Z" fill="url(#g)"/><g fill="#fff"><circle cx="-36" cy="4" r="4"/><circle cx="0" cy="8" r="4"/><circle cx="36" cy="4" r="4"/></g></g>
 '''
-svg('art-kometen.svg', 'Drawing of Kometen &amp; Kronen: a comet over three bases – a thatched hut, a tree house and a dome – with mammals, living plants and aliens on the meadow and a flying saucer', km)
+    for x, y, k, s in [(200, 720, 'm', 1), (280, 780, 'm', .9), (350, 700, 'm', .85), (560, 740, 'p', .95), (650, 790, 'p', .85), (860, 720, 'a', 1), (940, 780, 'a', .9)]:
+        b += floor(x, y + 34, 22 * s, 6, .08) + person(x, y, k, s)
+    b += ('<g transform="translate(1060 690)"><ellipse rx="66" ry="18" fill="#1d1d1f"/><path d="M-30 -8 A30 26 0 0 1 30 -8 Z" fill="#fff"/>'
+          '<g fill="#fff"><circle cx="-36" cy="4" r="4"/><circle cx="0" cy="8" r="4"/><circle cx="36" cy="4" r="4"/></g></g>')
+    svg('art-kometen.svg', 'Drawing of Kometen &amp; Kronen: a comet over three bases – a thatched hut, a tree house and a dome – with mammals, living plants and aliens and a flying saucer', b)
 
-# ---------------------------------------------------------------- ringwheel
-def rotor(cx, cy):
-    return (f'<ellipse cx="{cx}" cy="{cy}" rx="150" ry="58" fill="#c7c7cc" opacity=".35"/>'
-            f'<ellipse cx="{cx}" cy="{cy}" rx="150" ry="58" fill="none" stroke="url(#k)" stroke-width="24"/>'
-            f'<ellipse cx="{cx}" cy="{cy-6}" rx="150" ry="58" fill="none" stroke="#48484a" stroke-width="4" opacity=".6"/>'
-            f'<path d="M{cx-128} {cy+10} L{cx+128} {cy-10}" stroke="#1d1d1f" stroke-width="7" stroke-linecap="round" opacity=".5"/>'
-            f'<rect x="{cx-15}" y="{cy-36}" width="30" height="40" rx="8" fill="url(#k)"/>'
-            f'<ellipse cx="{cx}" cy="{cy-36}" rx="15" ry="6" fill="#48484a"/>')
-def arm(x1, y1, x2, y2):
-    return f'<path d="M{x1} {y1} L{x2} {y2}" stroke="url(#w)" stroke-width="26" stroke-linecap="round"/><path d="M{x1} {y1} L{x2} {y2}" stroke="#1d1d1f" stroke-opacity=".08" stroke-width="26" stroke-linecap="round" transform="translate(0 6)"/>'
-rw = '''
-  <g stroke="#1d1d1f" stroke-opacity=".06" stroke-width="2">''' + ''.join(f'<path d="M0 {560+i*60} L1200 {470+i*60}"/>' for i in range(7)) + ''.join(f'<path d="M{100+i*170} 900 L{360+i*120} 470"/>' for i in range(8)) + '''</g>
-  ''' + shadow(620, 700, 360, 50, .2) + rotor(380, 330) + rotor(830, 290) + \
-  arm(540, 460, 400, 352) + arm(700, 430, 812, 316) + '''
-  <path d="M480 440 C480 410 520 396 600 392 L760 388 C820 388 850 410 850 440 L840 520 C836 548 800 560 760 562 L560 570 C510 572 486 556 482 528 Z" fill="url(#w)" filter="url(#s)"/>
-  <path d="M520 430 C560 418 700 412 800 418" stroke="#1d1d1f" stroke-opacity=".1" stroke-width="4" fill="none"/>
-  <rect x="610" y="440" width="120" height="44" rx="14" fill="url(#k)"/>
-  <circle cx="640" cy="462" r="9" fill="#8e8e93"/><rect x="664" y="456" width="48" height="12" rx="6" fill="#48484a"/>
-  <path d="M760 540 L850 500" stroke="#1d1d1f" stroke-opacity=".1" stroke-width="4"/>
-  ''' + arm(530, 540, 420, 630) + arm(800, 530, 880, 600) + rotor(410, 650) + rotor(880, 610)
-svg('art-ringwheel.svg', 'Drawing of the Ringwheel drone: a narrow body with four arms, each carrying a propeller inside a ring', rw)
 
-# ---------------------------------------------------------------- glidesplit
-def half(cx, cy, rot, accent):
-    keys = ''
-    for j in range(3):
-        for i in range(6):
-            x = -174 + i * 58; y = -94 + j * 58 + (abs(2.5 - i) * -4 if True else 0)
-            fill = '#8e8e93' if (accent and j == 1 and i in (2, 3)) else 'url(#k)'
-            keys += f'<rect x="{x}" y="{y:.0f}" width="50" height="50" rx="10" fill="{fill}"/><rect x="{x+6}" y="{y+5:.0f}" width="38" height="10" rx="5" fill="#fff" opacity=".08"/>'
-    return (f'<g transform="translate({cx} {cy}) rotate({rot})">'
-            + shadow(0, 210, 220, 26, .22) +
-            '<path d="M-98 70 C-98 40 -60 26 0 26 C60 26 98 40 98 70 L112 210 C112 262 64 286 0 286 C-64 286 -112 262 -112 210 Z" fill="url(#w)" filter="url(#s)"/>'
-            '<path d="M-70 92 C-30 74 30 74 70 92" fill="none" stroke="#1d1d1f" stroke-opacity=".1" stroke-width="4"/>'
-            '<rect x="-8" y="96" width="16" height="44" rx="8" fill="url(#k)"/>'
-            '<path d="M0 150 V260" stroke="#1d1d1f" stroke-opacity=".06" stroke-width="3"/>'
-            '<rect x="-200" y="-120" width="400" height="216" rx="26" fill="url(#w)" filter="url(#s)"/>'
-            '<rect x="-200" y="80" width="400" height="16" rx="8" fill="#d8d8de"/>'
-            + keys + '</g>')
-gs = half(345, 400, -7, False) + half(855, 400, 7, True) + '''
-  <path d="M520 470 C580 520 620 520 680 470" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" opacity=".7"/>
-'''
-svg('art-glidesplit.svg', 'Drawing of the GlideSplit: two angled keyboard halves, each with a mouse grip at the back, joined by a cable', gs)
+# --- Need for Geschwindigkeit ----------------------------------------------------------------
+def sprint():
+    def wheel(cx, cy, r):
+        sp = ''.join(f'<path d="M{cx} {cy} L{cx + r * .58 * math.cos(a):.1f} {cy + r * .58 * math.sin(a):.1f}" stroke="#fff" stroke-opacity=".5" stroke-width="{r * .14:.1f}" stroke-linecap="round"/>'
+                     for a in [i * 2 * math.pi / 5 - math.pi / 2 for i in range(5)])
+        return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#1d1d1f"/><circle cx="{cx}" cy="{cy}" r="{r * .66:.1f}" fill="#3a3a3c"/>' + sp +
+                f'<circle cx="{cx}" cy="{cy}" r="{r * .14:.1f}" fill="#fff" opacity=".6"/>')
+    b = '<g fill="#1d1d1f" opacity=".06">'
+    for x, w, h in [(70, 90, 250), (170, 70, 300), (250, 110, 220), (850, 80, 280), (940, 70, 330), (1020, 120, 230)]:
+        b += f'<rect x="{x}" y="{580 - h}" width="{w}" height="{h}"/>'
+    b += '</g><rect x="0" y="580" width="1200" height="320" fill="#f5f5f7"/>'
+    b += ''.join(f'<rect x="{60 + i * 320}" y="760" width="150" height="14" rx="7" fill="#fff"/>' for i in range(4))
+    b += ''.join(f'<path d="M{x} {y} H{x + w}" stroke="#1d1d1f" stroke-width="{sw}" stroke-linecap="round" opacity=".14"/>' for x, y, w, sw in [(40, 470, 180, 7), (80, 520, 170, 5), (30, 420, 140, 4)])
+    b += floor(670, 668, 420, 16, .1) + '''
+  <path d="M248 612 C246 580 258 548 300 534 L452 500 C520 446 590 418 690 414 L800 414 C880 418 930 448 990 498 L1052 512 C1086 520 1104 548 1104 590 L1104 612 C1104 630 1092 640 1074 640 L276 640 C258 640 248 630 248 612 Z" fill="#fff" filter="url(#d)"/>
+  <path d="M470 504 C540 456 604 434 690 432 L796 432 C860 436 902 460 946 500 Z" fill="#1d1d1f"/>
+  <path d="M716 432 L702 504" stroke="#fff" stroke-width="10"/>
+  <path d="M300 560 C500 548 800 548 1060 560" stroke="#e8e8ed" stroke-width="3" fill="none"/>
+  <path d="M700 512 L700 620" stroke="#e8e8ed" stroke-width="3"/>
+''' + bar(760, 530, 44, 8, .35) + '''
+  <path d="M990 516 C1030 520 1066 528 1086 540 L1086 556 C1060 548 1020 542 986 540 Z" fill="#1d1d1f"/>
+  <path d="M252 560 L300 552 L300 576 L252 584 Z" fill="#1d1d1f"/>
+  <path d="M300 640 H1060" stroke="#1d1d1f" stroke-width="10"/>
+''' + wheel(420, 636, 64) + wheel(930, 636, 64)
+    svg('art-sprint.svg', 'Drawing of Need for Geschwindigkeit: a low white sports car racing along a street past city blocks, with speed lines behind it', b)
 
-# ---------------------------------------------------------------- lifebar stand
-HEART = 'M20 28c0-5.5 4.5-10 10-10 3.1 0 6 1.5 7.9 4 1.9-2.5 4.8-4 7.9-4 5.5 0 10 4.5 10 10 0 11.8-18.1 19.4-18.1 19.4S20 39.8 20 28z'
-ls = shadow(610, 660, 470, 34, .26) + f'''
-  <path d="M1000 300 L1090 270 L1110 610 L1020 650 Z" fill="url(#wl)"/>
-  <path d="M230 330 L320 300 L1090 270 L1000 300 Z" fill="#f2f2f5"/>
-  <path d="M230 330 L1000 300 L1020 650 L180 660 Z" fill="url(#k)"/>
-  <path d="M232 334 L998 304" stroke="#fff" stroke-opacity=".18" stroke-width="3"/>
-  <path d="M284 400 L770 384 L776 560 L282 574 Z" fill="#1c1c1e"/>
-  <path d="M284 400 L770 384 L776 560 L282 574 Z" fill="none" stroke="#48484a" stroke-width="3"/>
-  <g transform="translate(316 410) skewY(-1.8)">
-    <text x="0" y="96" font-size="82" font-weight="700" fill="#fff" letter-spacing="-3">16:29</text>
-    <rect x="4" y="122" width="170" height="12" rx="6" fill="#fff" opacity=".45"/>
-    <rect x="300" y="26" width="130" height="12" rx="6" fill="#fff" opacity=".75"/>
-    <rect x="270" y="54" width="160" height="12" rx="6" fill="#fff" opacity=".45"/>
-    <rect x="310" y="82" width="120" height="12" rx="6" fill="#fff" opacity=".3"/>
-    <rect x="270" y="122" width="160" height="10" rx="5" fill="#fff" opacity=".18"/><rect x="270" y="122" width="96" height="10" rx="5" fill="#fff" opacity=".7"/>
+
+# --- Stickers & bookmarks ------------------------------------------------------------------------
+def stickers():
+    b = '''
+  <g filter="url(#d)" transform="rotate(-6 420 450)"><rect x="250" y="280" width="340" height="340" rx="18" fill="#fff"/></g>
+  <g transform="rotate(-6 420 450)">
+    <rect x="270" y="300" width="300" height="300" rx="8" fill="none" stroke="#1d1d1f" stroke-width="14"/>
+''' + heart(230, 258, 5, K) + bar(370, 548, 100, 16, .85) + '''
   </g>
-  <path transform="translate(790 340) scale(4.6)" d="{HEART}" fill="#fff"/>
-'''
-svg('art-lifebar-stand.svg', 'Drawing of the LifeBar stand: a wedge-shaped stand with the bar display showing the time and the world heart on its front', ls)
+  <g filter="url(#d)" transform="rotate(8 760 450)"><rect x="680" y="200" width="160" height="470" rx="18" fill="#1d1d1f"/></g>
+  <g transform="rotate(8 760 450)">
+''' + heart(661, 300, 2.6) + bar(712, 420, 96, 10, .35, '#fff') + bar(724, 442, 72, 10, .2, '#fff') + '''
+    <circle cx="760" cy="232" r="10" fill="#e8e8ed"/>
+    <path d="M760 232 C780 170 740 140 770 100" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#d)"><circle cx="930" cy="690" r="70" fill="#fff"/></g>
+''' + heart(843, 615, 2.3, K)
+    svg('art-stickers.svg', 'Drawing of stickers and bookmarks: a square sticker with the world heart and the word One, a black bookmark with a ribbon and a small round sticker', b)
 
-# ---------------------------------------------------------------- trash holder
-def clamp(cx, edge):
-    # a C-clamp around the front edge of the table top: top jaw, body, bottom jaw, screw
-    x = cx - 34
-    return (f'<g>'
-            f'<path d="M{x} {edge-34} L{x+68} {edge-44} L{x+68} {edge+6} L{x} {edge+16} Z" fill="#2c2c2e"/>'
-            f'<rect x="{x}" y="{edge-6}" width="68" height="116" rx="8" fill="url(#k)"/>'
-            f'<rect x="{x+8}" y="{edge+96}" width="52" height="16" rx="6" fill="#48484a"/>'
-            f'<rect x="{cx-7}" y="{edge+112}" width="14" height="30" fill="#8e8e93"/>'
-            f'<rect x="{cx-26}" y="{edge+138}" width="52" height="18" rx="8" fill="url(#g)"/>'
-            f'<path transform="translate({cx-55} {edge+20}) scale(1.5)" d="{HEART}" fill="#fff" opacity=".9"/></g>')
-tr = shadow(640, 790, 420, 40, .16) + '''
-  <path d="M40 300 L820 170 L1160 300 L380 470 Z" fill="url(#w)" filter="url(#s)"/>
-  <path d="M40 300 L380 470 L380 504 L40 334 Z" fill="#d8d8de"/>
-  <path d="M380 470 L1160 300 L1160 334 L380 504 Z" fill="#c7c7cc"/>
-  <g stroke="#1d1d1f" stroke-opacity=".05" stroke-width="3"><path d="M120 300 L840 184"/><path d="M220 330 L920 210"/><path d="M320 370 L1010 240"/><path d="M420 410 L1090 270"/></g>
-  <path d="M450 592 L890 496 L1000 640 L560 736 Z" fill="#c7c7cc" opacity=".25"/>
-  <path d="M560 736 C600 830 950 760 1000 640" fill="#d8d8de" opacity=".55"/>
-  <path d="M610 744 C660 800 910 760 975 666" fill="none" stroke="#1d1d1f" stroke-opacity=".08" stroke-width="4"/>
-  <path d="M450 592 L890 496 L1000 640 L560 736 Z" fill="none" stroke="url(#k)" stroke-width="20" stroke-linejoin="round"/>
-  <path d="M450 592 V570 M890 496 V474" stroke="url(#k)" stroke-width="20" stroke-linecap="round"/>
-''' + clamp(450, 457) + clamp(890, 361)
-svg('art-trash.svg', 'Drawing of the yellow-bag holder: two clamps under a table top hold a pull-out frame with the bag hanging in it', tr)
 
-# ---------------------------------------------------------------- nixie
-def tube(x, d):
-    mesh = ''.join(f'<path d="M{x+18} {340+i*18} H{x+132}" stroke="#fff" stroke-opacity=".07" stroke-width="2"/>' for i in range(12))
-    return (f'<rect x="{x}" y="320" width="150" height="250" rx="66" fill="#1c1c1e"/>' + mesh +
-            f'<text x="{x+75}" y="500" text-anchor="middle" font-size="140" font-weight="500" fill="#fff">{d}</text>'
-            f'<rect x="{x}" y="320" width="150" height="250" rx="66" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="4"/>'
-            f'<path d="M{x+26} 380 C{x+24} 350 {x+40} 336 {x+62} 332" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round" fill="none"/>'
-            f'<rect x="{x+20}" y="570" width="110" height="20" rx="6" fill="#3a3a3c"/>')
-nx = shadow(600, 640, 470, 30, .25) + '''
-  <rect x="120" y="280" width="960" height="340" rx="22" fill="url(#kl)" filter="url(#s)"/>
-  <g stroke="#fff" stroke-opacity=".05" stroke-width="3" fill="none"><path d="M140 330 C400 316 700 340 1060 322"/><path d="M140 400 C420 390 760 410 1060 396"/><path d="M140 560 C420 548 760 570 1060 552"/></g>
-  <rect x="120" y="280" width="960" height="340" rx="22" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="2"/>
-''' + tube(200, 1) + tube(390, 2) + tube(660, 4) + tube(850, 8) + '''
-  <g fill="#fff" opacity=".6"><circle cx="600" cy="420" r="8"/><circle cx="600" cy="480" r="8"/></g>
-'''
-svg('art-nixie.svg', 'Drawing of the Nixie clock: four glass tubes on a dark wooden bar, showing the digits 1, 2, 4 and 8', nx)
+for fn in [tubeshield, raumplaner, lifebar, glidesplit, nixie, ringwheel, badge, lifebar_stand,
+           keycaps, skadis, trash, pfandpanik, kometen, sprint, stickers]:
+    fn()
 print('ok')

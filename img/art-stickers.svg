@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif">
+  <title>Drawing of stickers and bookmarks: a square sticker with the world heart and the word One, a black bookmark with a ribbon and a small round sticker</title>
+  <defs>
+    <filter id="s" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity=".08"/></filter>
+    <filter id="d" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="22" flood-color="#000" flood-opacity=".16"/></filter>
+  </defs>
+  <rect width="1200" height="900" fill="#e8e8ed"/>
+
+  <g filter="url(#d)" transform="rotate(-6 420 450)"><rect x="250" y="280" width="340" height="340" rx="18" fill="#fff"/></g>
+  <g transform="rotate(-6 420 450)">
+    <rect x="270" y="300" width="300" height="300" rx="8" fill="none" stroke="#1d1d1f" stroke-width="14"/>
+<path transform="translate(230 258) scale(5)" d="M20 28c0-5.5 4.5-10 10-10 3.1 0 6 1.5 7.9 4 1.9-2.5 4.8-4 7.9-4 5.5 0 10 4.5 10 10 0 11.8-18.1 19.4-18.1 19.4S20 39.8 20 28z" fill="#1d1d1f" opacity="1"/><rect x="370" y="548" width="100" height="16" rx="8.0" fill="#1d1d1f" opacity="0.85"/>
+  </g>
+  <g filter="url(#d)" transform="rotate(8 760 450)"><rect x="680" y="200" width="160" height="470" rx="18" fill="#1d1d1f"/></g>
+  <g transform="rotate(8 760 450)">
+<path transform="translate(661 300) scale(2.6)" d="M20 28c0-5.5 4.5-10 10-10 3.1 0 6 1.5 7.9 4 1.9-2.5 4.8-4 7.9-4 5.5 0 10 4.5 10 10 0 11.8-18.1 19.4-18.1 19.4S20 39.8 20 28z" fill="#fff" opacity="1"/><rect x="712" y="420" width="96" height="10" rx="5.0" fill="#fff" opacity="0.35"/><rect x="724" y="442" width="72" height="10" rx="5.0" fill="#fff" opacity="0.2"/>
+    <circle cx="760" cy="232" r="10" fill="#e8e8ed"/>
+    <path d="M760 232 C780 170 740 140 770 100" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#d)"><circle cx="930" cy="690" r="70" fill="#fff"/></g>
+<path transform="translate(843 615) scale(2.3)" d="M20 28c0-5.5 4.5-10 10-10 3.1 0 6 1.5 7.9 4 1.9-2.5 4.8-4 7.9-4 5.5 0 10 4.5 10 10 0 11.8-18.1 19.4-18.1 19.4S20 39.8 20 28z" fill="#1d1d1f" opacity="1"/>
+</svg>

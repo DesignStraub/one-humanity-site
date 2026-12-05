@@ -39,7 +39,7 @@
 /* art: optional black-and-white drawing (img/art-*.svg). Shown instead of
    image on the home page and the cards; image (render, cover, screenshot)
    then appears as the first detail picture on tools.html and stays in the
-   3D gallery. Only real photos stay without a drawing. */
+   3D gallery. Every project on the home page has a drawing. */
 window.OH_PROJECTS = [
 
   /* ---------------------------------------------------------------- */
@@ -704,6 +704,14 @@ window.OH_PROJECTS = [
     featured: true,
     group: 'tools',
     link: 'lifebar.html',
+    art: {
+      src: 'img/art-lifebar.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung der LifeBar: ein langes schwarzes Balkendisplay mit Uhrzeit, Tagesbalken und Weltherz auf einem kleinen weißen Fuß',
+        en: 'Drawing of the LifeBar: a long black bar display with the time, a progress bar of the day and the world heart, on a small white stand'
+      }
+    },
     image: {
       src: 'img/lifebar-device.jpg',
       w: 2000, h: 1198,
@@ -811,6 +819,14 @@ window.OH_PROJECTS = [
     status: 'new',
     featured: false,
     group: 'design',
+    art: {
+      src: 'img/art-badge.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung des Laptop-Badges: das Weltherz als runder schwarzer Badge auf einem weißen Laptop-Deckel',
+        en: 'Drawing of the laptop badge: the world heart as a round black badge on a white laptop lid'
+      }
+    },
     image: {
       src: 'img/badge-laptop.jpg',
       w: 900, h: 1200,
@@ -889,6 +905,14 @@ window.OH_PROJECTS = [
     status: 'free',
     featured: false,
     group: 'design',
+    art: {
+      src: 'img/art-keycaps.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung der Low-Profile-Tastenkappen: weiße Tastatur von oben mit flachen hellen Kappen und drei schwarzen Akzenttasten',
+        en: 'Drawing of the low-profile keycaps: a white keyboard seen from above with flat light keycaps and three black accent keys'
+      }
+    },
     image: {
       src: 'img/keycaps-desk.jpg',
       w: 1400, h: 1050,
@@ -908,6 +932,14 @@ window.OH_PROJECTS = [
     status: 'free',
     featured: false,
     group: 'design',
+    art: {
+      src: 'img/art-skadis.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung der Skadis-Schreibtischwand: weiße Lochwand am Schreibtisch mit Regal, Schraubendreher, Zange, Kabelrolle, Kisten und kleinem Bildschirm',
+        en: 'Drawing of the Skadis desk wall: a white pegboard clamped to the desk with a shelf, screwdriver, pliers, a cable roll, boxes and a small screen'
+      }
+    },
     image: {
       src: 'img/workshop-bench.jpg',
       w: 1600, h: 1200,
@@ -954,6 +986,14 @@ window.OH_PROJECTS = [
     status: 'free',
     featured: false,
     group: 'design',
+    art: {
+      src: 'img/art-stickers.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung von Stickern und Lesezeichen: quadratischer Sticker mit Weltherz, schwarzes Lesezeichen mit Band und ein kleiner runder Sticker',
+        en: 'Drawing of stickers and bookmarks: a square sticker with the world heart, a black bookmark with a ribbon and a small round sticker'
+      }
+    },
     image: {
       src: 'sticker.png',
       w: 720, h: 720,
