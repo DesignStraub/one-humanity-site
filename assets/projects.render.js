@@ -242,6 +242,7 @@
     return 'tools.html#project-' + project.id;
   }
 
+  /* Start page: "New" appears only once (OS section), so rail cards skip it. */
   function railCard(project, lang) {
     var copy = project[lang] || project.en || {};
     var s = STATUS[project.status] || {};
@@ -259,7 +260,7 @@
         '<span class="rail-body">' +
           '<span class="rail-meta">' +
             '<span>' + esc(pick(GROUPS[project.group], lang)) + '</span>' +
-            (s[lang] ? '<span class="rail-status ' + (s.cls || '') + '">' + esc(s[lang]) + '</span>' : '') +
+            (s[lang] && project.status !== 'new' ? '<span class="rail-status ' + (s.cls || '') + '">' + esc(s[lang]) + '</span>' : '') +
           '</span>' +
           '<span class="rail-title">' + esc(copy.title) + '</span>' +
           '<span class="rail-line">' + esc(line) + '</span>' +
