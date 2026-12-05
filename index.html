@@ -17,7 +17,7 @@
   <script>(function(){var h=location.hash.slice(1);if(/^(project-|kunst$|art$|apps$|online$|werkstatt$|workshop$|foyer$|start$|home$)/.test(h))location.replace('galerie.html#'+h);})();</script>
 
   <link rel="stylesheet" href="assets/site.css?v=20261205a">
-  <link rel="stylesheet" href="assets/home.css?v=20261205a">
+  <link rel="stylesheet" href="assets/home.css?v=20261205b">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -68,7 +68,7 @@
     <!-- ================= HERO ================= -->
     <header class="h-hero-wrap" id="top">
       <div class="wrap">
-        <a class="announce" href="#os">
+        <a class="announce" href="os.html">
           <span class="announce-tag" data-i18n="annTag">New</span>
           <span data-i18n="annText">One Humanity OS – a desktop where nothing overlaps</span>
           <span aria-hidden="true">→</span>
@@ -121,7 +121,7 @@
           </div>
           <div class="os-feature">
             <h3 data-i18n="osF3Title">Private by default</h3>
-            <p data-i18n="osF3Text">Browser profiles live only in memory and are gone when a tile closes. No account, no cloud.</p>
+            <p data-i18n="osF3Text">Logins and browser cache live only in memory and are gone after a restart. No account, no cloud.</p>
           </div>
           <div class="os-feature">
             <h3 data-i18n="osF4Title">Sealed tiles</h3>
@@ -145,7 +145,7 @@
             <p data-i18n="osBootText">No boot messages: our logo with a progress bar, then straight to the tiles. Status today: the MVP runs in a virtual machine; an image for real devices is next.</p>
             <div class="home-cta left">
               <a class="btn primary" href="https://github.com/DesignStraub/onehumanity-os" target="_blank" rel="noopener" data-i18n="osCtaCode">Code on GitHub</a>
-              <a class="btn" href="tools.html#project-onehumanity-os" data-i18n="osCtaMore">All stages</a>
+              <a class="btn" href="os.html" data-i18n="osCtaMore">More about the OS</a>
             </div>
           </div>
         </div>
@@ -280,7 +280,7 @@
         <div class="footer-col">
           <h2 data-i18n="footerProjects">Projects</h2>
           <ul class="footer-nav">
-            <li><a href="#os">One Humanity OS</a></li>
+            <li><a href="os.html">One Humanity OS</a></li>
             <li><a href="#yusu">Yusu</a></li>
             <li><a href="#games">Games</a></li>
             <li><a href="#tools">Tools</a></li>
@@ -333,7 +333,7 @@
         osF2Title: 'Eine Suche für alles',
         osF2Text: 'Super antippen: Adressen, offene Kacheln, Favoriten, Arbeitsräume und Systembefehle an einer Stelle.',
         osF3Title: 'Privat von Anfang an',
-        osF3Text: 'Browser-Profile liegen nur im Arbeitsspeicher und sind weg, sobald die Kachel schließt. Kein Konto, keine Cloud.',
+        osF3Text: 'Anmeldungen und Browser-Cache liegen nur im Arbeitsspeicher und sind nach einem Neustart weg. Kein Konto, keine Cloud.',
         osF4Title: 'Abgeschottete Kacheln',
         osF4Text: 'Web-Kacheln erreichen weder das Gerät selbst noch das Heimnetz. Ein Werbeblocker filtert für das ganze System.',
         osF5Title: 'Apps inklusive',
@@ -344,7 +344,7 @@
         osBootTitle: 'Es beginnt mit dem Weltherz.',
         osBootText: 'Keine Startmeldungen: unser Logo mit Fortschrittsbalken, dann direkt die Kacheln. Stand heute: Der MVP läuft in einer virtuellen Maschine, ein Image für echte Geräte ist der nächste Schritt.',
         osCtaCode: 'Code auf GitHub',
-        osCtaMore: 'Alle Etappen',
+        osCtaMore: 'Mehr zum OS',
         yusuAlt: 'Render des Roboterkopfs: weiße Low-Poly-Schale, dunkles Visier, dahinter leuchten blaue Augen und ein LED-Mund',
         yusuStatus: 'In Entwicklung',
         yusuLead: 'Ein modularer Roboter in Menschengröße. Begleiter statt Diener. Yusu nimmt Gesichter, Licht und Sprache wahr, bildet eine eigene Stimmung und zeigt sie mit leuchtenden Augen – alles auf dem Gerät.',
@@ -408,7 +408,7 @@
         osF2Title: 'One search for everything',
         osF2Text: 'Tap Super: addresses, open tiles, favourites, workspaces and system commands in one place.',
         osF3Title: 'Private by default',
-        osF3Text: 'Browser profiles live only in memory and are gone when a tile closes. No account, no cloud.',
+        osF3Text: 'Logins and browser cache live only in memory and are gone after a restart. No account, no cloud.',
         osF4Title: 'Sealed tiles',
         osF4Text: 'Web tiles reach neither the device itself nor the home network. An ad blocker filters for the whole system.',
         osF5Title: 'Apps included',
@@ -419,7 +419,7 @@
         osBootTitle: 'It starts with the world heart.',
         osBootText: 'No boot messages: our logo with a progress bar, then straight to the tiles. Status today: the MVP runs in a virtual machine; an image for real devices is next.',
         osCtaCode: 'Code on GitHub',
-        osCtaMore: 'All stages',
+        osCtaMore: 'More about the OS',
         yusuAlt: 'Render of the robot head: white low-poly shell, dark visor with glowing blue eyes and an LED mouth behind it',
         yusuStatus: 'In development',
         yusuLead: 'A modular, human-sized robot. A companion, not a servant. Yusu reads faces, light and speech, forms its own mood and shows it with glowing eyes – entirely on the device.',
@@ -465,7 +465,7 @@
       }
     };
   </script>
-  <script src="assets/projects.data.js?v=20261205a"></script>
+  <script src="assets/projects.data.js?v=20261205b"></script>
   <script src="assets/projects.render.js?v=20261125c"></script>
   <script src="assets/site.js?v=20261126a"></script>
   <script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
