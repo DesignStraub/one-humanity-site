@@ -17,7 +17,7 @@
   <script>(function(){var h=location.hash.slice(1);if(/^(project-|kunst$|art$|apps$|online$|werkstatt$|workshop$|foyer$|start$|home$)/.test(h))location.replace('galerie.html#'+h);})();</script>
 
   <link rel="stylesheet" href="assets/site.css?v=20261205a">
-  <link rel="stylesheet" href="assets/home.css?v=20261205f">
+  <link rel="stylesheet" href="assets/home.css?v=20261205g">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -68,11 +68,6 @@
     <!-- ================= HERO ================= -->
     <header class="h-hero-wrap" id="top">
       <div class="wrap">
-        <a class="announce" href="os.html">
-          <span class="announce-tag" data-i18n="annTag">New</span>
-          <span data-i18n="annText">One Humanity OS – a desktop where nothing overlaps</span>
-          <span aria-hidden="true">→</span>
-        </a>
         <h1 class="home-title" data-i18n="heroTitle">Technology that belongs to people.</h1>
         <p class="home-lead" data-i18n="heroLead">OneHumanity Labs builds an operating system, a robot, games and tools in Aachen – open, local and made for people.</p>
         <div class="home-cta">
@@ -126,8 +121,8 @@
             <li><strong data-i18n="roboF2T">Sees and hears</strong><span data-i18n="roboF2">Faces, light and speech – recognised on the device.</span></li>
           </ul>
           <figure class="robo-figure">
-            <img src="img/yusu-body-full.jpg" width="1200" height="1800" loading="lazy"
-                 alt="Render of Yusu at full size: a slim white low-poly robot with black joints, glowing blue eyes behind a dark visor and sneakers"
+            <img src="img/yusu-lines.png" width="1200" height="1800" loading="lazy"
+                 alt="Yusu at full size as white contour lines on black: a slim low-poly robot with jointed arms and legs, round eyes behind the visor and sneakers"
                  data-i18n-attr="alt:roboAlt">
           </figure>
           <ul class="robo-facts robo-facts-right">
@@ -136,7 +131,7 @@
           </ul>
         </div>
 
-        <p class="robo-note" data-i18n="roboNote">Render of the whole concept. The head is being built now – with real eyes on its display.</p>
+        <p class="robo-note" data-i18n="roboNote">Contours from the render of the whole concept. The head is being built now – with real eyes on its display.</p>
         <div class="home-cta">
           <a class="btn primary" href="tools.html#project-yusu" data-i18n="yusuCtaMore">All stages</a>
           <a class="btn" href="galerie.html#robotics" data-i18n="yusuCtaGallery">Meet Yusu in 3D</a>
@@ -163,7 +158,7 @@
         <ol class="proj-grid" data-projects="rail" data-exclude="onehumanity-os,yusu" data-order="tools,robotics,design,games"></ol>
         <div class="proj-more">
           <button type="button" class="btn" data-rail-more aria-expanded="false" hidden></button>
-          <a class="btn" href="tools.html" data-i18n="rmAll">Every project in detail</a>
+          <a class="btn" href="tools.html" data-i18n="rmAll">Project overview</a>
         </div>
       </div>
     </section>
@@ -173,8 +168,8 @@
       <div class="wrap">
         <div class="feature-grid">
           <figure class="feature-media">
-            <img src="img/marcello.jpg" width="1500" height="1000" loading="lazy"
-                 alt="Marcello at his desk in the Aachen studio" data-i18n-attr="alt:aboutAlt">
+            <img src="img/art-studio.svg" width="1200" height="900" loading="lazy"
+                 alt="Drawing of the studio in Aachen: a desk by the window with a large monitor, keyboard, speakers and a plant" data-i18n-attr="alt:aboutAlt">
           </figure>
           <div class="feature-text">
             <p class="kicker" data-i18n="aboutKicker">Who is behind it</p>
@@ -191,12 +186,12 @@
           </ul>
         </div>
         <div class="workshop-strip">
-          <img src="img/workshop-bench.jpg" width="1600" height="1200" loading="lazy"
-               alt="Workbench with pegboard, tools, cable spools, monitor and 3D-printed parts under a light bar" data-i18n-attr="alt:wsAlt1">
-          <img src="img/workshop-evening.jpg" width="1600" height="1200" loading="lazy"
-               alt="The workshop in the evening: wooden desk, pegboard wall and a large enclosed 3D printer" data-i18n-attr="alt:wsAlt2">
-          <img src="img/workshop-desk.jpg" width="1600" height="1200" loading="lazy"
-               alt="Desk with monitor, keyboard, speakers and laptop by the window" data-i18n-attr="alt:wsAlt3">
+          <img src="img/art-ws-bench.svg" width="1200" height="900" loading="lazy"
+               alt="Drawing of the workbench: pegboard with screwdrivers, pliers, cable rolls and boxes under a light bar" data-i18n-attr="alt:wsAlt1">
+          <img src="img/art-ws-printer.svg" width="1200" height="900" loading="lazy"
+               alt="Drawing of the 3D printer: a large enclosed printer with a printed part and a filament spool" data-i18n-attr="alt:wsAlt2">
+          <img src="img/art-ws-electronics.svg" width="1200" height="900" loading="lazy"
+               alt="Drawing of the electronics corner: soldering station, circuit board and multimeter" data-i18n-attr="alt:wsAlt3">
         </div>
       </div>
     </section>
@@ -276,7 +271,6 @@
       de: {
         navAbout: 'Über uns',
         annTag: 'Neu',
-        annText: 'One Humanity OS – ein Desktop, auf dem nichts überlappt',
         heroTitle: 'Technik, die Menschen gehört.',
         heroLead: 'OneHumanity Labs baut in Aachen ein Betriebssystem, einen Roboter, Spiele und Werkzeuge – offen, lokal und für Menschen gemacht.',
         heroCtaOs: 'One Humanity OS entdecken',
@@ -295,7 +289,7 @@
         navMore: 'Weitere Projekte',
         heroCtaRobot: 'Unseren Roboter kennenlernen',
         roboSub: 'Ein Begleiter, kein Diener.',
-        roboAlt: 'Render von Yusu in voller Größe: schlanker weißer Low-Poly-Roboter mit schwarzen Gelenken, leuchtend blauen Augen hinter dunklem Visier und Turnschuhen',
+        roboAlt: 'Yusu in voller Größe als weiße Konturlinien auf Schwarz: schlanker Low-Poly-Roboter mit Gelenken an Armen und Beinen, runden Augen hinter dem Visier und Turnschuhen',
         roboF1T: 'Offline',
         roboF1: 'Keine Cloud, kein Funk. Alles läuft auf dem Roboter.',
         roboF2T: 'Sieht und hört',
@@ -304,14 +298,14 @@
         roboF3: 'Bildet eine eigene Stimmung und zeigt sie mit leuchtenden Augen.',
         roboF4T: 'Modular',
         roboF4: 'In Menschengröße, gebaut in Modulen – zuerst der Kopf.',
-        roboNote: 'Render des Gesamtkonzepts. Gebaut wird gerade der Kopf – mit echten Augen auf dem Display.',
+        roboNote: 'Konturen aus dem Render des Gesamtkonzepts. Gebaut wird gerade der Kopf – mit echten Augen auf dem Display.',
         projKicker: 'Projekte',
         projTitle: 'Und alles, woran wir sonst bauen.',
         chipAll: 'Alle',
         railFilter: 'Nach Bereich filtern',
         railMore: 'Alle {n} Projekte zeigen',
         railLess: 'Weniger zeigen',
-        rmAll: 'Alle Projekte im Detail',
+        rmAll: 'Zur Projektübersicht',
         valuesKicker: 'Wofür wir stehen',
         v1Title: 'Offen.',
         v1Text: 'Code, Dateien und Anleitungen werden veröffentlicht, wo immer es geht.',
@@ -322,10 +316,10 @@
         aboutKicker: 'Wer dahinter steckt',
         aboutTitle: 'Ein unabhängiges Lab aus Aachen.',
         aboutText: 'Gegründet von Marcello – Software-Entwickler von Beruf und gelernter Handwerker, im Netz meist als MarcelloSwigswag unterwegs. Code, CAD, Elektronik und 3D-Druck entstehen in einer Werkstatt. Bisher ist das Lab eine Person; bald sollen hier weitere Menschen mitbauen.',
-        aboutAlt: 'Marcello an seinem Schreibtisch im Aachener Studio',
-        wsAlt1: 'Werkbank mit Lochwand, Werkzeug, Kabelrollen, Monitor und 3D-gedruckten Teilen unter einer Lichtleiste',
-        wsAlt2: 'Die Werkstatt am Abend: Holztisch, Lochwand und ein großer geschlossener 3D-Drucker',
-        wsAlt3: 'Schreibtisch mit Monitor, Tastatur, Lautsprechern und Laptop am Fenster',
+        aboutAlt: 'Zeichnung des Studios in Aachen: Schreibtisch am Fenster mit großem Monitor, Tastatur, Lautsprechern und Pflanze',
+        wsAlt1: 'Zeichnung der Werkbank: Lochwand mit Schraubendrehern, Zangen, Kabelrollen und Kisten unter einer Lichtleiste',
+        wsAlt2: 'Zeichnung des 3D-Druckers: großer geschlossener Drucker mit gedrucktem Teil und Filamentrolle',
+        wsAlt3: 'Zeichnung der Elektronik-Ecke: Lötstation, Platine und Multimeter',
         takePartKicker: 'Mitmachen',
         takePartTitle: 'Zuschauen, spielen, nachbauen.',
         hintFiles: 'Code, Firmware, CAD und Platinen',
@@ -342,7 +336,6 @@
       en: {
         navAbout: 'About',
         annTag: 'New',
-        annText: 'One Humanity OS – a desktop where nothing overlaps',
         heroTitle: 'Technology that belongs to people.',
         heroLead: 'OneHumanity Labs builds an operating system, a robot, games and tools in Aachen – open, local and made for people.',
         heroCtaOs: 'Discover One Humanity OS',
@@ -361,7 +354,7 @@
         navMore: 'More projects',
         heroCtaRobot: 'Meet our robot',
         roboSub: 'A companion, not a servant.',
-        roboAlt: 'Render of Yusu at full size: a slim white low-poly robot with black joints, glowing blue eyes behind a dark visor and sneakers',
+        roboAlt: 'Yusu at full size as white contour lines on black: a slim low-poly robot with jointed arms and legs, round eyes behind the visor and sneakers',
         roboF1T: 'Offline',
         roboF1: 'No cloud, no radio. Everything runs on the robot.',
         roboF2T: 'Sees and hears',
@@ -370,14 +363,14 @@
         roboF3: 'Forms its own mood and shows it with glowing eyes.',
         roboF4T: 'Modular',
         roboF4: 'Human-sized, built in modules – the head comes first.',
-        roboNote: 'Render of the whole concept. The head is being built now – with real eyes on its display.',
+        roboNote: 'Contours from the render of the whole concept. The head is being built now – with real eyes on its display.',
         projKicker: 'Projects',
         projTitle: 'And everything else we build.',
         chipAll: 'All',
         railFilter: 'Filter by area',
         railMore: 'Show all {n} projects',
         railLess: 'Show fewer',
-        rmAll: 'Every project in detail',
+        rmAll: 'Project overview',
         valuesKicker: 'What we stand for',
         v1Title: 'Open.',
         v1Text: 'Code, files and guides are published wherever possible.',
@@ -388,10 +381,10 @@
         aboutKicker: 'Who is behind it',
         aboutTitle: 'An independent lab from Aachen.',
         aboutText: 'Founded by Marcello – software developer by profession and a trained craftsman, online mostly as MarcelloSwigswag. Code, CAD, electronics and 3D printing all happen in one workshop. For now the lab is one person; more people are meant to build here soon.',
-        aboutAlt: 'Marcello at his desk in the Aachen studio',
-        wsAlt1: 'Workbench with pegboard, tools, cable spools, monitor and 3D-printed parts under a light bar',
-        wsAlt2: 'The workshop in the evening: wooden desk, pegboard wall and a large enclosed 3D printer',
-        wsAlt3: 'Desk with monitor, keyboard, speakers and laptop by the window',
+        aboutAlt: 'Drawing of the studio in Aachen: a desk by the window with a large monitor, keyboard, speakers and a plant',
+        wsAlt1: 'Drawing of the workbench: pegboard with screwdrivers, pliers, cable rolls and boxes under a light bar',
+        wsAlt2: 'Drawing of the 3D printer: a large enclosed printer with a printed part and a filament spool',
+        wsAlt3: 'Drawing of the electronics corner: soldering station, circuit board and multimeter',
         takePartKicker: 'Take part',
         takePartTitle: 'Follow along, play, rebuild.',
         hintFiles: 'Code, firmware, CAD and circuit boards',
@@ -408,7 +401,7 @@
     };
   </script>
   <script src="assets/projects.data.js?v=20261205h"></script>
-  <script src="assets/projects.render.js?v=20261205c"></script>
+  <script src="assets/projects.render.js?v=20261205d"></script>
   <script>
     /* Yusu rises into place once it scrolls into view */
     (function () {
