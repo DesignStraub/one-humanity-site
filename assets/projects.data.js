@@ -510,6 +510,7 @@ window.OH_PROJECTS = [
     status: 'new',
     featured: true,
     group: 'tools',
+    link: 'os.html',
     image: {
       src: 'img/os-desktop.svg',
       w: 1280, h: 800,
@@ -525,8 +526,8 @@ window.OH_PROJECTS = [
     de: {
       title: 'One Humanity OS',
       tagline: 'Ein ruhiger Desktop: Jede App ist eine Kachel im festen Raster.',
-      text: 'Ein Betriebssystem-Konzept auf Debian 13. Jede App ist eine Webseite in einer Kachel; die Kacheln liegen in einem festen Raster, überlappen nie und lassen sich nicht minimieren. Leiste und zentrale Suche sind selbst Webseiten. Browser-Profile liegen nur im Arbeitsspeicher, Web-Kacheln erreichen weder das eigene Gerät noch das Heimnetz, ein Werbeblocker filtert für das ganze System. Notizen und Rechner laufen offline, Dokumente, Tabellen und Whiteboard kommen als offene Web-Apps mit. Der MVP startet in einer virtuellen Maschine in etwa 5 Sekunden bis zur Oberfläche.',
-      facts: ['Debian 13 · Sway', 'Start in ≈ 5 s', 'Profile nur im RAM', 'Open Source · GPL-3.0'],
+      text: 'Ein Betriebssystem-Konzept auf Debian 13. Jede App ist eine Webseite in einer Kachel; die Kacheln liegen in einem festen Raster, überlappen nie und lassen sich nicht minimieren. Leiste und zentrale Suche sind selbst Webseiten. Anmeldungen und Browser-Cache liegen nur im Arbeitsspeicher und sind nach einem Neustart weg, Web-Kacheln erreichen weder das eigene Gerät noch das Heimnetz, ein Werbeblocker filtert für das ganze System. Notizen und Rechner laufen offline, Dokumente, Tabellen und Whiteboard kommen als offene Web-Apps mit. Der MVP startet in einer virtuellen Maschine in etwa 5 Sekunden bis zur Oberfläche.',
+      facts: ['Debian 13 · Sway', 'Start in ≈ 5 s', 'Cache nur im RAM', 'Open Source · GPL-3.0'],
       timeline: [
         { state: 'done', text: 'Kacheln im festen Raster: Voll, Hälften, Drittel, Spalten, Viertel – auch auf zwei Bildschirmen' },
         { state: 'done', text: 'Zentrale Suche, Favoriten, Arbeitsräume und weitere Desktops' },
@@ -538,8 +539,8 @@ window.OH_PROJECTS = [
     en: {
       title: 'One Humanity OS',
       tagline: 'A calm desktop: every app is a tile in a fixed grid.',
-      text: 'An operating system concept on Debian 13. Every app is a web page in a tile; tiles sit in a fixed grid, never overlap and cannot be minimised. The bar and the central search are web pages themselves. Browser profiles live only in memory, web tiles can reach neither the device itself nor the home network, and an ad blocker filters for the whole system. Notes and calculator work offline; documents, spreadsheets and a whiteboard come along as open web apps. The MVP boots to the desktop in about 5 seconds in a virtual machine.',
-      facts: ['Debian 13 · Sway', 'Boots in ≈ 5 s', 'Profiles in RAM only', 'Open source · GPL-3.0'],
+      text: 'An operating system concept on Debian 13. Every app is a web page in a tile; tiles sit in a fixed grid, never overlap and cannot be minimised. The bar and the central search are web pages themselves. Logins and browser cache live only in memory and are gone after a restart, web tiles can reach neither the device itself nor the home network, and an ad blocker filters for the whole system. Notes and calculator work offline; documents, spreadsheets and a whiteboard come along as open web apps. The MVP boots to the desktop in about 5 seconds in a virtual machine.',
+      facts: ['Debian 13 · Sway', 'Boots in ≈ 5 s', 'Cache in RAM only', 'Open source · GPL-3.0'],
       timeline: [
         { state: 'done', text: 'Tiles in a fixed grid: full, halves, thirds, columns, quarters – on two screens too' },
         { state: 'done', text: 'Central search, favourites, workspaces and more desktops' },

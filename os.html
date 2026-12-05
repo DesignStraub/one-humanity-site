@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>One Humanity OS — OneHumanity Labs</title>
+  <meta name="description" content="One Humanity OS: a desktop for focus instead of information overload. Every app is a tile in a fixed grid – nothing overlaps, no pop-ups, no ads. Open source on Debian 13.">
+  <link rel="canonical" href="https://oneplanetonehumanity.com/os.html">
+  <meta property="og:title" content="One Humanity OS — get work done">
+  <meta property="og:description" content="A desktop for focus instead of information overload. Every app is a tile in a fixed grid. Open source.">
+  <meta property="og:image" content="https://oneplanetonehumanity.com/img/os-boot.jpg">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <script>try{var t=localStorage.getItem('onehumanity-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="stylesheet" href="assets/site.css?v=20261205a">
+  <link rel="stylesheet" href="assets/home.css?v=20261205b">
+  <link rel="stylesheet" href="assets/os.css?v=20261205a">
+</head>
+
+<body class="page home os-page">
+
+  <a class="visually-hidden" href="#main" data-i18n="skip">Skip to content</a>
+
+  <nav class="nav" id="nav">
+    <a href="index.html" class="brand" aria-label="OneHumanity Labs — home">
+      <svg width="26" height="26" class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M20 28c0-5.5 4.5-10 10-10 3.1 0 6 1.5 7.9 4 1.9-2.5 4.8-4 7.9-4 5.5 0 10 4.5 10 10 0 11.8-18.1 19.4-18.1 19.4S20 39.8 20 28z" fill="currentColor"/>
+      </svg>
+      <span class="title">OneHumanity <span class="suffix">Labs</span></span>
+    </a>
+
+    <div class="nav-actions">
+      <a class="nav-gallery-short" href="galerie.html" data-i18n="navGallery">3D gallery</a>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" data-lang="de">DE</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"
+              aria-label="Toggle light/dark" data-i18n-attr="aria-label:navTheme">
+        <svg width="20" height="20" class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="currentColor"/></svg>
+        <svg width="20" height="20" class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+      </button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"
+              aria-label="Menu" data-i18n-attr="aria-label:navMenu">
+        <span></span>
+      </button>
+    </div>
+
+    <div class="nav-links" id="nav-links">
+      <a class="nav-link" href="#warum" data-i18n="osNavWhy">Why</a>
+      <a class="nav-link" href="#funktionen" data-i18n="osNavFeatures">Features</a>
+      <a class="nav-link" href="#stand" data-i18n="osNavStatus">Status</a>
+      <a class="nav-link" href="index.html#projekte" data-i18n="osNavProjects">All projects</a>
+      <a class="nav-link nav-link-gallery" href="galerie.html" data-i18n="navGallery">3D gallery</a>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <header class="os-hero">
+      <div class="wrap">
+        <p class="os-hero-kicker"><span class="announce-tag" data-i18n="annTag">New</span> <span data-i18n="osHeroKicker">One Humanity OS · open source · MVP</span></p>
+        <h1 class="home-title" data-i18n="osHeroTitle">Get work done.</h1>
+        <p class="home-lead" data-i18n="osHeroLead">A desktop for focus, not for information overload. Every app is a tile in a fixed grid – nothing overlaps, nothing pops up, nothing competes for your attention.</p>
+        <div class="home-cta">
+          <a class="btn primary" href="https://github.com/DesignStraub/onehumanity-os" target="_blank" rel="noopener" data-i18n="osCtaCode">Code on GitHub</a>
+          <a class="btn" href="#warum" data-i18n="osCtaWhy">What’s different</a>
+        </div>
+        <figure class="os-hero-shot">
+          <img src="img/os-desktop.svg" width="1280" height="800"
+               alt="One Humanity OS: three tiles in a fixed grid – a document, notes and a calculator – with the bar below: search, layouts, favourites and clock"
+               data-i18n-attr="alt:osAltDesktop">
+        </figure>
+      </div>
+    </header>
+
+    <!-- ================= WHY ================= -->
+    <section id="warum" class="tinted" aria-labelledby="why-title">
+      <div class="wrap">
+        <p class="kicker" data-i18n="osWhyKicker">Compared with a usual desktop</p>
+        <h2 class="section-title" id="why-title" data-i18n="osWhyTitle">Less on the screen. More done.</h2>
+        <p class="lead os-narrow" data-i18n="osWhyLead">Usual systems show everything at once: piles of windows, pop-ups, badges, ads. One Humanity OS leaves out what pulls you away – and keeps what you’re working on.</p>
+
+        <figure class="os-compare">
+          <img src="img/os-compare.svg" width="1280" height="440" loading="lazy"
+               alt="Left: a usual desktop with overlapping windows, pop-ups and badges. Right: One Humanity OS with three calm tiles in a fixed grid"
+               data-i18n-attr="alt:osAltCompare">
+          <figcaption><span data-i18n="osCmpLeft">Usual desktop</span><span>One Humanity OS</span></figcaption>
+        </figure>
+
+        <ol class="os-why">
+          <li>
+            <h3 data-i18n="osW1Title">Focus instead of window chaos</h3>
+            <p data-i18n="osW1Text">Tiles sit in a fixed grid. Nothing overlaps, nothing disappears behind something else, nothing gets minimised and forgotten.</p>
+          </li>
+          <li>
+            <h3 data-i18n="osW2Title">Less information overload</h3>
+            <p data-i18n="osW2Text">No pop-up windows, no red counters, no app store. An ad blocker filters for the whole system – in every tile.</p>
+          </li>
+          <li>
+            <h3 data-i18n="osW3Title">Ready in five seconds</h3>
+            <p data-i18n="osW3Text">From kernel start to the desktop in about 5 seconds. No splash screens full of logos, no login wizard – the world heart, then your tiles.</p>
+          </li>
+          <li>
+            <h3 data-i18n="osW4Title">Private without effort</h3>
+            <p data-i18n="osW4Text">Logins and browser cache live only in memory: they stay while the device runs and are gone after a restart. No account, no cloud.</p>
+          </li>
+          <li>
+            <h3 data-i18n="osW5Title">Sealed by design</h3>
+            <p data-i18n="osW5Text">Web tiles reach neither the device itself nor your home network. The user profile has no terminal and no admin rights.</p>
+          </li>
+          <li>
+            <h3 data-i18n="osW6Title">Light and open</h3>
+            <p data-i18n="osW6Text">Debian 13, Sway and a small daemon written only with Python’s standard library. Open source under GPL-3.0.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section id="funktionen" class="os-rows" aria-label="Features" data-i18n-attr="aria-label:osNavFeatures">
+      <div class="wrap">
+
+        <div class="os-row">
+          <figure><img src="img/os-layouts.svg" width="1280" height="606" loading="lazy"
+               alt="The five layouts: full, halves, thirds, columns and quarters" data-i18n-attr="alt:osAltLayouts"></figure>
+          <div>
+            <p class="kicker" data-i18n="osR1Kicker">Layouts</p>
+            <h2 class="section-title" data-i18n="osR1Title">Five layouts. That’s it.</h2>
+            <p class="lead" data-i18n="osR1Text">Full, halves, thirds, columns, quarters – one click in the bar or one shortcut. Open more tiles than fit and they go to further desktops; Super+Tab switches. Two screens each keep their own layout.</p>
+          </div>
+        </div>
+
+        <div class="os-row flip">
+          <figure><img src="img/os-search.svg" width="1280" height="800" loading="lazy"
+               alt="The central search over the active tile: “wiki” typed, Wikipedia selected" data-i18n-attr="alt:osAltSearch"></figure>
+          <div>
+            <p class="kicker" data-i18n="osR2Kicker">Search</p>
+            <h2 class="section-title" data-i18n="osR2Title">One search for everything.</h2>
+            <p class="lead" data-i18n="osR2Text">Tap Super and type: addresses, open tiles, favourites, workspaces, apps and system commands. Enter opens the tile in the next free field. Nothing found? Then it searches the web.</p>
+          </div>
+        </div>
+
+        <div class="os-row">
+          <figure><img src="img/os-apps.svg" width="1280" height="800" loading="lazy"
+               alt="The search without text shows all apps: notes, calculator, document, spreadsheet, slides, tasks, whiteboard, diagram, maps and Wikipedia" data-i18n-attr="alt:osAltApps"></figure>
+          <div>
+            <p class="kicker" data-i18n="osR3Kicker">Apps</p>
+            <h2 class="section-title" data-i18n="osR3Title">Apps that are already there.</h2>
+            <p class="lead" data-i18n="osR3Text">Notes and calculator work offline and save locally. Documents, spreadsheets, slides and tasks (CryptPad, encrypted), whiteboard, diagrams, maps and Wikipedia come along as open web apps – no installing, no updating.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= DARK: SETTINGS + LOCK ================= -->
+    <section class="os on-deep" aria-labelledby="calm-title">
+      <div class="wrap">
+        <div class="os-head">
+          <p class="os-kicker" data-i18n="osDarkKicker">Settings · lock screen</p>
+          <h2 class="os-title" id="calm-title" data-i18n="osDarkTitle">Calm down to the details.</h2>
+          <p class="os-sub" data-i18n="osDarkSub">Black and white by default, German and English, everything in one place.</p>
+        </div>
+
+        <div class="os-pair">
+          <figure>
+            <img src="img/os-settings.svg" width="1280" height="800" loading="lazy"
+                 alt="The settings tile in dark mode: a sidebar with areas, switches, colours and segmented controls" data-i18n-attr="alt:osAltSettings">
+            <figcaption>
+              <strong data-i18n="osSetTitle">Settings you understand</strong>
+              <span data-i18n="osSetText">Sound, brightness, Wi-Fi, Bluetooth, appearance, bar, keyboard, language, energy – with a filter at the top. System changes run only through a service with fixed commands.</span>
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="img/os-lock.svg" width="1280" height="800" loading="lazy"
+                 alt="The lock screen: a large clock, the date and one round unlock button on black" data-i18n-attr="alt:osAltLock">
+            <figcaption>
+              <strong data-i18n="osLockTitle">Locked means locked</strong>
+              <span data-i18n="osLockText">Clock, date, one button. Locks automatically when idle, waits longer after wrong passwords and starts locked again after a restart.</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <ul class="os-stats">
+          <li><strong>≈ 5 s</strong><span data-i18n="osStat1">from kernel start to the desktop</span></li>
+          <li><strong>≈ 620 MB</strong><span data-i18n="osStat2">memory for the whole system without tiles</span></li>
+          <li><strong>0</strong><span data-i18n="osStat3">dependencies beyond Python’s standard library</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= STATUS ================= -->
+    <section id="stand" aria-labelledby="status-title">
+      <div class="wrap os-status">
+        <figure class="os-status-shot">
+          <img src="img/os-boot.jpg" width="960" height="600" loading="lazy"
+               alt="Boot screen: the white world heart on black with a progress bar below" data-i18n-attr="alt:osAltBoot">
+          <figcaption data-i18n="osBootCap">The real boot screen, recorded in the virtual machine.</figcaption>
+        </figure>
+        <div>
+          <p class="kicker" data-i18n="osStatusKicker">Status</p>
+          <h2 class="section-title" id="status-title" data-i18n="osStatusTitle">Where it stands.</h2>
+          <p class="lead" data-i18n="osStatusLead">Honestly: an MVP. It runs in a virtual machine and is tested automatically there. An image for real devices is next.</p>
+          <ul class="os-steps">
+            <li class="done" data-i18n="osS1">Tiles in a fixed grid, more desktops, two screens</li>
+            <li class="done" data-i18n="osS2">Central search, favourites, workspaces, included apps</li>
+            <li class="done" data-i18n="osS3">Network lock, system-wide ad blocker, boot screen with the world heart</li>
+            <li class="done" data-i18n="osS4">Settings, lock screen, black-and-white bar in German and English</li>
+            <li class="now" data-i18n="osS5">MVP runs in the VM, code public on GitHub</li>
+            <li class="next" data-i18n="osS6">Next: its own image for real devices</li>
+          </ul>
+          <div class="home-cta left">
+            <a class="btn primary" href="https://github.com/DesignStraub/onehumanity-os" target="_blank" rel="noopener" data-i18n="osCtaCode">Code on GitHub</a>
+            <a class="btn" href="index.html#projekte" data-i18n="osNavProjects">All projects</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="26" height="26" class="logo" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M20 28c0-5.5 4.5-10 10-10 3.1 0 6 1.5 7.9 4 1.9-2.5 4.8-4 7.9-4 5.5 0 10 4.5 10 10 0 11.8-18.1 19.4-18.1 19.4S20 39.8 20 28z" fill="currentColor"/>
+        </svg>
+        <strong class="manifest">One Planet, One Humanity</strong>
+        <span class="small" data-i18n="footerTagline">Robotics, games, tools and 3D design from Aachen.</span>
+        <span class="small">© <span data-year>2026</span> OneHumanity Labs · MorphicMoons, Aachen</span>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h2 data-i18n="footerProjects">Projects</h2>
+          <ul class="footer-nav">
+            <li><a href="os.html">One Humanity OS</a></li>
+            <li><a href="index.html#robotics">Robotics</a></li>
+            <li><a href="index.html#games">Games</a></li>
+            <li><a href="index.html#tools">Tools</a></li>
+            <li><a href="index.html#design" data-i18n="navDesign">3D design</a></li>
+            <li><a href="tools.html#archiv" data-i18n="footerArchive">Archive &amp; history</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 data-i18n="footerOpen">Open</h2>
+          <ul class="footer-nav">
+            <li><a href="https://www.youtube.com/@marcelloswigswag" target="_blank" rel="noopener">YouTube · One Humanity Lab</a></li>
+            <li><a href="https://www.instagram.com/marcelloswigswag/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://github.com/DesignStraub" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://makerworld.com/@MarcelloStr" target="_blank" rel="noopener">MakerWorld</a></li>
+            <li><a href="https://onehumanity.itch.io" target="_blank" rel="noopener">itch.io</a></li>
+            <li><a href="https://oneplanetonehumanity.etsy.com" target="_blank" rel="noopener" data-i18n="footerEtsy">Etsy shop</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 data-i18n="footerLegal">Legal</h2>
+          <ul class="footer-nav">
+            <li><a href="impressum.html" data-i18n="navLegal">Legal notice</a></li>
+            <li><a href="datenschutz.html" data-i18n="navPrivacy">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.OH_I18N = {
+      de: {
+        skip: 'Zum Inhalt springen',
+        annTag: 'Neu',
+        osNavWhy: 'Warum',
+        osNavFeatures: 'Funktionen',
+        osNavStatus: 'Stand',
+        osNavProjects: 'Alle Projekte',
+        osHeroKicker: 'One Humanity OS · Open Source · MVP',
+        osHeroTitle: 'Get work done.',
+        osHeroLead: 'Ein Desktop für Fokus statt Informationsflut. Jede App ist eine Kachel im festen Raster – nichts überlappt, nichts springt auf, nichts kämpft um deine Aufmerksamkeit.',
+        osCtaCode: 'Code auf GitHub',
+        osCtaWhy: 'Was anders ist',
+        osAltDesktop: 'One Humanity OS: drei Kacheln im festen Raster – ein Dokument, Notizen und ein Rechner – darunter die Leiste mit Suche, Aufteilungen, Favoriten und Uhr',
+        osWhyKicker: 'Im Vergleich zum üblichen Desktop',
+        osWhyTitle: 'Weniger auf dem Bildschirm. Mehr geschafft.',
+        osWhyLead: 'Übliche Systeme zeigen alles auf einmal: Fensterstapel, Pop-ups, Zähler, Werbung. One Humanity OS lässt weg, was dich rauszieht – und behält, woran du arbeitest.',
+        osAltCompare: 'Links ein üblicher Desktop mit überlappenden Fenstern, Pop-ups und Zählern, rechts One Humanity OS mit drei ruhigen Kacheln im festen Raster',
+        osCmpLeft: 'Üblicher Desktop',
+        osW1Title: 'Fokus statt Fensterchaos',
+        osW1Text: 'Kacheln liegen im festen Raster. Nichts überlappt, nichts verschwindet hinter etwas anderem, nichts wird minimiert und vergessen.',
+        osW2Title: 'Weniger Informationsflut',
+        osW2Text: 'Keine Pop-up-Fenster, keine roten Zähler, kein App-Store. Ein Werbeblocker filtert für das ganze System – in jeder Kachel.',
+        osW3Title: 'In fünf Sekunden bereit',
+        osW3Text: 'Vom Kernelstart bis zur Oberfläche in etwa 5 Sekunden. Keine Logo-Parade, kein Einrichtungs-Assistent – das Weltherz, dann deine Kacheln.',
+        osW4Title: 'Privat ohne Aufwand',
+        osW4Text: 'Anmeldungen und Browser-Cache liegen nur im Arbeitsspeicher: Sie bleiben, solange das Gerät läuft, und sind nach einem Neustart weg. Kein Konto, keine Cloud.',
+        osW5Title: 'Abgeschottet von Grund auf',
+        osW5Text: 'Web-Kacheln erreichen weder das eigene Gerät noch dein Heimnetz. Das Benutzerprofil hat kein Terminal und keine Admin-Rechte.',
+        osW6Title: 'Leicht und offen',
+        osW6Text: 'Debian 13, Sway und ein kleiner Daemon, nur mit Pythons Standardbibliothek geschrieben. Open Source unter GPL-3.0.',
+        osAltLayouts: 'Die fünf Aufteilungen: Voll, Hälften, Drittel, Spalten und Viertel',
+        osR1Kicker: 'Aufteilungen',
+        osR1Title: 'Fünf Aufteilungen. Mehr nicht.',
+        osR1Text: 'Voll, Hälften, Drittel, Spalten, Viertel – ein Klick in der Leiste oder ein Tastenkürzel. Mehr Kacheln, als hineinpassen, landen auf weiteren Desktops; Super+Tab wechselt. Zwei Bildschirme behalten je ihre eigene Aufteilung.',
+        osAltSearch: 'Die zentrale Suche über der aktiven Kachel: „wiki“ getippt, Wikipedia ausgewählt',
+        osR2Kicker: 'Suche',
+        osR2Title: 'Eine Suche für alles.',
+        osR2Text: 'Super antippen und lostippen: Adressen, offene Kacheln, Favoriten, Arbeitsräume, Apps und Systembefehle. Enter öffnet die Kachel im nächsten freien Feld. Nichts gefunden? Dann sucht sie im Web.',
+        osAltApps: 'Die Suche ohne Text zeigt alle Apps: Notizen, Rechner, Dokument, Tabelle, Präsentation, Aufgaben, Whiteboard, Diagramm, Karten und Wikipedia',
+        osR3Kicker: 'Apps',
+        osR3Title: 'Apps, die schon da sind.',
+        osR3Text: 'Notizen und Rechner laufen offline und speichern lokal. Dokument, Tabelle, Präsentation und Aufgaben (CryptPad, verschlüsselt), Whiteboard, Diagramm, Karten und Wikipedia kommen als offene Web-Apps mit – nichts installieren, nichts aktualisieren.',
+        osDarkKicker: 'Einstellungen · Sperrbildschirm',
+        osDarkTitle: 'Ruhig bis ins Detail.',
+        osDarkSub: 'Schwarz-weiß als Standard, Deutsch und Englisch, alles an einem Ort.',
+        osAltSettings: 'Die Einstellungs-Kachel im Dunkelmodus: Seitenleiste mit Bereichen, Schalter, Farben und Auswahlknöpfe',
+        osSetTitle: 'Einstellungen, die man versteht',
+        osSetText: 'Ton, Helligkeit, WLAN, Bluetooth, Darstellung, Leiste, Tastatur, Sprache, Energie – mit Filter oben. Systemänderungen laufen nur über einen Dienst mit festen Befehlen.',
+        osAltLock: 'Der Sperrbildschirm: große Uhr, Datum und ein runder Knopf zum Entsperren auf Schwarz',
+        osLockTitle: 'Gesperrt heißt gesperrt',
+        osLockText: 'Uhr, Datum, ein Knopf. Sperrt automatisch bei Leerlauf, wartet nach falschen Passwörtern länger und startet nach einem Neustart wieder gesperrt.',
+        osStat1: 'vom Kernelstart bis zur Oberfläche',
+        osStat2: 'Arbeitsspeicher fürs ganze System ohne Kacheln',
+        osStat3: 'Abhängigkeiten außer Pythons Standardbibliothek',
+        osAltBoot: 'Startbild: das weiße Weltherz auf Schwarz mit Fortschrittsbalken darunter',
+        osBootCap: 'Das echte Startbild, aufgenommen in der virtuellen Maschine.',
+        osStatusKicker: 'Stand',
+        osStatusTitle: 'Wo es steht.',
+        osStatusLead: 'Ehrlich gesagt: ein MVP. Es läuft in einer virtuellen Maschine und wird dort automatisch getestet. Ein Image für echte Geräte ist der nächste Schritt.',
+        osS1: 'Kacheln im festen Raster, weitere Desktops, zwei Bildschirme',
+        osS2: 'Zentrale Suche, Favoriten, Arbeitsräume, mitgelieferte Apps',
+        osS3: 'Netzsperre, systemweiter Werbeblocker, Startbild mit dem Weltherz',
+        osS4: 'Einstellungen, Sperrbildschirm, schwarz-weiße Leiste auf Deutsch und Englisch',
+        osS5: 'MVP läuft in der VM, Code öffentlich auf GitHub',
+        osS6: 'Als Nächstes: eigenes Image für echte Geräte'
+      },
+      en: {}
+    };
+    /* English lives in the HTML itself: copy it once so switching back from German works */
+    (function () {
+      var en = window.OH_I18N.en;
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var k = el.getAttribute('data-i18n');
+        if (!(k in en) && k in window.OH_I18N.de) en[k] = el.innerHTML;
+      });
+      document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
+        el.getAttribute('data-i18n-attr').split(',').forEach(function (pair) {
+          var p = pair.split(':'), a = p[0].trim(), k = (p[1] || '').trim();
+          if (k && !(k in en) && k in window.OH_I18N.de && el.hasAttribute(a)) en[k] = el.getAttribute(a);
+        });
+      });
+    })();
+  </script>
+  <script src="assets/site.js?v=20261126a"></script>
+  <script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
