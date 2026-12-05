@@ -506,6 +506,52 @@ window.OH_PROJECTS = [
 
   /* ---------------------------------------------------------------- */
   {
+    id: 'onehumanity-os',
+    status: 'new',
+    featured: true,
+    group: 'tools',
+    image: {
+      src: 'img/os-desktop.svg',
+      w: 1280, h: 800,
+      alt: {
+        de: 'One Humanity OS: drei Kacheln im festen Raster – ein Dokument, Notizen und ein Rechner – darunter die Leiste mit Suche, Aufteilungen, Favoriten und Uhr',
+        en: 'One Humanity OS: three tiles in a fixed grid – a document, notes and a calculator – with the bar below: search, layouts, favourites and clock'
+      }
+    },
+    build: {
+      href: 'https://github.com/DesignStraub/onehumanity-os',
+      label: { de: 'Code auf GitHub', en: 'Code on GitHub' }
+    },
+    de: {
+      title: 'One Humanity OS',
+      tagline: 'Ein ruhiger Desktop: Jede App ist eine Kachel im festen Raster.',
+      text: 'Ein Betriebssystem-Konzept auf Debian 13. Jede App ist eine Webseite in einer Kachel; die Kacheln liegen in einem festen Raster, überlappen nie und lassen sich nicht minimieren. Leiste und zentrale Suche sind selbst Webseiten. Browser-Profile liegen nur im Arbeitsspeicher, Web-Kacheln erreichen weder das eigene Gerät noch das Heimnetz, ein Werbeblocker filtert für das ganze System. Notizen und Rechner laufen offline, Dokumente, Tabellen und Whiteboard kommen als offene Web-Apps mit. Der MVP startet in einer virtuellen Maschine in etwa 5 Sekunden bis zur Oberfläche.',
+      facts: ['Debian 13 · Sway', 'Start in ≈ 5 s', 'Profile nur im RAM', 'Open Source · GPL-3.0'],
+      timeline: [
+        { state: 'done', text: 'Kacheln im festen Raster: Voll, Hälften, Drittel, Spalten, Viertel – auch auf zwei Bildschirmen' },
+        { state: 'done', text: 'Zentrale Suche, Favoriten, Arbeitsräume und weitere Desktops' },
+        { state: 'done', text: 'Netzsperre für Web-Kacheln, systemweiter Werbeblocker, Startbild mit dem Weltherz' },
+        { state: 'now',  text: 'MVP läuft in der VM, Code öffentlich auf GitHub' },
+        { state: 'next', text: 'Als Nächstes: eigenes Image für echte Geräte' }
+      ]
+    },
+    en: {
+      title: 'One Humanity OS',
+      tagline: 'A calm desktop: every app is a tile in a fixed grid.',
+      text: 'An operating system concept on Debian 13. Every app is a web page in a tile; tiles sit in a fixed grid, never overlap and cannot be minimised. The bar and the central search are web pages themselves. Browser profiles live only in memory, web tiles can reach neither the device itself nor the home network, and an ad blocker filters for the whole system. Notes and calculator work offline; documents, spreadsheets and a whiteboard come along as open web apps. The MVP boots to the desktop in about 5 seconds in a virtual machine.',
+      facts: ['Debian 13 · Sway', 'Boots in ≈ 5 s', 'Profiles in RAM only', 'Open source · GPL-3.0'],
+      timeline: [
+        { state: 'done', text: 'Tiles in a fixed grid: full, halves, thirds, columns, quarters – on two screens too' },
+        { state: 'done', text: 'Central search, favourites, workspaces and more desktops' },
+        { state: 'done', text: 'Network lock for web tiles, system-wide ad blocker, boot screen with the world heart' },
+        { state: 'now',  text: 'MVP runs in a VM, code public on GitHub' },
+        { state: 'next', text: 'Next: its own image for real devices' }
+      ]
+    }
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
     id: 'tubeshield',
     status: 'new',
     featured: true,

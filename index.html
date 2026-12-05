@@ -2,148 +2,472 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <title>OneHumanity Labs — 3D-Galerie</title>
-  <meta name="description" content="OneHumanity Labs aus Aachen: Robotics, Games, Tools, 3D-Design und Kunst – als begehbare 3D-Galerie. Verschiedene Projekte, eine Haltung: offen, lokal und für Menschen gemacht.">
+  <title>OneHumanity Labs — One Planet, One Humanity</title>
+  <meta name="description" content="OneHumanity Labs aus Aachen baut Technik, die Menschen gehört: One Humanity OS, den Roboter Yusu, Spiele, Werkzeuge und 3D-Design. Offen, lokal und für Menschen gemacht.">
   <link rel="canonical" href="https://oneplanetonehumanity.com/">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="OneHumanity Labs — One Planet, One Humanity">
-  <meta property="og:description" content="An independent lab from Aachen: robotics, games, tools, 3D design and art – as a gallery you can walk through.">
+  <meta property="og:description" content="Technology that belongs to people: One Humanity OS, the robot Yusu, games, tools and 3D design – from Aachen.">
   <meta property="og:image" content="https://oneplanetonehumanity.com/img/yusu-head-render.jpg">
 
-  <link rel="stylesheet" href="assets/site.css?v=20261126a">
-  <link rel="stylesheet" href="assets/gallery.css?v=20261204a">
-  <meta name="theme-color" content="#03050c">
-  <link rel="modulepreload" href="assets/vendor/three.module.min.js">
-  <link rel="modulepreload" href="assets/gallery.js?v=20261204b">
-  <link rel="preload" href="assets/models/yusu-head.bin?v=1" as="fetch" crossorigin>
+  <!-- links from the time the 3D gallery was the start page (/#kunst, /#project-yusu …) still lead into it -->
+  <script>(function(){var h=location.hash.slice(1);if(/^(project-|kunst$|art$|apps$|online$|werkstatt$|workshop$|foyer$|start$|home$)/.test(h))location.replace('galerie.html#'+h);})();</script>
+
+  <link rel="stylesheet" href="assets/site.css?v=20261205a">
+  <link rel="stylesheet" href="assets/home.css?v=20261205a">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <script>try{var t=localStorage.getItem('onehumanity-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 
-<body class="gallery-page">
+<body class="page home">
 
-  <!-- the 3D gallery draws into this -->
-  <div class="g-stage" data-stage aria-hidden="true"></div>
+  <a class="visually-hidden" href="#main">Skip to content</a>
 
-  <!-- welcome: readable without 3D, also for search engines and screen readers -->
-  <section class="g-intro" data-intro aria-labelledby="intro-title">
-    <div class="g-intro-card">
-      <svg width="52" height="52" class="g-intro-logo" viewBox="0 0 64 64" aria-hidden="true">
+  <nav class="nav" id="nav">
+    <a href="#top" class="brand" aria-label="OneHumanity Labs — home">
+      <svg width="22" height="22" class="logo" viewBox="0 0 64 64" aria-hidden="true">
         <path d="M20 28c0-5.5 4.5-10 10-10 3.1 0 6 1.5 7.9 4 1.9-2.5 4.8-4 7.9-4 5.5 0 10 4.5 10 10 0 11.8-18.1 19.4-18.1 19.4S20 39.8 20 28z" fill="currentColor"/>
       </svg>
-      <h1 id="intro-title" class="g-intro-title">OneHumanity Labs</h1>
-      <p class="g-intro-claim">One Planet, One Humanity</p>
-      <p class="g-intro-lead" data-i18n="introLead">An independent lab from Aachen. We build robots, make games and tools, design 3D models and make art.</p>
-      <button class="g-enter" type="button" data-choice="robotics">
-        <span class="g-enter-label" data-i18n="introEnter">Enter</span>
-      </button>
-      <p class="g-intro-status" data-status aria-live="polite">Loading the gallery …</p>
-      <p class="g-intro-direct" data-i18n="introDirect">Or go straight to</p>
-      <nav class="g-intro-rooms" aria-label="Rooms">
-        <a href="#games" data-choice="games" style="--c:#ff6fb0">Games</a>
-        <a href="#apps" data-choice="apps" style="--c:#6dffc4">Apps</a>
-        <a href="#werkstatt" data-choice="werkstatt" style="--c:#ffbb73" data-i18n="roomWorkshop">Workshop</a>
-        <a href="#kunst" data-choice="kunst" style="--c:#bca2ff" data-i18n="roomArt">Art</a>
-        <a href="#start" data-choice="foyer" style="--c:#f3d7a2" data-i18n="roomHome">Home</a>
-      </nav>
-      <a class="g-intro-web" href="uebersicht.html" data-i18n="introList">Web view without 3D</a>
-      <span class="g-intro-scroll" aria-hidden="true"></span>
-    </div>
-  </section>
-
-  <!-- cinematic bars and subtitles during the arrival -->
-  <div class="g-bars" aria-hidden="true"><i></i><i></i></div>
-  <div class="g-touch" aria-hidden="true">
-    <div class="g-stick" data-stick><i></i></div>
-    <button class="g-jump" type="button" tabindex="-1" data-jump aria-label="Zeigen">
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg>
-    </button>
-  </div>
-  <p class="g-subtitle" data-subtitle aria-live="polite" hidden></p>
-
-  <!-- controls on top of the gallery -->
-  <header class="g-hud-top">
-    <a class="g-brand" href="#foyer" data-room-link="foyer" aria-label="OneHumanity Labs – Home">
-      <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M20 28c0-5.5 4.5-10 10-10 3.1 0 6 1.5 7.9 4 1.9-2.5 4.8-4 7.9-4 5.5 0 10 4.5 10 10 0 11.8-18.1 19.4-18.1 19.4S20 39.8 20 28z" fill="currentColor"/>
-      </svg>
-      <span>OneHumanity <span class="suffix">Labs</span></span>
+      <span class="title">OneHumanity <span class="suffix">Labs</span></span>
     </a>
-    <nav class="g-rooms" aria-label="Rooms" data-rooms>
-      <button type="button" data-room="foyer" data-i18n="roomHome">Home</button>
-      <button type="button" data-room="robotics">Robotics</button>
-      <button type="button" data-room="games">Games</button>
-      <button type="button" data-room="apps">Apps</button>
-      <button type="button" data-room="werkstatt" data-i18n="roomWorkshop">Workshop</button>
-      <button type="button" data-room="kunst" data-i18n="roomArt">Art</button>
-    </nav>
-    <div class="g-hud-actions">
-      <button class="g-pill g-sound" type="button" data-sound aria-pressed="false" data-i18n-attr="aria-label:hudSound" aria-label="Sound">
-        <svg class="on" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
-        <svg class="off" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      </button>
-      <a class="g-pill" href="uebersicht.html"><span class="long" data-i18n="hudList">Web view</span><span class="short" aria-hidden="true">Web</span></a>
+
+    <div class="nav-actions">
+      <a class="nav-gallery-short" href="galerie.html" data-i18n="navGallery">3D gallery</a>
       <div class="lang-toggle" role="group" aria-label="Language">
         <button type="button" data-lang="de">DE</button>
         <button type="button" data-lang="en">EN</button>
       </div>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"
+              aria-label="Toggle light/dark" data-i18n-attr="aria-label:navTheme">
+        <svg width="20" height="20" class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="currentColor"/></svg>
+        <svg width="20" height="20" class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+      </button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"
+              aria-label="Menu" data-i18n-attr="aria-label:navMenu">
+        <span></span>
+      </button>
     </div>
-  </header>
 
+    <div class="nav-links" id="nav-links">
+      <a class="nav-link" href="#os">OS</a>
+      <a class="nav-link" href="#yusu">Yusu</a>
+      <a class="nav-link" href="#projekte" data-i18n="navProjects">Projects</a>
+      <a class="nav-link" href="#ueber" data-i18n="navAbout">About</a>
+      <a class="nav-link" href="#mitmachen" data-i18n="navJoin">Take part</a>
+      <a class="nav-link nav-link-gallery" href="galerie.html" data-i18n="navGallery">3D gallery</a>
+    </div>
+  </nav>
 
-  <p class="g-toast" data-toast role="status" hidden></p>
+  <main id="main">
 
-  <aside class="g-panel" data-panel hidden aria-labelledby="panel-title" tabindex="-1">
-    <button class="g-panel-close" type="button" data-panel-close data-i18n-attr="aria-label:panelClose" aria-label="Close">
-      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </button>
-    <div class="g-panel-body" data-panel-body></div>
-  </aside>
+    <!-- ================= HERO ================= -->
+    <header class="h-hero-wrap" id="top">
+      <div class="wrap">
+        <a class="announce" href="#os">
+          <span class="announce-tag" data-i18n="annTag">New</span>
+          <span data-i18n="annText">One Humanity OS – a desktop where nothing overlaps</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <h1 class="home-title" data-i18n="heroTitle">Technology that belongs to people.</h1>
+        <p class="home-lead" data-i18n="heroLead">OneHumanity Labs builds an operating system, a robot, games and tools in Aachen – open, local and made for people.</p>
+        <div class="home-cta">
+          <a class="btn primary" href="#os" data-i18n="heroCtaOs">Discover One Humanity OS</a>
+          <a class="btn" href="galerie.html" data-i18n="heroCtaGallery">Enter the 3D gallery</a>
+        </div>
+        <ul class="hero-areas" aria-label="Areas" data-i18n-attr="aria-label:areasLabel">
+          <li><a href="#os">Software</a></li>
+          <li><a href="#yusu">Robotics</a></li>
+          <li><a href="#games">Games</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#design" data-i18n="navDesign">3D design</a></li>
+        </ul>
+      </div>
+    </header>
 
-  <footer class="g-legal">
-    <a href="impressum.html" data-i18n="navLegal">Legal notice</a>
-    <a href="datenschutz.html" data-i18n="navPrivacy">Privacy</a>
-    <span>© <span data-year></span> MorphicMoons</span>
+    <!-- ================= ONE HUMANITY OS ================= -->
+    <section id="os" class="os on-deep" aria-labelledby="os-title">
+      <div class="wrap">
+        <div class="os-head">
+          <p class="os-kicker"><span class="announce-tag is-light" data-i18n="annTag">New</span> <span data-i18n="osKicker">Open source · MVP</span></p>
+          <h2 class="os-title" id="os-title">One Humanity OS</h2>
+          <p class="os-sub" data-i18n="osSub">Every app is a tile. Nothing overlaps. Nothing distracts.</p>
+        </div>
+
+        <figure class="os-shot">
+          <img src="img/os-desktop.svg" width="1280" height="800"
+               alt="One Humanity OS: three tiles in a fixed grid – a document, notes and a calculator – with the bar below: search, layouts, favourites and clock"
+               data-i18n-attr="alt:osAlt">
+        </figure>
+
+        <ul class="os-stats">
+          <li><strong>≈ 5 s</strong><span data-i18n="osStat1">from kernel start to the desktop</span></li>
+          <li><strong>5</strong><span data-i18n="osStat2">fixed layouts, on two screens too</span></li>
+          <li><strong>0</strong><span data-i18n="osStat3">dependencies beyond Python’s standard library</span></li>
+        </ul>
+
+        <div class="os-features">
+          <div class="os-feature">
+            <h3 data-i18n="osF1Title">A fixed grid</h3>
+            <p data-i18n="osF1Text">Full, halves, thirds, columns, quarters. Tiles never overlap and can’t be minimised – more of them go to further desktops.</p>
+          </div>
+          <div class="os-feature">
+            <h3 data-i18n="osF2Title">One search for everything</h3>
+            <p data-i18n="osF2Text">Tap Super: addresses, open tiles, favourites, workspaces and system commands in one place.</p>
+          </div>
+          <div class="os-feature">
+            <h3 data-i18n="osF3Title">Private by default</h3>
+            <p data-i18n="osF3Text">Browser profiles live only in memory and are gone when a tile closes. No account, no cloud.</p>
+          </div>
+          <div class="os-feature">
+            <h3 data-i18n="osF4Title">Sealed tiles</h3>
+            <p data-i18n="osF4Text">Web tiles reach neither the device itself nor the home network. An ad blocker filters for the whole system.</p>
+          </div>
+          <div class="os-feature">
+            <h3 data-i18n="osF5Title">Apps included</h3>
+            <p data-i18n="osF5Text">Notes and calculator work offline. Documents, spreadsheets, whiteboard and maps come as open web apps.</p>
+          </div>
+          <div class="os-feature">
+            <h3 data-i18n="osF6Title">Lean all the way down</h3>
+            <p data-i18n="osF6Text">Debian 13, Sway and a small daemon. Every action is a command – for the bar, the keyboard and the terminal alike.</p>
+          </div>
+        </div>
+
+        <div class="os-boot">
+          <img src="img/os-boot.jpg" width="960" height="600" loading="lazy"
+               alt="Boot screen: the white world heart on black with a progress bar below" data-i18n-attr="alt:osBootAlt">
+          <div>
+            <h3 data-i18n="osBootTitle">It starts with the world heart.</h3>
+            <p data-i18n="osBootText">No boot messages: our logo with a progress bar, then straight to the tiles. Status today: the MVP runs in a virtual machine; an image for real devices is next.</p>
+            <div class="home-cta left">
+              <a class="btn primary" href="https://github.com/DesignStraub/onehumanity-os" target="_blank" rel="noopener" data-i18n="osCtaCode">Code on GitHub</a>
+              <a class="btn" href="tools.html#project-onehumanity-os" data-i18n="osCtaMore">All stages</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= YUSU ================= -->
+    <section id="yusu" class="feature" aria-labelledby="yusu-title">
+      <span class="anchor" id="robotics"></span>
+      <div class="wrap feature-grid">
+        <figure class="feature-media">
+          <img src="img/yusu-head-render.jpg" width="1600" height="1200" loading="lazy"
+               alt="Render of the robot head: white low-poly shell, dark visor with glowing blue eyes and an LED mouth behind it"
+               data-i18n-attr="alt:yusuAlt">
+        </figure>
+        <div class="feature-text">
+          <p class="kicker">Robotics · <span data-i18n="yusuStatus">In development</span></p>
+          <h2 class="section-title" id="yusu-title">Yusu – OneHumanity R1</h2>
+          <p class="lead" data-i18n="yusuLead">A modular, human-sized robot. A companion, not a servant. Yusu reads faces, light and speech, forms its own mood and shows it with glowing eyes – entirely on the device.</p>
+          <ul class="facts">
+            <li data-i18n="yusuF1">Fully offline, no radio</li>
+            <li data-i18n="yusuF2">Face and speech recognition on the device</li>
+            <li data-i18n="yusuF3">Memory only with consent</li>
+            <li data-i18n="yusuF4">Built in modules – the head comes first</li>
+          </ul>
+          <div class="home-cta left">
+            <a class="btn primary" href="galerie.html#robotics" data-i18n="yusuCtaGallery">Meet Yusu in 3D</a>
+            <a class="btn" href="tools.html#project-yusu" data-i18n="yusuCtaMore">All stages</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section id="projekte" class="projects tinted" data-rail aria-labelledby="projekte-title">
+      <span class="anchor" id="games"></span><span class="anchor" id="tools"></span><span class="anchor" id="design"></span>
+      <div class="wrap">
+        <div class="rail-head">
+          <div>
+            <p class="kicker" data-i18n="projKicker">Projects</p>
+            <h2 class="section-title" id="projekte-title" data-i18n="projTitle">Everything we build.</h2>
+          </div>
+          <div class="chips" role="group" aria-label="Filter" data-i18n-attr="aria-label:railFilter">
+            <button type="button" class="chip" data-rail-filter="all" aria-pressed="true" data-i18n="chipAll">All</button>
+            <button type="button" class="chip" data-rail-filter="robotics" aria-pressed="false">Robotics</button>
+            <button type="button" class="chip" data-rail-filter="games" aria-pressed="false">Games</button>
+            <button type="button" class="chip" data-rail-filter="tools" aria-pressed="false">Tools</button>
+            <button type="button" class="chip" data-rail-filter="design" aria-pressed="false" data-i18n="navDesign">3D design</button>
+          </div>
+        </div>
+        <ol class="proj-grid" data-projects="rail"></ol>
+        <div class="proj-more">
+          <button type="button" class="btn" data-rail-more aria-expanded="false" hidden></button>
+          <a class="btn" href="tools.html" data-i18n="rmAll">Every project in detail</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRINCIPLES ================= -->
+    <section id="haltung" class="values-home" aria-labelledby="haltung-title">
+      <div class="wrap">
+        <h2 class="kicker" id="haltung-title" data-i18n="valuesKicker">What we stand for</h2>
+        <ul class="principle-list">
+          <li><strong data-i18n="v1Title">Open.</strong> <span data-i18n="v1Text">Code, files and guides are published wherever possible.</span></li>
+          <li><strong data-i18n="v2Title">Local.</strong> <span data-i18n="v2Text">No account, no cloud – our devices and tools work on their own.</span></li>
+          <li><strong data-i18n="v3Title">Human.</strong> <span data-i18n="v3Text">Made for people, not for metrics.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="ueber" class="about-home tinted" aria-labelledby="ueber-title">
+      <div class="wrap">
+        <div class="feature-grid">
+          <figure class="feature-media">
+            <img src="img/marcello.jpg" width="1500" height="1000" loading="lazy"
+                 alt="Marcello at his desk in the Aachen studio" data-i18n-attr="alt:aboutAlt">
+          </figure>
+          <div class="feature-text">
+            <p class="kicker" data-i18n="aboutKicker">Who is behind it</p>
+            <h2 class="section-title" id="ueber-title" data-i18n="aboutTitle">An independent lab from Aachen.</h2>
+            <p class="lead" data-i18n="aboutText">Founded by Marcello – software developer by profession and a trained craftsman, online mostly as MarcelloSwigswag. Code, CAD, electronics and 3D printing all happen in one workshop. For now the lab is one person; more people are meant to build here soon.</p>
+          </div>
+        </div>
+        <div class="workshop-strip">
+          <img src="img/workshop-bench.jpg" width="1600" height="1200" loading="lazy"
+               alt="Workbench with pegboard, tools, cable spools, monitor and 3D-printed parts under a light bar" data-i18n-attr="alt:wsAlt1">
+          <img src="img/workshop-evening.jpg" width="1600" height="1200" loading="lazy"
+               alt="The workshop in the evening: wooden desk, pegboard wall and a large enclosed 3D printer" data-i18n-attr="alt:wsAlt2">
+          <img src="img/workshop-desk.jpg" width="1600" height="1200" loading="lazy"
+               alt="Desk with monitor, keyboard, speakers and laptop by the window" data-i18n-attr="alt:wsAlt3">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAKE PART ================= -->
+    <section id="mitmachen" class="join" aria-labelledby="mitmachen-title">
+      <div class="wrap">
+        <p class="kicker" data-i18n="takePartKicker">Take part</p>
+        <h2 class="section-title" id="mitmachen-title" data-i18n="takePartTitle">Follow along, play, rebuild.</h2>
+        <ul class="join-list">
+          <li><a href="https://github.com/DesignStraub" target="_blank" rel="noopener"><strong>GitHub</strong><span data-i18n="hintFiles">Code, firmware, CAD and circuit boards</span></a></li>
+          <li><a href="https://www.youtube.com/@marcelloswigswag" target="_blank" rel="noopener"><strong>YouTube</strong><span data-i18n="hintYoutube">Progress on robots, games and everything on the bench</span></a></li>
+          <li><a href="https://onehumanity.itch.io" target="_blank" rel="noopener"><strong>itch.io</strong><span data-i18n="hintItch">Our games, free to play</span></a></li>
+          <li><a href="https://makerworld.com/@MarcelloStr" target="_blank" rel="noopener"><strong>MakerWorld</strong><span data-i18n="hintPrint">Print files for the 3D designs</span></a></li>
+          <li><a href="https://oneplanetonehumanity.etsy.com" target="_blank" rel="noopener"><strong>Etsy</strong><span data-i18n="hintSupport">Stickers, bookmarks and finished pieces</span></a></li>
+          <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScWkpiObt9dsZZTg1nW82hWRVyb8-oSdZoOqfZSrBDZrqmtzw/viewform" target="_blank" rel="noopener"><strong data-i18n="ctaRequest">Free stickers</strong><span data-i18n="hintRequest">Limited free sets – we cover printing and shipping</span></a></li>
+        </ul>
+        <a class="gallery-banner" href="galerie.html">
+          <span>
+            <strong data-i18n="galTitle">Walk through the lab in 3D.</strong>
+            <span data-i18n="galText">A gallery under the stars: Yusu as a hologram, an arcade hall, a forest of apps and a wooden workshop.</span>
+          </span>
+          <span class="btn primary" data-i18n="heroCtaGallery">Enter the 3D gallery</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="26" height="26" class="logo" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M20 28c0-5.5 4.5-10 10-10 3.1 0 6 1.5 7.9 4 1.9-2.5 4.8-4 7.9-4 5.5 0 10 4.5 10 10 0 11.8-18.1 19.4-18.1 19.4S20 39.8 20 28z" fill="currentColor"/>
+        </svg>
+        <strong class="manifest">One Planet, One Humanity</strong>
+        <span class="small" data-i18n="footerTagline">Software, robotics, games, tools and 3D design from Aachen.</span>
+        <span class="small">© <span data-year>2026</span> OneHumanity Labs · MorphicMoons, Aachen</span>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h2 data-i18n="footerProjects">Projects</h2>
+          <ul class="footer-nav">
+            <li><a href="#os">One Humanity OS</a></li>
+            <li><a href="#yusu">Yusu</a></li>
+            <li><a href="#games">Games</a></li>
+            <li><a href="#tools">Tools</a></li>
+            <li><a href="#design" data-i18n="navDesign">3D design</a></li>
+            <li><a href="tools.html#archiv" data-i18n="footerArchive">Archive &amp; history</a></li>
+            <li><a href="galerie.html" data-i18n="navGallery">3D gallery</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 data-i18n="footerOpen">Open</h2>
+          <ul class="footer-nav">
+            <li><a href="https://www.youtube.com/@marcelloswigswag" target="_blank" rel="noopener">YouTube · One Humanity Lab</a></li>
+            <li><a href="https://www.instagram.com/marcelloswigswag/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://github.com/DesignStraub" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://makerworld.com/@MarcelloStr" target="_blank" rel="noopener">MakerWorld</a></li>
+            <li><a href="https://onehumanity.itch.io" target="_blank" rel="noopener">itch.io</a></li>
+            <li><a href="https://oneplanetonehumanity.etsy.com" target="_blank" rel="noopener" data-i18n="footerEtsy">Etsy shop</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 data-i18n="footerLegal">Legal</h2>
+          <ul class="footer-nav">
+            <li><a href="impressum.html" data-i18n="navLegal">Legal notice</a></li>
+            <li><a href="datenschutz.html" data-i18n="navPrivacy">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </footer>
-
-  <noscript>
-    <p class="g-noscript">Die 3D-Galerie braucht JavaScript. <a href="uebersicht.html">Zur Übersicht ohne 3D</a> · <a href="tools.html">Alle Projekte</a></p>
-  </noscript>
 
   <script>
     window.OH_I18N = {
       de: {
-        introLead: 'Ein unabhängiges Lab aus Aachen. Wir bauen Roboter, entwickeln Spiele und Werkzeuge, gestalten 3D-Modelle und machen Kunst.',
-        introEnter: 'Eintreten',
-        introDirect: 'Oder direkt in einen Raum',
-        introList: 'Zur Webansicht ohne 3D →',
-        hudSound: 'Ton an oder aus',
-        roomWorkshop: 'Werkstatt',
-        roomHome: 'Start',
-        roomArt: 'Kunst',
-        hudList: 'Webansicht',
-        panelClose: 'Schließen'
+        navAbout: 'Über uns',
+        areasLabel: 'Bereiche',
+        annTag: 'Neu',
+        annText: 'One Humanity OS – ein Desktop, auf dem nichts überlappt',
+        heroTitle: 'Technik, die Menschen gehört.',
+        heroLead: 'OneHumanity Labs baut in Aachen ein Betriebssystem, einen Roboter, Spiele und Werkzeuge – offen, lokal und für Menschen gemacht.',
+        heroCtaOs: 'One Humanity OS entdecken',
+        heroCtaGallery: '3D-Galerie betreten',
+        osKicker: 'Open Source · MVP',
+        osSub: 'Jede App eine Kachel. Nichts überlappt. Nichts lenkt ab.',
+        osAlt: 'One Humanity OS: drei Kacheln im festen Raster – ein Dokument, Notizen und ein Rechner – darunter die Leiste mit Suche, Aufteilungen, Favoriten und Uhr',
+        osStat1: 'vom Kernelstart bis zur Oberfläche',
+        osStat2: 'feste Aufteilungen, auch auf zwei Bildschirmen',
+        osStat3: 'Abhängigkeiten außer Pythons Standardbibliothek',
+        osF1Title: 'Ein festes Raster',
+        osF1Text: 'Voll, Hälften, Drittel, Spalten, Viertel. Kacheln überlappen nie und lassen sich nicht minimieren – weitere landen auf weiteren Desktops.',
+        osF2Title: 'Eine Suche für alles',
+        osF2Text: 'Super antippen: Adressen, offene Kacheln, Favoriten, Arbeitsräume und Systembefehle an einer Stelle.',
+        osF3Title: 'Privat von Anfang an',
+        osF3Text: 'Browser-Profile liegen nur im Arbeitsspeicher und sind weg, sobald die Kachel schließt. Kein Konto, keine Cloud.',
+        osF4Title: 'Abgeschottete Kacheln',
+        osF4Text: 'Web-Kacheln erreichen weder das Gerät selbst noch das Heimnetz. Ein Werbeblocker filtert für das ganze System.',
+        osF5Title: 'Apps inklusive',
+        osF5Text: 'Notizen und Rechner laufen offline. Dokumente, Tabellen, Whiteboard und Karten kommen als offene Web-Apps mit.',
+        osF6Title: 'Schlank bis unten',
+        osF6Text: 'Debian 13, Sway und ein kleiner Dienst. Jede Aktion ist ein Befehl – für Leiste, Tastatur und Terminal gleich.',
+        osBootAlt: 'Startbild: das weiße Weltherz auf Schwarz mit einem Fortschrittsbalken darunter',
+        osBootTitle: 'Es beginnt mit dem Weltherz.',
+        osBootText: 'Keine Startmeldungen: unser Logo mit Fortschrittsbalken, dann direkt die Kacheln. Stand heute: Der MVP läuft in einer virtuellen Maschine, ein Image für echte Geräte ist der nächste Schritt.',
+        osCtaCode: 'Code auf GitHub',
+        osCtaMore: 'Alle Etappen',
+        yusuAlt: 'Render des Roboterkopfs: weiße Low-Poly-Schale, dunkles Visier, dahinter leuchten blaue Augen und ein LED-Mund',
+        yusuStatus: 'In Entwicklung',
+        yusuLead: 'Ein modularer Roboter in Menschengröße. Begleiter statt Diener. Yusu nimmt Gesichter, Licht und Sprache wahr, bildet eine eigene Stimmung und zeigt sie mit leuchtenden Augen – alles auf dem Gerät.',
+        yusuF1: 'Komplett offline, kein Funk',
+        yusuF2: 'Gesichts- und Spracherkennung auf dem Gerät',
+        yusuF3: 'Gedächtnis nur mit Einwilligung',
+        yusuF4: 'Gebaut in Modulen – zuerst der Kopf',
+        yusuCtaGallery: 'Yusu in 3D treffen',
+        yusuCtaMore: 'Alle Etappen',
+        projKicker: 'Projekte',
+        projTitle: 'Alles, woran wir bauen.',
+        chipAll: 'Alle',
+        railFilter: 'Nach Bereich filtern',
+        railMore: 'Alle {n} Projekte zeigen',
+        railLess: 'Weniger zeigen',
+        rmAll: 'Alle Projekte im Detail',
+        valuesKicker: 'Wofür wir stehen',
+        v1Title: 'Offen.',
+        v1Text: 'Code, Dateien und Anleitungen werden veröffentlicht, wo immer es geht.',
+        v2Title: 'Lokal.',
+        v2Text: 'Kein Account, keine Cloud – unsere Geräte und Werkzeuge funktionieren für sich.',
+        v3Title: 'Menschlich.',
+        v3Text: 'Für Menschen gemacht, nicht für Kennzahlen.',
+        aboutKicker: 'Wer dahinter steckt',
+        aboutTitle: 'Ein unabhängiges Lab aus Aachen.',
+        aboutText: 'Gegründet von Marcello – Software-Entwickler von Beruf und gelernter Handwerker, im Netz meist als MarcelloSwigswag unterwegs. Code, CAD, Elektronik und 3D-Druck entstehen in einer Werkstatt. Bisher ist das Lab eine Person; bald sollen hier weitere Menschen mitbauen.',
+        aboutAlt: 'Marcello an seinem Schreibtisch im Aachener Studio',
+        wsAlt1: 'Werkbank mit Lochwand, Werkzeug, Kabelrollen, Monitor und 3D-gedruckten Teilen unter einer Lichtleiste',
+        wsAlt2: 'Die Werkstatt am Abend: Holztisch, Lochwand und ein großer geschlossener 3D-Drucker',
+        wsAlt3: 'Schreibtisch mit Monitor, Tastatur, Lautsprechern und Laptop am Fenster',
+        takePartKicker: 'Mitmachen',
+        takePartTitle: 'Zuschauen, spielen, nachbauen.',
+        hintFiles: 'Code, Firmware, CAD und Platinen',
+        hintYoutube: 'Fortschritte zu Robotern, Spielen und allem auf der Werkbank',
+        hintItch: 'Unsere Spiele, kostenlos spielbar',
+        hintPrint: 'Druckdateien zu den 3D-Designs',
+        hintSupport: 'Sticker, Lesezeichen und fertige Stücke',
+        ctaRequest: 'Freie Sticker',
+        hintRequest: 'Limitierte freie Sets – Druck und Versand übernehmen wir',
+        galTitle: 'Das Lab in 3D begehen.',
+        galText: 'Eine Galerie unter dem Sternenhimmel: Yusu als Hologramm, eine Spielhalle, ein Wald voller Apps und eine Holzwerkstatt.',
+        footerTagline: 'Software, Robotik, Spiele, Werkzeuge und 3D-Design aus Aachen.'
       },
       en: {
-        introLead: 'An independent lab from Aachen. We build robots, make games and tools, design 3D models and make art.',
-        introEnter: 'Enter',
-        introDirect: 'Or go straight to a room',
-        introList: 'Web view without 3D →',
-        hudSound: 'Sound on or off',
-        roomWorkshop: 'Workshop',
-        roomHome: 'Home',
-        roomArt: 'Art',
-        hudList: 'Web view',
-        panelClose: 'Close'
+        navAbout: 'About',
+        areasLabel: 'Areas',
+        annTag: 'New',
+        annText: 'One Humanity OS – a desktop where nothing overlaps',
+        heroTitle: 'Technology that belongs to people.',
+        heroLead: 'OneHumanity Labs builds an operating system, a robot, games and tools in Aachen – open, local and made for people.',
+        heroCtaOs: 'Discover One Humanity OS',
+        heroCtaGallery: 'Enter the 3D gallery',
+        osKicker: 'Open source · MVP',
+        osSub: 'Every app is a tile. Nothing overlaps. Nothing distracts.',
+        osAlt: 'One Humanity OS: three tiles in a fixed grid – a document, notes and a calculator – with the bar below: search, layouts, favourites and clock',
+        osStat1: 'from kernel start to the desktop',
+        osStat2: 'fixed layouts, on two screens too',
+        osStat3: 'dependencies beyond Python’s standard library',
+        osF1Title: 'A fixed grid',
+        osF1Text: 'Full, halves, thirds, columns, quarters. Tiles never overlap and can’t be minimised – more of them go to further desktops.',
+        osF2Title: 'One search for everything',
+        osF2Text: 'Tap Super: addresses, open tiles, favourites, workspaces and system commands in one place.',
+        osF3Title: 'Private by default',
+        osF3Text: 'Browser profiles live only in memory and are gone when a tile closes. No account, no cloud.',
+        osF4Title: 'Sealed tiles',
+        osF4Text: 'Web tiles reach neither the device itself nor the home network. An ad blocker filters for the whole system.',
+        osF5Title: 'Apps included',
+        osF5Text: 'Notes and calculator work offline. Documents, spreadsheets, whiteboard and maps come as open web apps.',
+        osF6Title: 'Lean all the way down',
+        osF6Text: 'Debian 13, Sway and a small daemon. Every action is a command – for the bar, the keyboard and the terminal alike.',
+        osBootAlt: 'Boot screen: the white world heart on black with a progress bar below',
+        osBootTitle: 'It starts with the world heart.',
+        osBootText: 'No boot messages: our logo with a progress bar, then straight to the tiles. Status today: the MVP runs in a virtual machine; an image for real devices is next.',
+        osCtaCode: 'Code on GitHub',
+        osCtaMore: 'All stages',
+        yusuAlt: 'Render of the robot head: white low-poly shell, dark visor with glowing blue eyes and an LED mouth behind it',
+        yusuStatus: 'In development',
+        yusuLead: 'A modular, human-sized robot. A companion, not a servant. Yusu reads faces, light and speech, forms its own mood and shows it with glowing eyes – entirely on the device.',
+        yusuF1: 'Fully offline, no radio',
+        yusuF2: 'Face and speech recognition on the device',
+        yusuF3: 'Memory only with consent',
+        yusuF4: 'Built in modules – the head comes first',
+        yusuCtaGallery: 'Meet Yusu in 3D',
+        yusuCtaMore: 'All stages',
+        projKicker: 'Projects',
+        projTitle: 'Everything we build.',
+        chipAll: 'All',
+        railFilter: 'Filter by area',
+        railMore: 'Show all {n} projects',
+        railLess: 'Show fewer',
+        rmAll: 'Every project in detail',
+        valuesKicker: 'What we stand for',
+        v1Title: 'Open.',
+        v1Text: 'Code, files and guides are published wherever possible.',
+        v2Title: 'Local.',
+        v2Text: 'No account, no cloud – our devices and tools work on their own.',
+        v3Title: 'Human.',
+        v3Text: 'Made for people, not for metrics.',
+        aboutKicker: 'Who is behind it',
+        aboutTitle: 'An independent lab from Aachen.',
+        aboutText: 'Founded by Marcello – software developer by profession and a trained craftsman, online mostly as MarcelloSwigswag. Code, CAD, electronics and 3D printing all happen in one workshop. For now the lab is one person; more people are meant to build here soon.',
+        aboutAlt: 'Marcello at his desk in the Aachen studio',
+        wsAlt1: 'Workbench with pegboard, tools, cable spools, monitor and 3D-printed parts under a light bar',
+        wsAlt2: 'The workshop in the evening: wooden desk, pegboard wall and a large enclosed 3D printer',
+        wsAlt3: 'Desk with monitor, keyboard, speakers and laptop by the window',
+        takePartKicker: 'Take part',
+        takePartTitle: 'Follow along, play, rebuild.',
+        hintFiles: 'Code, firmware, CAD and circuit boards',
+        hintYoutube: 'Progress on robots, games and everything on the bench',
+        hintItch: 'Our games, free to play',
+        hintPrint: 'Print files for the 3D designs',
+        hintSupport: 'Stickers, bookmarks and finished pieces',
+        ctaRequest: 'Free stickers',
+        hintRequest: 'Limited free sets – we cover printing and shipping',
+        galTitle: 'Walk through the lab in 3D.',
+        galText: 'A gallery under the stars: Yusu as a hologram, an arcade hall, a forest of apps and a wooden workshop.',
+        footerTagline: 'Software, robotics, games, tools and 3D design from Aachen.'
       }
     };
   </script>
-  <script src="assets/projects.data.js?v=20261129b"></script>
-  <script src="assets/artworks.data.js?v=20261125a"></script>
+  <script src="assets/projects.data.js?v=20261205a"></script>
   <script src="assets/projects.render.js?v=20261125c"></script>
   <script src="assets/site.js?v=20261126a"></script>
-  <script type="module" src="assets/gallery.js?v=20261204b"></script>
   <script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
