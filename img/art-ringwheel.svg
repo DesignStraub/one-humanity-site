@@ -1,25 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif">
-  <title>Drawing of the Ringwheel drone: a narrow body with four propellers, each inside a ring</title>
-  <defs><filter id="s" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#000" flood-opacity=".12"/></filter></defs>
-  <rect width="1200" height="900" fill="#f5f5f7"/>
-  <g stroke="#1d1d1f" stroke-opacity=".08" stroke-width="2">
-    <path d="M0 640 L1200 520 M0 760 L1200 640 M0 880 L1200 760 M200 900 L520 420 M520 900 L760 420 M840 900 L1000 420"/>
-  </g>
-  <ellipse cx="600" cy="690" rx="330" ry="70" fill="#1d1d1f" opacity=".07"/>
-  <path d="M470 470 L760 420 L830 470 L800 560 L520 610 L440 560 Z" fill="#fff" filter="url(#s)"/>
-  <path d="M440 560 L520 610 L800 560 L800 585 L520 638 L440 588 Z" fill="#d2d2d7"/>
-  <g fill="#fff" stroke="#1d1d1f" stroke-opacity=".15" stroke-width="2">
-    <path d="M520 450 L380 380 L395 365 L540 435 Z"/><path d="M700 425 L800 330 L818 342 L720 440 Z"/>
-    <path d="M520 590 L400 640 L410 660 L540 610 Z"/><path d="M740 560 L860 600 L850 620 L725 580 Z"/>
-  </g>
-  <g fill="none" stroke="#1d1d1f" stroke-width="22">
-    <ellipse cx="370" cy="350" rx="150" ry="62"/><ellipse cx="820" cy="300" rx="150" ry="62"/>
-  </g>
-  <g fill="#1d1d1f"><rect x="358" y="318" width="24" height="34" rx="6"/><rect x="808" y="268" width="24" height="34" rx="6"/></g>
-  <g stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" opacity=".55"><path d="M260 330 L480 360"/><path d="M710 280 L930 310"/></g>
-  <g fill="none" stroke="#1d1d1f" stroke-width="22">
-    <ellipse cx="400" cy="660" rx="150" ry="62"/><ellipse cx="860" cy="610" rx="150" ry="62"/>
-  </g>
-  <g fill="#1d1d1f"><rect x="388" y="628" width="24" height="34" rx="6"/><rect x="848" y="578" width="24" height="34" rx="6"/></g>
-  <g stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" opacity=".55"><path d="M290 640 L510 670"/><path d="M750 590 L970 620"/></g>
+  <title>Drawing of the Ringwheel drone: a narrow body with four arms, each carrying a propeller inside a ring</title>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#fbfbfd"/><stop offset="1" stop-color="#ececf0"/></radialGradient>
+    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6e6eb"/></linearGradient>
+    <linearGradient id="wl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcdce2"/></linearGradient>
+    <linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3c"/><stop offset="1" stop-color="#111113"/></linearGradient>
+    <linearGradient id="kl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#48484a"/><stop offset="1" stop-color="#151517"/></linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8d8de"/><stop offset="1" stop-color="#b8b8c0"/></linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="blur2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="s" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000" flood-opacity=".14"/></filter>
+    
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+
+  <g stroke="#1d1d1f" stroke-opacity=".06" stroke-width="2"><path d="M0 560 L1200 470"/><path d="M0 620 L1200 530"/><path d="M0 680 L1200 590"/><path d="M0 740 L1200 650"/><path d="M0 800 L1200 710"/><path d="M0 860 L1200 770"/><path d="M0 920 L1200 830"/><path d="M100 900 L360 470"/><path d="M270 900 L480 470"/><path d="M440 900 L600 470"/><path d="M610 900 L720 470"/><path d="M780 900 L840 470"/><path d="M950 900 L960 470"/><path d="M1120 900 L1080 470"/><path d="M1290 900 L1200 470"/></g>
+  <ellipse cx="620" cy="700" rx="360" ry="50" fill="#000" opacity="0.2" filter="url(#blur)"/><ellipse cx="380" cy="330" rx="150" ry="58" fill="#c7c7cc" opacity=".35"/><ellipse cx="380" cy="330" rx="150" ry="58" fill="none" stroke="url(#k)" stroke-width="24"/><ellipse cx="380" cy="324" rx="150" ry="58" fill="none" stroke="#48484a" stroke-width="4" opacity=".6"/><path d="M252 340 L508 320" stroke="#1d1d1f" stroke-width="7" stroke-linecap="round" opacity=".5"/><rect x="365" y="294" width="30" height="40" rx="8" fill="url(#k)"/><ellipse cx="380" cy="294" rx="15" ry="6" fill="#48484a"/><ellipse cx="830" cy="290" rx="150" ry="58" fill="#c7c7cc" opacity=".35"/><ellipse cx="830" cy="290" rx="150" ry="58" fill="none" stroke="url(#k)" stroke-width="24"/><ellipse cx="830" cy="284" rx="150" ry="58" fill="none" stroke="#48484a" stroke-width="4" opacity=".6"/><path d="M702 300 L958 280" stroke="#1d1d1f" stroke-width="7" stroke-linecap="round" opacity=".5"/><rect x="815" y="254" width="30" height="40" rx="8" fill="url(#k)"/><ellipse cx="830" cy="254" rx="15" ry="6" fill="#48484a"/><path d="M540 460 L400 352" stroke="url(#w)" stroke-width="26" stroke-linecap="round"/><path d="M540 460 L400 352" stroke="#1d1d1f" stroke-opacity=".08" stroke-width="26" stroke-linecap="round" transform="translate(0 6)"/><path d="M700 430 L812 316" stroke="url(#w)" stroke-width="26" stroke-linecap="round"/><path d="M700 430 L812 316" stroke="#1d1d1f" stroke-opacity=".08" stroke-width="26" stroke-linecap="round" transform="translate(0 6)"/>
+  <path d="M480 440 C480 410 520 396 600 392 L760 388 C820 388 850 410 850 440 L840 520 C836 548 800 560 760 562 L560 570 C510 572 486 556 482 528 Z" fill="url(#w)" filter="url(#s)"/>
+  <path d="M520 430 C560 418 700 412 800 418" stroke="#1d1d1f" stroke-opacity=".1" stroke-width="4" fill="none"/>
+  <rect x="610" y="440" width="120" height="44" rx="14" fill="url(#k)"/>
+  <circle cx="640" cy="462" r="9" fill="#8e8e93"/><rect x="664" y="456" width="48" height="12" rx="6" fill="#48484a"/>
+  <path d="M760 540 L850 500" stroke="#1d1d1f" stroke-opacity=".1" stroke-width="4"/>
+  <path d="M530 540 L420 630" stroke="url(#w)" stroke-width="26" stroke-linecap="round"/><path d="M530 540 L420 630" stroke="#1d1d1f" stroke-opacity=".08" stroke-width="26" stroke-linecap="round" transform="translate(0 6)"/><path d="M800 530 L880 600" stroke="url(#w)" stroke-width="26" stroke-linecap="round"/><path d="M800 530 L880 600" stroke="#1d1d1f" stroke-opacity=".08" stroke-width="26" stroke-linecap="round" transform="translate(0 6)"/><ellipse cx="410" cy="650" rx="150" ry="58" fill="#c7c7cc" opacity=".35"/><ellipse cx="410" cy="650" rx="150" ry="58" fill="none" stroke="url(#k)" stroke-width="24"/><ellipse cx="410" cy="644" rx="150" ry="58" fill="none" stroke="#48484a" stroke-width="4" opacity=".6"/><path d="M282 660 L538 640" stroke="#1d1d1f" stroke-width="7" stroke-linecap="round" opacity=".5"/><rect x="395" y="614" width="30" height="40" rx="8" fill="url(#k)"/><ellipse cx="410" cy="614" rx="15" ry="6" fill="#48484a"/><ellipse cx="880" cy="610" rx="150" ry="58" fill="#c7c7cc" opacity=".35"/><ellipse cx="880" cy="610" rx="150" ry="58" fill="none" stroke="url(#k)" stroke-width="24"/><ellipse cx="880" cy="604" rx="150" ry="58" fill="none" stroke="#48484a" stroke-width="4" opacity=".6"/><path d="M752 620 L1008 600" stroke="#1d1d1f" stroke-width="7" stroke-linecap="round" opacity=".5"/><rect x="865" y="574" width="30" height="40" rx="8" fill="url(#k)"/><ellipse cx="880" cy="574" rx="15" ry="6" fill="#48484a"/>
 </svg>

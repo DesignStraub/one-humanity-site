@@ -48,14 +48,6 @@ window.OH_PROJECTS = [
     status: 'wip',
     group: 'robotics',
     featured: true,
-    art: {
-      src: 'img/art-yusu.svg',
-      w: 1200, h: 900,
-      alt: {
-        de: 'Zeichnung von Yusu: facettierter weißer Roboterkopf mit dunklem Visier, zwei Augen und kleinem Mund auf schwarzem Hals und runder Basis',
-        en: 'Drawing of Yusu: a faceted white robot head with a dark visor, two eyes and a small mouth, on a black neck and round base'
-      }
-    },
     image: {
       src: 'img/yusu-head-render.jpg',
       w: 1600, h: 1200,
@@ -319,6 +311,95 @@ window.OH_PROJECTS = [
 
   /* ---------------- games --------------------------------------- */
   {
+    id: 'pfandpanik',
+    status: 'playable',
+    featured: true,
+    group: 'games',
+    art: {
+      src: 'img/art-pfandpanik.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung zu Pfandpanik Aachen: eine Figur mit Krone auf der Mütze, umringt von Pfandflaschen und Tauben',
+        en: 'Drawing of Pfandpanik Aachen: a character with a crown on a beanie, surrounded by deposit bottles and pigeons'
+      }
+    },
+    image: {
+      src: 'img/game-pfandpanik-cover.jpg',
+      w: 1260, h: 1000,
+      alt: {
+        de: 'Cover von Pfandpanik Aachen: Comic-Figur mit Krone und Mütze zwischen Pfandflaschen, umringt von Tauben, Ordnungsamt und Kontrolleuren',
+        en: 'Pfandpanik Aachen cover: a cartoon character with crown and beanie among deposit bottles, surrounded by pigeons, wardens and ticket inspectors'
+      }
+    },
+    // the game's own arcade in the 3D gallery: a bigger cabinet in the middle
+    // (it cycles through the screenshots, no video)
+    arcade: {
+      spotlight: true,
+      badge: { de: 'Gratis im Browser', en: 'Free in the browser' }
+    },
+    gallery: [
+      {
+        src: 'img/game-pfandpanik-bagger.jpg', w: 1280, h: 720,
+        caption: { de: 'Endboss: der Bagger von der Baustelle', en: 'Final boss: the excavator from the building site' },
+        alt: { de: 'Screenshot: ein lila Bagger greift die Spielfigur am Bushof an, ein roter Kreis zeigt, wo er zuschlägt', en: 'Screenshot: a purple excavator attacks the player at the bus station, a red circle shows where it strikes' }
+      },
+      {
+        src: 'img/game-pfandpanik-titel.jpg', w: 1600, h: 900,
+        caption: { de: 'Am Bushof: Pfand, Tauben und das Ordnungsamt', en: 'At the bus station: deposit bottles, pigeons and the wardens' },
+        alt: { de: 'Screenshot: Titel Pfandpanik Aachen über einem gepflasterten Platz, in der Mitte die Spielfigur mit Krone und Hund, ringsum Pfandflaschen und lila Gegner', en: 'Screenshot: the title Pfandpanik Aachen over a paved square, the player with crown and dog in the middle, deposit bottles and purple enemies around' }
+      },
+      {
+        src: 'img/game-pfandpanik-elite.jpg', w: 1280, h: 720,
+        caption: { de: 'Welle 11 am Elisenbrunnen: ein Elite-Gegner taucht auf', en: 'Wave 11 at the Elisenbrunnen: an elite enemy appears' },
+        alt: { de: 'Screenshot: Spielfigur auf einem Platz in Aachen, oben Lebensbalken und Wellenanzeige, daneben ein Elite-Gegner', en: 'Screenshot: player character on a square in Aachen, health bar and wave counter at the top, an elite enemy next to it' }
+      },
+      {
+        src: 'img/game-pfandpanik-kiosk.jpg', w: 1280, h: 720,
+        caption: { de: 'Der Kiosk zwischen den Wellen', en: 'The kiosk between waves' },
+        alt: { de: 'Screenshot: Kiosk-Menü mit vier Angeboten wie Schlafsack und Konfetti-Kanone, rechts die Werte der Figur', en: 'Screenshot: kiosk menu with four offers such as a sleeping bag and a confetti cannon, the character stats on the right' }
+      },
+      {
+        src: 'img/game-pfandpanik-figuren.jpg', w: 1280, h: 720,
+        caption: { de: '„Wer bist du heute?“ – sechs Figuren zur Wahl', en: '“Who are you today?” – six characters to choose from' },
+        alt: { de: 'Screenshot: Auswahl aus sechs Figuren wie Pfand-Paule, Bushof-Bernd und Karnevals-Kalle mit ihren Werten', en: 'Screenshot: choice of six characters such as Pfand-Paule, Bushof-Bernd and Karnevals-Kalle with their stats' }
+      },
+      {
+        src: 'img/game-pfandpanik-waffen.jpg', w: 1280, h: 622,
+        caption: { de: 'Startwaffe wählen: Printen-Wurfstern oder Korn-Molotow', en: 'Pick a starting weapon: Printen throwing star or Korn molotov' },
+        alt: { de: 'Screenshot: vier Karten mit Startwaffen wie Printen-Wurfstern, Pfandflaschen-Schleuder, Kronkorken-Schrot und Korn-Molotow', en: 'Screenshot: four cards with starting weapons such as a Printen throwing star, a deposit bottle sling, bottle cap shot and a Korn molotov' }
+      }
+    ],
+    buy: {
+      href: 'https://onehumanity.itch.io/pfandpanik-aachen',
+      label: { de: 'Auf itch.io spielen', en: 'Play on itch.io' }
+    },
+    de: {
+      title: 'Pfandpanik Aachen',
+      tagline: 'Ein Penner-Survival aus Öcher Gassen. Mit Pfand, Pech und Printen.',
+      text: 'Ein Arena-Roguelite im Stil von Brotato, gebaut mit Godot. 20 Wellen vom Bushof über die Pontstraße und den Elisenbrunnen bis zum Markt, Pfandflaschen als Währung und ein Kiosk zwischen den Wellen. Gegner sind Tauben, Ordnungsamt, Hipster mit Lastenrad und Immobilienmakler – am Ende warten zwei Aachener Baustellen als Endbosse.',
+      facts: ['Godot 4', '6 Figuren', '16 Waffen', 'Im Browser spielbar'],
+      timeline: [
+        { state: 'done', text: 'Figuren, Waffen, Items, Kiosk und 20 Wellen mit Endbossen' },
+        { state: 'done', text: 'Schwierigkeitsstufen, Freischaltbares, Endlosmodus' },
+        { state: 'done', text: 'Browser-Version fertig' },
+        { state: 'now',  text: 'Auf itch.io gratis im Browser spielbar' }
+      ]
+    },
+    en: {
+      title: 'Pfandpanik Aachen',
+      tagline: 'A tramp survival game from the back streets of Aachen. With bottle deposits, bad luck and Printen.',
+      text: 'An arena roguelite in the style of Brotato, built in Godot. 20 waves from the bus station via Pontstraße and the Elisenbrunnen to the market square, deposit bottles as currency and a kiosk between waves. Enemies include pigeons, wardens, hipsters on cargo bikes and estate agents – two Aachen building sites wait as final bosses.',
+      facts: ['Godot 4', '6 characters', '16 weapons', 'Playable in the browser'],
+      timeline: [
+        { state: 'done', text: 'Characters, weapons, items, kiosk and 20 waves with bosses' },
+        { state: 'done', text: 'Difficulty levels, unlockables, endless mode' },
+        { state: 'done', text: 'Browser version ready' },
+        { state: 'now',  text: 'Free to play in the browser on itch.io' }
+      ]
+    }
+  },
+  /* ---------------------------------------------------------------- */
+  {
     id: 'kometen',
     status: 'playable',
     featured: true,
@@ -458,95 +539,6 @@ window.OH_PROJECTS = [
     }
   },
 
-  /* ---------------------------------------------------------------- */
-  {
-    id: 'pfandpanik',
-    status: 'playable',
-    featured: true,
-    group: 'games',
-    art: {
-      src: 'img/art-pfandpanik.svg',
-      w: 1200, h: 900,
-      alt: {
-        de: 'Zeichnung zu Pfandpanik Aachen: eine Figur mit Krone auf der Mütze, umringt von Pfandflaschen und Tauben',
-        en: 'Drawing of Pfandpanik Aachen: a character with a crown on a beanie, surrounded by deposit bottles and pigeons'
-      }
-    },
-    image: {
-      src: 'img/game-pfandpanik-cover.jpg',
-      w: 1260, h: 1000,
-      alt: {
-        de: 'Cover von Pfandpanik Aachen: Comic-Figur mit Krone und Mütze zwischen Pfandflaschen, umringt von Tauben, Ordnungsamt und Kontrolleuren',
-        en: 'Pfandpanik Aachen cover: a cartoon character with crown and beanie among deposit bottles, surrounded by pigeons, wardens and ticket inspectors'
-      }
-    },
-    // the game's own arcade in the 3D gallery: a bigger cabinet in the middle
-    // (it cycles through the screenshots, no video)
-    arcade: {
-      spotlight: true,
-      badge: { de: 'Gratis im Browser', en: 'Free in the browser' }
-    },
-    gallery: [
-      {
-        src: 'img/game-pfandpanik-bagger.jpg', w: 1280, h: 720,
-        caption: { de: 'Endboss: der Bagger von der Baustelle', en: 'Final boss: the excavator from the building site' },
-        alt: { de: 'Screenshot: ein lila Bagger greift die Spielfigur am Bushof an, ein roter Kreis zeigt, wo er zuschlägt', en: 'Screenshot: a purple excavator attacks the player at the bus station, a red circle shows where it strikes' }
-      },
-      {
-        src: 'img/game-pfandpanik-titel.jpg', w: 1600, h: 900,
-        caption: { de: 'Am Bushof: Pfand, Tauben und das Ordnungsamt', en: 'At the bus station: deposit bottles, pigeons and the wardens' },
-        alt: { de: 'Screenshot: Titel Pfandpanik Aachen über einem gepflasterten Platz, in der Mitte die Spielfigur mit Krone und Hund, ringsum Pfandflaschen und lila Gegner', en: 'Screenshot: the title Pfandpanik Aachen over a paved square, the player with crown and dog in the middle, deposit bottles and purple enemies around' }
-      },
-      {
-        src: 'img/game-pfandpanik-elite.jpg', w: 1280, h: 720,
-        caption: { de: 'Welle 11 am Elisenbrunnen: ein Elite-Gegner taucht auf', en: 'Wave 11 at the Elisenbrunnen: an elite enemy appears' },
-        alt: { de: 'Screenshot: Spielfigur auf einem Platz in Aachen, oben Lebensbalken und Wellenanzeige, daneben ein Elite-Gegner', en: 'Screenshot: player character on a square in Aachen, health bar and wave counter at the top, an elite enemy next to it' }
-      },
-      {
-        src: 'img/game-pfandpanik-kiosk.jpg', w: 1280, h: 720,
-        caption: { de: 'Der Kiosk zwischen den Wellen', en: 'The kiosk between waves' },
-        alt: { de: 'Screenshot: Kiosk-Menü mit vier Angeboten wie Schlafsack und Konfetti-Kanone, rechts die Werte der Figur', en: 'Screenshot: kiosk menu with four offers such as a sleeping bag and a confetti cannon, the character stats on the right' }
-      },
-      {
-        src: 'img/game-pfandpanik-figuren.jpg', w: 1280, h: 720,
-        caption: { de: '„Wer bist du heute?“ – sechs Figuren zur Wahl', en: '“Who are you today?” – six characters to choose from' },
-        alt: { de: 'Screenshot: Auswahl aus sechs Figuren wie Pfand-Paule, Bushof-Bernd und Karnevals-Kalle mit ihren Werten', en: 'Screenshot: choice of six characters such as Pfand-Paule, Bushof-Bernd and Karnevals-Kalle with their stats' }
-      },
-      {
-        src: 'img/game-pfandpanik-waffen.jpg', w: 1280, h: 622,
-        caption: { de: 'Startwaffe wählen: Printen-Wurfstern oder Korn-Molotow', en: 'Pick a starting weapon: Printen throwing star or Korn molotov' },
-        alt: { de: 'Screenshot: vier Karten mit Startwaffen wie Printen-Wurfstern, Pfandflaschen-Schleuder, Kronkorken-Schrot und Korn-Molotow', en: 'Screenshot: four cards with starting weapons such as a Printen throwing star, a deposit bottle sling, bottle cap shot and a Korn molotov' }
-      }
-    ],
-    buy: {
-      href: 'https://onehumanity.itch.io/pfandpanik-aachen',
-      label: { de: 'Auf itch.io spielen', en: 'Play on itch.io' }
-    },
-    de: {
-      title: 'Pfandpanik Aachen',
-      tagline: 'Ein Penner-Survival aus Öcher Gassen. Mit Pfand, Pech und Printen.',
-      text: 'Ein Arena-Roguelite im Stil von Brotato, gebaut mit Godot. 20 Wellen vom Bushof über die Pontstraße und den Elisenbrunnen bis zum Markt, Pfandflaschen als Währung und ein Kiosk zwischen den Wellen. Gegner sind Tauben, Ordnungsamt, Hipster mit Lastenrad und Immobilienmakler – am Ende warten zwei Aachener Baustellen als Endbosse.',
-      facts: ['Godot 4', '6 Figuren', '16 Waffen', 'Im Browser spielbar'],
-      timeline: [
-        { state: 'done', text: 'Figuren, Waffen, Items, Kiosk und 20 Wellen mit Endbossen' },
-        { state: 'done', text: 'Schwierigkeitsstufen, Freischaltbares, Endlosmodus' },
-        { state: 'done', text: 'Browser-Version fertig' },
-        { state: 'now',  text: 'Auf itch.io gratis im Browser spielbar' }
-      ]
-    },
-    en: {
-      title: 'Pfandpanik Aachen',
-      tagline: 'A tramp survival game from the back streets of Aachen. With bottle deposits, bad luck and Printen.',
-      text: 'An arena roguelite in the style of Brotato, built in Godot. 20 waves from the bus station via Pontstraße and the Elisenbrunnen to the market square, deposit bottles as currency and a kiosk between waves. Enemies include pigeons, wardens, hipsters on cargo bikes and estate agents – two Aachen building sites wait as final bosses.',
-      facts: ['Godot 4', '6 characters', '16 weapons', 'Playable in the browser'],
-      timeline: [
-        { state: 'done', text: 'Characters, weapons, items, kiosk and 20 waves with bosses' },
-        { state: 'done', text: 'Difficulty levels, unlockables, endless mode' },
-        { state: 'done', text: 'Browser version ready' },
-        { state: 'now',  text: 'Free to play in the browser on itch.io' }
-      ]
-    }
-  },
 
   /* ---------------------------------------------------------------- */
   {
