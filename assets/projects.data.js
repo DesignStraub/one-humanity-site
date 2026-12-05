@@ -37,8 +37,9 @@
 */
 
 /* art: optional black-and-white drawing (img/art-*.svg). Shown instead of
-   image on the home page and the cards; image (a render) then only appears
-   as a detail picture on tools.html and in the 3D gallery. */
+   image on the home page and the cards; image (render, cover, screenshot)
+   then appears as the first detail picture on tools.html and stays in the
+   3D gallery. Only real photos stay without a drawing. */
 window.OH_PROJECTS = [
 
   /* ---------------------------------------------------------------- */
@@ -322,6 +323,14 @@ window.OH_PROJECTS = [
     status: 'playable',
     featured: true,
     group: 'games',
+    art: {
+      src: 'img/art-kometen.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung zu Kometen & Kronen: ein Komet über drei Basen – Strohhütte, Baumhaus und Kuppel – mit kleinen Figuren und einer fliegenden Untertasse auf der Wiese',
+        en: 'Drawing of Kometen & Kronen: a comet over three bases – a thatched hut, a tree house and a dome – with small figures and a flying saucer on the meadow'
+      }
+    },
     image: {
       src: 'img/game-kometen-cover.jpg',
       w: 1260, h: 1000,
@@ -377,6 +386,14 @@ window.OH_PROJECTS = [
     status: 'playable',
     featured: true,
     group: 'games',
+    art: {
+      src: 'img/art-sprint.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung zu Need for Geschwindigkeit: ein flacher weißer Sportwagen mit dunklen Scheiben auf nächtlicher Straße, dahinter Tempo-Striche',
+        en: 'Drawing of Need for Geschwindigkeit: a low white sports car with dark windows on a night street, with speed lines behind it'
+      }
+    },
     image: {
       src: 'img/game-sprint-cover.jpg',
       w: 1260, h: 1000,
@@ -447,6 +464,14 @@ window.OH_PROJECTS = [
     status: 'playable',
     featured: true,
     group: 'games',
+    art: {
+      src: 'img/art-pfandpanik.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung zu Pfandpanik Aachen: eine Figur mit Krone auf der Mütze, umringt von Pfandflaschen und Tauben',
+        en: 'Drawing of Pfandpanik Aachen: a character with a crown on a beanie, surrounded by deposit bottles and pigeons'
+      }
+    },
     image: {
       src: 'img/game-pfandpanik-cover.jpg',
       w: 1260, h: 1000,
@@ -578,6 +603,14 @@ window.OH_PROJECTS = [
     status: 'new',
     featured: true,
     group: 'tools',
+    art: {
+      src: 'img/art-tubeshield.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung von TubeShield: Video-Startseite ohne Vorschläge – nur ein Suchfeld – daneben das TubeShield-Popup mit vier eingeschalteten Schaltern',
+        en: 'Drawing of TubeShield: a video start page without suggestions – only a search field – next to the TubeShield popup with four switches turned on'
+      }
+    },
     image: {
       src: 'img/tubeshield-screenshot.svg',
       w: 720, h: 540,
@@ -624,6 +657,14 @@ window.OH_PROJECTS = [
     status: 'new',
     featured: true,
     group: 'tools',
+    art: {
+      src: 'img/art-raumplaner.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung des Raumplaners: Grundriss einer 3-Zimmer-Wohnung mit dicken Wänden, links Werkzeuge, rechts die Liste der Räume',
+        en: 'Drawing of the room planner: a floor plan of a three-room flat with thick walls, tools on the left and the list of rooms on the right'
+      }
+    },
     image: {
       src: 'img/raumplaner-screenshot.jpg',
       w: 1600, h: 1000,
