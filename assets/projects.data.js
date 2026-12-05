@@ -36,6 +36,9 @@
      with "soon", and `grep -rn "#TODO" .` lists everything still open.
 */
 
+/* art: optional black-and-white drawing (img/art-*.svg). Shown instead of
+   image on the home page and the cards; image (a render) then only appears
+   as a detail picture on tools.html and in the 3D gallery. */
 window.OH_PROJECTS = [
 
   /* ---------------------------------------------------------------- */
@@ -44,6 +47,14 @@ window.OH_PROJECTS = [
     status: 'wip',
     group: 'robotics',
     featured: true,
+    art: {
+      src: 'img/art-yusu.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung von Yusu: facettierter weißer Roboterkopf mit dunklem Visier, zwei Augen und kleinem Mund auf schwarzem Hals und runder Basis',
+        en: 'Drawing of Yusu: a faceted white robot head with a dark visor, two eyes and a small mouth, on a black neck and round base'
+      }
+    },
     image: {
       src: 'img/yusu-head-render.jpg',
       w: 1600, h: 1200,
@@ -245,6 +256,14 @@ window.OH_PROJECTS = [
     status: 'concept',
     featured: true,
     group: 'robotics',
+    art: {
+      src: 'img/art-ringwheel.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung der Ringwheel-Drohne: schmaler Rumpf mit vier Propellern, jeder in einem Ring',
+        en: 'Drawing of the Ringwheel drone: a narrow body with four propellers, each inside a ring'
+      }
+    },
     image: {
       src: 'img/ringwheel-flight.jpg',
       w: 1600, h: 1000,
@@ -705,6 +724,14 @@ window.OH_PROJECTS = [
     status: 'concept',
     featured: true,
     group: 'tools',
+    art: {
+      src: 'img/art-glidesplit.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung der GlideSplit: zwei Tastaturhälften mit je einem Maus-Griff hinten',
+        en: 'Drawing of the GlideSplit: two keyboard halves, each with a mouse grip at the back'
+      }
+    },
     image: {
       src: 'img/glidesplit-hero.jpg',
       w: 1600, h: 1000,
@@ -802,6 +829,14 @@ window.OH_PROJECTS = [
     status: 'free',
     featured: false,
     group: 'design',
+    art: {
+      src: 'img/art-lifebar-stand.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung des LifeBar-Standfußes: keilförmiger Fuß mit Balkendisplay und Weltherz vorne',
+        en: 'Drawing of the LifeBar stand: a wedge-shaped stand with the bar display and the world heart on its front'
+      }
+    },
     image: {
       src: 'img/lifebar-stand.jpg',
       w: 1400, h: 1050,
@@ -859,6 +894,14 @@ window.OH_PROJECTS = [
     status: 'free',
     featured: false,
     group: 'design',
+    art: {
+      src: 'img/art-trash.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung der Gelber-Sack-Halterung: zwei Klemmen unter der Tischplatte halten einen ausziehbaren Rahmen',
+        en: 'Drawing of the yellow-bag holder: two clamps under a table top hold a pull-out frame for the bag'
+      }
+    },
     image: {
       src: 'img/trash-holder.jpg',
       w: 1400, h: 1050,
@@ -919,6 +962,14 @@ window.OH_PROJECTS = [
     status: 'sketch',
     featured: true,
     group: 'tools',
+    art: {
+      src: 'img/art-nixie.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung der Nixie-Uhr: vier Glasröhren auf einer dunklen Holzleiste an der Wand zeigen 1, 2, 4 und 8',
+        en: 'Drawing of the Nixie clock: four glass tubes on a dark wooden bar on the wall, showing the digits 1, 2, 4 and 8'
+      }
+    },
     image: {
       src: 'img/nixie-clock-walnuss.jpg',
       w: 1600, h: 900,
