@@ -414,3 +414,102 @@ for fn in [tubeshield, raumplaner, lifebar, glidesplit, nixie, ringwheel, badge,
            keycaps, skadis, trash, pfandpanik, kometen, sprint, stickers]:
     fn()
 print('ok')
+
+
+
+# --- About us: the studio in Aachen ---------------------------------------------------
+def desk_base(y=640):
+    return (f'<rect x="90" y="{y}" width="1020" height="34" rx="8" fill="#fff" filter="url(#s)"/>'
+            f'<rect x="90" y="{y + 34}" width="1020" height="8" fill="#d2d2d7"/>'
+            f'<rect x="150" y="{y + 42}" width="22" height="{860 - y}" fill="#1d1d1f"/><rect x="1028" y="{y + 42}" width="22" height="{860 - y}" fill="#1d1d1f"/>')
+
+
+def studio():
+    b = '<rect x="0" y="0" width="1200" height="900" fill="#e8e8ed"/>'
+    b += '<g filter="url(#d)"><rect x="760" y="120" width="300" height="380" rx="8" fill="#f5f5f7"/></g>'
+    b += '<path d="M910 120 V500 M760 310 H1060" stroke="#fff" stroke-width="10"/>'
+    b += desk_base()
+    b += ('<g filter="url(#d)"><rect x="300" y="250" width="520" height="320" rx="16" fill="#1d1d1f"/></g>'
+          '<rect x="318" y="268" width="484" height="284" rx="8" fill="#fff"/>'
+          '<rect x="318" y="268" width="320" height="284" fill="#f5f5f7"/>' + bar(340, 292, 140, 12, .8) + bar(340, 318, 260, 10, .2) +
+          bar(340, 338, 230, 10, .2) + bar(340, 358, 250, 10, .2) +
+          '<path d="M350 520 L420 470 L470 494 L540 430 L610 460" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+          '<rect x="654" y="290" width="130" height="120" rx="10" fill="#1d1d1f"/>' + bar(668, 430, 100, 10, .25) + bar(668, 450, 80, 10, .25) +
+          '<rect x="540" y="570" width="40" height="56" fill="#1d1d1f"/><rect x="480" y="622" width="160" height="18" rx="6" fill="#1d1d1f"/>')
+    b += '<rect x="400" y="600" width="300" height="34" rx="8" fill="#fff" filter="url(#s)"/>' + ''.join(
+        f'<rect x="{412 + i * 24}" y="608" width="18" height="8" rx="2" fill="#1d1d1f" opacity=".25"/><rect x="{412 + i * 24}" y="620" width="18" height="8" rx="2" fill="#1d1d1f" opacity=".25"/>' for i in range(12))
+    b += '<rect x="730" y="606" width="40" height="28" rx="14" fill="#fff" filter="url(#s)"/>'
+    b += ('<rect x="170" y="440" width="60" height="200" rx="10" fill="#1d1d1f"/><circle cx="200" cy="500" r="20" fill="#3a3a3c"/><circle cx="200" cy="580" r="14" fill="#3a3a3c"/>'
+          '<rect x="880" y="440" width="60" height="200" rx="10" fill="#1d1d1f"/><circle cx="910" cy="500" r="20" fill="#3a3a3c"/><circle cx="910" cy="580" r="14" fill="#3a3a3c"/>')
+    b += ('<path d="M960 640 L974 560 H1046 L1060 640 Z" fill="#fff" filter="url(#s)"/>'
+          '<path d="M1010 560 C990 500 960 470 940 460 M1010 560 C1010 490 1030 450 1050 430 M1010 560 C1030 520 1070 510 1086 500" stroke="#1d1d1f" stroke-width="6" fill="none" stroke-linecap="round"/>'
+          '<ellipse cx="940" cy="458" rx="26" ry="12" fill="#1d1d1f" transform="rotate(-30 940 458)"/><ellipse cx="1052" cy="428" rx="26" ry="12" fill="#1d1d1f" transform="rotate(-60 1052 428)"/><ellipse cx="1088" cy="498" rx="26" ry="12" fill="#1d1d1f" transform="rotate(-15 1088 498)"/>')
+    svg('art-studio.svg', 'Drawing of the studio in Aachen: a desk by the window with a large monitor, keyboard, speakers and a plant', b)
+
+
+def ws_bench():
+    b = '<g filter="url(#d)"><rect x="150" y="90" width="900" height="460" rx="14" fill="#fff"/></g>'
+    for j in range(8):
+        for i in range(22):
+            b += f'<circle cx="{190 + i * 38}" cy="{124 + j * 52}" r="5" fill="#e8e8ed"/>'
+    b += ('<rect x="200" y="132" width="820" height="14" rx="7" fill="#1d1d1f" opacity=".9"/>'
+          '<rect x="210" y="146" width="800" height="10" rx="5" fill="#fff" opacity=".9"/>')
+    tools = [(260, 'M0 0 V110'), (320, 'M0 0 V90'), (380, 'M0 0 V120')]
+    for x, d in tools:
+        b += f'<rect x="{x - 12}" y="200" width="24" height="70" rx="10" fill="#1d1d1f"/><rect x="{x - 4}" y="268" width="8" height="90" rx="4" fill="#1d1d1f" opacity=".55"/>'
+    b += ('<path d="M470 210 C462 270 478 300 490 360 M510 210 C518 270 502 300 490 360" stroke="#1d1d1f" stroke-width="14" fill="none" stroke-linecap="round"/>'
+          '<circle cx="640" cy="290" r="66" fill="none" stroke="#1d1d1f" stroke-width="24"/><circle cx="640" cy="290" r="20" fill="#e8e8ed"/>'
+          '<circle cx="800" cy="290" r="54" fill="none" stroke="#1d1d1f" stroke-width="18" opacity=".55"/>'
+          '<rect x="880" y="200" width="110" height="170" rx="10" fill="#f5f5f7" stroke="#1d1d1f" stroke-width="3"/>' + bar(900, 230, 70, 10, .5) + bar(900, 252, 50, 10, .25) +
+          '<rect x="220" y="420" width="240" height="16" rx="8" fill="#1d1d1f"/>'
+          '<rect x="232" y="352" width="60" height="68" rx="6" fill="#f5f5f7" stroke="#1d1d1f" stroke-width="3"/><rect x="304" y="372" width="70" height="48" rx="6" fill="#1d1d1f"/><rect x="386" y="362" width="60" height="58" rx="6" fill="#f5f5f7" stroke="#1d1d1f" stroke-width="3"/>'
+          '<rect x="560" y="440" width="440" height="22" rx="11" fill="#1d1d1f"/><rect x="580" y="462" width="400" height="6" fill="#fff"/>')
+    b += desk_base(600)
+    b += ('<rect x="300" y="540" width="120" height="60" rx="10" fill="#f5f5f7" filter="url(#s)"/>'
+          '<rect x="700" y="520" width="200" height="80" rx="12" fill="#1d1d1f"/>' + bar(720, 544, 110, 10, .5, '#fff') + bar(720, 566, 70, 10, .25, '#fff'))
+    svg('art-ws-bench.svg', 'Drawing of the workbench: a pegboard with screwdrivers, pliers, cable rolls and boxes under a light bar, a desk with small parts and a screen', b)
+
+
+def ws_printer():
+    b = desk_base(700)
+    b += ('<g filter="url(#d)"><rect x="380" y="150" width="440" height="550" rx="22" fill="#1d1d1f"/></g>'
+          '<rect x="410" y="180" width="380" height="430" rx="12" fill="#2c2c2e"/>'
+          '<rect x="410" y="180" width="380" height="430" rx="12" fill="#fff" opacity=".06"/>'
+          '<path d="M430 210 L520 210 L430 330 Z" fill="#fff" opacity=".07"/>'
+          '<rect x="440" y="250" width="320" height="10" rx="5" fill="#8e8e93"/>'
+          '<rect x="560" y="236" width="60" height="44" rx="8" fill="#d2d2d7"/><path d="M590 280 v16" stroke="#d2d2d7" stroke-width="6"/>'
+          '<rect x="450" y="540" width="300" height="16" rx="4" fill="#8e8e93"/>'
+          '<path d="M540 540 L548 470 L652 470 L660 540 Z" fill="#fff"/><path d="M548 500 H652 M546 520 H654" stroke="#e8e8ed" stroke-width="4"/>'
+          '<rect x="410" y="630" width="160" height="44" rx="10" fill="#2c2c2e"/>' + bar(426, 646, 80, 10, .6, '#fff') +
+          '<circle cx="760" cy="652" r="12" fill="#fff" opacity=".7"/>')
+    b += ('<rect x="880" y="560" width="160" height="140" rx="14" fill="#fff" filter="url(#s)"/>'
+          '<circle cx="960" cy="630" r="50" fill="#1d1d1f"/><circle cx="960" cy="630" r="18" fill="#fff"/>'
+          '<path d="M150 700 V600 C150 560 200 560 200 600 V700" fill="#fff" filter="url(#s)"/>'
+          '<rect x="210" y="640" width="90" height="60" rx="8" fill="#1d1d1f"/>')
+    svg('art-ws-printer.svg', 'Drawing of the 3D printer: a large enclosed printer on the workshop desk with a printed part on the bed and a spool of filament next to it', b)
+
+
+def ws_electronics():
+    b = desk_base(620)
+    b += ('<g filter="url(#d)"><rect x="380" y="360" width="440" height="260" rx="16" fill="#1d1d1f"/></g>'
+          '<rect x="410" y="390" width="380" height="200" rx="8" fill="#2c2c2e"/>')
+    for i in range(6):
+        b += f'<rect x="{430 + i * 60}" y="410" width="40" height="40" rx="4" fill="#3a3a3c"/>'
+    b += ('<path d="M430 480 H560 V530 H700 M600 470 V560 M470 560 H760" stroke="#8e8e93" stroke-width="5" fill="none" stroke-linecap="round"/>'
+          '<rect x="640" y="490" width="80" height="50" rx="6" fill="#d2d2d7"/>'
+          '<g filter="url(#s)"><rect x="140" y="420" width="190" height="200" rx="16" fill="#fff"/></g>'
+          '<rect x="160" y="440" width="150" height="70" rx="8" fill="#1d1d1f"/>' + '<text x="176" y="492" font-size="40" font-weight="600" fill="#fff">350°</text>' +
+          '<circle cx="200" cy="560" r="22" fill="#1d1d1f"/><circle cx="270" cy="560" r="14" fill="#e8e8ed"/>'
+          '<path d="M330 520 C380 470 400 400 470 330" stroke="#1d1d1f" stroke-width="6" fill="none"/>'
+          '<path d="M470 330 L520 290" stroke="#1d1d1f" stroke-width="22" stroke-linecap="round"/><path d="M520 290 L560 262" stroke="#8e8e93" stroke-width="6" stroke-linecap="round"/>'
+          '<g filter="url(#s)"><rect x="880" y="380" width="150" height="240" rx="18" fill="#1d1d1f"/></g>'
+          '<rect x="900" y="400" width="110" height="60" rx="6" fill="#d2d2d7"/>' + '<text x="955" y="444" text-anchor="middle" font-size="30" font-weight="600" fill="#1d1d1f">5.00</text>' +
+          '<circle cx="955" cy="530" r="36" fill="#3a3a3c"/><path d="M955 530 L975 505" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'
+          '<path d="M920 620 C900 700 820 720 780 680 M990 620 C1010 720 1080 740 1100 700" stroke="#1d1d1f" stroke-width="5" fill="none"/>')
+    svg('art-ws-electronics.svg', 'Drawing of the electronics corner: a soldering station, a circuit board with chips and a multimeter on the workshop desk', b)
+
+
+studio()
+ws_bench()
+ws_printer()
+ws_electronics()
