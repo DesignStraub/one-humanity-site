@@ -163,3 +163,8 @@
   .os-why, .os-pair{ grid-template-columns: 1fr; }
   .os-compare figcaption{ font-size: 12.5px; }
 }
+
+/* three figures in the dark section */
+.os-pair.os-trio{ grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1180px; }
+@media (max-width: 900px){ .os-pair.os-trio{ grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px){ .os-pair.os-trio{ grid-template-columns: 1fr; } }

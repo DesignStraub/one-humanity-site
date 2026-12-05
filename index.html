@@ -17,7 +17,7 @@
   <script>(function(){var h=location.hash.slice(1);if(/^(project-|kunst$|art$|apps$|online$|werkstatt$|workshop$|foyer$|start$|home$)/.test(h))location.replace('galerie.html#'+h);})();</script>
 
   <link rel="stylesheet" href="assets/site.css?v=20261205a">
-  <link rel="stylesheet" href="assets/home.css?v=20261205b">
+  <link rel="stylesheet" href="assets/home.css?v=20261205c">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -54,7 +54,7 @@
     </div>
 
     <div class="nav-links" id="nav-links">
-      <a class="nav-link" href="#os">OS</a>
+      <a class="nav-link" href="os.html">OS</a>
       <a class="nav-link" href="#yusu">Yusu</a>
       <a class="nav-link" href="#projekte" data-i18n="navProjects">Projects</a>
       <a class="nav-link" href="#ueber" data-i18n="navAbout">About</a>
@@ -76,7 +76,7 @@
         <h1 class="home-title" data-i18n="heroTitle">Technology that belongs to people.</h1>
         <p class="home-lead" data-i18n="heroLead">OneHumanity Labs builds an operating system, a robot, games and tools in Aachen – open, local and made for people.</p>
         <div class="home-cta">
-          <a class="btn primary" href="#os" data-i18n="heroCtaOs">Discover One Humanity OS</a>
+          <a class="btn primary" href="os.html" data-i18n="heroCtaOs">Discover One Humanity OS</a>
           <a class="btn" href="galerie.html" data-i18n="heroCtaGallery">Enter the 3D gallery</a>
         </div>
         <ul class="hero-areas" aria-label="Areas" data-i18n-attr="aria-label:areasLabel">
@@ -98,56 +98,21 @@
           <p class="os-sub" data-i18n="osSub">Every app is a tile. Nothing overlaps. Nothing distracts.</p>
         </div>
 
-        <figure class="os-shot">
+        <a class="os-shot" href="os.html" aria-label="More about the OS" data-i18n-attr="aria-label:osCtaMore">
           <img src="img/os-desktop.svg" width="1280" height="800"
                alt="One Humanity OS: three tiles in a fixed grid – a document, notes and a calculator – with the bar below: search, layouts, favourites and clock"
                data-i18n-attr="alt:osAlt">
-        </figure>
+        </a>
 
         <ul class="os-stats">
           <li><strong>≈ 5 s</strong><span data-i18n="osStat1">from kernel start to the desktop</span></li>
-          <li><strong>5</strong><span data-i18n="osStat2">fixed layouts, on two screens too</span></li>
+          <li><strong>5</strong><span data-i18n="osStat2">layouts – or drag your own</span></li>
           <li><strong>0</strong><span data-i18n="osStat3">dependencies beyond Python’s standard library</span></li>
         </ul>
 
-        <div class="os-features">
-          <div class="os-feature">
-            <h3 data-i18n="osF1Title">A fixed grid</h3>
-            <p data-i18n="osF1Text">Full, halves, thirds, columns, quarters. Tiles never overlap and can’t be minimised – more of them go to further desktops.</p>
-          </div>
-          <div class="os-feature">
-            <h3 data-i18n="osF2Title">One search for everything</h3>
-            <p data-i18n="osF2Text">Tap Super: addresses, open tiles, favourites, workspaces and system commands in one place.</p>
-          </div>
-          <div class="os-feature">
-            <h3 data-i18n="osF3Title">Private by default</h3>
-            <p data-i18n="osF3Text">Logins and browser cache live only in memory and are gone after a restart. No account, no cloud.</p>
-          </div>
-          <div class="os-feature">
-            <h3 data-i18n="osF4Title">Sealed tiles</h3>
-            <p data-i18n="osF4Text">Web tiles reach neither the device itself nor the home network. An ad blocker filters for the whole system.</p>
-          </div>
-          <div class="os-feature">
-            <h3 data-i18n="osF5Title">Apps included</h3>
-            <p data-i18n="osF5Text">Notes and calculator work offline. Documents, spreadsheets, whiteboard and maps come as open web apps.</p>
-          </div>
-          <div class="os-feature">
-            <h3 data-i18n="osF6Title">Lean all the way down</h3>
-            <p data-i18n="osF6Text">Debian 13, Sway and a small daemon. Every action is a command – for the bar, the keyboard and the terminal alike.</p>
-          </div>
-        </div>
-
-        <div class="os-boot">
-          <img src="img/os-boot.jpg" width="960" height="600" loading="lazy"
-               alt="Boot screen: the white world heart on black with a progress bar below" data-i18n-attr="alt:osBootAlt">
-          <div>
-            <h3 data-i18n="osBootTitle">It starts with the world heart.</h3>
-            <p data-i18n="osBootText">No boot messages: our logo with a progress bar, then straight to the tiles. Status today: the MVP runs in a virtual machine; an image for real devices is next.</p>
-            <div class="home-cta left">
-              <a class="btn primary" href="https://github.com/DesignStraub/onehumanity-os" target="_blank" rel="noopener" data-i18n="osCtaCode">Code on GitHub</a>
-              <a class="btn" href="os.html" data-i18n="osCtaMore">More about the OS</a>
-            </div>
-          </div>
+        <div class="home-cta os-cta">
+          <a class="btn primary" href="os.html" data-i18n="osCtaMore">More about the OS</a>
+          <a class="btn" href="https://github.com/DesignStraub/onehumanity-os" target="_blank" rel="noopener" data-i18n="osCtaCode">Code on GitHub</a>
         </div>
       </div>
     </section>
@@ -204,18 +169,6 @@
       </div>
     </section>
 
-    <!-- ================= PRINCIPLES ================= -->
-    <section id="haltung" class="values-home" aria-labelledby="haltung-title">
-      <div class="wrap">
-        <h2 class="kicker" id="haltung-title" data-i18n="valuesKicker">What we stand for</h2>
-        <ul class="principle-list">
-          <li><strong data-i18n="v1Title">Open.</strong> <span data-i18n="v1Text">Code, files and guides are published wherever possible.</span></li>
-          <li><strong data-i18n="v2Title">Local.</strong> <span data-i18n="v2Text">No account, no cloud – our devices and tools work on their own.</span></li>
-          <li><strong data-i18n="v3Title">Human.</strong> <span data-i18n="v3Text">Made for people, not for metrics.</span></li>
-        </ul>
-      </div>
-    </section>
-
     <!-- ================= ABOUT ================= -->
     <section id="ueber" class="about-home tinted" aria-labelledby="ueber-title">
       <div class="wrap">
@@ -229,6 +182,14 @@
             <h2 class="section-title" id="ueber-title" data-i18n="aboutTitle">An independent lab from Aachen.</h2>
             <p class="lead" data-i18n="aboutText">Founded by Marcello – software developer by profession and a trained craftsman, online mostly as MarcelloSwigswag. Code, CAD, electronics and 3D printing all happen in one workshop. For now the lab is one person; more people are meant to build here soon.</p>
           </div>
+        </div>
+        <div class="values-home" id="haltung">
+          <h3 class="kicker" data-i18n="valuesKicker">What we stand for</h3>
+          <ul class="principle-list">
+            <li><strong data-i18n="v1Title">Open.</strong> <span data-i18n="v1Text">Code, files and guides are published wherever possible.</span></li>
+            <li><strong data-i18n="v2Title">Local.</strong> <span data-i18n="v2Text">No account, no cloud – our devices and tools work on their own.</span></li>
+            <li><strong data-i18n="v3Title">Human.</strong> <span data-i18n="v3Text">Made for people, not for metrics.</span></li>
+          </ul>
         </div>
         <div class="workshop-strip">
           <img src="img/workshop-bench.jpg" width="1600" height="1200" loading="lazy"
@@ -326,23 +287,8 @@
         osSub: 'Jede App eine Kachel. Nichts überlappt. Nichts lenkt ab.',
         osAlt: 'One Humanity OS: drei Kacheln im festen Raster – ein Dokument, Notizen und ein Rechner – darunter die Leiste mit Suche, Aufteilungen, Favoriten und Uhr',
         osStat1: 'vom Kernelstart bis zur Oberfläche',
-        osStat2: 'feste Aufteilungen, auch auf zwei Bildschirmen',
+        osStat2: 'Aufteilungen – oder eigene per Ränder ziehen',
         osStat3: 'Abhängigkeiten außer Pythons Standardbibliothek',
-        osF1Title: 'Ein festes Raster',
-        osF1Text: 'Voll, Hälften, Drittel, Spalten, Viertel. Kacheln überlappen nie und lassen sich nicht minimieren – weitere landen auf weiteren Desktops.',
-        osF2Title: 'Eine Suche für alles',
-        osF2Text: 'Super antippen: Adressen, offene Kacheln, Favoriten, Arbeitsräume und Systembefehle an einer Stelle.',
-        osF3Title: 'Privat von Anfang an',
-        osF3Text: 'Anmeldungen und Browser-Cache liegen nur im Arbeitsspeicher und sind nach einem Neustart weg. Kein Konto, keine Cloud.',
-        osF4Title: 'Abgeschottete Kacheln',
-        osF4Text: 'Web-Kacheln erreichen weder das Gerät selbst noch das Heimnetz. Ein Werbeblocker filtert für das ganze System.',
-        osF5Title: 'Apps inklusive',
-        osF5Text: 'Notizen und Rechner laufen offline. Dokumente, Tabellen, Whiteboard und Karten kommen als offene Web-Apps mit.',
-        osF6Title: 'Schlank bis unten',
-        osF6Text: 'Debian 13, Sway und ein kleiner Dienst. Jede Aktion ist ein Befehl – für Leiste, Tastatur und Terminal gleich.',
-        osBootAlt: 'Startbild: das weiße Weltherz auf Schwarz mit einem Fortschrittsbalken darunter',
-        osBootTitle: 'Es beginnt mit dem Weltherz.',
-        osBootText: 'Keine Startmeldungen: unser Logo mit Fortschrittsbalken, dann direkt die Kacheln. Stand heute: Der MVP läuft in einer virtuellen Maschine, ein Image für echte Geräte ist der nächste Schritt.',
         osCtaCode: 'Code auf GitHub',
         osCtaMore: 'Mehr zum OS',
         yusuAlt: 'Render des Roboterkopfs: weiße Low-Poly-Schale, dunkles Visier, dahinter leuchten blaue Augen und ein LED-Mund',
@@ -401,23 +347,8 @@
         osSub: 'Every app is a tile. Nothing overlaps. Nothing distracts.',
         osAlt: 'One Humanity OS: three tiles in a fixed grid – a document, notes and a calculator – with the bar below: search, layouts, favourites and clock',
         osStat1: 'from kernel start to the desktop',
-        osStat2: 'fixed layouts, on two screens too',
+        osStat2: 'layouts – or drag your own',
         osStat3: 'dependencies beyond Python’s standard library',
-        osF1Title: 'A fixed grid',
-        osF1Text: 'Full, halves, thirds, columns, quarters. Tiles never overlap and can’t be minimised – more of them go to further desktops.',
-        osF2Title: 'One search for everything',
-        osF2Text: 'Tap Super: addresses, open tiles, favourites, workspaces and system commands in one place.',
-        osF3Title: 'Private by default',
-        osF3Text: 'Logins and browser cache live only in memory and are gone after a restart. No account, no cloud.',
-        osF4Title: 'Sealed tiles',
-        osF4Text: 'Web tiles reach neither the device itself nor the home network. An ad blocker filters for the whole system.',
-        osF5Title: 'Apps included',
-        osF5Text: 'Notes and calculator work offline. Documents, spreadsheets, whiteboard and maps come as open web apps.',
-        osF6Title: 'Lean all the way down',
-        osF6Text: 'Debian 13, Sway and a small daemon. Every action is a command – for the bar, the keyboard and the terminal alike.',
-        osBootAlt: 'Boot screen: the white world heart on black with a progress bar below',
-        osBootTitle: 'It starts with the world heart.',
-        osBootText: 'No boot messages: our logo with a progress bar, then straight to the tiles. Status today: the MVP runs in a virtual machine; an image for real devices is next.',
         osCtaCode: 'Code on GitHub',
         osCtaMore: 'More about the OS',
         yusuAlt: 'Render of the robot head: white low-poly shell, dark visor with glowing blue eyes and an LED mouth behind it',
@@ -465,8 +396,8 @@
       }
     };
   </script>
-  <script src="assets/projects.data.js?v=20261205b"></script>
-  <script src="assets/projects.render.js?v=20261125c"></script>
+  <script src="assets/projects.data.js?v=20261205c"></script>
+  <script src="assets/projects.render.js?v=20261205a"></script>
   <script src="assets/site.js?v=20261126a"></script>
   <script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

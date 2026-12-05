@@ -15,8 +15,8 @@
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <script>try{var t=localStorage.getItem('onehumanity-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <link rel="stylesheet" href="assets/site.css?v=20261205a">
-  <link rel="stylesheet" href="assets/home.css?v=20261205b">
-  <link rel="stylesheet" href="assets/os.css?v=20261205a">
+  <link rel="stylesheet" href="assets/home.css?v=20261205c">
+  <link rel="stylesheet" href="assets/os.css?v=20261205c">
 </head>
 
 <body class="page home os-page">
@@ -98,15 +98,15 @@
           </li>
           <li>
             <h3 data-i18n="osW2Title">Less information overload</h3>
-            <p data-i18n="osW2Text">No pop-up windows, no red counters, no app store. An ad blocker filters for the whole system – in every tile.</p>
+            <p data-i18n="osW2Text">No pop-up windows, no red counters, no suggestions. An ad blocker filters for the whole system – in every tile.</p>
           </li>
           <li>
             <h3 data-i18n="osW3Title">Ready in five seconds</h3>
-            <p data-i18n="osW3Text">From kernel start to the desktop in about 5 seconds. No splash screens full of logos, no login wizard – the world heart, then your tiles.</p>
+            <p data-i18n="osW3Text">From kernel start to the desktop in about 5 seconds. No parade of logos – the world heart, then your tiles. Set up once on first start, done.</p>
           </li>
           <li>
             <h3 data-i18n="osW4Title">Private without effort</h3>
-            <p data-i18n="osW4Text">Logins and browser cache live only in memory: they stay while the device runs and are gone after a restart. No account, no cloud.</p>
+            <p data-i18n="osW4Text">Logins and cookies live only in memory and are gone as soon as you close a tile. Only the browser cache stays – kept apart per website, limited in size, easy to clear or switch off. No account, no cloud.</p>
           </li>
           <li>
             <h3 data-i18n="osW5Title">Sealed by design</h3>
@@ -129,12 +129,22 @@
                alt="The five layouts: full, halves, thirds, columns and quarters" data-i18n-attr="alt:osAltLayouts"></figure>
           <div>
             <p class="kicker" data-i18n="osR1Kicker">Layouts</p>
-            <h2 class="section-title" data-i18n="osR1Title">Five layouts. That’s it.</h2>
+            <h2 class="section-title" data-i18n="osR1Title">Five layouts. Plus your own.</h2>
             <p class="lead" data-i18n="osR1Text">Full, halves, thirds, columns, quarters – one click in the bar or one shortcut. Open more tiles than fit and they go to further desktops; Super+Tab switches. Two screens each keep their own layout.</p>
           </div>
         </div>
 
         <div class="os-row flip">
+          <figure><img src="img/os-resize.svg" width="1280" height="800" loading="lazy"
+               alt="Adjusting a layout: the border between two tiles is dragged to the right and snaps into the grid; the bar shows a name field, save and cancel" data-i18n-attr="alt:osAltResize"></figure>
+          <div>
+            <p class="kicker" data-i18n="osR4Kicker">Adjust</p>
+            <h2 class="section-title" data-i18n="osR4Title">Drag the borders. It snaps.</h2>
+            <p class="lead" data-i18n="osR4Text">Want the document a little wider? Press Super+R or click in the bar and drag the borders between tiles. They snap into a fine grid, so nothing ends up crooked. Give the result a name and save it – it’s there again after a restart.</p>
+          </div>
+        </div>
+
+        <div class="os-row">
           <figure><img src="img/os-search.svg" width="1280" height="800" loading="lazy"
                alt="The central search over the active tile: “wiki” typed, Wikipedia selected" data-i18n-attr="alt:osAltSearch"></figure>
           <div>
@@ -144,7 +154,7 @@
           </div>
         </div>
 
-        <div class="os-row">
+        <div class="os-row flip">
           <figure><img src="img/os-apps.svg" width="1280" height="800" loading="lazy"
                alt="The search without text shows all apps: notes, calculator, document, spreadsheet, slides, tasks, whiteboard, diagram, maps and Wikipedia" data-i18n-attr="alt:osAltApps"></figure>
           <div>
@@ -161,12 +171,20 @@
     <section class="os on-deep" aria-labelledby="calm-title">
       <div class="wrap">
         <div class="os-head">
-          <p class="os-kicker" data-i18n="osDarkKicker">Settings · lock screen</p>
+          <p class="os-kicker" data-i18n="osDarkKicker">Setup · settings · lock screen</p>
           <h2 class="os-title" id="calm-title" data-i18n="osDarkTitle">Calm down to the details.</h2>
           <p class="os-sub" data-i18n="osDarkSub">Black and white by default, German and English, everything in one place.</p>
         </div>
 
-        <div class="os-pair">
+        <div class="os-pair os-trio">
+          <figure>
+            <img src="img/os-setup.svg" width="1280" height="800" loading="lazy"
+                 alt="Setup on first start: a dark card with the world heart, a choice of language, keyboard layouts and a next button" data-i18n-attr="alt:osAltSetup">
+            <figcaption>
+              <strong data-i18n="osSetupTitle">Set up once</strong>
+              <span data-i18n="osSetupText">On first start: language and keyboard, Wi-Fi, time zone, password, appearance – five short steps, then straight to work. No account needed.</span>
+            </figcaption>
+          </figure>
           <figure>
             <img src="img/os-settings.svg" width="1280" height="800" loading="lazy"
                  alt="The settings tile in dark mode: a sidebar with areas, switches, colours and segmented controls" data-i18n-attr="alt:osAltSettings">
@@ -210,8 +228,10 @@
             <li class="done" data-i18n="osS2">Central search, favourites, workspaces, included apps</li>
             <li class="done" data-i18n="osS3">Network lock, system-wide ad blocker, boot screen with the world heart</li>
             <li class="done" data-i18n="osS4">Settings, lock screen, black-and-white bar in German and English</li>
+            <li class="done" data-i18n="osS7">Drag your own layouts, setup on first start, browser cache per website</li>
             <li class="now" data-i18n="osS5">MVP runs in the VM, code public on GitHub</li>
             <li class="next" data-i18n="osS6">Next: its own image for real devices</li>
+            <li class="next" data-i18n="osS8">Planned: a free app store for open web apps from GitHub</li>
           </ul>
           <div class="home-cta left">
             <a class="btn primary" href="https://github.com/DesignStraub/onehumanity-os" target="_blank" rel="noopener" data-i18n="osCtaCode">Code on GitHub</a>
@@ -290,19 +310,23 @@
         osW1Title: 'Fokus statt Fensterchaos',
         osW1Text: 'Kacheln liegen im festen Raster. Nichts überlappt, nichts verschwindet hinter etwas anderem, nichts wird minimiert und vergessen.',
         osW2Title: 'Weniger Informationsflut',
-        osW2Text: 'Keine Pop-up-Fenster, keine roten Zähler, kein App-Store. Ein Werbeblocker filtert für das ganze System – in jeder Kachel.',
+        osW2Text: 'Keine Pop-up-Fenster, keine roten Zähler, keine Vorschläge. Ein Werbeblocker filtert für das ganze System – in jeder Kachel.',
         osW3Title: 'In fünf Sekunden bereit',
-        osW3Text: 'Vom Kernelstart bis zur Oberfläche in etwa 5 Sekunden. Keine Logo-Parade, kein Einrichtungs-Assistent – das Weltherz, dann deine Kacheln.',
+        osW3Text: 'Vom Kernelstart bis zur Oberfläche in etwa 5 Sekunden. Keine Logo-Parade – das Weltherz, dann deine Kacheln. Einmal beim ersten Start einrichten, fertig.',
         osW4Title: 'Privat ohne Aufwand',
-        osW4Text: 'Anmeldungen und Browser-Cache liegen nur im Arbeitsspeicher: Sie bleiben, solange das Gerät läuft, und sind nach einem Neustart weg. Kein Konto, keine Cloud.',
+        osW4Text: 'Anmeldungen und Cookies liegen nur im Arbeitsspeicher und sind weg, sobald du eine Kachel schließt. Nur der Browser-Cache bleibt – je Website getrennt, in der Größe begrenzt, mit einem Klick geleert oder abgeschaltet. Kein Konto, keine Cloud.',
         osW5Title: 'Abgeschottet von Grund auf',
         osW5Text: 'Web-Kacheln erreichen weder das eigene Gerät noch dein Heimnetz. Das Benutzerprofil hat kein Terminal und keine Admin-Rechte.',
         osW6Title: 'Leicht und offen',
         osW6Text: 'Debian 13, Sway und ein kleiner Daemon, nur mit Pythons Standardbibliothek geschrieben. Open Source unter GPL-3.0.',
         osAltLayouts: 'Die fünf Aufteilungen: Voll, Hälften, Drittel, Spalten und Viertel',
         osR1Kicker: 'Aufteilungen',
-        osR1Title: 'Fünf Aufteilungen. Mehr nicht.',
+        osR1Title: 'Fünf Aufteilungen. Und deine eigenen.',
         osR1Text: 'Voll, Hälften, Drittel, Spalten, Viertel – ein Klick in der Leiste oder ein Tastenkürzel. Mehr Kacheln, als hineinpassen, landen auf weiteren Desktops; Super+Tab wechselt. Zwei Bildschirme behalten je ihre eigene Aufteilung.',
+        osAltResize: 'Aufteilung anpassen: Der Rand zwischen zwei Kacheln wird nach rechts gezogen und rastet im Raster ein; die Leiste zeigt Namensfeld, Speichern und Abbrechen',
+        osR4Kicker: 'Anpassen',
+        osR4Title: 'Ränder ziehen. Rastet ein.',
+        osR4Text: 'Das Dokument soll etwas breiter sein? Super+R drücken oder in der Leiste klicken und die Ränder zwischen den Kacheln ziehen. Sie rasten in einem feinen Raster ein, nichts steht schief. Unter eigenem Namen speichern – nach einem Neustart ist die Aufteilung wieder da.',
         osAltSearch: 'Die zentrale Suche über der aktiven Kachel: „wiki“ getippt, Wikipedia ausgewählt',
         osR2Kicker: 'Suche',
         osR2Title: 'Eine Suche für alles.',
@@ -311,7 +335,10 @@
         osR3Kicker: 'Apps',
         osR3Title: 'Apps, die schon da sind.',
         osR3Text: 'Notizen und Rechner laufen offline und speichern lokal. Dokument, Tabelle, Präsentation und Aufgaben (CryptPad, verschlüsselt), Whiteboard, Diagramm, Karten und Wikipedia kommen als offene Web-Apps mit – nichts installieren, nichts aktualisieren.',
-        osDarkKicker: 'Einstellungen · Sperrbildschirm',
+        osDarkKicker: 'Einrichtung · Einstellungen · Sperrbildschirm',
+        osAltSetup: 'Einrichtung beim ersten Start: dunkle Karte mit dem Weltherz, Auswahl der Sprache, Tastaturbelegungen und ein Weiter-Knopf',
+        osSetupTitle: 'Einmal einrichten, fertig',
+        osSetupText: 'Beim ersten Start: Sprache und Tastatur, WLAN, Zeitzone, Passwort, Darstellung – fünf kurze Schritte, dann geht es los. Ohne Konto.',
         osDarkTitle: 'Ruhig bis ins Detail.',
         osDarkSub: 'Schwarz-weiß als Standard, Deutsch und Englisch, alles an einem Ort.',
         osAltSettings: 'Die Einstellungs-Kachel im Dunkelmodus: Seitenleiste mit Bereichen, Schalter, Farben und Auswahlknöpfe',
@@ -332,8 +359,10 @@
         osS2: 'Zentrale Suche, Favoriten, Arbeitsräume, mitgelieferte Apps',
         osS3: 'Netzsperre, systemweiter Werbeblocker, Startbild mit dem Weltherz',
         osS4: 'Einstellungen, Sperrbildschirm, schwarz-weiße Leiste auf Deutsch und Englisch',
+        osS7: 'Eigene Aufteilungen per Ränder ziehen, Einrichtung beim ersten Start, Browser-Cache je Website',
         osS5: 'MVP läuft in der VM, Code öffentlich auf GitHub',
-        osS6: 'Als Nächstes: eigenes Image für echte Geräte'
+        osS6: 'Als Nächstes: eigenes Image für echte Geräte',
+        osS8: 'Geplant: ein freier App-Store für offene Web-Apps aus GitHub'
       },
       en: {}
     };

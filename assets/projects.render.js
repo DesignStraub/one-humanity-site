@@ -228,6 +228,13 @@
 
   /* Rail card: picture, area · status, title, one line. Links to the full
      card with all stages on tools.html. */
+  /* Projects with their own page (link: 'os.html') open it directly,
+     the rest open their big card on tools.html. */
+  function railHref(project) {
+    if (project.link && /^[\w-]+\.html(#.*)?$/.test(project.link)) return project.link;
+    return 'tools.html#project-' + project.id;
+  }
+
   function railCard(project, lang) {
     var copy = project[lang] || project.en || {};
     var s = STATUS[project.status] || {};
@@ -240,7 +247,7 @@
           ' loading="lazy" alt="' + esc(pick(img.alt, lang)) + '">'
       : '';
     return '<li class="rail-item" data-group="' + esc(project.group) + '">' +
-      '<a class="rail-card" href="tools.html#project-' + esc(project.id) + '">' +
+      '<a class="rail-card" href="' + esc(railHref(project)) + '">' +
         '<span class="rail-media">' + media + '</span>' +
         '<span class="rail-body">' +
           '<span class="rail-meta">' +
