@@ -141,10 +141,86 @@
 .os-shot{ display: block; transition: transform .3s ease; }
 .os-shot:hover{ transform: translateY(-3px); }
 .os-cta{ margin-top: clamp(28px, 4vw, 44px); }
-.os .btn{ background: rgba(255,255,255,.12); color: #f5f5f7; }
-.os .btn:hover{ background: rgba(255,255,255,.2); }
-.os .btn.primary{ background: #f5f5f7; border-color: #f5f5f7; color: #000; }
-.os .btn.primary:hover{ background: #fff; }
+.os .btn, .robo .btn{ background: rgba(255,255,255,.12); color: #f5f5f7; }
+.os .btn:hover, .robo .btn:hover{ background: rgba(255,255,255,.2); }
+.os .btn.primary, .robo .btn.primary{ background: #f5f5f7; border-color: #f5f5f7; color: #000; }
+.os .btn.primary:hover, .robo .btn.primary:hover{ background: #fff; }
+
+/* --- robotics: Yusu at full size ---------------------------------------------- */
+.robo{
+  background: #000;
+  color: #f5f5f7;
+  padding: clamp(72px, 10vw, 128px) 0;
+  overflow: hidden;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+.robo-kicker{ margin: 0; font-size: 14px; font-weight: 600; color: #a1a1a6; }
+.robo-title{
+  margin: 10px 0 0;
+  font-size: clamp(64px, 11vw, 140px);
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: .95;
+  color: #fff;
+}
+.robo-sub{
+  margin: 14px auto 0;
+  font-size: clamp(20px, 2.4vw, 30px);
+  line-height: 1.3;
+  letter-spacing: -.015em;
+  color: #a1a1a6;
+}
+.robo-stage{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px) minmax(0, 1fr);
+  grid-template-areas: "l fig r";
+  align-items: center;
+  gap: clamp(16px, 3vw, 48px);
+  max-width: 1080px;
+  margin: clamp(8px, 2vw, 24px) auto 0;
+}
+.robo-figure{ grid-area: fig; margin: 0; }
+.robo-figure img{
+  display: block;
+  width: 100%;
+  height: auto;
+  /* the render's blue-grey backdrop fades into black like a spotlight */
+  -webkit-mask-image: radial-gradient(ellipse 58% 52% at 50% 50%, #000 52%, transparent 100%);
+          mask-image: radial-gradient(ellipse 58% 52% at 50% 50%, #000 52%, transparent 100%);
+}
+.robo-facts{ list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(40px, 7vw, 110px); }
+.robo-facts-left{ grid-area: l; text-align: right; }
+.robo-facts-right{ grid-area: r; text-align: left; }
+.robo-facts li{ margin: 0; }
+.robo-facts strong{ display: block; margin-bottom: 6px; font-size: 21px; letter-spacing: -.01em; color: #fff; }
+.robo-facts span{ display: block; font-size: 15.5px; line-height: 1.5; color: #a1a1a6; }
+.robo-note{ max-width: 52ch; margin: var(--sp-3) auto 0; font-size: 14px; color: #86868b; }
+.robo .home-cta{ margin-top: var(--sp-4); }
+
+/* minimal motion: rises into place once, then floats very slowly */
+.robo-anim .robo-figure img{
+  opacity: 0;
+  transform: translateY(56px) scale(.95);
+  transition: opacity 1.4s cubic-bezier(.2,.7,.2,1), transform 1.6s cubic-bezier(.2,.7,.2,1);
+}
+.robo-anim .robo-facts li{
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1);
+}
+.robo-anim.is-in .robo-figure img{ opacity: 1; transform: none; }
+.robo-anim.is-in .robo-facts li{ opacity: 1; transform: none; }
+.robo-anim.is-in .robo-facts li:nth-child(1){ transition-delay: .6s; }
+.robo-anim.is-in .robo-facts li:nth-child(2){ transition-delay: .85s; }
+.robo-anim.is-in .robo-facts-right li:nth-child(1){ transition-delay: .7s; }
+.robo-anim.is-in .robo-facts-right li:nth-child(2){ transition-delay: .95s; }
+.robo-anim.is-in .robo-figure{ animation: robo-float 7s ease-in-out 1.6s infinite; }
+@keyframes robo-float{ 0%, 100%{ transform: translateY(0); } 50%{ transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce){
+  .robo-anim .robo-figure img, .robo-anim .robo-facts li{ opacity: 1; transform: none; transition: none; }
+  .robo-anim.is-in .robo-figure{ animation: none; }
+}
 
 /* --- feature rows (Yusu, about) ------------------------------------------ */
 .feature-grid{
@@ -257,10 +333,17 @@
 
 /* --- small screens ----------------------------------------------------------- */
 @media (max-width: 900px){
+  .robo-stage{ grid-template-columns: 1fr 1fr; grid-template-areas: "fig fig" "l r"; max-width: 640px; }
+  .robo-figure{ max-width: 380px; margin: 0 auto; }
+  .robo-facts{ gap: var(--sp-4); }
+  .robo-facts-left, .robo-facts-right{ text-align: left; align-self: start; }
   .feature-grid{ grid-template-columns: 1fr; }
   .join-list{ grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 600px){
+  .robo-stage{ grid-template-columns: 1fr; grid-template-areas: "fig" "l" "r"; }
+  .robo-facts-left, .robo-facts-right{ text-align: center; }
+  .robo-figure{ max-width: 300px; }
   .principle-list, .join-list{ grid-template-columns: 1fr; }
   .os-stats{ grid-template-columns: 1fr; gap: var(--sp-4); }
   .principle-list{ gap: var(--sp-3); }

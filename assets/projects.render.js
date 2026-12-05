@@ -270,12 +270,21 @@
 
   /* Order for the rail: new big projects first, then the other big
      projects (in data order), then the 3D designs. */
-  function railProjects() {
-    var inRail = projects.filter(function (p) { return RAIL_GROUPS.indexOf(p.group) !== -1; });
+  function railProjects(container) {
+    var exclude = (container.getAttribute('data-exclude') || '').split(',');
+    var inRail = projects.filter(function (p) {
+      return RAIL_GROUPS.indexOf(p.group) !== -1 && exclude.indexOf(p.id) === -1;
+    });
     var big = inRail.filter(function (p) { return p.featured; });
-    return big.filter(function (p) { return p.status === 'new'; })
+    var list = big.filter(function (p) { return p.status === 'new'; })
       .concat(big.filter(function (p) { return p.status !== 'new'; }))
       .concat(inRail.filter(function (p) { return !p.featured; }));
+    /* data-order="tools,robotics,design,games": whole areas in this order */
+    var order = (container.getAttribute('data-order') || '').split(',').filter(Boolean);
+    if (!order.length) return list;
+    return order.reduce(function (acc, group) {
+      return acc.concat(list.filter(function (p) { return p.group === group; }));
+    }, []).concat(list.filter(function (p) { return order.indexOf(p.group) === -1; }));
   }
 
   /* Compact archive row: title, area, status, one line, link. */
@@ -297,7 +306,7 @@
     containers.forEach(function (container) {
       var mode = container.getAttribute('data-projects');
       if (mode === 'rail') {
-        container.innerHTML = railProjects().map(function (p) { return railCard(p, lang); }).join('');
+        container.innerHTML = railProjects(container).map(function (p) { return railCard(p, lang); }).join('');
         return;
       }
       if (mode.indexOf('index:') === 0) {
@@ -437,6 +446,9 @@
 
   function filterFromHash() {
     var id = location.hash.slice(1);
+    /* #robotics may be a section of its own: then it is not a filter */
+    var target = document.getElementById(id);
+    if (target && rail && !rail.contains(target)) return;
     if (RAIL_GROUPS.indexOf(id) !== -1) { filter = id; open = false; applyFilter(); }
   }
 

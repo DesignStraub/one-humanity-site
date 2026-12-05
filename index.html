@@ -11,13 +11,13 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="OneHumanity Labs — One Planet, One Humanity">
   <meta property="og:description" content="Technology that belongs to people: One Humanity OS, the robot Yusu, games, tools and 3D design – from Aachen.">
-  <meta property="og:image" content="https://oneplanetonehumanity.com/img/yusu-head-render.jpg">
+  <meta property="og:image" content="https://oneplanetonehumanity.com/img/yusu-body-full.jpg">
 
   <!-- links from the time the 3D gallery was the start page (/#kunst, /#project-yusu …) still lead into it -->
   <script>(function(){var h=location.hash.slice(1);if(/^(project-|kunst$|art$|apps$|online$|werkstatt$|workshop$|foyer$|start$|home$)/.test(h))location.replace('galerie.html#'+h);})();</script>
 
   <link rel="stylesheet" href="assets/site.css?v=20261205a">
-  <link rel="stylesheet" href="assets/home.css?v=20261205c">
+  <link rel="stylesheet" href="assets/home.css?v=20261205d">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -54,9 +54,9 @@
     </div>
 
     <div class="nav-links" id="nav-links">
-      <a class="nav-link" href="os.html">OS</a>
-      <a class="nav-link" href="#yusu">Yusu</a>
-      <a class="nav-link" href="#projekte" data-i18n="navProjects">Projects</a>
+      <a class="nav-link" href="#os">OS</a>
+      <a class="nav-link" href="#robotics">Robotics</a>
+      <a class="nav-link" href="#projekte" data-i18n="navMore">More projects</a>
       <a class="nav-link" href="#ueber" data-i18n="navAbout">About</a>
       <a class="nav-link" href="#mitmachen" data-i18n="navJoin">Take part</a>
       <a class="nav-link nav-link-gallery" href="galerie.html" data-i18n="navGallery">3D gallery</a>
@@ -77,15 +77,8 @@
         <p class="home-lead" data-i18n="heroLead">OneHumanity Labs builds an operating system, a robot, games and tools in Aachen – open, local and made for people.</p>
         <div class="home-cta">
           <a class="btn primary" href="os.html" data-i18n="heroCtaOs">Discover One Humanity OS</a>
-          <a class="btn" href="galerie.html" data-i18n="heroCtaGallery">Enter the 3D gallery</a>
+          <a class="btn" href="#robotics" data-i18n="heroCtaRobot">Meet our robot</a>
         </div>
-        <ul class="hero-areas" aria-label="Areas" data-i18n-attr="aria-label:areasLabel">
-          <li><a href="#os">Software</a></li>
-          <li><a href="#yusu">Robotics</a></li>
-          <li><a href="#games">Games</a></li>
-          <li><a href="#tools">Tools</a></li>
-          <li><a href="#design" data-i18n="navDesign">3D design</a></li>
-        </ul>
       </div>
     </header>
 
@@ -117,29 +110,36 @@
       </div>
     </section>
 
-    <!-- ================= YUSU ================= -->
-    <section id="yusu" class="feature" aria-labelledby="yusu-title">
-      <span class="anchor" id="robotics"></span>
-      <div class="wrap feature-grid">
-        <figure class="feature-media">
-          <img src="img/art-yusu.svg" width="1200" height="900" loading="lazy"
-               alt="Drawing of Yusu: a faceted white robot head with a dark visor, two eyes and a small mouth, on a black neck and round base"
-               data-i18n-attr="alt:yusuAlt">
-        </figure>
-        <div class="feature-text">
-          <p class="kicker">Robotics · <span data-i18n="yusuStatus">In development</span></p>
-          <h2 class="section-title" id="yusu-title">Yusu – OneHumanity R1</h2>
-          <p class="lead" data-i18n="yusuLead">A modular, human-sized robot. A companion, not a servant. Yusu reads faces, light and speech, forms its own mood and shows it with glowing eyes – entirely on the device.</p>
-          <ul class="facts">
-            <li data-i18n="yusuF1">Fully offline, no radio</li>
-            <li data-i18n="yusuF2">Face and speech recognition on the device</li>
-            <li data-i18n="yusuF3">Memory only with consent</li>
-            <li data-i18n="yusuF4">Built in modules – the head comes first</li>
+    <!-- ================= ROBOTICS ================= -->
+    <section id="robotics" class="robo" aria-labelledby="robo-title">
+      <span class="anchor" id="yusu"></span>
+      <div class="wrap">
+        <div class="robo-head">
+          <p class="robo-kicker">Robotics · <span data-i18n="yusuStatus">In development</span></p>
+          <h2 class="robo-title" id="robo-title">Yusu</h2>
+          <p class="robo-sub" data-i18n="roboSub">A companion, not a servant.</p>
+        </div>
+
+        <div class="robo-stage" data-robo>
+          <ul class="robo-facts robo-facts-left">
+            <li><strong data-i18n="roboF1T">Offline</strong><span data-i18n="roboF1">No cloud, no radio. Everything runs on the robot.</span></li>
+            <li><strong data-i18n="roboF2T">Sees and hears</strong><span data-i18n="roboF2">Faces, light and speech – recognised on the device.</span></li>
           </ul>
-          <div class="home-cta left">
-            <a class="btn primary" href="galerie.html#robotics" data-i18n="yusuCtaGallery">Meet Yusu in 3D</a>
-            <a class="btn" href="tools.html#project-yusu" data-i18n="yusuCtaMore">All stages</a>
-          </div>
+          <figure class="robo-figure">
+            <img src="img/yusu-body-full.jpg" width="1200" height="1800" loading="lazy"
+                 alt="Render of Yusu at full size: a slim white low-poly robot with black joints, glowing blue eyes behind a dark visor and sneakers"
+                 data-i18n-attr="alt:roboAlt">
+          </figure>
+          <ul class="robo-facts robo-facts-right">
+            <li><strong data-i18n="roboF3T">Has a mood</strong><span data-i18n="roboF3">Forms its own mood and shows it with glowing eyes.</span></li>
+            <li><strong data-i18n="roboF4T">Modular</strong><span data-i18n="roboF4">Human-sized, built in modules – the head comes first.</span></li>
+          </ul>
+        </div>
+
+        <p class="robo-note" data-i18n="roboNote">Render of the whole concept. The head is being built now – with real eyes on its display.</p>
+        <div class="home-cta">
+          <a class="btn primary" href="tools.html#project-yusu" data-i18n="yusuCtaMore">All stages</a>
+          <a class="btn" href="galerie.html#robotics" data-i18n="yusuCtaGallery">Meet Yusu in 3D</a>
         </div>
       </div>
     </section>
@@ -151,17 +151,16 @@
         <div class="rail-head">
           <div>
             <p class="kicker" data-i18n="projKicker">Projects</p>
-            <h2 class="section-title" id="projekte-title" data-i18n="projTitle">Everything we build.</h2>
+            <h2 class="section-title" id="projekte-title" data-i18n="projTitle">And everything else we build.</h2>
           </div>
           <div class="chips" role="group" aria-label="Filter" data-i18n-attr="aria-label:railFilter">
             <button type="button" class="chip" data-rail-filter="all" aria-pressed="true" data-i18n="chipAll">All</button>
-            <button type="button" class="chip" data-rail-filter="robotics" aria-pressed="false">Robotics</button>
-            <button type="button" class="chip" data-rail-filter="games" aria-pressed="false">Games</button>
             <button type="button" class="chip" data-rail-filter="tools" aria-pressed="false">Tools</button>
             <button type="button" class="chip" data-rail-filter="design" aria-pressed="false" data-i18n="navDesign">3D design</button>
+            <button type="button" class="chip" data-rail-filter="games" aria-pressed="false">Games</button>
           </div>
         </div>
-        <ol class="proj-grid" data-projects="rail"></ol>
+        <ol class="proj-grid" data-projects="rail" data-exclude="onehumanity-os,yusu" data-order="tools,robotics,design,games"></ol>
         <div class="proj-more">
           <button type="button" class="btn" data-rail-more aria-expanded="false" hidden></button>
           <a class="btn" href="tools.html" data-i18n="rmAll">Every project in detail</a>
@@ -242,7 +241,7 @@
           <h2 data-i18n="footerProjects">Projects</h2>
           <ul class="footer-nav">
             <li><a href="os.html">One Humanity OS</a></li>
-            <li><a href="#yusu">Yusu</a></li>
+            <li><a href="#robotics">Robotics · Yusu</a></li>
             <li><a href="#games">Games</a></li>
             <li><a href="#tools">Tools</a></li>
             <li><a href="#design" data-i18n="navDesign">3D design</a></li>
@@ -276,7 +275,6 @@
     window.OH_I18N = {
       de: {
         navAbout: 'Über uns',
-        areasLabel: 'Bereiche',
         annTag: 'Neu',
         annText: 'One Humanity OS – ein Desktop, auf dem nichts überlappt',
         heroTitle: 'Technik, die Menschen gehört.',
@@ -291,17 +289,24 @@
         osStat3: 'Abhängigkeiten außer Pythons Standardbibliothek',
         osCtaCode: 'Code auf GitHub',
         osCtaMore: 'Mehr zum OS',
-        yusuAlt: 'Zeichnung von Yusu: facettierter weißer Roboterkopf mit dunklem Visier, zwei Augen und kleinem Mund auf schwarzem Hals und runder Basis',
         yusuStatus: 'In Entwicklung',
-        yusuLead: 'Ein modularer Roboter in Menschengröße. Begleiter statt Diener. Yusu nimmt Gesichter, Licht und Sprache wahr, bildet eine eigene Stimmung und zeigt sie mit leuchtenden Augen – alles auf dem Gerät.',
-        yusuF1: 'Komplett offline, kein Funk',
-        yusuF2: 'Gesichts- und Spracherkennung auf dem Gerät',
-        yusuF3: 'Gedächtnis nur mit Einwilligung',
-        yusuF4: 'Gebaut in Modulen – zuerst der Kopf',
         yusuCtaGallery: 'Yusu in 3D treffen',
         yusuCtaMore: 'Alle Etappen',
+        navMore: 'Weitere Projekte',
+        heroCtaRobot: 'Unseren Roboter kennenlernen',
+        roboSub: 'Ein Begleiter, kein Diener.',
+        roboAlt: 'Render von Yusu in voller Größe: schlanker weißer Low-Poly-Roboter mit schwarzen Gelenken, leuchtend blauen Augen hinter dunklem Visier und Turnschuhen',
+        roboF1T: 'Offline',
+        roboF1: 'Keine Cloud, kein Funk. Alles läuft auf dem Roboter.',
+        roboF2T: 'Sieht und hört',
+        roboF2: 'Gesichter, Licht und Sprache – erkannt auf dem Gerät.',
+        roboF3T: 'Hat eine Stimmung',
+        roboF3: 'Bildet eine eigene Stimmung und zeigt sie mit leuchtenden Augen.',
+        roboF4T: 'Modular',
+        roboF4: 'In Menschengröße, gebaut in Modulen – zuerst der Kopf.',
+        roboNote: 'Render des Gesamtkonzepts. Gebaut wird gerade der Kopf – mit echten Augen auf dem Display.',
         projKicker: 'Projekte',
-        projTitle: 'Alles, woran wir bauen.',
+        projTitle: 'Und alles, woran wir sonst bauen.',
         chipAll: 'Alle',
         railFilter: 'Nach Bereich filtern',
         railMore: 'Alle {n} Projekte zeigen',
@@ -336,7 +341,6 @@
       },
       en: {
         navAbout: 'About',
-        areasLabel: 'Areas',
         annTag: 'New',
         annText: 'One Humanity OS – a desktop where nothing overlaps',
         heroTitle: 'Technology that belongs to people.',
@@ -351,17 +355,24 @@
         osStat3: 'dependencies beyond Python’s standard library',
         osCtaCode: 'Code on GitHub',
         osCtaMore: 'More about the OS',
-        yusuAlt: 'Drawing of Yusu: a faceted white robot head with a dark visor, two eyes and a small mouth, on a black neck and round base',
         yusuStatus: 'In development',
-        yusuLead: 'A modular, human-sized robot. A companion, not a servant. Yusu reads faces, light and speech, forms its own mood and shows it with glowing eyes – entirely on the device.',
-        yusuF1: 'Fully offline, no radio',
-        yusuF2: 'Face and speech recognition on the device',
-        yusuF3: 'Memory only with consent',
-        yusuF4: 'Built in modules – the head comes first',
         yusuCtaGallery: 'Meet Yusu in 3D',
         yusuCtaMore: 'All stages',
+        navMore: 'More projects',
+        heroCtaRobot: 'Meet our robot',
+        roboSub: 'A companion, not a servant.',
+        roboAlt: 'Render of Yusu at full size: a slim white low-poly robot with black joints, glowing blue eyes behind a dark visor and sneakers',
+        roboF1T: 'Offline',
+        roboF1: 'No cloud, no radio. Everything runs on the robot.',
+        roboF2T: 'Sees and hears',
+        roboF2: 'Faces, light and speech – recognised on the device.',
+        roboF3T: 'Has a mood',
+        roboF3: 'Forms its own mood and shows it with glowing eyes.',
+        roboF4T: 'Modular',
+        roboF4: 'Human-sized, built in modules – the head comes first.',
+        roboNote: 'Render of the whole concept. The head is being built now – with real eyes on its display.',
         projKicker: 'Projects',
-        projTitle: 'Everything we build.',
+        projTitle: 'And everything else we build.',
         chipAll: 'All',
         railFilter: 'Filter by area',
         railMore: 'Show all {n} projects',
@@ -396,8 +407,22 @@
       }
     };
   </script>
-  <script src="assets/projects.data.js?v=20261205e"></script>
-  <script src="assets/projects.render.js?v=20261205b"></script>
+  <script src="assets/projects.data.js?v=20261205g"></script>
+  <script src="assets/projects.render.js?v=20261205c"></script>
+  <script>
+    /* Yusu rises into place once it scrolls into view */
+    (function () {
+      var stage = document.querySelector('[data-robo]');
+      if (!stage || !('IntersectionObserver' in window)) return;
+      stage.classList.add('robo-anim');
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { stage.classList.add('is-in'); io.disconnect(); }
+        });
+      }, { threshold: 0.25 });
+      io.observe(stage);
+    })();
+  </script>
   <script src="assets/site.js?v=20261126a"></script>
   <script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
