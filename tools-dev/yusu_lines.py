@@ -72,10 +72,52 @@ for _ in range(3):
 def smooth(a, b, v):
     t = (v - a) / (b - a); t = 0 if t < 0 else (1 if t > 1 else t)
     return t * t * (3 - 2 * t)
+# centres and sizes of the glowing parts in the render
+def blob(f):
+    pts = [(x, y) for (x, y), v in G.items() if v > 0.5 and f(x, y) and inside(x, y)]
+    xs = [q[0] for q in pts]; ys = [q[1] for q in pts]
+    return sum(xs) / len(xs), sum(ys) / len(ys), (max(xs) - min(xs)) / 2, (max(ys) - min(ys)) / 2
+EYE_L = blob(lambda x, y: x < 618 and y < 300)
+EYE_R = blob(lambda x, y: x >= 618 and y < 300)
+MOUTH = blob(lambda x, y: y >= 300)
+
+# happy face like on Yusu's display ("freudig"): tall eyes with an arch cut
+# out from below, and a smile line
+def eye(px, py, e):
+    cx, cy, rx, ry = e
+    rx *= 1.0; ry *= 1.15
+    a = ((px - cx) / rx) ** 2 + ((py - cy) / ry) ** 2
+    if a > 1: return 0
+    b = ((px - cx) / (rx * 0.80)) ** 2 + ((py - (cy + ry * 0.78)) / (ry * 0.72)) ** 2
+    return 0 if b < 1 else 1
+def smile(px, py):
+    cx, cy, rx, ry = MOUTH
+    R = rx * 1.15; ox, oy = cx, cy - R * 0.80          # circle above, use its lower arc
+    d = math.hypot(px - ox, py - oy)
+    ang = math.degrees(math.atan2(py - oy, px - ox))
+    T = 3.6
+    if 35 <= ang <= 145: return 1 if abs(d - R) < T else 0
+    for a in (35, 145):                                  # rounded ends
+        ex, ey = ox + R * math.cos(math.radians(a)), oy + R * math.sin(math.radians(a))
+        if math.hypot(px - ex, py - ey) < T: return 1
+    return 0
+def face(px, py): return max(eye(px, py, EYE_L), eye(px, py, EYE_R), smile(px, py))
+SS = 4                                                   # 4x4 samples per pixel
+cover = {}
 for x, y in inner:
-    v = G.get((x, y), 0)
-    o = smooth(0.40, 0.62, v) + 0.30 * v       # clear shape plus a faint halo
-    out[y*w+x] = int(255 * min(1.0, o))
+    c = 0
+    for sy in range(SS):
+        for sx in range(SS):
+            c += face(x + (sx + .5) / SS, y + (sy + .5) / SS)
+    cover[(x, y)] = c / (SS * SS)
+# soft glow around the shapes
+for x, y in inner:
+    halo = 0.0
+    for dy in range(-6, 7, 2):
+        for dx in range(-6, 7, 2):
+            halo += cover.get((x + dx, y + dy), 0)
+    halo = min(1.0, halo / 49 * 1.6) * 0.35
+    out[y*w+x] = int(255 * min(1.0, cover[(x, y)] + halo))
 
 def png(path, w, h, px):
     raw = b''.join(b'\x00' + bytes(px[y*w:(y+1)*w]) for y in range(h))
