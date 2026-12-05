@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif">
+  <title>Drawing of Need for Geschwindigkeit: a low white sports car with dark windows racing along a night street, with speed lines behind it</title>
+  <defs><filter id="s" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#000" flood-opacity=".12"/></filter></defs>
+  <rect width="1200" height="900" fill="#f5f5f7"/>
+  <rect x="0" y="640" width="1200" height="260" fill="#e8e8ed"/>
+  <g fill="#fff"><rect x="80" y="760" width="140" height="14" rx="7"/><rect x="380" y="760" width="140" height="14" rx="7"/><rect x="680" y="760" width="140" height="14" rx="7"/><rect x="980" y="760" width="140" height="14" rx="7"/></g>
+  <g stroke="#1d1d1f" stroke-width="8" stroke-linecap="round" opacity=".18"><path d="M60 440 H230"/><path d="M90 520 H250"/><path d="M40 600 H200"/></g>
+  <ellipse cx="640" cy="660" rx="400" ry="26" fill="#1d1d1f" opacity=".12"/>
+  <g filter="url(#s)">
+    <path d="M270 600 L290 520 Q300 495 340 488 L520 460 Q560 400 640 392 L800 392 Q860 396 920 452 L1010 476 Q1050 486 1060 520 L1066 600 Q1066 622 1044 622 L292 622 Q270 622 270 600 Z" fill="#fff"/>
+  </g>
+  <path d="M560 462 Q600 412 650 408 L790 408 Q840 412 890 460 Z" fill="#1d1d1f"/>
+  <path d="M712 408 L705 462" stroke="#fff" stroke-width="8"/>
+  <path d="M960 500 L1040 512" stroke="#1d1d1f" stroke-width="10" stroke-linecap="round"/>
+  <rect x="280" y="520" width="60" height="16" rx="6" fill="#1d1d1f" opacity=".7"/>
+  <path d="M420 548 H900" stroke="#1d1d1f" stroke-opacity=".12" stroke-width="3"/>
+  <g><circle cx="420" cy="620" r="62" fill="#1d1d1f"/><circle cx="420" cy="620" r="30" fill="#86868b"/><circle cx="910" cy="620" r="62" fill="#1d1d1f"/><circle cx="910" cy="620" r="30" fill="#86868b"/></g>
+</svg>

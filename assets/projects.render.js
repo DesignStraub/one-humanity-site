@@ -77,8 +77,13 @@
     return '<span class="pill status ' + s.cls + '">' + esc(s[lang] || s.en) + '</span>';
   }
 
+  /* The picture for overviews and cards: the drawing if there is one. */
+  function cover(project) {
+    return project.art && project.art.src ? project.art : project.image;
+  }
+
   function imageHTML(project, lang, style) {
-    var img = project.image;
+    var img = cover(project);
     if (!img || !img.src) return '';
     return '<figure class="media"' + (style ? ' style="' + style + '"' : '') + '>' +
       '<img src="' + esc(img.src) + '"' +
@@ -120,6 +125,8 @@
      they are the older stages and fold away. */
   function galleryHTML(project, lang) {
     var items = project.gallery || [];
+    /* with a drawing on the card, the render becomes the first detail picture */
+    if (project.art && project.image && project.image.src) items = [project.image].concat(items);
     if (!items.length) return '';
     if (project.now) {
       return '<details class="gallery-past"><summary>' +
@@ -238,7 +245,7 @@
   function railCard(project, lang) {
     var copy = project[lang] || project.en || {};
     var s = STATUS[project.status] || {};
-    var img = project.image;
+    var img = cover(project);
     var line = copy.tagline || copy.text || '';
     var media = img && img.src
       ? '<img src="' + esc(img.src) + '"' +

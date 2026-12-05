@@ -36,6 +36,10 @@
      with "soon", and `grep -rn "#TODO" .` lists everything still open.
 */
 
+/* art: optional black-and-white drawing (img/art-*.svg). Shown instead of
+   image on the home page and the cards; image (render, cover, screenshot)
+   then appears as the first detail picture on tools.html and stays in the
+   3D gallery. Only real photos stay without a drawing. */
 window.OH_PROJECTS = [
 
   /* ---------------------------------------------------------------- */
@@ -44,6 +48,14 @@ window.OH_PROJECTS = [
     status: 'wip',
     group: 'robotics',
     featured: true,
+    art: {
+      src: 'img/art-yusu.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung von Yusu: facettierter weißer Roboterkopf mit dunklem Visier, zwei Augen und kleinem Mund auf schwarzem Hals und runder Basis',
+        en: 'Drawing of Yusu: a faceted white robot head with a dark visor, two eyes and a small mouth, on a black neck and round base'
+      }
+    },
     image: {
       src: 'img/yusu-head-render.jpg',
       w: 1600, h: 1200,
@@ -245,6 +257,14 @@ window.OH_PROJECTS = [
     status: 'concept',
     featured: true,
     group: 'robotics',
+    art: {
+      src: 'img/art-ringwheel.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung der Ringwheel-Drohne: schmaler Rumpf mit vier Propellern, jeder in einem Ring',
+        en: 'Drawing of the Ringwheel drone: a narrow body with four propellers, each inside a ring'
+      }
+    },
     image: {
       src: 'img/ringwheel-flight.jpg',
       w: 1600, h: 1000,
@@ -303,6 +323,14 @@ window.OH_PROJECTS = [
     status: 'playable',
     featured: true,
     group: 'games',
+    art: {
+      src: 'img/art-kometen.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung zu Kometen & Kronen: ein Komet über drei Basen – Strohhütte, Baumhaus und Kuppel – mit kleinen Figuren und einer fliegenden Untertasse auf der Wiese',
+        en: 'Drawing of Kometen & Kronen: a comet over three bases – a thatched hut, a tree house and a dome – with small figures and a flying saucer on the meadow'
+      }
+    },
     image: {
       src: 'img/game-kometen-cover.jpg',
       w: 1260, h: 1000,
@@ -358,6 +386,14 @@ window.OH_PROJECTS = [
     status: 'playable',
     featured: true,
     group: 'games',
+    art: {
+      src: 'img/art-sprint.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung zu Need for Geschwindigkeit: ein flacher weißer Sportwagen mit dunklen Scheiben auf nächtlicher Straße, dahinter Tempo-Striche',
+        en: 'Drawing of Need for Geschwindigkeit: a low white sports car with dark windows on a night street, with speed lines behind it'
+      }
+    },
     image: {
       src: 'img/game-sprint-cover.jpg',
       w: 1260, h: 1000,
@@ -428,6 +464,14 @@ window.OH_PROJECTS = [
     status: 'playable',
     featured: true,
     group: 'games',
+    art: {
+      src: 'img/art-pfandpanik.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung zu Pfandpanik Aachen: eine Figur mit Krone auf der Mütze, umringt von Pfandflaschen und Tauben',
+        en: 'Drawing of Pfandpanik Aachen: a character with a crown on a beanie, surrounded by deposit bottles and pigeons'
+      }
+    },
     image: {
       src: 'img/game-pfandpanik-cover.jpg',
       w: 1260, h: 1000,
@@ -559,6 +603,14 @@ window.OH_PROJECTS = [
     status: 'new',
     featured: true,
     group: 'tools',
+    art: {
+      src: 'img/art-tubeshield.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung von TubeShield: Video-Startseite ohne Vorschläge – nur ein Suchfeld – daneben das TubeShield-Popup mit vier eingeschalteten Schaltern',
+        en: 'Drawing of TubeShield: a video start page without suggestions – only a search field – next to the TubeShield popup with four switches turned on'
+      }
+    },
     image: {
       src: 'img/tubeshield-screenshot.svg',
       w: 720, h: 540,
@@ -605,6 +657,14 @@ window.OH_PROJECTS = [
     status: 'new',
     featured: true,
     group: 'tools',
+    art: {
+      src: 'img/art-raumplaner.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung des Raumplaners: Grundriss einer 3-Zimmer-Wohnung mit dicken Wänden, links Werkzeuge, rechts die Liste der Räume',
+        en: 'Drawing of the room planner: a floor plan of a three-room flat with thick walls, tools on the left and the list of rooms on the right'
+      }
+    },
     image: {
       src: 'img/raumplaner-screenshot.jpg',
       w: 1600, h: 1000,
@@ -705,6 +765,14 @@ window.OH_PROJECTS = [
     status: 'concept',
     featured: true,
     group: 'tools',
+    art: {
+      src: 'img/art-glidesplit.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung der GlideSplit: zwei Tastaturhälften mit je einem Maus-Griff hinten',
+        en: 'Drawing of the GlideSplit: two keyboard halves, each with a mouse grip at the back'
+      }
+    },
     image: {
       src: 'img/glidesplit-hero.jpg',
       w: 1600, h: 1000,
@@ -802,6 +870,14 @@ window.OH_PROJECTS = [
     status: 'free',
     featured: false,
     group: 'design',
+    art: {
+      src: 'img/art-lifebar-stand.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung des LifeBar-Standfußes: keilförmiger Fuß mit Balkendisplay und Weltherz vorne',
+        en: 'Drawing of the LifeBar stand: a wedge-shaped stand with the bar display and the world heart on its front'
+      }
+    },
     image: {
       src: 'img/lifebar-stand.jpg',
       w: 1400, h: 1050,
@@ -859,6 +935,14 @@ window.OH_PROJECTS = [
     status: 'free',
     featured: false,
     group: 'design',
+    art: {
+      src: 'img/art-trash.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung der Gelber-Sack-Halterung: zwei Klemmen unter der Tischplatte halten einen ausziehbaren Rahmen',
+        en: 'Drawing of the yellow-bag holder: two clamps under a table top hold a pull-out frame for the bag'
+      }
+    },
     image: {
       src: 'img/trash-holder.jpg',
       w: 1400, h: 1050,
@@ -919,6 +1003,14 @@ window.OH_PROJECTS = [
     status: 'sketch',
     featured: true,
     group: 'tools',
+    art: {
+      src: 'img/art-nixie.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung der Nixie-Uhr: vier Glasröhren auf einer dunklen Holzleiste an der Wand zeigen 1, 2, 4 und 8',
+        en: 'Drawing of the Nixie clock: four glass tubes on a dark wooden bar on the wall, showing the digits 1, 2, 4 and 8'
+      }
+    },
     image: {
       src: 'img/nixie-clock-walnuss.jpg',
       w: 1600, h: 900,
