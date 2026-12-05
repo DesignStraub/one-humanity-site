@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif">
+  <title>One Humanity OS: three tiles in a fixed grid with the bar at the bottom</title>
+  <defs>
+    <filter id="s" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity=".08"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="800" fill="#e8e8ed"/>
+
+  <!-- tile 1: a document, two thirds -->
+  <g filter="url(#s)">
+    <rect x="12" y="12" width="836" height="724" rx="14" fill="#fff"/>
+  </g>
+  <rect x="12" y="12" width="836" height="52" rx="14" fill="#fff"/>
+  <line x1="12" y1="64" x2="848" y2="64" stroke="#e8e8ed" stroke-width="2"/>
+  <circle cx="44" cy="38" r="9" fill="#1d1d1f"/>
+  <rect x="64" y="31" width="150" height="14" rx="7" fill="#1d1d1f" opacity=".85"/>
+  <rect x="700" y="27" width="124" height="22" rx="11" fill="#f5f5f7"/>
+  <g fill="#1d1d1f">
+    <rect x="96" y="120" width="420" height="34" rx="6"/>
+    <rect x="96" y="186" width="660" height="12" rx="6" opacity=".22"/>
+    <rect x="96" y="212" width="620" height="12" rx="6" opacity=".22"/>
+    <rect x="96" y="238" width="680" height="12" rx="6" opacity=".22"/>
+    <rect x="96" y="264" width="410" height="12" rx="6" opacity=".22"/>
+    <rect x="96" y="316" width="300" height="20" rx="6" opacity=".8"/>
+    <rect x="96" y="356" width="650" height="12" rx="6" opacity=".22"/>
+    <rect x="96" y="382" width="600" height="12" rx="6" opacity=".22"/>
+    <rect x="96" y="408" width="520" height="12" rx="6" opacity=".22"/>
+  </g>
+  <rect x="96" y="452" width="668" height="220" rx="12" fill="#f5f5f7"/>
+  <path d="M136 632 L246 560 L330 600 L452 508 L560 572 L724 492" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- tile 2: notes -->
+  <g filter="url(#s)">
+    <rect x="860" y="12" width="408" height="356" rx="14" fill="#fff"/>
+  </g>
+  <rect x="884" y="36" width="96" height="16" rx="8" fill="#1d1d1f"/>
+  <circle cx="1238" cy="44" r="12" fill="#1d1d1f"/>
+  <path d="M1238 38v12M1232 44h12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="884" y="72" width="360" height="30" rx="8" fill="#f5f5f7"/>
+  <g fill="#1d1d1f">
+    <rect x="884" y="126" width="200" height="13" rx="6" opacity=".85"/>
+    <rect x="884" y="150" width="300" height="10" rx="5" opacity=".2"/>
+    <rect x="884" y="190" width="170" height="13" rx="6" opacity=".85"/>
+    <rect x="884" y="214" width="320" height="10" rx="5" opacity=".2"/>
+    <rect x="884" y="254" width="230" height="13" rx="6" opacity=".85"/>
+    <rect x="884" y="278" width="280" height="10" rx="5" opacity=".2"/>
+  </g>
+
+  <!-- tile 3: calculator -->
+  <g filter="url(#s)">
+    <rect x="860" y="380" width="408" height="356" rx="14" fill="#1d1d1f"/>
+  </g>
+  <text x="1240" y="446" text-anchor="end" font-size="44" font-weight="300" fill="#fff">42</text>
+  <g fill="#3a3a3c">
+    <rect x="884" y="474" width="78" height="52" rx="26"/><rect x="976" y="474" width="78" height="52" rx="26"/><rect x="1068" y="474" width="78" height="52" rx="26"/>
+    <rect x="884" y="538" width="78" height="52" rx="26"/><rect x="976" y="538" width="78" height="52" rx="26"/><rect x="1068" y="538" width="78" height="52" rx="26"/>
+    <rect x="884" y="602" width="78" height="52" rx="26"/><rect x="976" y="602" width="78" height="52" rx="26"/><rect x="1068" y="602" width="78" height="52" rx="26"/>
+    <rect x="884" y="666" width="170" height="52" rx="26"/><rect x="1068" y="666" width="78" height="52" rx="26"/>
+  </g>
+  <g fill="#f5f5f7">
+    <rect x="1160" y="474" width="78" height="52" rx="26"/><rect x="1160" y="538" width="78" height="52" rx="26"/>
+    <rect x="1160" y="602" width="78" height="52" rx="26"/><rect x="1160" y="666" width="78" height="52" rx="26"/>
+  </g>
+
+  <!-- the bar -->
+  <g filter="url(#s)">
+    <rect x="370" y="750" width="540" height="40" rx="12" fill="#fff"/>
+  </g>
+  <rect x="380" y="757" width="118" height="26" rx="8" fill="#f5f5f7"/>
+  <circle cx="396" cy="769" r="6" fill="none" stroke="#1d1d1f" stroke-width="2"/>
+  <path d="M400.5 773.5l4 4" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+  <rect x="412" y="764" width="70" height="10" rx="5" fill="#1d1d1f" opacity=".5"/>
+  <rect x="508" y="757" width="104" height="26" rx="8" fill="#f5f5f7"/>
+  <rect x="516" y="763" width="20" height="14" rx="3" fill="#1d1d1f" opacity=".3"/>
+  <rect x="541" y="763" width="9" height="14" rx="2" fill="#1d1d1f" opacity=".3"/><rect x="552" y="763" width="9" height="14" rx="2" fill="#1d1d1f" opacity=".3"/>
+  <rect x="566" y="763" width="6" height="14" rx="2" fill="#1d1d1f" opacity=".3"/><rect x="574" y="763" width="13" height="14" rx="2" fill="#1d1d1f" opacity=".3"/>
+  <rect x="589" y="760" width="20" height="20" rx="5" fill="#fff"/>
+  <rect x="592" y="763" width="4" height="14" rx="1.5" fill="#1d1d1f"/><rect x="597" y="763" width="4" height="14" rx="1.5" fill="#1d1d1f"/><rect x="602" y="763" width="4" height="14" rx="1.5" fill="#1d1d1f"/>
+  <line x1="624" y1="760" x2="624" y2="780" stroke="#e8e8ed" stroke-width="2"/>
+  <g font-size="12" font-weight="700" fill="#fff" text-anchor="middle">
+    <rect x="636" y="761" width="18" height="18" rx="5" fill="#1d1d1f"/><text x="645" y="774">1</text>
+    <rect x="662" y="761" width="18" height="18" rx="5" fill="#1d1d1f"/><text x="671" y="774">2</text>
+    <rect x="688" y="761" width="18" height="18" rx="5" fill="#1d1d1f"/><text x="697" y="774">3</text>
+  </g>
+  <line x1="720" y1="760" x2="720" y2="780" stroke="#e8e8ed" stroke-width="2"/>
+  <text x="734" y="775" font-size="14" font-weight="600" fill="#1d1d1f">09:41</text>
+  <circle cx="852" cy="770" r="7" fill="none" stroke="#1d1d1f" stroke-width="2"/>
+  <circle cx="852" cy="770" r="2.4" fill="#1d1d1f"/>
+  <path d="M884 763.5a7 7 0 1 0 8 0M888 760v8" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+</svg>
