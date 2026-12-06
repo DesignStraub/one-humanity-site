@@ -563,28 +563,34 @@ window.OH_PROJECTS = [
       title: 'One Humanity OS',
       tagline: 'Ein ruhiger Desktop: Jede App ist eine Kachel im festen Raster.',
       text: 'Ein Betriebssystem-Konzept auf Debian 13. Jede App ist eine Webseite in einer Kachel; die Kacheln liegen in einem festen Raster, überlappen nie und lassen sich nicht minimieren. Leiste und zentrale Suche sind selbst Webseiten. Anmeldungen und Cookies liegen nur im Arbeitsspeicher und sind beim Schließen einer Kachel weg (nur der Browser-Cache bleibt, je Website getrennt und begrenzt), Web-Kacheln erreichen weder das eigene Gerät noch das Heimnetz, ein Werbeblocker filtert für das ganze System. Notizen und Rechner laufen offline, Dokumente, Tabellen und Whiteboard kommen als offene Web-Apps mit. Aufteilungen lassen sich per Ränder ziehen anpassen und speichern, beim ersten Start führt eine kurze Einrichtung durch Sprache, WLAN, Zeit, Passwort und Darstellung. Der MVP startet in einer virtuellen Maschine in etwa 5 Sekunden bis zur Oberfläche.',
-      facts: ['Debian 13 · Sway', 'Start in ≈ 5 s', 'Anmeldungen nur im RAM', 'Open Source · GPL-3.0'],
+      facts: ['Debian 13 · Sway', 'Start in ≈ 5 s', 'App-Store mit Sandbox', 'Open Source · GPL-3.0'],
       timeline: [
         { state: 'done', text: 'Kacheln im festen Raster: Voll, Hälften, Drittel, Spalten, Viertel – auch auf zwei Bildschirmen' },
         { state: 'done', text: 'Zentrale Suche, Favoriten, Arbeitsräume und weitere Desktops' },
         { state: 'done', text: 'Netzsperre für Web-Kacheln, systemweiter Werbeblocker, Startbild mit dem Weltherz' },
         { state: 'done', text: 'Einstellungen, Sperrbildschirm, eigene Aufteilungen per Ränder ziehen, Einrichtung beim ersten Start' },
+        { state: 'done', text: 'Freier App-Store: Web-Apps aus GitHub finden, prüfen, installieren – jede in eigener Sandbox' },
+        { state: 'done', text: 'Stromsparen für unsichtbare Kacheln, signierte System-Updates' },
         { state: 'now',  text: 'MVP läuft in der VM, Code öffentlich auf GitHub' },
-        { state: 'next', text: 'Als Nächstes: eigenes Image für echte Geräte' }
+        { state: 'next', text: 'Als Nächstes: Account-Manager – einmal entsperren, überall angemeldet' },
+        { state: 'next', text: 'Danach: eigenes Image für echte Geräte, Desktop-Programme in strenger Sandbox (optional)' }
       ]
     },
     en: {
       title: 'One Humanity OS',
       tagline: 'A calm desktop: every app is a tile in a fixed grid.',
       text: 'An operating system concept on Debian 13. Every app is a web page in a tile; tiles sit in a fixed grid, never overlap and cannot be minimised. The bar and the central search are web pages themselves. Logins and cookies live only in memory and are gone when a tile closes (only the browser cache stays, kept apart per website and limited in size), web tiles can reach neither the device itself nor the home network, and an ad blocker filters for the whole system. Notes and calculator work offline; documents, spreadsheets and a whiteboard come along as open web apps. Layouts can be adjusted by dragging borders and saved, and a short setup on first start covers language, Wi-Fi, time, password and appearance. The MVP boots to the desktop in about 5 seconds in a virtual machine.',
-      facts: ['Debian 13 · Sway', 'Boots in ≈ 5 s', 'Logins in RAM only', 'Open source · GPL-3.0'],
+      facts: ['Debian 13 · Sway', 'Boots in ≈ 5 s', 'App store with sandbox', 'Open source · GPL-3.0'],
       timeline: [
         { state: 'done', text: 'Tiles in a fixed grid: full, halves, thirds, columns, quarters – on two screens too' },
         { state: 'done', text: 'Central search, favourites, workspaces and more desktops' },
         { state: 'done', text: 'Network lock for web tiles, system-wide ad blocker, boot screen with the world heart' },
         { state: 'done', text: 'Settings, lock screen, your own layouts by dragging borders, setup on first start' },
+        { state: 'done', text: 'Free app store: find, check and install web apps from GitHub – each in its own sandbox' },
+        { state: 'done', text: 'Power saving for hidden tiles, signed system updates' },
         { state: 'now',  text: 'MVP runs in a VM, code public on GitHub' },
-        { state: 'next', text: 'Next: its own image for real devices' }
+        { state: 'next', text: 'Next: account manager – unlock once, signed in everywhere' },
+        { state: 'next', text: 'Then: its own image for real devices, desktop programs in a strict sandbox (optional)' }
       ]
     }
   },
