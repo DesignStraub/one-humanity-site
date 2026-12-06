@@ -4,19 +4,111 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <title>One Humanity OS — OneHumanity Labs</title>
-  <meta name="description" content="One Humanity OS: a desktop for focus instead of information overload. Every app is a tile in a fixed grid – nothing overlaps, no pop-ups, no ads. With an app store for open web apps from GitHub, each in its own sandbox. Open source on Debian 13.">
+  <title>One Humanity OS – open-source Linux distribution for focus | OneHumanity Labs</title>
+  <meta name="description" content="One Humanity OS is its own Linux distribution based on Debian 13: a calm desktop where every app is a tile in a fixed grid. App store with sandbox, system-wide ad blocker, no account, no cloud. Open source under GPL-3.0.">
   <link rel="canonical" href="https://oneplanetonehumanity.com/os.html">
-  <meta property="og:title" content="One Humanity OS — get work done">
-  <meta property="og:description" content="A desktop for focus instead of information overload. Every app is a tile in a fixed grid. Open source.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OneHumanity Labs">
+  <meta property="og:url" content="https://oneplanetonehumanity.com/os.html">
+  <meta property="og:title" content="One Humanity OS – open-source Linux distribution for focus">
+  <meta property="og:description" content="Its own Linux distribution based on Debian 13. Every app is a tile in a fixed grid – nothing overlaps, nothing distracts. Open source.">
   <meta property="og:image" content="https://oneplanetonehumanity.com/img/os-boot.jpg">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="The boot screen of One Humanity OS with the world heart">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://oneplanetonehumanity.com/os.html#software",
+   "name": "One Humanity OS",
+   "alternateName": [
+    "OneHumanity OS",
+    "One Humanity Linux"
+   ],
+   "description": "Its own Linux distribution based on Debian 13: a desktop for focus where every app is a tile in a fixed grid. App store for open web apps from GitHub, each in its own sandbox; system-wide ad blocker; no account, no cloud.",
+   "applicationCategory": "OperatingSystem",
+   "applicationSubCategory": "Linux distribution",
+   "operatingSystem": "Linux (Debian 13)",
+   "url": "https://oneplanetonehumanity.com/os.html",
+   "image": "https://oneplanetonehumanity.com/img/os-boot.jpg",
+   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+   },
+   "softwareVersion": "MVP",
+   "inLanguage": [
+    "de",
+    "en"
+   ],
+   "author": {
+    "@id": "https://oneplanetonehumanity.com/#org"
+   },
+   "sameAs": [
+    "https://github.com/DesignStraub/onehumanity-os"
+   ]
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "name": "One Humanity OS",
+   "codeRepository": "https://github.com/DesignStraub/onehumanity-os",
+   "programmingLanguage": [
+    "Python",
+    "JavaScript",
+    "HTML"
+   ],
+   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+   "targetProduct": {
+    "@id": "https://oneplanetonehumanity.com/os.html#software"
+   },
+   "author": {
+    "@id": "https://oneplanetonehumanity.com/#org"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://oneplanetonehumanity.com/#org",
+   "name": "OneHumanity Labs",
+   "url": "https://oneplanetonehumanity.com/",
+   "logo": "https://oneplanetonehumanity.com/favicon.svg",
+   "sameAs": [
+    "https://github.com/DesignStraub",
+    "https://www.youtube.com/@marcelloswigswag"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "OneHumanity Labs",
+     "item": "https://oneplanetonehumanity.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "One Humanity OS",
+     "item": "https://oneplanetonehumanity.com/os.html"
+    }
+   ]
+  }
+ ]
+}
+  </script>
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <script>try{var t=localStorage.getItem('onehumanity-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-  <link rel="stylesheet" href="assets/site.css?v=20261205a">
+  <link rel="stylesheet" href="assets/site.css?v=20261206a">
   <link rel="stylesheet" href="assets/home.css?v=20261206b">
-  <link rel="stylesheet" href="assets/os.css?v=20261205c">
+  <link rel="stylesheet" href="assets/os.css?v=20261206a">
 </head>
 
 <body class="page home os-page">
@@ -33,9 +125,15 @@
 
     <div class="nav-actions">
       <a class="nav-gallery-short" href="galerie.html" data-i18n="navGallery">3D gallery</a>
-      <div class="lang-toggle" role="group" aria-label="Language">
-        <button type="button" data-lang="de">DE</button>
-        <button type="button" data-lang="en">EN</button>
+      <div class="lang-menu" data-lang-menu>
+        <button type="button" class="lang-current" aria-haspopup="true" aria-expanded="false" aria-label="Language">
+          <span class="flag flag-en" aria-hidden="true"></span><span class="lang-code">EN</span>
+          <svg class="lang-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="lang-list" role="menu" hidden>
+          <button type="button" role="menuitemradio" data-lang="en"><span class="flag flag-en" aria-hidden="true"></span>English</button>
+          <button type="button" role="menuitemradio" data-lang="de"><span class="flag flag-de" aria-hidden="true"></span>Deutsch</button>
+        </div>
       </div>
       <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"
               aria-label="Toggle light/dark" data-i18n-attr="aria-label:navTheme">
@@ -62,9 +160,10 @@
     <!-- ================= HERO ================= -->
     <header class="os-hero">
       <div class="wrap">
-        <p class="os-hero-kicker"><span class="announce-tag" data-i18n="annTag">New</span> <span data-i18n="osHeroKicker">One Humanity OS · open source · MVP</span></p>
-        <h1 class="home-title" data-i18n="osHeroTitle">Get work done.</h1>
-        <p class="home-lead" data-i18n="osHeroLead">A desktop for focus, not for information overload. Every app is a tile in a fixed grid – nothing overlaps, nothing pops up, nothing competes for your attention.</p>
+        <p class="os-hero-kicker"><span class="announce-tag" data-i18n="annTag">New</span> <span data-i18n="osHeroKicker">Linux distribution · open source · MVP</span></p>
+        <h1 class="home-title">One Humanity OS</h1>
+        <p class="os-hero-claim" data-i18n="osHeroTitle">Get work done.</p>
+        <p class="home-lead" data-i18n="osHeroLead">Its own Linux distribution, based on Debian 13 – for focus instead of information overload. Every app is a tile in a fixed grid: nothing overlaps, nothing pops up, nothing competes for your attention.</p>
         <div class="home-cta">
           <a class="btn primary" href="https://github.com/DesignStraub/onehumanity-os" target="_blank" rel="noopener" data-i18n="osCtaCode">Code on GitHub</a>
           <a class="btn" href="#warum" data-i18n="osCtaWhy">What’s different</a>
@@ -113,8 +212,8 @@
             <p data-i18n="osW5Text">Web tiles reach neither the device itself nor your home network. Apps from the store run in their own sandbox. The user profile has no terminal and no admin rights.</p>
           </li>
           <li>
-            <h3 data-i18n="osW6Title">Light and open</h3>
-            <p data-i18n="osW6Text">Debian 13, Sway and a small daemon written only with Python’s standard library. Open source under GPL-3.0.</p>
+            <h3 data-i18n="osW6Title">Its own Linux distribution</h3>
+            <p data-i18n="osW6Text">Debian 13 as the base, Sway for the tiles and a small daemon written only with Python’s standard library. Light, open source under GPL-3.0.</p>
           </li>
         </ol>
       </div>
@@ -274,6 +373,32 @@
       </div>
     </section>
 
+    <!-- ================= FAQ ================= -->
+    <section id="fragen" class="tinted" aria-labelledby="faq-title">
+      <div class="wrap">
+        <p class="kicker" data-i18n="osFaqKicker">Questions</p>
+        <h2 class="section-title" id="faq-title" data-i18n="osFaqTitle">One Humanity OS in brief.</h2>
+        <div class="os-faq">
+          <div>
+            <h3 data-i18n="osFaq1Q">What is One Humanity OS?</h3>
+            <p data-i18n="osFaq1A">Its own Linux distribution for focused work. Every app runs as a tile in a fixed grid; the bar, the central search and the settings are part of the system.</p>
+          </div>
+          <div>
+            <h3 data-i18n="osFaq2Q">What is it based on?</h3>
+            <p data-i18n="osFaq2A">Debian 13 (trixie) with the Sway compositor. On top runs a small daemon written only with Python’s standard library; web apps run in WPE WebKit.</p>
+          </div>
+          <div>
+            <h3 data-i18n="osFaq3Q">Can I install it yet?</h3>
+            <p data-i18n="osFaq3A">Not yet. The MVP runs in a virtual machine and is tested automatically there. An image for real devices is the next big step – the code is already public on GitHub.</p>
+          </div>
+          <div>
+            <h3 data-i18n="osFaq4Q">What does it cost?</h3>
+            <p data-i18n="osFaq4A">Nothing. One Humanity OS is open source under GPL-3.0 – no account, no subscription, no cloud.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -329,9 +454,9 @@
         osNavFeatures: 'Funktionen',
         osNavStatus: 'Stand',
         osNavProjects: 'Alle Projekte',
-        osHeroKicker: 'One Humanity OS · Open Source · MVP',
+        osHeroKicker: 'Linux-Distribution · Open Source · MVP',
         osHeroTitle: 'Get work done.',
-        osHeroLead: 'Ein Desktop für Fokus statt Informationsflut. Jede App ist eine Kachel im festen Raster – nichts überlappt, nichts springt auf, nichts kämpft um deine Aufmerksamkeit.',
+        osHeroLead: 'Eine eigene Linux-Distribution auf Basis von Debian 13 – für Fokus statt Informationsflut. Jede App ist eine Kachel im festen Raster: nichts überlappt, nichts springt auf, nichts kämpft um deine Aufmerksamkeit.',
         osCtaCode: 'Code auf GitHub',
         osCtaWhy: 'Was anders ist',
         osAltDesktop: 'One Humanity OS: drei Kacheln im festen Raster – ein Dokument, Notizen und ein Rechner – darunter die Leiste mit Suche, Aufteilungen, Favoriten und Uhr',
@@ -350,8 +475,8 @@
         osW4Text: 'Heute liegen Anmeldungen und Cookies nur im Arbeitsspeicher und sind weg, sobald du eine Kachel schließt; nur der Browser-Cache bleibt, je Website getrennt. Mit dem Account-Manager bleibst du angemeldet – verschlüsselt auf dem Gerät. Kein Konto, keine Cloud.',
         osW5Title: 'Abgeschottet von Grund auf',
         osW5Text: 'Web-Kacheln erreichen weder das eigene Gerät noch dein Heimnetz. Apps aus dem Store laufen in ihrer eigenen Sandbox. Das Benutzerprofil hat kein Terminal und keine Admin-Rechte.',
-        osW6Title: 'Leicht und offen',
-        osW6Text: 'Debian 13, Sway und ein kleiner Daemon, nur mit Pythons Standardbibliothek geschrieben. Open Source unter GPL-3.0.',
+        osW6Title: 'Eigene Linux-Distribution',
+        osW6Text: 'Debian 13 als Basis, Sway für die Kacheln und ein kleiner Daemon, nur mit Pythons Standardbibliothek geschrieben. Leicht, Open Source unter GPL-3.0.',
         osAltLayouts: 'Die fünf Aufteilungen: Voll, Hälften, Drittel, Spalten und Viertel',
         osR1Kicker: 'Aufteilungen',
         osR1Title: 'Fünf Aufteilungen. Und deine eigenen.',
@@ -406,6 +531,16 @@
         osS4: 'Einstellungen, Sperrbildschirm, schwarz-weiße Leiste auf Deutsch und Englisch',
         osS7: 'Eigene Aufteilungen per Ränder ziehen, Einrichtung beim ersten Start, Browser-Cache je Website',
         osS5: 'MVP läuft in der VM, Code öffentlich auf GitHub',
+        osFaqKicker: 'Fragen',
+        osFaqTitle: 'One Humanity OS in Kürze.',
+        osFaq1Q: 'Was ist One Humanity OS?',
+        osFaq1A: 'Eine eigene Linux-Distribution für konzentriertes Arbeiten. Jede App läuft als Kachel im festen Raster; Leiste, zentrale Suche und Einstellungen gehören zum System.',
+        osFaq2Q: 'Worauf basiert es?',
+        osFaq2A: 'Auf Debian 13 (trixie) mit dem Compositor Sway. Darüber läuft ein kleiner Daemon, nur mit Pythons Standardbibliothek geschrieben; Web-Apps laufen in WPE WebKit.',
+        osFaq3Q: 'Kann ich es schon installieren?',
+        osFaq3A: 'Noch nicht. Das MVP läuft in einer virtuellen Maschine und wird dort automatisch getestet. Ein Image für echte Geräte ist der nächste große Schritt – der Code ist schon öffentlich auf GitHub.',
+        osFaq4Q: 'Was kostet es?',
+        osFaq4A: 'Nichts. One Humanity OS ist Open Source unter GPL-3.0 – ohne Konto, ohne Abo, ohne Cloud.',
         osS6: 'Danach: eigenes Image für echte Geräte',
         osS9: 'Freier App-Store: Web-Apps aus GitHub finden, prüfen, installieren – jede in eigener Sandbox',
         osS10: 'Stromsparen für unsichtbare Kacheln, signierte System-Updates',
@@ -429,7 +564,7 @@
       });
     })();
   </script>
-  <script src="assets/site.js?v=20261126a"></script>
+  <script src="assets/site.js?v=20261206a"></script>
   <script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

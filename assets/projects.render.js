@@ -352,9 +352,8 @@
   if (!containers.length || !projects.length) return;
 
   var stored = null;
-  try { stored = localStorage.getItem('onehumanity-lang'); } catch (e) { /* private mode */ }
-  var browserLang = (navigator.language || 'en').toLowerCase().indexOf('de') === 0 ? 'de' : 'en';
-  render(stored || browserLang);
+  try { stored = localStorage.getItem('oh-lang'); } catch (e) { /* private mode */ }
+  render(window.OH_LANG || stored || 'en');   // English unless the visitor picked German
 
   /* Cards are built by script, so the browser may not find
      tools.html#project-… on its own – scroll there once everything is in. */
