@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>One Humanity OS — OneHumanity Labs</title>
-  <meta name="description" content="One Humanity OS: a desktop for focus instead of information overload. Every app is a tile in a fixed grid – nothing overlaps, no pop-ups, no ads. Open source on Debian 13.">
+  <meta name="description" content="One Humanity OS: a desktop for focus instead of information overload. Every app is a tile in a fixed grid – nothing overlaps, no pop-ups, no ads. With an app store for open web apps from GitHub, each in its own sandbox. Open source on Debian 13.">
   <link rel="canonical" href="https://oneplanetonehumanity.com/os.html">
   <meta property="og:title" content="One Humanity OS — get work done">
   <meta property="og:description" content="A desktop for focus instead of information overload. Every app is a tile in a fixed grid. Open source.">
@@ -15,7 +15,7 @@
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <script>try{var t=localStorage.getItem('onehumanity-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <link rel="stylesheet" href="assets/site.css?v=20261205a">
-  <link rel="stylesheet" href="assets/home.css?v=20261205g">
+  <link rel="stylesheet" href="assets/home.css?v=20261206a">
   <link rel="stylesheet" href="assets/os.css?v=20261205c">
 </head>
 
@@ -106,11 +106,11 @@
           </li>
           <li>
             <h3 data-i18n="osW4Title">Private without effort</h3>
-            <p data-i18n="osW4Text">Logins and cookies live only in memory and are gone as soon as you close a tile. Only the browser cache stays – kept apart per website, limited in size, easy to clear or switch off. No account, no cloud.</p>
+            <p data-i18n="osW4Text">Today logins and cookies live only in memory and are gone when you close a tile; only the browser cache stays, kept apart per website. With the account manager you stay signed in – encrypted on the device. No account, no cloud.</p>
           </li>
           <li>
             <h3 data-i18n="osW5Title">Sealed by design</h3>
-            <p data-i18n="osW5Text">Web tiles reach neither the device itself nor your home network. The user profile has no terminal and no admin rights.</p>
+            <p data-i18n="osW5Text">Web tiles reach neither the device itself nor your home network. Apps from the store run in their own sandbox. The user profile has no terminal and no admin rights.</p>
           </li>
           <li>
             <h3 data-i18n="osW6Title">Light and open</h3>
@@ -161,6 +161,36 @@
             <p class="kicker" data-i18n="osR3Kicker">Apps</p>
             <h2 class="section-title" data-i18n="osR3Title">Apps that are already there.</h2>
             <p class="lead" data-i18n="osR3Text">Notes and calculator work offline and save locally. Documents, spreadsheets, slides and tasks (CryptPad, encrypted), whiteboard, diagrams, maps and Wikipedia come along as open web apps – no installing, no updating.</p>
+          </div>
+        </div>
+
+        <div class="os-row">
+          <figure><img src="img/os-store.svg" width="1280" height="800" loading="lazy"
+               alt="The app store searches GitHub for open web apps; before installing it shows source, version, checksum and the one site the app may reach" data-i18n-attr="alt:osAltStore"></figure>
+          <div>
+            <p class="kicker" data-i18n="osR5Kicker">App store · runs in the VM</p>
+            <h2 class="section-title" data-i18n="osR5Title">An app store that searches GitHub.</h2>
+            <p class="lead" data-i18n="osR5Text">Open web apps come straight from GitHub repositories. Before installing you see the source, version, checksum and every site the app may talk to. The store offers updates – the previous version is kept.</p>
+          </div>
+        </div>
+
+        <div class="os-row flip">
+          <figure><img src="img/os-sandbox.svg" width="1280" height="800" loading="lazy"
+               alt="An app inside its sandbox: it reaches only the site from its manifest; files, home network, system and other sites stay closed" data-i18n-attr="alt:osAltSandbox"></figure>
+          <div>
+            <p class="kicker" data-i18n="osR6Kicker">Sandbox</p>
+            <h2 class="section-title" data-i18n="osR6Title">Every app in its own sandbox.</h2>
+            <p class="lead" data-i18n="osR6Text">An app reads only its own files and reaches only the sites listed in its manifest. Your files, your home network, the system and every other site stay closed. Planned: desktop programs (Flatpak) as an optional extra – just as strict, with no access to your files and no network until you allow it.</p>
+          </div>
+        </div>
+
+        <div class="os-row">
+          <figure><img src="img/os-accounts.svg" width="1280" height="800" loading="lazy"
+               alt="Unlock once with the password, then every tile is signed in; logins are kept per website in encrypted storage" data-i18n-attr="alt:osAltAccounts"></figure>
+          <div>
+            <p class="kicker" data-i18n="osR7Kicker">Account manager · up next</p>
+            <h2 class="section-title" data-i18n="osR7Title">Unlock once. Signed in everywhere.</h2>
+            <p class="lead" data-i18n="osR7Text">Enter your password once at start – after that you stay signed in to your websites. Logins are kept per website in encrypted storage on the device. No account with us, no cloud. Signing out closes the storage again.</p>
           </div>
         </div>
 
@@ -222,16 +252,19 @@
         <div>
           <p class="kicker" data-i18n="osStatusKicker">Status</p>
           <h2 class="section-title" id="status-title" data-i18n="osStatusTitle">Where it stands.</h2>
-          <p class="lead" data-i18n="osStatusLead">Honestly: an MVP. It runs in a virtual machine and is tested automatically there. An image for real devices is next.</p>
+          <p class="lead" data-i18n="osStatusLead">Honestly: an MVP. It runs in a virtual machine, where more than 1,200 automatic checks pass. An image for real devices is the next big step.</p>
           <ul class="os-steps">
             <li class="done" data-i18n="osS1">Tiles in a fixed grid, more desktops, two screens</li>
             <li class="done" data-i18n="osS2">Central search, favourites, workspaces, included apps</li>
             <li class="done" data-i18n="osS3">Network lock, system-wide ad blocker, boot screen with the world heart</li>
             <li class="done" data-i18n="osS4">Settings, lock screen, black-and-white bar in German and English</li>
             <li class="done" data-i18n="osS7">Drag your own layouts, setup on first start, browser cache per website</li>
+            <li class="done" data-i18n="osS9">Free app store: find, check and install web apps from GitHub – each in its own sandbox</li>
+            <li class="done" data-i18n="osS10">Power saving for hidden tiles, signed system updates</li>
             <li class="now" data-i18n="osS5">MVP runs in the VM, code public on GitHub</li>
-            <li class="next" data-i18n="osS6">Next: its own image for real devices</li>
-            <li class="next" data-i18n="osS8">Planned: a free app store for open web apps from GitHub</li>
+            <li class="next" data-i18n="osS11">Next: account manager – unlock once, signed in everywhere</li>
+            <li class="next" data-i18n="osS6">Then: its own image for real devices</li>
+            <li class="next" data-i18n="osS12">Planned: desktop programs in a strict sandbox (optional)</li>
           </ul>
           <div class="home-cta left">
             <a class="btn primary" href="https://github.com/DesignStraub/onehumanity-os" target="_blank" rel="noopener" data-i18n="osCtaCode">Code on GitHub</a>
@@ -314,9 +347,9 @@
         osW3Title: 'In fünf Sekunden bereit',
         osW3Text: 'Vom Kernelstart bis zur Oberfläche in etwa 5 Sekunden. Keine Logo-Parade – das Weltherz, dann deine Kacheln. Einmal beim ersten Start einrichten, fertig.',
         osW4Title: 'Privat ohne Aufwand',
-        osW4Text: 'Anmeldungen und Cookies liegen nur im Arbeitsspeicher und sind weg, sobald du eine Kachel schließt. Nur der Browser-Cache bleibt – je Website getrennt, in der Größe begrenzt, mit einem Klick geleert oder abgeschaltet. Kein Konto, keine Cloud.',
+        osW4Text: 'Heute liegen Anmeldungen und Cookies nur im Arbeitsspeicher und sind weg, sobald du eine Kachel schließt; nur der Browser-Cache bleibt, je Website getrennt. Mit dem Account-Manager bleibst du angemeldet – verschlüsselt auf dem Gerät. Kein Konto, keine Cloud.',
         osW5Title: 'Abgeschottet von Grund auf',
-        osW5Text: 'Web-Kacheln erreichen weder das eigene Gerät noch dein Heimnetz. Das Benutzerprofil hat kein Terminal und keine Admin-Rechte.',
+        osW5Text: 'Web-Kacheln erreichen weder das eigene Gerät noch dein Heimnetz. Apps aus dem Store laufen in ihrer eigenen Sandbox. Das Benutzerprofil hat kein Terminal und keine Admin-Rechte.',
         osW6Title: 'Leicht und offen',
         osW6Text: 'Debian 13, Sway und ein kleiner Daemon, nur mit Pythons Standardbibliothek geschrieben. Open Source unter GPL-3.0.',
         osAltLayouts: 'Die fünf Aufteilungen: Voll, Hälften, Drittel, Spalten und Viertel',
@@ -334,6 +367,18 @@
         osAltApps: 'Die Suche ohne Text zeigt alle Apps: Notizen, Rechner, Dokument, Tabelle, Präsentation, Aufgaben, Whiteboard, Diagramm, Karten und Wikipedia',
         osR3Kicker: 'Apps',
         osR3Title: 'Apps, die schon da sind.',
+        osR5Kicker: 'App-Store · läuft in der VM',
+        osR5Title: 'Ein App-Store, der GitHub durchsucht.',
+        osR5Text: 'Offene Web-Apps kommen direkt aus GitHub-Repos. Vor dem Installieren siehst du Quelle, Version, Prüfsumme und jede Website, mit der die App sprechen darf. Updates bietet der Store an – die vorherige Version bleibt erhalten.',
+        osAltStore: 'Der App-Store durchsucht GitHub nach offenen Web-Apps; vor dem Installieren zeigt er Quelle, Version, Prüfsumme und die eine Website, die die App erreichen darf',
+        osR6Kicker: 'Sandbox',
+        osR6Title: 'Jede App in ihrer eigenen Sandbox.',
+        osR6Text: 'Eine App liest nur ihre eigenen Dateien und erreicht nur die Websites aus ihrem Manifest. Deine Dateien, dein Heimnetz, das System und alle anderen Seiten bleiben zu. Geplant: Desktop-Programme (Flatpak) als freiwillige Option – genauso streng, ohne Zugriff auf deine Dateien und ohne Netz, bis du es erlaubst.',
+        osAltSandbox: 'Eine App in ihrer Sandbox: Sie erreicht nur die Website aus ihrem Manifest; Dateien, Heimnetz, System und andere Seiten bleiben zu',
+        osR7Kicker: 'Account-Manager · als Nächstes',
+        osR7Title: 'Einmal entsperren. Überall angemeldet.',
+        osR7Text: 'Beim Start einmal das Passwort – danach bleibst du auf deinen Websites angemeldet. Die Anmeldungen liegen je Website getrennt in einem verschlüsselten Speicher auf dem Gerät. Kein Konto bei uns, keine Cloud. Abmelden schließt den Speicher wieder.',
+        osAltAccounts: 'Einmal mit dem Passwort entsperren, danach ist jede Kachel angemeldet; die Anmeldungen liegen je Website im verschlüsselten Speicher',
         osR3Text: 'Notizen und Rechner laufen offline und speichern lokal. Dokument, Tabelle, Präsentation und Aufgaben (CryptPad, verschlüsselt), Whiteboard, Diagramm, Karten und Wikipedia kommen als offene Web-Apps mit – nichts installieren, nichts aktualisieren.',
         osDarkKicker: 'Einrichtung · Einstellungen · Sperrbildschirm',
         osAltSetup: 'Einrichtung beim ersten Start: dunkle Karte mit dem Weltherz, Auswahl der Sprache, Tastaturbelegungen und ein Weiter-Knopf',
@@ -354,15 +399,18 @@
         osBootCap: 'Das echte Startbild, aufgenommen in der virtuellen Maschine.',
         osStatusKicker: 'Stand',
         osStatusTitle: 'Wo es steht.',
-        osStatusLead: 'Ehrlich gesagt: ein MVP. Es läuft in einer virtuellen Maschine und wird dort automatisch getestet. Ein Image für echte Geräte ist der nächste Schritt.',
+        osStatusLead: 'Ehrlich gesagt: ein MVP. Es läuft in einer virtuellen Maschine, dort laufen über 1.200 automatische Prüfungen grün. Ein Image für echte Geräte ist der nächste große Schritt.',
         osS1: 'Kacheln im festen Raster, weitere Desktops, zwei Bildschirme',
         osS2: 'Zentrale Suche, Favoriten, Arbeitsräume, mitgelieferte Apps',
         osS3: 'Netzsperre, systemweiter Werbeblocker, Startbild mit dem Weltherz',
         osS4: 'Einstellungen, Sperrbildschirm, schwarz-weiße Leiste auf Deutsch und Englisch',
         osS7: 'Eigene Aufteilungen per Ränder ziehen, Einrichtung beim ersten Start, Browser-Cache je Website',
         osS5: 'MVP läuft in der VM, Code öffentlich auf GitHub',
-        osS6: 'Als Nächstes: eigenes Image für echte Geräte',
-        osS8: 'Geplant: ein freier App-Store für offene Web-Apps aus GitHub'
+        osS6: 'Danach: eigenes Image für echte Geräte',
+        osS9: 'Freier App-Store: Web-Apps aus GitHub finden, prüfen, installieren – jede in eigener Sandbox',
+        osS10: 'Stromsparen für unsichtbare Kacheln, signierte System-Updates',
+        osS11: 'Als Nächstes: Account-Manager – einmal entsperren, überall angemeldet',
+        osS12: 'Geplant: Desktop-Programme in strenger Sandbox (optional)'
       },
       en: {}
     };

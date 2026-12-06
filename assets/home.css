@@ -108,6 +108,13 @@
   letter-spacing: -.015em;
   color: #a1a1a6;
 }
+.os-note{
+  max-width: 46ch;
+  margin: 14px auto 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #86868b;
+}
 .os-shot{
   margin: clamp(32px, 5vw, 56px) auto 0;
   max-width: 1040px;
