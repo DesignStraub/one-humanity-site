@@ -12,7 +12,7 @@ Die Seite ist live (`main` → GitHub Pages). Größere Änderungen auf einem ei
 - Logo: das Weltherz – steht für den Verbund der Menschheit
 - Rechtlicher Rahmen: MorphicMoons (Einzelunternehmen, Aachen) – nur im Impressum/Footer
 - Domain bleibt: oneplanetonehumanity.com
-- Sprachen: Deutsch und Englisch (DE/EN-Umschalter)
+- Sprachen: Englisch (Standard für alle, Marcello 06.12.2026) und Deutsch. Umschalter oben ist ein kleines Dropdown mit Flaggen (`.lang-menu` in allen Seiten, Flaggen `img/flag-en.svg`/`flag-de.svg`, Logik in `site.js`); gemerkt wird nur eine selbst getroffene Wahl (localStorage `oh-lang`), keine Browsersprache mehr.
 
 ## Positionierung
 Ein unabhängiges Lab aus Aachen. Wir bauen Roboter, entwickeln Spiele und Werkzeuge und gestalten 3D-Modelle zum Drucken. Verschiedene Projekte, eine Haltung: offen, lokal und für Menschen gemacht. Nicht auf einen Bereich (z. B. nur Robotik) verengen.

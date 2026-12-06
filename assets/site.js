@@ -197,24 +197,66 @@
     langButtons.forEach(function (btn) {
       var active = btn.getAttribute('data-lang') === lang;
       btn.classList.toggle('active', active);
-      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.setAttribute('aria-checked', active ? 'true' : 'false');
     });
-
-    try { localStorage.setItem('onehumanity-lang', lang); } catch (e) { /* private mode */ }
+    /* the closed dropdown shows the current flag and code */
+    document.querySelectorAll('[data-lang-menu] .lang-current').forEach(function (cur) {
+      var flag = cur.querySelector('.flag'), code = cur.querySelector('.lang-code');
+      if (flag) flag.className = 'flag flag-' + lang;
+      if (code) code.textContent = lang.toUpperCase();
+    });
 
     /* let other scripts (projects.render.js) rebuild their markup */
     window.OH_LANG = lang;
     document.dispatchEvent(new CustomEvent('oh:langchange', { detail: { lang: lang } }));
   }
 
-  langButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () { setLang(btn.getAttribute('data-lang')); });
+  /* language dropdown: closed it shows flag + code, open it lists the languages */
+  function closeLangMenus() {
+    document.querySelectorAll('[data-lang-menu]').forEach(function (m) {
+      m.classList.remove('open');
+      var b = m.querySelector('.lang-current'), l = m.querySelector('.lang-list');
+      if (b) b.setAttribute('aria-expanded', 'false');
+      if (l) l.hidden = true;
+    });
+  }
+  document.querySelectorAll('[data-lang-menu]').forEach(function (menu) {
+    var cur = menu.querySelector('.lang-current'), list = menu.querySelector('.lang-list');
+    if (!cur || !list) return;
+    cur.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = !menu.classList.contains('open');
+      closeLangMenus();
+      if (open) {
+        menu.classList.add('open'); list.hidden = false; cur.setAttribute('aria-expanded', 'true');
+        var active = list.querySelector('.active'); if (active) active.focus();
+      }
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('[data-lang-menu]')) closeLangMenus();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.querySelector('[data-lang-menu].open')) {
+      var cur = document.querySelector('[data-lang-menu].open .lang-current');
+      closeLangMenus(); if (cur) cur.focus();
+    }
   });
 
+  langButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var lang = btn.getAttribute('data-lang');
+      /* remember only a choice the visitor made themselves */
+      try { localStorage.setItem('oh-lang', lang); } catch (e) { /* private mode */ }
+      setLang(lang);
+      closeLangMenus();
+    });
+  });
+
+  /* English is the default; German only when the visitor picked it */
   var stored = null;
-  try { stored = localStorage.getItem('onehumanity-lang'); } catch (e) { /* ignore */ }
-  var browserLang = (navigator.language || 'en').toLowerCase().indexOf('de') === 0 ? 'de' : 'en';
-  setLang(stored || browserLang);
+  try { stored = localStorage.getItem('oh-lang'); } catch (e) { /* ignore */ }
+  setLang(stored || 'en');
 
   /* --- sticker tilt ---------------------------------------------------- */
   var stickerCard = document.querySelector('[data-sticker]');

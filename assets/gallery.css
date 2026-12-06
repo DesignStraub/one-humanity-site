@@ -277,7 +277,7 @@ html:has(.gallery-page), .gallery-page{ touch-action: pan-x pan-y; -webkit-text-
 .g-hud-top > *{ pointer-events: auto; }
 .gallery-page:not(.is-touring) .g-rooms,
 .gallery-page:not(.is-touring) .g-toast{ visibility: hidden; }
-.g-brand, .g-pill, .g-hud-actions .lang-toggle{
+.g-brand, .g-pill, .g-hud-actions .lang-current{
   border: 1px solid var(--g-line);
   background: var(--g-glass-soft);
   -webkit-backdrop-filter: var(--g-blur);
@@ -309,8 +309,12 @@ html:has(.gallery-page), .gallery-page{ touch-action: pan-x pan-y; -webkit-text-
   text-decoration: none;
 }
 .g-pill:hover{ background: var(--g-glass); }
-.g-hud-actions .lang-toggle button{ color: var(--g-ink-soft); }
-.g-hud-actions .lang-toggle button.active{ color: #101826; background: var(--g-ink); }
+.g-hud-actions .lang-current{ height: 40px; color: var(--g-ink); }
+.g-hud-actions .lang-current:hover, .g-hud-actions .lang-menu.open .lang-current{ background: var(--g-glass); }
+.g-hud-actions .lang-list{ background: #0d1320; border-color: var(--g-line); }
+.g-hud-actions .lang-list button{ color: var(--g-ink); }
+.g-hud-actions .lang-list button:hover{ background: rgba(255,255,255,.08); }
+.g-hud-actions .lang-list button.active::after{ background: var(--g-ink); }
 
 /* --- quick navigation (top) -------------------------------------------- */
 .g-rooms{
@@ -529,7 +533,7 @@ html:has(.gallery-page), .gallery-page{ touch-action: pan-x pan-y; -webkit-text-
   .g-hud-actions{ gap: 4px; }
   .g-pill{ min-height: 36px; padding: 0 10px; font-size: 13px; }
   .g-sound{ width: 36px; }
-  .g-hud-actions .lang-toggle button{ padding: 7px 8px; font-size: 12px; }
+  .g-hud-actions .lang-current{ height: 36px; padding: 0 8px; font-size: 12px; }
   .g-hud-top{ flex-wrap: wrap; row-gap: 8px; }
   .g-rooms{ order: 3; flex: 1 1 100%; justify-content: flex-start; }
   .g-rooms button{ flex: 1 1 auto; padding: 0 5px; font-size: 12.5px; min-height: 34px; }

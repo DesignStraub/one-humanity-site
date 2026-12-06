@@ -449,31 +449,78 @@ h1 + .lead,
   margin-left: 6px;
 }
 
-.lang-toggle{
+/* language dropdown: flag + code, opens a small list */
+.lang-menu{ position: relative; }
+.lang-current{
   display: inline-flex;
-  gap: 2px;
-  padding: 3px;
-  border-radius: var(--r-pill);
-  background: var(--tint);
-}
-.lang-toggle button{
-  padding: 6px 11px;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 10px;
   border: 0;
   border-radius: var(--r-pill);
-  background: transparent;
+  background: var(--tint);
   font: inherit;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 650;
   letter-spacing: .04em;
-  color: var(--ink-soft);
+  color: var(--ink);
   cursor: pointer;
-  transition: background .18s ease, color .18s ease;
+  transition: background .18s ease;
 }
-.lang-toggle button:hover{ color: var(--ink); }
-.lang-toggle button.active{
-  background: var(--surface-hover);
-  color: var(--brand);
-  box-shadow: var(--shadow-sm);
+.lang-current:hover, .lang-menu.open .lang-current{ background: var(--surface-hover); }
+.lang-caret{ opacity: .6; transition: transform .2s ease; }
+.lang-menu.open .lang-caret{ transform: rotate(180deg); }
+.flag{
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 14px;
+  border-radius: 3px;
+  background: center / cover no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.12);
+}
+.flag-en{ background-image: url("../img/flag-en.svg"); }
+.flag-de{ background-image: url("../img/flag-de.svg"); }
+.lang-list{
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  display: grid;
+  gap: 2px;
+  min-width: 160px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: var(--shadow-lg);
+}
+.lang-list[hidden]{ display: none; }
+.lang-list button{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.lang-list button:hover, .lang-list button:focus-visible{ background: var(--tint); outline: none; }
+.lang-list button.active{ font-weight: 650; }
+.lang-list button.active::after{
+  content: "";
+  width: 8px; height: 8px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--ink);
 }
 
 .nav-toggle{
@@ -540,7 +587,6 @@ h1 + .lead,
   }
   .nav.open .nav-links{ display: flex; }
   .nav-link{ padding: 12px 14px; font-size: 16px; }
-  .lang-toggle button{ padding: 9px 12px; }
 }
 
 /* ==========================================================================
@@ -1587,7 +1633,7 @@ figure.media figcaption{
   .brand{ gap: 8px; padding: 4px 2px; }
   .brand .title{ font-size: 15px; }
   .nav-actions{ gap: 4px; margin-left: 0; }
-  .lang-toggle button{ padding: 8px 9px; }
+  .lang-current{ padding: 0 8px; gap: 5px; }
   .theme-toggle, .nav-toggle{ width: 40px; height: 40px; }
 }
 
@@ -2136,9 +2182,8 @@ h1, h2, h3, h4{ font-weight: 650; letter-spacing: -.025em; }
 .nav-link{ padding: 6px 11px; font-size: 14px; color: var(--ink-soft); border: 0; }
 .nav-link:hover{ background: none; color: var(--ink); transform: none; }
 .nav-link[aria-current="page"]{ background: none; color: var(--ink); }
-.lang-toggle{ background: none; padding: 0; }
-.lang-toggle button{ padding: 5px 8px; font-size: 12px; }
-.lang-toggle button.active{ background: var(--tint); box-shadow: none; }
+.lang-current{ height: 34px; padding: 0 9px; font-size: 12px; background: none; }
+.lang-current:hover, .lang-menu.open .lang-current{ background: var(--tint); }
 .theme-toggle{ width: 34px; height: 34px; border: 0; background: none; box-shadow: none; }
 .nav-toggle{ width: 38px; height: 38px; border: 0; background: none; }
 
@@ -2213,6 +2258,6 @@ h1, h2, h3, h4{ font-weight: 650; letter-spacing: -.025em; }
 .hero{ padding-top: calc(var(--nav-h) + clamp(48px, 8vw, 96px)); padding-bottom: clamp(40px, 6vw, 72px); }
 /* phones: the bar keeps logo, gallery and menu; language and theme move into the open menu */
 @media (max-width: 520px){
-  .nav:not(.open) .lang-toggle,
+  .nav:not(.open) .lang-menu,
   .nav:not(.open) .theme-toggle{ display: none; }
 }
