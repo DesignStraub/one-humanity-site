@@ -10,9 +10,22 @@
 
 /* --- hero ---------------------------------------------------------------- */
 .h-hero-wrap{
+  position: relative;
+  overflow: hidden;
   padding: calc(var(--nav-h) + clamp(56px, 9vw, 120px)) 0 clamp(44px, 6vw, 80px);
   text-align: center;
 }
+.h-hero-wrap > .wrap{ position: relative; z-index: 1; }
+/* Yusu's head as a turning cloud of dots (assets/hero-dots.js) */
+.hero-dots{
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+.hero-dots.is-on{ opacity: 1; }
 .announce{
   display: inline-flex;
   align-items: center;
@@ -327,9 +340,6 @@
   border-radius: var(--r-xl);
   background: #000;
   color: #f5f5f7;
-  background-image: radial-gradient(1px 1px at 12% 30%, #fff, transparent), radial-gradient(1px 1px at 32% 70%, rgba(255,255,255,.7), transparent),
-    radial-gradient(1.5px 1.5px at 58% 22%, #fff, transparent), radial-gradient(1px 1px at 76% 64%, rgba(255,255,255,.6), transparent),
-    radial-gradient(1px 1px at 90% 34%, #fff, transparent), radial-gradient(1px 1px at 46% 86%, rgba(255,255,255,.5), transparent);
 }
 .gallery-banner{ border: 1px solid rgba(255,255,255,.08); }
 .home .os{ border-block: 1px solid rgba(255,255,255,.06); }
