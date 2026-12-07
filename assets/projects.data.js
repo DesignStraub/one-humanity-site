@@ -150,7 +150,7 @@ window.OH_PROJECTS = [
       label: { de: 'Dateien & Code', en: 'Files & code' }
     },
     follow: {
-      href: 'https://www.youtube.com/@marcelloswigswag',
+      href: 'https://www.youtube.com/@OneHumanityLab',
       label: { de: 'Updates auf YouTube', en: 'Updates on YouTube' }
     },
     // the concept wall in the 3D gallery; `inside` is shown when you ask Yusu about the head

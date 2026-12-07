@@ -26,6 +26,19 @@
   transition: opacity 1.6s ease;
 }
 .hero-dots.is-on{ opacity: 1; }
+/* round arrow down to the robot */
+.hero-down{
+  display: inline-grid; place-items: center;
+  width: 52px; height: 52px; margin-top: clamp(28px, 4vw, 44px);
+  border-radius: 50%;
+  background: var(--primary); color: var(--on-primary);
+  transition: transform .2s ease, opacity .2s ease;
+  animation: hero-bob 2.4s ease-in-out infinite;
+}
+.hero-down:hover{ opacity: .85; }
+.hero-down:focus-visible{ outline: 2px solid var(--focus); outline-offset: 4px; }
+@keyframes hero-bob{ 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce){ .hero-down{ animation: none; } }
 .announce{
   display: inline-flex;
   align-items: center;

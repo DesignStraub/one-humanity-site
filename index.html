@@ -17,7 +17,7 @@
   <script>(function(){var h=location.hash.slice(1);if(h==='os')return location.replace('os.html');if(/^(project-|kunst$|art$|apps$|online$|werkstatt$|workshop$|foyer$|start$|home$)/.test(h))location.replace('galerie.html#'+h);})();</script>
 
   <link rel="stylesheet" href="assets/site.css?v=20261206a">
-  <link rel="stylesheet" href="assets/home.css?v=20261206b">
+  <link rel="stylesheet" href="assets/home.css?v=20261207a">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -75,10 +75,9 @@
       <div class="wrap">
         <h1 class="home-title" data-i18n="heroTitle">Technology that belongs to people.</h1>
         <p class="home-lead" data-i18n="heroLead">OneHumanity Labs builds a robot in Aachen – plus games, tools and an operating system. Open, local and made for people.</p>
-        <div class="home-cta">
-          <a class="btn primary" href="#robotics" data-i18n="heroCtaRobot">Meet our robot</a>
-          <a class="btn" href="#projekte" data-i18n="heroCtaProjects">All projects</a>
-        </div>
+        <a class="hero-down" href="#robotics" aria-label="Meet our robot" data-i18n-attr="aria-label:heroCtaRobot">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
       </div>
     </header>
 
@@ -181,7 +180,7 @@
         <h2 class="section-title" id="mitmachen-title" data-i18n="takePartTitle">Follow along, play, rebuild.</h2>
         <ul class="join-list">
           <li><a href="https://github.com/DesignStraub" target="_blank" rel="noopener"><strong>GitHub</strong><span data-i18n="hintFiles">Code, firmware, CAD and circuit boards</span></a></li>
-          <li><a href="https://www.youtube.com/@marcelloswigswag" target="_blank" rel="noopener"><strong>YouTube</strong><span data-i18n="hintYoutube">Progress on robots, games and everything on the bench</span></a></li>
+          <li><a href="https://www.youtube.com/@OneHumanityLab" target="_blank" rel="noopener"><strong>YouTube</strong><span data-i18n="hintYoutube">Progress on robots, games and everything on the bench</span></a></li>
           <li><a href="https://onehumanity.itch.io" target="_blank" rel="noopener"><strong>itch.io</strong><span data-i18n="hintItch">Our games, free to play</span></a></li>
           <li><a href="https://makerworld.com/@MarcelloStr" target="_blank" rel="noopener"><strong>MakerWorld</strong><span data-i18n="hintPrint">Print files for the 3D designs</span></a></li>
           <li><a href="https://oneplanetonehumanity.etsy.com" target="_blank" rel="noopener"><strong>Etsy</strong><span data-i18n="hintSupport">Stickers, bookmarks and finished pieces</span></a></li>
@@ -225,7 +224,7 @@
         <div class="footer-col">
           <h2 data-i18n="footerOpen">Open</h2>
           <ul class="footer-nav">
-            <li><a href="https://www.youtube.com/@marcelloswigswag" target="_blank" rel="noopener">YouTube · One Humanity Lab</a></li>
+            <li><a href="https://www.youtube.com/@OneHumanityLab" target="_blank" rel="noopener">YouTube · One Humanity Lab</a></li>
             <li><a href="https://www.instagram.com/marcelloswigswag/" target="_blank" rel="noopener">Instagram</a></li>
             <li><a href="https://github.com/DesignStraub" target="_blank" rel="noopener">GitHub</a></li>
             <li><a href="https://makerworld.com/@MarcelloStr" target="_blank" rel="noopener">MakerWorld</a></li>
@@ -257,7 +256,6 @@
         yusuCtaMore: 'Alle Etappen',
         navMore: 'Weitere Projekte',
         heroCtaRobot: 'Unseren Roboter kennenlernen',
-        heroCtaProjects: 'Alle Projekte',
         roboSub: 'Ein Begleiter, kein Diener.',
         roboAlt: 'Yusu in voller Größe als weiße Konturlinien auf Schwarz: schlanker Low-Poly-Roboter mit Gelenken an Armen und Beinen, runden Augen hinter dem Visier und Turnschuhen',
         roboF1T: 'Offline',
@@ -314,7 +312,6 @@
         yusuCtaMore: 'All stages',
         navMore: 'More projects',
         heroCtaRobot: 'Meet our robot',
-        heroCtaProjects: 'All projects',
         roboSub: 'A companion, not a servant.',
         roboAlt: 'Yusu at full size as white contour lines on black: a slim low-poly robot with jointed arms and legs, round eyes behind the visor and sneakers',
         roboF1T: 'Offline',
