@@ -42,7 +42,7 @@ const DOOR_H = 3.2;
 const MAX_TEX = coarse ? 768 : 1280;
 
 const LINKS = {
-  youtube: 'https://www.youtube.com/@marcelloswigswag',
+  youtube: 'https://www.youtube.com/@OneHumanityLab',
   instagram: 'https://www.instagram.com/marcelloswigswag/',
   github: 'https://github.com/DesignStraub',
   makerworld: 'https://makerworld.com/@MarcelloStr',
