@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>OneHumanity Labs — One Planet, One Humanity</title>
-  <meta name="description" content="OneHumanity Labs aus Aachen baut Technik, die Menschen gehört: One Humanity OS, den Roboter Yusu, Spiele, Werkzeuge und 3D-Design. Offen, lokal und für Menschen gemacht.">
+  <meta name="description" content="OneHumanity Labs from Aachen builds Yusu, a companion robot – plus games, tools, an operating system and 3D designs. Open, local and made for people.">
   <link rel="canonical" href="https://oneplanetonehumanity.com/">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="OneHumanity Labs — One Planet, One Humanity">
-  <meta property="og:description" content="Technology that belongs to people: One Humanity OS, the robot Yusu, games, tools and 3D design – from Aachen.">
+  <meta property="og:description" content="Yusu, a companion robot from Aachen – plus games, tools, an operating system and 3D designs. Open, local and made for people.">
   <meta property="og:image" content="https://oneplanetonehumanity.com/img/yusu-body-full.jpg">
 
   <!-- links from the time the 3D gallery was the start page (/#kunst, /#project-yusu …) still lead into it -->
-  <script>(function(){var h=location.hash.slice(1);if(/^(project-|kunst$|art$|apps$|online$|werkstatt$|workshop$|foyer$|start$|home$)/.test(h))location.replace('galerie.html#'+h);})();</script>
+  <script>(function(){var h=location.hash.slice(1);if(h==='os')return location.replace('os.html');if(/^(project-|kunst$|art$|apps$|online$|werkstatt$|workshop$|foyer$|start$|home$)/.test(h))location.replace('galerie.html#'+h);})();</script>
 
   <link rel="stylesheet" href="assets/site.css?v=20261206a">
   <link rel="stylesheet" href="assets/home.css?v=20261206b">
@@ -60,7 +60,6 @@
     </div>
 
     <div class="nav-links" id="nav-links">
-      <a class="nav-link" href="#os">OS</a>
       <a class="nav-link" href="#robotics">Robotics</a>
       <a class="nav-link" href="#projekte" data-i18n="navMore">More projects</a>
       <a class="nav-link" href="#ueber" data-i18n="navAbout">About</a>
@@ -75,42 +74,13 @@
     <header class="h-hero-wrap" id="top" data-hero-dots>
       <div class="wrap">
         <h1 class="home-title" data-i18n="heroTitle">Technology that belongs to people.</h1>
-        <p class="home-lead" data-i18n="heroLead">OneHumanity Labs builds an operating system, a robot, games and tools in Aachen – open, local and made for people.</p>
+        <p class="home-lead" data-i18n="heroLead">OneHumanity Labs builds a robot in Aachen – plus games, tools and an operating system. Open, local and made for people.</p>
         <div class="home-cta">
-          <a class="btn primary" href="os.html" data-i18n="heroCtaOs">Discover One Humanity OS</a>
-          <a class="btn" href="#robotics" data-i18n="heroCtaRobot">Meet our robot</a>
+          <a class="btn primary" href="#robotics" data-i18n="heroCtaRobot">Meet our robot</a>
+          <a class="btn" href="#projekte" data-i18n="heroCtaProjects">All projects</a>
         </div>
       </div>
     </header>
-
-    <!-- ================= ONE HUMANITY OS ================= -->
-    <section id="os" class="os on-deep" aria-labelledby="os-title">
-      <div class="wrap">
-        <div class="os-head">
-          <p class="os-kicker"><span class="announce-tag is-light" data-i18n="annTag">New</span> <span data-i18n="osKicker">Linux distribution · open source · MVP</span></p>
-          <h2 class="os-title" id="os-title">One Humanity OS</h2>
-          <p class="os-sub" data-i18n="osSub">Every app is a tile. Nothing overlaps. Nothing distracts.</p>
-          <p class="os-note" data-i18n="osNote">With its own app store for open apps from GitHub – every app runs in its own sandbox.</p>
-        </div>
-
-        <a class="os-shot" href="os.html" aria-label="More about the OS" data-i18n-attr="aria-label:osCtaMore">
-          <img src="img/os-desktop.svg" width="1280" height="800"
-               alt="One Humanity OS: three tiles in a fixed grid – a document, notes and a calculator – with the bar below: search, layouts, favourites and clock"
-               data-i18n-attr="alt:osAlt">
-        </a>
-
-        <ul class="os-stats">
-          <li><strong>≈ 5 s</strong><span data-i18n="osStat1">from kernel start to the desktop</span></li>
-          <li><strong>5</strong><span data-i18n="osStat2">layouts – or drag your own</span></li>
-          <li><strong>0</strong><span data-i18n="osStat3">dependencies beyond Python’s standard library</span></li>
-        </ul>
-
-        <div class="home-cta os-cta">
-          <a class="btn primary" href="os.html" data-i18n="osCtaMore">More about the OS</a>
-          <a class="btn" href="https://github.com/DesignStraub/onehumanity-os" target="_blank" rel="noopener" data-i18n="osCtaCode">Code on GitHub</a>
-        </div>
-      </div>
-    </section>
 
     <!-- ================= ROBOTICS ================= -->
     <section id="robotics" class="robo" aria-labelledby="robo-title">
@@ -157,12 +127,13 @@
           </div>
           <div class="chips" role="group" aria-label="Filter" data-i18n-attr="aria-label:railFilter">
             <button type="button" class="chip" data-rail-filter="all" aria-pressed="true" data-i18n="chipAll">All</button>
+            <button type="button" class="chip" data-rail-filter="robotics" aria-pressed="false">Robotics</button>
             <button type="button" class="chip" data-rail-filter="tools" aria-pressed="false">Tools</button>
             <button type="button" class="chip" data-rail-filter="design" aria-pressed="false" data-i18n="navDesign">3D design</button>
             <button type="button" class="chip" data-rail-filter="games" aria-pressed="false">Games</button>
           </div>
         </div>
-        <ol class="proj-grid" data-projects="rail" data-exclude="onehumanity-os,yusu" data-order="tools,robotics,design,games"></ol>
+        <ol class="proj-grid" data-projects="rail" data-exclude="yusu" data-order="robotics,tools,design,games"></ol>
         <div class="proj-more">
           <button type="button" class="btn" data-rail-more aria-expanded="false" hidden></button>
           <a class="btn" href="tools.html" data-i18n="rmAll">Project overview</a>
@@ -279,23 +250,14 @@
         navAbout: 'Über uns',
         annTag: 'Neu',
         heroTitle: 'Technik, die Menschen gehört.',
-        heroLead: 'OneHumanity Labs baut in Aachen ein Betriebssystem, einen Roboter, Spiele und Werkzeuge – offen, lokal und für Menschen gemacht.',
-        heroCtaOs: 'One Humanity OS entdecken',
+        heroLead: 'OneHumanity Labs baut in Aachen einen Roboter – dazu Spiele, Werkzeuge und ein Betriebssystem. Offen, lokal und für Menschen gemacht.',
         heroCtaGallery: '3D-Galerie betreten',
-        osKicker: 'Linux-Distribution · Open Source · MVP',
-        osSub: 'Jede App eine Kachel. Nichts überlappt. Nichts lenkt ab.',
-        osNote: 'Mit eigenem App-Store für offene Apps aus GitHub – jede App läuft in ihrer eigenen Sandbox.',
-        osAlt: 'One Humanity OS: drei Kacheln im festen Raster – ein Dokument, Notizen und ein Rechner – darunter die Leiste mit Suche, Aufteilungen, Favoriten und Uhr',
-        osStat1: 'vom Kernelstart bis zur Oberfläche',
-        osStat2: 'Aufteilungen – oder eigene per Ränder ziehen',
-        osStat3: 'Abhängigkeiten außer Pythons Standardbibliothek',
-        osCtaCode: 'Code auf GitHub',
-        osCtaMore: 'Mehr zum OS',
         yusuStatus: 'In Entwicklung',
         yusuCtaGallery: 'Yusu in 3D treffen',
         yusuCtaMore: 'Alle Etappen',
         navMore: 'Weitere Projekte',
         heroCtaRobot: 'Unseren Roboter kennenlernen',
+        heroCtaProjects: 'Alle Projekte',
         roboSub: 'Ein Begleiter, kein Diener.',
         roboAlt: 'Yusu in voller Größe als weiße Konturlinien auf Schwarz: schlanker Low-Poly-Roboter mit Gelenken an Armen und Beinen, runden Augen hinter dem Visier und Turnschuhen',
         roboF1T: 'Offline',
@@ -345,23 +307,14 @@
         navAbout: 'About',
         annTag: 'New',
         heroTitle: 'Technology that belongs to people.',
-        heroLead: 'OneHumanity Labs builds an operating system, a robot, games and tools in Aachen – open, local and made for people.',
-        heroCtaOs: 'Discover One Humanity OS',
+        heroLead: 'OneHumanity Labs builds a robot in Aachen – plus games, tools and an operating system. Open, local and made for people.',
         heroCtaGallery: 'Enter the 3D gallery',
-        osKicker: 'Linux distribution · open source · MVP',
-        osSub: 'Every app is a tile. Nothing overlaps. Nothing distracts.',
-        osNote: 'With its own app store for open apps from GitHub – every app runs in its own sandbox.',
-        osAlt: 'One Humanity OS: three tiles in a fixed grid – a document, notes and a calculator – with the bar below: search, layouts, favourites and clock',
-        osStat1: 'from kernel start to the desktop',
-        osStat2: 'layouts – or drag your own',
-        osStat3: 'dependencies beyond Python’s standard library',
-        osCtaCode: 'Code on GitHub',
-        osCtaMore: 'More about the OS',
         yusuStatus: 'In development',
         yusuCtaGallery: 'Meet Yusu in 3D',
         yusuCtaMore: 'All stages',
         navMore: 'More projects',
         heroCtaRobot: 'Meet our robot',
+        heroCtaProjects: 'All projects',
         roboSub: 'A companion, not a servant.',
         roboAlt: 'Yusu at full size as white contour lines on black: a slim low-poly robot with jointed arms and legs, round eyes behind the visor and sneakers',
         roboF1T: 'Offline',
