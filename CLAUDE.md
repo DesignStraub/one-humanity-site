@@ -70,7 +70,7 @@ Entscheidung (Marcello, 25.11.2026): eine 3D-Galerie, durch die man läuft – �
 
 Konzept, wie daraus ein Baukasten für alle werden kann (Datenformat `museum.data.js`, Claude-Skill, Web-App): `docs/museum-baukasten.md` (öffentlich im Repo).
 
-`tools.html` („Alle Projekte“): Sprung-Chips, große Karten mit allen Etappen je Bereich, 3D-Design-Karten, Archiv als kompakte Liste (`data-projects="index:archive"`).
+`tools.html` („Alle Projekte“): Sprung-Chips, große Karten mit allen Etappen je Bereich (Reihenfolge Robotics → Tools → 3D-Design → Games, Games zuletzt – Marcello, 09.12.2026), 3D-Design-Karten, Archiv als kompakte Liste (`data-projects="index:archive"`).
 
 ## Links
 - YouTube (One Humanity Lab): https://www.youtube.com/@OneHumanityLab
