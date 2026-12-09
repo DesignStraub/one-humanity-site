@@ -22,7 +22,7 @@ import WORLD_HEART from './models/world-heart.js?v=20261126i';
 
 const PROJECTS = window.OH_PROJECTS || [];
 const ARTWORKS = window.OH_ARTWORKS || [];
-const ART_PROFILE = window.OH_ARTWORKS_PROFILE || 'https://www.instagram.com/marcelloswigswag/';
+const ART_PROFILE = window.OH_ARTWORKS_PROFILE || '';
 const R = window.OH_RENDER;
 
 const projectById = (id) => PROJECTS.find((p) => p.id === id);
@@ -43,12 +43,10 @@ const MAX_TEX = coarse ? 768 : 1280;
 
 const LINKS = {
   youtube: 'https://www.youtube.com/@OneHumanityLab',
-  instagram: 'https://www.instagram.com/marcelloswigswag/',
   github: 'https://github.com/DesignStraub',
   makerworld: 'https://makerworld.com/@MarcelloStr',
   itch: 'https://onehumanity.itch.io',
-  stickers: 'https://docs.google.com/forms/d/e/1FAIpQLScWkpiObt9dsZZTg1nW82hWRVyb8-oSdZoOqfZSrBDZrqmtzw/viewform',
-  etsy: 'https://oneplanetonehumanity.etsy.com'
+  stickers: 'https://docs.google.com/forms/d/e/1FAIpQLScWkpiObt9dsZZTg1nW82hWRVyb8-oSdZoOqfZSrBDZrqmtzw/viewform'
 };
 
 /* Words that appear inside the 3D rooms and in the panels. */
@@ -56,7 +54,7 @@ const TEXT = {
   de: {
     foyer: 'Start', robotics: 'Robotics', games: 'Games', werkstatt: 'Werkstatt', kunst: 'Kunst', apps: 'Apps',
     appsTitle: 'Online ausprobieren', appsNote: 'Läuft im Browser – ohne Konto, ohne Installation.', appOpen: 'Jetzt öffnen ↗',
-    werkstattSub: 'Tools & 3D-Design', kunstSub: 'Art · @marcelloswigswag', roboticsSub: 'Hauptraum · Yusu',
+    werkstattSub: 'Tools & 3D-Design', kunstSub: 'Art', roboticsSub: 'Hauptraum · Yusu',
     gamesSub: 'Dahinter: Kunst',
     appsSub: 'Im Browser ausprobieren',
     welcomeLead: 'Ein unabhängiges Lab aus Aachen. Wir bauen Roboter, entwickeln Spiele und Werkzeuge, gestalten 3D-Modelle und machen Kunst. Verschiedene Projekte, eine Haltung.',
@@ -74,11 +72,11 @@ const TEXT = {
     planTitle: 'Etappen', planDone: '{n} von {m} geschafft', openMore: coarse ? 'Antippen für mehr →' : 'Klicken für mehr →',
     toolsTitle: 'Tools', benchTitle: 'Auf der Werkbank', workshopTitle: 'Die Werkstatt',
     workshopText: '3D-Druck, Elektronik, Lötstation, CAD und ein Schreibtisch für Code – alles für die erste Version eines Projekts steht in einem Raum in Aachen.',
-    artSoon: 'Artworks folgen', comingSoon: 'Bald hier', artDoorText: 'Bis dahin findest du alle Bilder auf Instagram.', artSoonText: 'Bis dahin alles auf Instagram unter @marcelloswigswag.',
+    artSoon: 'Artworks folgen', comingSoon: 'Bald hier', artDoorText: 'Hier entsteht ein Raum für Bilder und Skizzen.', artSoonText: 'Hier entsteht ein Raum für Bilder und Skizzen.',
     artWall: 'Bilder, Zeichnungen, Experimente.',
     itchSign: 'Alle Spiele auf itch.io',
     allStages: 'Alle Etappen auf der Projektseite →', toProject: '← Zurück zu Yusu',
-    onInstagram: 'Auf Instagram ansehen', clickHint: 'Anklicken für mehr',
+    onView: 'Mehr ansehen', clickHint: 'Anklicken für mehr',
     renderCaption: 'Der erste Entwurf als Render',
     hintMouse: 'Klicken, dann mit der Maus umsehen · WASD zum Laufen · Yusu anklicken zum Reden',
     hintDrag: 'Ziehen zum Umsehen · Boden anklicken zum Hingehen · WASD zum Laufen · Yusu anklicken zum Reden',
@@ -106,20 +104,18 @@ const TEXT = {
     ready: 'Bereit.', loading: 'Galerie wird geladen …',
     noWebgl: 'Dein Browser kann die 3D-Galerie leider nicht anzeigen – die Übersicht funktioniert überall.',
     ytHint: 'Walkthroughs und Fortschritte zu Robotern, Spielen und allem anderen auf der Werkbank.',
-    igHint: 'Artworks, Skizzen und Einblicke in die Werkstatt.',
     ghHint: 'Spiele, Firmware, CAD und Platinen.',
     mwHint: 'Druckdateien zu allem aus dem Bereich 3D-Design.',
     itchHint: 'Kostenlos herunterladen und spielen.',
     stickerHint: 'Limitierte kostenlose Sets – Druck und Versand übernehmen wir.',
-    etsyHint: 'Sticker, Lesezeichen und fertige Stücke. Jeder Kauf fließt ins nächste Projekt.',
-    ytLabel: 'One Humanity Lab auf YouTube', igLabel: '@marcelloswigswag auf Instagram',
+    ytLabel: 'One Humanity Lab auf YouTube',
     ghLabel: 'Code & Dateien auf GitHub', mwLabel: '3D-Modelle auf MakerWorld', itchLabel: 'Spiele auf itch.io',
-    stickerLabel: 'Kostenloses Sticker-Set anfragen', etsyLabel: 'Zum Shop'
+    stickerLabel: 'Kostenloses Sticker-Set anfragen'
   },
   en: {
     foyer: 'Home', robotics: 'Robotics', games: 'Games', werkstatt: 'Workshop', kunst: 'Art', apps: 'Apps',
     appsTitle: 'Try it online', appsNote: 'Runs in the browser – no account, nothing to install.', appOpen: 'Open now ↗',
-    werkstattSub: 'Tools & 3D design', kunstSub: 'Art · @marcelloswigswag', roboticsSub: 'Main hall · Yusu',
+    werkstattSub: 'Tools & 3D design', kunstSub: 'Art', roboticsSub: 'Main hall · Yusu',
     gamesSub: 'Behind it: art',
     appsSub: 'Try in the browser',
     welcomeLead: 'An independent lab from Aachen. We build robots, make games and tools, design 3D models and make art. Different projects, one attitude.',
@@ -137,11 +133,11 @@ const TEXT = {
     planTitle: 'Milestones', planDone: '{n} of {m} done', openMore: coarse ? 'Tap for more →' : 'Click for more →',
     toolsTitle: 'Tools', benchTitle: 'On the workbench', workshopTitle: 'The workshop',
     workshopText: '3D printing, electronics, soldering station, CAD and a desk for code – everything for the first version of a project is in one room in Aachen.',
-    artSoon: 'Artworks coming soon', comingSoon: 'Coming soon', artDoorText: 'Until then, all the pictures are on Instagram.', artSoonText: 'Until then, everything is on Instagram as @marcelloswigswag.',
+    artSoon: 'Artworks coming soon', comingSoon: 'Coming soon', artDoorText: 'A room for pictures and sketches is on its way.', artSoonText: 'A room for pictures and sketches is on its way.',
     artWall: 'Pictures, drawings, experiments.',
     itchSign: 'All games on itch.io',
     allStages: 'Every stage on the project page →', toProject: '← Back to Yusu',
-    onInstagram: 'View on Instagram', clickHint: 'Click for more',
+    onView: 'View more', clickHint: 'Click for more',
     renderCaption: 'The first design as a render',
     hintMouse: 'Click, then look around with the mouse · WASD to move · click Yusu to talk',
     hintDrag: 'Drag to look around · click the floor to walk there · WASD to move · click Yusu to talk',
@@ -169,15 +165,13 @@ const TEXT = {
     ready: 'Ready.', loading: 'Loading the gallery …',
     noWebgl: 'Your browser can’t show the 3D gallery – the overview works everywhere.',
     ytHint: 'Walkthroughs and progress on robots, games and everything else on the bench.',
-    igHint: 'Artworks, sketches and glimpses of the workshop.',
     ghHint: 'Games, firmware, CAD and circuit boards.',
     mwHint: 'Print files for everything from the 3D design section.',
     itchHint: 'Download and play for free.',
     stickerHint: 'Limited free sets – we cover printing and shipping.',
-    etsyHint: 'Stickers, bookmarks and finished pieces. Every purchase goes into the next project.',
-    ytLabel: 'One Humanity Lab on YouTube', igLabel: '@marcelloswigswag on Instagram',
+    ytLabel: 'One Humanity Lab on YouTube',
     ghLabel: 'Code & files on GitHub', mwLabel: '3D models on MakerWorld', itchLabel: 'Games on itch.io',
-    stickerLabel: 'Request a free sticker set', etsyLabel: 'Visit the shop'
+    stickerLabel: 'Request a free sticker set'
   }
 };
 const t = (key) => TEXT[lang()][key] ?? TEXT.en[key] ?? key;
@@ -229,7 +223,7 @@ const ENTRY = {
 };
 
 /* Until there are artworks, the art room stays closed: its door at the
-   back of the games room points to Instagram instead. */
+   back of the games room says "coming soon" instead. */
 const ART_OPEN = ARTWORKS.length > 0;
 if (!ART_OPEN) ENTRY.kunst = { pos: [ROOMS.games.x + 1.6, EYE, 0], look: [ROOMS.games.x + 7, 2.2, 0] };
 
@@ -1038,7 +1032,7 @@ function buildFoyer() {
     wrapText(ctx, t('joinTitle'), w * 0.07, h * 0.22, w * 0.86, h * 0.12, 2);
     ctx.font = `500 ${Math.round(h * 0.05)}px ${FONT}`;
     ctx.fillStyle = 'rgba(255,255,255,.86)';
-    ['YouTube · One Humanity Lab', 'Instagram · @marcelloswigswag', 'GitHub · MakerWorld · itch.io', 'Sticker · Shop'].forEach((line, i) => {
+    ['YouTube · One Humanity Lab', 'GitHub · MakerWorld · itch.io', 'Sticker'].forEach((line, i) => {
       ctx.fillText(line, w * 0.07, h * (0.52 + i * 0.09));
     });
     ctx.fillStyle = 'rgba(255,255,255,.6)';
@@ -1105,7 +1099,7 @@ function buildFoyer() {
   });
 }
 
-/* The closed door to the art room: coming soon, Instagram until then. */
+/* The closed door to the art room: coming soon. */
 function artDoor() {
   const violet = ROOMS.kunst.accent;
   const door = board(DOOR_W, DOOR_H, (ctx, w, h) => {
@@ -1135,7 +1129,6 @@ function artDoor() {
     wrapText(ctx, t('artDoorText'), w / 2, h * 0.58, w * 0.8, w * 0.068, 3);
     ctx.fillStyle = '#ffffff';
     ctx.font = `700 ${Math.round(w * 0.058)}px ${FONT}`;
-    ctx.fillText('@marcelloswigswag →', w / 2, h * 0.82, w * 0.86);
   }, { px: 900 });
   // sits right in the doorway at the back of the games room
   place(door, wallSpot('games', 'e', 0, DOOR_H / 2, -WALL / 2 + 0.02));
@@ -3097,7 +3090,7 @@ function buildArt() {
     ctx.shadowBlur = 0;
     ctx.fillStyle = css(ROOMS.kunst.accent, 0.9);
     ctx.font = `500 ${Math.round(h * 0.16)}px ${FONT}`;
-    ctx.fillText(t('artWall') + '  ·  @marcelloswigswag', 0, h * 0.58, w);
+    ctx.fillText(t('artWall'), 0, h * 0.58, w);
   }, { px: 1400, transparent: true });
   place(title, wallSpot('kunst', 'n', 3.0, 3.9));
   addExhibit({ id: 'art-title', root: title, meshes: [title], room: 'kunst', open: () => openArt(null) });
@@ -4273,7 +4266,7 @@ function openText(kind) {
     if (kind === 'about') {
       return mediaHTML({ src: 'img/marcello.jpg', alt: { de: 'Marcello an seinem Schreibtisch im Aachener Studio', en: 'Marcello at his desk in the Aachen studio' } }) +
         `<p class="g-panel-kicker">${esc(t('aboutKicker'))}</p><h2 id="panel-title">${esc(t('aboutTitle'))}</h2><p>${esc(t('aboutText'))}</p>` +
-        `<div class="actions">${linkButton(LINKS.instagram, 'Instagram')}${linkButton(LINKS.youtube, 'YouTube')}${linkButton(LINKS.github, 'GitHub')}</div>`;
+        `<div class="actions">${linkButton(LINKS.youtube, 'YouTube')}${linkButton(LINKS.github, 'GitHub')}</div>`;
     }
     return `<p class="g-panel-kicker">One Planet, One Humanity</p><h2 id="panel-title">OneHumanity Labs</h2><p>${esc(t('welcomeLead'))}</p>` +
       `<div class="actions"><button class="btn primary" type="button" data-go-room="robotics">Robotics →</button>${linkButton('./', document.querySelector('[data-i18n="introList"]')?.textContent || 'List', false)}</div>`;
@@ -4287,9 +4280,8 @@ function linkButton(href, label, primary) {
 
 function openLinks(only) {
   const all = [
-    ['youtube', 'ytLabel', 'ytHint'], ['instagram', 'igLabel', 'igHint'], ['github', 'ghLabel', 'ghHint'],
-    ['makerworld', 'mwLabel', 'mwHint'], ['itch', 'itchLabel', 'itchHint'], ['stickers', 'stickerLabel', 'stickerHint'],
-    ['etsy', 'etsyLabel', 'etsyHint']
+    ['youtube', 'ytLabel', 'ytHint'], ['github', 'ghLabel', 'ghHint'],
+    ['makerworld', 'mwLabel', 'mwHint'], ['itch', 'itchLabel', 'itchHint'], ['stickers', 'stickerLabel', 'stickerHint']
   ].filter(([k]) => !only || only.includes(k));
   showPanel(() => `<p class="g-panel-kicker">${esc(t('join'))}</p><h2 id="panel-title">${esc(only ? t(all[0][1]) : t('joinTitle'))}</h2>` +
     `<p>${esc(only ? t(all[0][2]) : t('joinText'))}</p><div class="g-links">` +
@@ -4299,14 +4291,13 @@ function openLinks(only) {
 function openArt(art) {
   showPanel(() => {
     if (!art) {
-      return `<p class="g-panel-kicker">${esc(t('kunst'))}</p><h2 id="panel-title">${esc(t('artSoon'))}</h2><p>${esc(t('artSoonText'))}</p>` +
-        `<div class="actions">${linkButton(ART_PROFILE, t('onInstagram'), true)}</div>`;
+      return `<p class="g-panel-kicker">${esc(t('kunst'))}</p><h2 id="panel-title">${esc(t('artSoon'))}</h2><p>${esc(t('artSoonText'))}</p>`;
     }
     const copy = art[lang()] || art.en || {};
     return mediaHTML({ src: art.src, alt: copy.title }) +
       `<p class="g-panel-kicker">${esc(t('kunst'))}${art.year ? ' · ' + esc(art.year) : ''}</p><h2 id="panel-title">${esc(copy.title)}</h2>` +
       (copy.text ? `<p>${esc(copy.text)}</p>` : '') +
-      `<div class="actions">${linkButton(art.link || ART_PROFILE, t('onInstagram'), true)}</div>`;
+      ((art.link || ART_PROFILE) ? `<div class="actions">${linkButton(art.link || ART_PROFILE, t('onView'), true)}</div>` : '');
   });
 }
 

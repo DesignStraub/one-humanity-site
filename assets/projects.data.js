@@ -25,7 +25,7 @@
                [{ src, w, h, alt: { de, en }, caption?: { de, en } }]
      demo      optional. "Try it" — something that runs in the browser.
                { href, label: { de, en } }
-     follow    optional. Extra link, e.g. updates on Instagram.
+     follow    optional. Extra link, e.g. updates on YouTube.
                { href, label: { de, en } }
      actions   optional, legacy. Free-form buttons for tools.html cards.
      de / en   title, tagline (one line), text, facts (short chips),
@@ -855,25 +855,24 @@ window.OH_PROJECTS = [
       href: 'https://makerworld.com/models/3447099-heart-world-laptop-logo-badge-coaster',
       label: { de: 'Datei auf MakerWorld', en: 'File on MakerWorld' }
     },
-    buy: { href: '#TODO-etsy-badge' },
     de: {
       title: 'Laptop-Badge – Weltherz',
       tagline: 'Das Logo zum Aufkleben, aus dem 3D-Drucker.',
-      text: 'Ein 3D-gedrucktes Weltherz-Cover für den Laptop-Deckel. Die Druckdatei ist frei – druck es selbst in deiner Lieblingsfarbe oder hol dir ein fertiges.',
+      text: 'Ein 3D-gedrucktes Weltherz-Cover für den Laptop-Deckel. Die Druckdatei ist frei – druck es selbst in deiner Lieblingsfarbe.',
       facts: ['3D-Druck', 'Freie Datei'],
       timeline: [
         { state: 'done', text: 'Entworfen und gedruckt' },
-        { state: 'now',  text: 'Neu: Datei frei, fertige Badges im Shop' }
+        { state: 'now',  text: 'Datei frei auf MakerWorld' }
       ]
     },
     en: {
       title: 'Laptop badge – World Heart',
       tagline: 'The logo for your laptop, from the 3D printer.',
-      text: 'A 3D-printed World Heart cover for your laptop lid. The print file is free – print it yourself in your favourite colour, or get one ready-made.',
+      text: 'A 3D-printed World Heart cover for your laptop lid. The print file is free – print it yourself in your favourite colour.',
       facts: ['3D printed', 'Free file'],
       timeline: [
         { state: 'done', text: 'Designed and printed' },
-        { state: 'now',  text: 'New: file is free, finished badges in the shop' }
+        { state: 'now',  text: 'File free on MakerWorld' }
       ]
     }
   },
@@ -1009,28 +1008,24 @@ window.OH_PROJECTS = [
       href: 'oneforall.pdf',
       label: { de: 'Druck-PDF laden', en: 'Download print PDF' }
     },
-    buy: {
-      href: 'https://oneplanetonehumanity.etsy.com',
-      label: { de: 'Im Etsy-Shop', en: 'In the Etsy shop' }
-    },
     de: {
       title: 'Sticker & Lesezeichen',
       tagline: 'Kleine Botschaften für gute Orte.',
-      text: 'Freie Sticker-Sets und ein Druck-PDF für zu Hause. Druck sie, teil sie, kleb sie irgendwohin, wo sie jemandem den Tag besser machen. Gedruckte Sticker und Lesezeichen gibt es im Shop.',
+      text: 'Freie Sticker-Sets und ein Druck-PDF für zu Hause. Druck sie, teil sie, kleb sie irgendwohin, wo sie jemandem den Tag besser machen.',
       facts: ['Frei zum Drucken', 'Kostenlose Sets'],
       timeline: [
         { state: 'done', text: 'Erste Sets gedruckt und verschickt' },
-        { state: 'now',  text: 'Frei verfügbar: PDF, kostenlose Sets, Etsy-Shop' }
+        { state: 'now',  text: 'Frei verfügbar: PDF und kostenlose Sets' }
       ]
     },
     en: {
       title: 'Stickers & bookmarks',
       tagline: 'Small messages for good places.',
-      text: 'Free sticker sets and a print PDF for home. Print them, share them, put them somewhere they make someone’s day a little better. Printed stickers and bookmarks are in the shop.',
+      text: 'Free sticker sets and a print PDF for home. Print them, share them, put them somewhere they make someone’s day a little better.',
       facts: ['Free to print', 'Free sets'],
       timeline: [
         { state: 'done', text: 'First sets printed and sent out' },
-        { state: 'now',  text: 'Freely available: PDF, free sets, Etsy shop' }
+        { state: 'now',  text: 'Freely available: PDF and free sets' }
       ]
     }
   },
@@ -1101,15 +1096,14 @@ window.OH_PROJECTS = [
       }
     },
     actions: [
-      { href: 'Mode-system-guide.html', primary: true, label: { de: 'Guide öffnen', en: 'Open guide' } },
-      { href: 'https://oneplanetonehumanity.etsy.com', label: { de: 'Auf Etsy ansehen', en: 'View on Etsy' } }
+      { href: 'Mode-system-guide.html', primary: true, label: { de: 'Guide öffnen', en: 'Open guide' } }
     ],
     de: {
       title: 'Mode System',
       text: 'Fünf Karten, ein paar Regeln, keine App. Jede Karte bringt dich in einen Zustand zur Zeit und benennt, was dieser Zustand ausschließt.',
       timeline: [
         { state: 'done', text: 'Erste Serie gedruckt und laminiert' },
-        { state: 'now',  text: 'Im Einsatz, Guide online, Versand über Etsy' }
+        { state: 'now',  text: 'Im Einsatz, Guide online' }
       ]
     },
     en: {
@@ -1117,7 +1111,7 @@ window.OH_PROJECTS = [
       text: 'Five cards, a few rules, no app. Each card puts you in one state at a time and names what that state leaves out.',
       timeline: [
         { state: 'done', text: 'First printed and laminated series' },
-        { state: 'now',  text: 'In use, guide online, shipping from Etsy' }
+        { state: 'now',  text: 'In use, guide online' }
       ]
     }
   },
