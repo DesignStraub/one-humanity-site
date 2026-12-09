@@ -325,6 +325,15 @@
   margin-top: clamp(28px, 4vw, 48px);
 }
 .workshop-strip img{ width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-lg); }
+/* real photos: the workbench big on the left, the two drawings stacked next to it */
+.workshop-strip{ grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.workshop-strip .ws-main{ grid-row: span 2; height: 100%; aspect-ratio: auto; }
+/* real photos sit a little calmer next to the black-and-white drawings */
+.about-home img.photo{ filter: saturate(.82) contrast(1.03); }
+@media (max-width: 640px){
+  .workshop-strip{ grid-template-columns: 1fr 1fr; }
+  .workshop-strip .ws-main{ grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3; }
+}
 
 /* --- take part -------------------------------------------------------------- */
 .join-list{
@@ -387,7 +396,6 @@
   .os-stats{ grid-template-columns: 1fr; gap: var(--sp-4); }
   .principle-list{ gap: var(--sp-3); }
   .workshop-strip{ grid-template-columns: 1fr 1fr; }
-  .workshop-strip img:last-child{ display: none; }
   .home-cta .btn{ flex: 1 1 100%; }
   .gallery-banner{ flex-direction: column; align-items: stretch; }
   .announce{ font-size: 13px; }
