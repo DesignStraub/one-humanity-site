@@ -125,7 +125,6 @@
       footerRoadmap: 'Roadmap im Detail',
       footerArchive: 'Archiv & Projekthistorie',
       footerFiles: 'Dateien auf MakerWorld',
-      footerEtsy: 'Etsy-Shop',
       footerBack: 'Zur Startseite'
     },
     en: {
@@ -153,7 +152,6 @@
       footerRoadmap: 'Roadmap in detail',
       footerArchive: 'Archive & project history',
       footerFiles: 'Files on MakerWorld',
-      footerEtsy: 'Etsy shop',
       footerBack: 'Back to home'
     }
   };
