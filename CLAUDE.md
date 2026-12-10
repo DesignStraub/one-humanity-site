@@ -7,7 +7,7 @@ Die Seite ist live (`main` → GitHub Pages). Größere Änderungen auf einem ei
 
 ## Marke
 - Name: **OneHumanity Labs** (kurz **OneHumanity** für Logo, Gehäuse, Roboter). Auf YouTube heißt der Kanal **One Humanity Lab** (@OneHumanityLab).
-- Persönlicher Handle auf den meisten Plattformen: **MarcelloSwigswag**.
+- Persönlicher Handle auf den meisten Plattformen: **MarcelloSwigswag** – **auf der Seite nie erwähnen** (Marcello, 10.12.2026).
 - Leitsatz / Manifest: **One Planet, One Humanity**
 - Logo: das Weltherz – steht für den Verbund der Menschheit
 - Rechtlicher Rahmen: MorphicMoons (Einzelunternehmen, Aachen) – nur im Impressum/Footer
@@ -29,7 +29,7 @@ Ein unabhängiges Lab aus Aachen. Wir bauen Roboter, entwickeln Spiele und Werkz
 - Professionell, aber persönlich. Kein Hobby-Entschuldigungston, aber auch nichts übertreiben: Status ehrlich angeben (Designstudie ist Designstudie).
 
 ## Wer dahinter steckt (kurz halten)
-Marcello (MarcelloSwigswag) – Gründer, Software-Entwickler, gelernter Handwerker (Lackierer), baut in Aachen. Bisher allein, künftig mit weiteren Menschen.
+Marcello – Gründer, Software-Entwickler, gelernter Handwerker (Lackierer), baut in Aachen. Bisher allein, künftig mit weiteren Menschen.
 
 ## Projekte
 Pflege nur in `assets/projects.data.js`. Gruppen: `robotics`, `games`, `tools` (große Karten je Bereich), `design` (kleine Karten „3D-Design“), `archive` (tools.html#archiv).
