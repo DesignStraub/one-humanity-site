@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <title>OneHumanity Labs — 3D-Galerie</title>
   <meta name="description" content="OneHumanity Labs aus Aachen: Robotics, Games, Tools, 3D-Design und Kunst – als begehbare 3D-Galerie. Verschiedene Projekte, eine Haltung: offen, lokal und für Menschen gemacht.">
   <link rel="canonical" href="https://oneplanetonehumanity.com/galerie.html">
@@ -17,7 +18,7 @@
   <link rel="stylesheet" href="assets/gallery.css?v=20261206a">
   <meta name="theme-color" content="#03050c">
   <link rel="modulepreload" href="assets/vendor/three.module.min.js">
-  <link rel="modulepreload" href="assets/gallery.js?v=20261210a">
+  <link rel="modulepreload" href="assets/gallery.js?v=20261210b">
   <link rel="preload" href="assets/models/yusu-head.bin?v=1" as="fetch" crossorigin>
 </head>
 
@@ -29,9 +30,7 @@
   <!-- welcome: readable without 3D, also for search engines and screen readers -->
   <section class="g-intro" data-intro aria-labelledby="intro-title">
     <div class="g-intro-card">
-      <svg width="52" height="52" class="g-intro-logo" viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M20 28c0-5.5 4.5-10 10-10 3.1 0 6 1.5 7.9 4 1.9-2.5 4.8-4 7.9-4 5.5 0 10 4.5 10 10 0 11.8-18.1 19.4-18.1 19.4S20 39.8 20 28z" fill="currentColor"/>
-      </svg>
+      <svg width="52" height="52" class="g-intro-logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>
       <h1 id="intro-title" class="g-intro-title">OneHumanity Labs</h1>
       <p class="g-intro-claim">One Planet, One Humanity</p>
       <p class="g-intro-lead" data-i18n="introLead">An independent lab from Aachen. We build robots, make games and tools, design 3D models and make art.</p>
@@ -65,9 +64,7 @@
   <!-- controls on top of the gallery -->
   <header class="g-hud-top">
     <a class="g-brand" href="#foyer" data-room-link="foyer" aria-label="OneHumanity Labs – Home">
-      <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M20 28c0-5.5 4.5-10 10-10 3.1 0 6 1.5 7.9 4 1.9-2.5 4.8-4 7.9-4 5.5 0 10 4.5 10 10 0 11.8-18.1 19.4-18.1 19.4S20 39.8 20 28z" fill="currentColor"/>
-      </svg>
+      <svg width="22" height="22" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>
       <span>OneHumanity <span class="suffix">Labs</span></span>
     </a>
     <nav class="g-rooms" aria-label="Rooms" data-rooms>
@@ -145,11 +142,11 @@
       }
     };
   </script>
-  <script src="assets/projects.data.js?v=20261209a"></script>
+  <script src="assets/projects.data.js?v=20261210a"></script>
   <script src="assets/artworks.data.js?v=20261209a"></script>
   <script src="assets/projects.render.js?v=20261206a"></script>
   <script src="assets/site.js?v=20261209a"></script>
-  <script type="module" src="assets/gallery.js?v=20261210a"></script>
+  <script type="module" src="assets/gallery.js?v=20261210b"></script>
   <script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
