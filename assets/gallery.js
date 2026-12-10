@@ -45,8 +45,7 @@ const LINKS = {
   youtube: 'https://www.youtube.com/@OneHumanityLab',
   github: 'https://github.com/DesignStraub',
   makerworld: 'https://makerworld.com/@MarcelloStr',
-  itch: 'https://onehumanity.itch.io',
-  stickers: 'https://docs.google.com/forms/d/e/1FAIpQLScWkpiObt9dsZZTg1nW82hWRVyb8-oSdZoOqfZSrBDZrqmtzw/viewform'
+  itch: 'https://onehumanity.itch.io'
 };
 
 /* Words that appear inside the 3D rooms and in the panels. */
@@ -65,7 +64,7 @@ const TEXT = {
     aboutKicker: 'Wer dahinter steckt', aboutTitle: 'Hi, ich bin Marcello.',
     aboutText: 'Gründer von OneHumanity Labs. Von Beruf Software-Entwickler, gelernter Handwerker, deshalb arbeite ich gern mit Code und mit den Händen. Bisher ist das Lab nur ich; künftig sollen hier auch weitere Menschen mitbauen.',
     join: 'Mitmachen', joinTitle: 'Zuschauen, spielen, nachbauen.',
-    joinText: 'Videos zu den Projekten, offene Dateien und offener Code, kostenlose Spiele – und freie Sticker für gute Orte.',
+    joinText: 'Videos zu den Projekten, offene Dateien und offener Code, und kostenlose Spiele.',
     map: 'Lageplan', mapHint: 'Raum anklicken zum Hingehen',
     pastTitle: 'So ist Yusu entstanden', nowTitle: 'Aktueller Stand',
     designTitle: '3D-Design', designSub: 'Druckdateien auf MakerWorld',
@@ -107,10 +106,8 @@ const TEXT = {
     ghHint: 'Spiele, Firmware, CAD und Platinen.',
     mwHint: 'Druckdateien zu allem aus dem Bereich 3D-Design.',
     itchHint: 'Kostenlos herunterladen und spielen.',
-    stickerHint: 'Limitierte kostenlose Sets – Druck und Versand übernehmen wir.',
     ytLabel: 'One Humanity Lab auf YouTube',
-    ghLabel: 'Code & Dateien auf GitHub', mwLabel: '3D-Modelle auf MakerWorld', itchLabel: 'Spiele auf itch.io',
-    stickerLabel: 'Kostenloses Sticker-Set anfragen'
+    ghLabel: 'Code & Dateien auf GitHub', mwLabel: '3D-Modelle auf MakerWorld', itchLabel: 'Spiele auf itch.io'
   },
   en: {
     foyer: 'Home', robotics: 'Robotics', games: 'Games', werkstatt: 'Workshop', kunst: 'Art', apps: 'Apps',
@@ -126,7 +123,7 @@ const TEXT = {
     aboutKicker: 'Who is behind it', aboutTitle: 'Hi, I’m Marcello.',
     aboutText: 'Founder of OneHumanity Labs. Software developer by profession and trained craftsman, so I like working with code and with my hands. For now the lab is just me; in the future more people are meant to build here too.',
     join: 'Take part', joinTitle: 'Follow along, play, rebuild.',
-    joinText: 'Videos of the projects, open files and code, free games – and free stickers for good places.',
+    joinText: 'Videos of the projects, open files and code, and free games.',
     map: 'Floor plan', mapHint: 'Click a room to walk there',
     pastTitle: 'How Yusu came to be', nowTitle: 'Current state',
     designTitle: '3D design', designSub: 'Print files on MakerWorld',
@@ -168,10 +165,8 @@ const TEXT = {
     ghHint: 'Games, firmware, CAD and circuit boards.',
     mwHint: 'Print files for everything from the 3D design section.',
     itchHint: 'Download and play for free.',
-    stickerHint: 'Limited free sets – we cover printing and shipping.',
     ytLabel: 'One Humanity Lab on YouTube',
-    ghLabel: 'Code & files on GitHub', mwLabel: '3D models on MakerWorld', itchLabel: 'Games on itch.io',
-    stickerLabel: 'Request a free sticker set'
+    ghLabel: 'Code & files on GitHub', mwLabel: '3D models on MakerWorld', itchLabel: 'Games on itch.io'
   }
 };
 const t = (key) => TEXT[lang()][key] ?? TEXT.en[key] ?? key;
@@ -1032,7 +1027,7 @@ function buildFoyer() {
     wrapText(ctx, t('joinTitle'), w * 0.07, h * 0.22, w * 0.86, h * 0.12, 2);
     ctx.font = `500 ${Math.round(h * 0.05)}px ${FONT}`;
     ctx.fillStyle = 'rgba(255,255,255,.86)';
-    ['YouTube · One Humanity Lab', 'GitHub · MakerWorld · itch.io', 'Sticker'].forEach((line, i) => {
+    ['YouTube · One Humanity Lab', 'GitHub · MakerWorld · itch.io'].forEach((line, i) => {
       ctx.fillText(line, w * 0.07, h * (0.52 + i * 0.09));
     });
     ctx.fillStyle = 'rgba(255,255,255,.6)';
@@ -4281,7 +4276,7 @@ function linkButton(href, label, primary) {
 function openLinks(only) {
   const all = [
     ['youtube', 'ytLabel', 'ytHint'], ['github', 'ghLabel', 'ghHint'],
-    ['makerworld', 'mwLabel', 'mwHint'], ['itch', 'itchLabel', 'itchHint'], ['stickers', 'stickerLabel', 'stickerHint']
+    ['makerworld', 'mwLabel', 'mwHint'], ['itch', 'itchLabel', 'itchHint']
   ].filter(([k]) => !only || only.includes(k));
   showPanel(() => `<p class="g-panel-kicker">${esc(t('join'))}</p><h2 id="panel-title">${esc(only ? t(all[0][1]) : t('joinTitle'))}</h2>` +
     `<p>${esc(only ? t(all[0][2]) : t('joinText'))}</p><div class="g-links">` +

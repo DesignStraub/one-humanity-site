@@ -9,7 +9,7 @@ Die Seite ist live (`main` → GitHub Pages). Größere Änderungen auf einem ei
 - Name: **OneHumanity Labs** (kurz **OneHumanity** für Logo, Gehäuse, Roboter). Auf YouTube heißt der Kanal **One Humanity Lab** (@OneHumanityLab).
 - Persönlicher Handle auf den meisten Plattformen: **MarcelloSwigswag** – **auf der Seite nie erwähnen** (Marcello, 10.12.2026).
 - Leitsatz / Manifest: **One Planet, One Humanity**
-- Logo: das Weltherz – steht für den Verbund der Menschheit
+- Logo: das Weltherz – steht für den Verbund der Menschheit. Seit 10.12.2026 überall das **echte Logo** (Herz mit ausgeschnittenen Kontinenten): `img/logo.svg` (Pfad `#mark`, `fill=currentColor`, quadratisch zugeschnitten aus `~/Documents/Design/Design 2.0/Heart_Badge_Export/logo.svg`), in Leiste und Footer aller Seiten per `<svg viewBox="15.4 15.4 196 196"><use href="img/logo.svg#mark"/></svg>` – nimmt die Textfarbe an (Hell/Dunkel). Favicon `favicon.svg` schwarz, im Dunkelmodus hell; `apple-touch-icon.png` (180 px, schwarzes Herz auf Weiß). Keine Sticker-Anfragen mehr (Google-Formular raus, auch aus dem Datenschutz; Marcello, 10.12.2026) – das Sticker-Projekt bleibt mit Druck-PDF.
 - Rechtlicher Rahmen: MorphicMoons (Einzelunternehmen, Aachen) – nur im Impressum/Footer
 - Domain bleibt: oneplanetonehumanity.com
 - Sprachen: Englisch (Standard für alle, Marcello 06.12.2026) und Deutsch. Umschalter oben ist ein kleines Dropdown mit Flaggen (`.lang-menu` in allen Seiten, Flaggen `img/flag-en.svg`/`flag-de.svg`, Logik in `site.js`); gemerkt wird nur eine selbst getroffene Wahl (localStorage `oh-lang`), keine Browsersprache mehr.

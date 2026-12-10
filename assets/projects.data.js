@@ -1011,21 +1011,21 @@ window.OH_PROJECTS = [
     de: {
       title: 'Sticker & Lesezeichen',
       tagline: 'Kleine Botschaften für gute Orte.',
-      text: 'Freie Sticker-Sets und ein Druck-PDF für zu Hause. Druck sie, teil sie, kleb sie irgendwohin, wo sie jemandem den Tag besser machen.',
-      facts: ['Frei zum Drucken', 'Kostenlose Sets'],
+      text: 'Sticker und Lesezeichen mit dem Weltherz, dazu ein Druck-PDF für zu Hause. Druck sie, teil sie, kleb sie irgendwohin, wo sie jemandem den Tag besser machen.',
+      facts: ['Frei zum Drucken', 'Druck-PDF'],
       timeline: [
         { state: 'done', text: 'Erste Sets gedruckt und verschickt' },
-        { state: 'now',  text: 'Frei verfügbar: PDF und kostenlose Sets' }
+        { state: 'now',  text: 'Frei verfügbar als Druck-PDF' }
       ]
     },
     en: {
       title: 'Stickers & bookmarks',
       tagline: 'Small messages for good places.',
-      text: 'Free sticker sets and a print PDF for home. Print them, share them, put them somewhere they make someone’s day a little better.',
-      facts: ['Free to print', 'Free sets'],
+      text: 'Stickers and bookmarks with the world heart, plus a print PDF for home. Print them, share them, put them somewhere they make someone’s day a little better.',
+      facts: ['Free to print', 'Print PDF'],
       timeline: [
         { state: 'done', text: 'First sets printed and sent out' },
-        { state: 'now',  text: 'Freely available: PDF and free sets' }
+        { state: 'now',  text: 'Freely available as a print PDF' }
       ]
     }
   },
