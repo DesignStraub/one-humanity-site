@@ -400,3 +400,8 @@
   .gallery-banner{ flex-direction: column; align-items: stretch; }
   .announce{ font-size: 13px; }
 }
+
+/* --- why (first person, signed) --------------------------------------------- */
+.why-quote{ border-left-color: var(--ink); }
+.why-quote p{ margin: 0; }
+.why-sign{ margin-top: var(--sp-3); font-size: var(--t-small); font-weight: 600; color: var(--ink-dim); letter-spacing: 0; }
