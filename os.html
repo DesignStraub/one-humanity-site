@@ -109,7 +109,7 @@
   <script>try{var t=localStorage.getItem('onehumanity-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <link rel="stylesheet" href="assets/site.css?v=20261206a">
   <link rel="stylesheet" href="assets/home.css?v=20261210a">
-  <link rel="stylesheet" href="assets/os.css?v=20261206a">
+  <link rel="stylesheet" href="assets/os.css?v=20261212a">
 </head>
 
 <body class="page home os-page">
@@ -149,6 +149,7 @@
       <a class="nav-link" href="#warum" data-i18n="osNavWhy">Why</a>
       <a class="nav-link" href="#funktionen" data-i18n="osNavFeatures">Features</a>
       <a class="nav-link" href="#stand" data-i18n="osNavStatus">Status</a>
+      <a class="nav-link" href="os-doku.html" data-i18n="osNavDocs">Documentation</a>
       <a class="nav-link" href="index.html#projekte" data-i18n="osNavProjects">All projects</a>
       <a class="nav-link nav-link-gallery" href="galerie.html" data-i18n="navGallery">3D gallery</a>
     </div>
@@ -204,7 +205,7 @@
           </li>
           <li>
             <h3 data-i18n="osW4Title">Private without effort</h3>
-            <p data-i18n="osW4Text">Today logins and cookies live only in memory and are gone when you close a tile; only the browser cache stays, kept apart per website. With the account manager you stay signed in – encrypted on the device. No account, no cloud.</p>
+            <p data-i18n="osW4Text">Logins and cookies stay on the device, encrypted and kept apart per website; your password opens them when you unlock. The browser cache is kept apart per website too. No account, no cloud.</p>
           </li>
           <li>
             <h3 data-i18n="osW5Title">Sealed by design</h3>
@@ -224,11 +225,11 @@
 
         <div class="os-row">
           <figure><img src="img/os-layouts.svg" width="1280" height="606" loading="lazy"
-               alt="The five layouts: full, halves, thirds, columns and quarters" data-i18n-attr="alt:osAltLayouts"></figure>
+               alt="Five of the seven layouts: full, halves, thirds, columns and quarters" data-i18n-attr="alt:osAltLayouts"></figure>
           <div>
             <p class="kicker" data-i18n="osR1Kicker">Layouts</p>
-            <h2 class="section-title" data-i18n="osR1Title">Five layouts. Plus your own.</h2>
-            <p class="lead" data-i18n="osR1Text">Full, halves, thirds, columns, quarters – one click in the bar or one shortcut. Open more tiles than fit and they go to further desktops; Super+Tab switches. Two screens each keep their own layout.</p>
+            <h2 class="section-title" data-i18n="osR1Title">Seven layouts. Plus your own.</h2>
+            <p class="lead" data-i18n="osR1Text">Full, halves, thirds, columns, quarters, sixths and ninths – chosen in the bar or with a shortcut. The plus in the bar makes room for one more window; dragged onto a window, it splits that window’s field. Up to nine tiles fit on a screen, more go to further desktops; Super+Tab switches. Two screens each keep their own layout.</p>
           </div>
         </div>
 
@@ -248,7 +249,7 @@
           <div>
             <p class="kicker" data-i18n="osR2Kicker">Search</p>
             <h2 class="section-title" data-i18n="osR2Title">One search for everything.</h2>
-            <p class="lead" data-i18n="osR2Text">Tap Super and type: addresses, open tiles, favourites, workspaces, apps and system commands. Enter opens the tile in the next free field. Nothing found? Then it searches the web.</p>
+            <p class="lead" data-i18n="osR2Text">Tap Super and type: addresses, open tiles, favourites, workspaces, apps and system commands. Enter opens it in place of the active tile, like a new page in a browser tab – Back brings the old one back. Shift+Enter opens it in a free field instead. Nothing found? Then it searches the web.</p>
           </div>
         </div>
 
@@ -278,7 +279,7 @@
           <div>
             <p class="kicker" data-i18n="osR6Kicker">Sandbox</p>
             <h2 class="section-title" data-i18n="osR6Title">Every app in its own sandbox.</h2>
-            <p class="lead" data-i18n="osR6Text">An app reads only its own files and reaches only the sites listed in its manifest. Your files, your home network, the system and every other site stay closed. Planned: desktop programs (Flatpak) as an optional extra – just as strict, with no access to your files and no network until you allow it.</p>
+            <p class="lead" data-i18n="osR6Text">An app reads only its own files and reaches only the sites listed in its manifest. Your files, your home network, the system and every other site stay closed. Desktop programs (Flatpak) can be switched on as an optional extra – just as strict: they see only the files you pick in the dialog and get no network until you allow it.</p>
           </div>
         </div>
 
@@ -286,7 +287,7 @@
           <figure><img src="img/os-accounts.svg" width="1280" height="800" loading="lazy"
                alt="Unlock once with the password, then every tile is signed in; logins are kept per website in encrypted storage" data-i18n-attr="alt:osAltAccounts"></figure>
           <div>
-            <p class="kicker" data-i18n="osR7Kicker">Account manager · up next</p>
+            <p class="kicker" data-i18n="osR7Kicker">Account manager</p>
             <h2 class="section-title" data-i18n="osR7Title">Unlock once. Signed in everywhere.</h2>
             <p class="lead" data-i18n="osR7Text">Enter your password once at start – after that you stay signed in to your websites. Logins are kept per website in encrypted storage on the device. No account with us, no cloud. Signing out closes the storage again.</p>
           </div>
@@ -310,7 +311,7 @@
                  alt="Setup on first start: a dark card with the world heart, a choice of language, keyboard layouts and a next button" data-i18n-attr="alt:osAltSetup">
             <figcaption>
               <strong data-i18n="osSetupTitle">Set up once</strong>
-              <span data-i18n="osSetupText">On first start: language and keyboard, Wi-Fi, time zone, password, appearance – five short steps, then straight to work. No account needed.</span>
+              <span data-i18n="osSetupText">On first start: language, keyboard and time zone, then Wi-Fi and a password – a few short steps, then straight to work. No account needed.</span>
             </figcaption>
           </figure>
           <figure>
@@ -350,7 +351,7 @@
         <div>
           <p class="kicker" data-i18n="osStatusKicker">Status</p>
           <h2 class="section-title" id="status-title" data-i18n="osStatusTitle">Where it stands.</h2>
-          <p class="lead" data-i18n="osStatusLead">Honestly: an MVP. It runs in a virtual machine, where more than 1,200 automatic checks pass. An image for real devices is the next big step.</p>
+          <p class="lead" data-i18n="osStatusLead">Honestly: an MVP. It runs in a virtual machine. More than 2,600 automatic tests check the code, more than 80 the running system in the VM. An image for real devices is the next big step.</p>
           <ul class="os-steps">
             <li class="done" data-i18n="osS1">Tiles in a fixed grid, more desktops, two screens</li>
             <li class="done" data-i18n="osS2">Central search, favourites, workspaces, included apps</li>
@@ -359,13 +360,16 @@
             <li class="done" data-i18n="osS7">Drag your own layouts, setup on first start, browser cache per website</li>
             <li class="done" data-i18n="osS9">Free app store: find, check and install web apps from GitHub – each in its own sandbox</li>
             <li class="done" data-i18n="osS10">Power saving for hidden tiles, signed system updates</li>
+            <li class="done" data-i18n="osS11">Account manager: unlock once, signed in everywhere</li>
+            <li class="done" data-i18n="osS12">Desktop programs in a strict sandbox (optional)</li>
+            <li class="done" data-i18n="osS13">Up to nine windows per screen, a bar on every window, split fields by dragging</li>
+            <li class="done" data-i18n="osS14">Files in web apps, the bar at the bottom or top</li>
             <li class="now" data-i18n="osS5">MVP runs in the VM, code public on GitHub</li>
-            <li class="next" data-i18n="osS11">Next: account manager – unlock once, signed in everywhere</li>
-            <li class="next" data-i18n="osS6">Then: its own image for real devices</li>
-            <li class="next" data-i18n="osS12">Planned: desktop programs in a strict sandbox (optional)</li>
+            <li class="next" data-i18n="osS6">Next: its own image for real devices</li>
           </ul>
           <div class="home-cta left">
-            <a class="btn primary" href="https://github.com/DesignStraub/onehumanity-os" target="_blank" rel="noopener" data-i18n="osCtaCode">Code on GitHub</a>
+            <a class="btn primary" href="os-doku.html" data-i18n="osCtaDocs">Read the documentation</a>
+            <a class="btn" href="https://github.com/DesignStraub/onehumanity-os" target="_blank" rel="noopener" data-i18n="osCtaCode">Code on GitHub</a>
             <a class="btn" href="index.html#projekte" data-i18n="osNavProjects">All projects</a>
           </div>
         </div>
@@ -448,6 +452,8 @@
         osNavWhy: 'Warum',
         osNavFeatures: 'Funktionen',
         osNavStatus: 'Stand',
+        osNavDocs: 'Dokumentation',
+        osCtaDocs: 'Dokumentation lesen',
         osNavProjects: 'Alle Projekte',
         osHeroKicker: 'Linux-Distribution · Open Source · MVP',
         osHeroTitle: 'Get work done.',
@@ -467,15 +473,15 @@
         osW3Title: 'In fünf Sekunden bereit',
         osW3Text: 'Vom Kernelstart bis zur Oberfläche in etwa 5 Sekunden. Keine Logo-Parade – das Weltherz, dann deine Kacheln. Einmal beim ersten Start einrichten, fertig.',
         osW4Title: 'Privat ohne Aufwand',
-        osW4Text: 'Heute liegen Anmeldungen und Cookies nur im Arbeitsspeicher und sind weg, sobald du eine Kachel schließt; nur der Browser-Cache bleibt, je Website getrennt. Mit dem Account-Manager bleibst du angemeldet – verschlüsselt auf dem Gerät. Kein Konto, keine Cloud.',
+        osW4Text: 'Anmeldungen und Cookies bleiben auf dem Gerät, verschlüsselt und je Website getrennt; dein Passwort öffnet sie beim Entsperren. Auch der Browser-Cache liegt je Website getrennt. Kein Konto, keine Cloud.',
         osW5Title: 'Abgeschottet von Grund auf',
         osW5Text: 'Web-Kacheln erreichen weder das eigene Gerät noch dein Heimnetz. Apps aus dem Store laufen in ihrer eigenen Sandbox. Das Benutzerprofil hat kein Terminal und keine Admin-Rechte.',
         osW6Title: 'Eigene Linux-Distribution',
         osW6Text: 'Debian 13 als Basis, Sway für die Kacheln und ein kleiner Daemon, nur mit Pythons Standardbibliothek geschrieben. Leicht, Open Source unter GPL-3.0.',
-        osAltLayouts: 'Die fünf Aufteilungen: Voll, Hälften, Drittel, Spalten und Viertel',
+        osAltLayouts: 'Fünf der sieben Aufteilungen: Voll, Hälften, Drittel, Spalten und Viertel',
         osR1Kicker: 'Aufteilungen',
-        osR1Title: 'Fünf Aufteilungen. Und deine eigenen.',
-        osR1Text: 'Voll, Hälften, Drittel, Spalten, Viertel – ein Klick in der Leiste oder ein Tastenkürzel. Mehr Kacheln, als hineinpassen, landen auf weiteren Desktops; Super+Tab wechselt. Zwei Bildschirme behalten je ihre eigene Aufteilung.',
+        osR1Title: 'Sieben Aufteilungen. Und deine eigenen.',
+        osR1Text: 'Voll, Hälften, Drittel, Spalten, Viertel, Sechstel und Neuntel – in der Leiste gewählt oder per Tastenkürzel. Das Plus in der Leiste macht Platz für ein weiteres Fenster; auf ein Fenster gezogen, teilt es dessen Feld. Bis zu neun Kacheln passen auf einen Bildschirm, weitere landen auf weiteren Desktops; Super+Tab wechselt. Zwei Bildschirme behalten je ihre eigene Aufteilung.',
         osAltResize: 'Aufteilung anpassen: Der Rand zwischen zwei Kacheln wird nach rechts gezogen und rastet im Raster ein; die Leiste zeigt Namensfeld, Speichern und Abbrechen',
         osR4Kicker: 'Anpassen',
         osR4Title: 'Ränder ziehen. Rastet ein.',
@@ -483,7 +489,7 @@
         osAltSearch: 'Die zentrale Suche über der aktiven Kachel: „wiki“ getippt, Wikipedia ausgewählt',
         osR2Kicker: 'Suche',
         osR2Title: 'Eine Suche für alles.',
-        osR2Text: 'Super antippen und lostippen: Adressen, offene Kacheln, Favoriten, Arbeitsräume, Apps und Systembefehle. Enter öffnet die Kachel im nächsten freien Feld. Nichts gefunden? Dann sucht sie im Web.',
+        osR2Text: 'Super antippen und lostippen: Adressen, offene Kacheln, Favoriten, Arbeitsräume, Apps und Systembefehle. Enter öffnet es anstelle der aktiven Kachel, wie eine neue Seite im Browser-Tab – Zurück holt die alte wieder. Shift+Enter öffnet es stattdessen in einem freien Feld. Nichts gefunden? Dann sucht sie im Web.',
         osAltApps: 'Die Suche ohne Text zeigt alle Apps: Notizen, Rechner, Dokument, Tabelle, Präsentation, Aufgaben, Whiteboard, Diagramm, Karten und Wikipedia',
         osR3Kicker: 'Apps',
         osR3Title: 'Apps, die schon da sind.',
@@ -493,9 +499,9 @@
         osAltStore: 'Der App-Store durchsucht GitHub nach offenen Web-Apps; vor dem Installieren zeigt er Quelle, Version, Prüfsumme und die eine Website, die die App erreichen darf',
         osR6Kicker: 'Sandbox',
         osR6Title: 'Jede App in ihrer eigenen Sandbox.',
-        osR6Text: 'Eine App liest nur ihre eigenen Dateien und erreicht nur die Websites aus ihrem Manifest. Deine Dateien, dein Heimnetz, das System und alle anderen Seiten bleiben zu. Geplant: Desktop-Programme (Flatpak) als freiwillige Option – genauso streng, ohne Zugriff auf deine Dateien und ohne Netz, bis du es erlaubst.',
+        osR6Text: 'Eine App liest nur ihre eigenen Dateien und erreicht nur die Websites aus ihrem Manifest. Deine Dateien, dein Heimnetz, das System und alle anderen Seiten bleiben zu. Desktop-Programme (Flatpak) lassen sich als freiwillige Option einschalten – genauso streng: Sie sehen nur die Dateien, die du im Dialog wählst, und haben kein Netz, bis du es erlaubst.',
         osAltSandbox: 'Eine App in ihrer Sandbox: Sie erreicht nur die Website aus ihrem Manifest; Dateien, Heimnetz, System und andere Seiten bleiben zu',
-        osR7Kicker: 'Account-Manager · als Nächstes',
+        osR7Kicker: 'Account-Manager',
         osR7Title: 'Einmal entsperren. Überall angemeldet.',
         osR7Text: 'Beim Start einmal das Passwort – danach bleibst du auf deinen Websites angemeldet. Die Anmeldungen liegen je Website getrennt in einem verschlüsselten Speicher auf dem Gerät. Kein Konto bei uns, keine Cloud. Abmelden schließt den Speicher wieder.',
         osAltAccounts: 'Einmal mit dem Passwort entsperren, danach ist jede Kachel angemeldet; die Anmeldungen liegen je Website im verschlüsselten Speicher',
@@ -503,7 +509,7 @@
         osDarkKicker: 'Einrichtung · Einstellungen · Sperrbildschirm',
         osAltSetup: 'Einrichtung beim ersten Start: dunkle Karte mit dem Weltherz, Auswahl der Sprache, Tastaturbelegungen und ein Weiter-Knopf',
         osSetupTitle: 'Einmal einrichten, fertig',
-        osSetupText: 'Beim ersten Start: Sprache und Tastatur, WLAN, Zeitzone, Passwort, Darstellung – fünf kurze Schritte, dann geht es los. Ohne Konto.',
+        osSetupText: 'Beim ersten Start: Sprache, Tastatur und Zeitzone, dann WLAN und ein Passwort – ein paar kurze Schritte, dann geht es los. Ohne Konto.',
         osDarkTitle: 'Ruhig bis ins Detail.',
         osDarkSub: 'Schwarz-weiß als Standard, Deutsch und Englisch, alles an einem Ort.',
         osAltSettings: 'Die Einstellungs-Kachel im Dunkelmodus: Seitenleiste mit Bereichen, Schalter, Farben und Auswahlknöpfe',
@@ -519,7 +525,7 @@
         osBootCap: 'Das echte Startbild, aufgenommen in der virtuellen Maschine.',
         osStatusKicker: 'Stand',
         osStatusTitle: 'Wo es steht.',
-        osStatusLead: 'Ehrlich gesagt: ein MVP. Es läuft in einer virtuellen Maschine, dort laufen über 1.200 automatische Prüfungen grün. Ein Image für echte Geräte ist der nächste große Schritt.',
+        osStatusLead: 'Ehrlich gesagt: ein MVP. Es läuft in einer virtuellen Maschine. Über 2.600 automatische Tests prüfen den Code, über 80 das laufende System in der VM. Ein Image für echte Geräte ist der nächste große Schritt.',
         osS1: 'Kacheln im festen Raster, weitere Desktops, zwei Bildschirme',
         osS2: 'Zentrale Suche, Favoriten, Arbeitsräume, mitgelieferte Apps',
         osS3: 'Netzsperre, systemweiter Werbeblocker, Startbild mit dem Weltherz',
@@ -536,11 +542,13 @@
         osFaq3A: 'Noch nicht. Das MVP läuft in einer virtuellen Maschine und wird dort automatisch getestet. Ein Image für echte Geräte ist der nächste große Schritt – der Code ist schon öffentlich auf GitHub.',
         osFaq4Q: 'Was kostet es?',
         osFaq4A: 'Nichts. One Humanity OS ist Open Source unter GPL-3.0 – ohne Konto, ohne Abo, ohne Cloud.',
-        osS6: 'Danach: eigenes Image für echte Geräte',
+        osS6: 'Als Nächstes: eigenes Image für echte Geräte',
         osS9: 'Freier App-Store: Web-Apps aus GitHub finden, prüfen, installieren – jede in eigener Sandbox',
         osS10: 'Stromsparen für unsichtbare Kacheln, signierte System-Updates',
-        osS11: 'Als Nächstes: Account-Manager – einmal entsperren, überall angemeldet',
-        osS12: 'Geplant: Desktop-Programme in strenger Sandbox (optional)'
+        osS11: 'Account-Manager: einmal entsperren, überall angemeldet',
+        osS12: 'Desktop-Programme in strenger Sandbox (optional)',
+        osS13: 'Bis zu neun Fenster je Bildschirm, eine Leiste an jedem Fenster, Felder teilen per Ziehen',
+        osS14: 'Dateien in Web-Apps, die Leiste unten oder oben'
       },
       en: {}
     };
