@@ -231,6 +231,19 @@
 .doku-steps figure a{ display: block; border-radius: clamp(8px, 1.1vw, 13px); }
 .doku-note{ max-width: 68ch; margin: clamp(36px, 5vw, 56px) 0 0; font-size: 15px; line-height: 1.55; color: var(--ink-dim); }
 
+/* try the demo: a light card at the end of "how to use it" */
+.doku-try{
+  margin-top: clamp(40px, 6vw, 72px);
+  padding: clamp(16px, 2.6vw, 32px);
+  border-radius: var(--r-xl);
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.doku-try figure a{ display: block; border-radius: clamp(8px, 1.1vw, 13px); }
+.doku-try h3{ margin: 0 0 10px; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -.02em; }
+.doku-try p{ margin: 0; font-size: 17px; line-height: 1.55; color: var(--ink-soft); }
+.doku-try .home-cta{ margin-top: var(--sp-4); }
+
 /* apps in two groups */
 .doku-groups{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); margin-top: clamp(24px, 4vw, 40px); }
 .doku-group{ padding: var(--sp-4) var(--sp-4) var(--sp-3); border-radius: var(--r-lg); background: var(--paper-warm); }
@@ -283,5 +296,5 @@
   .doku-facts{ grid-template-columns: 1fr; }
   .doku-facts dt{ padding: 14px 0 0; border-bottom: 0; }
   .doku-facts dd{ padding: 2px 0 14px; }
-  .doku-steps p, .doku-checks li, .doku-after{ font-size: 16px; }
+  .doku-steps p, .doku-checks li, .doku-after, .doku-try p{ font-size: 16px; }
 }
