@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <title>One Humanity OS, simply explained – documentation | OneHumanity Labs</title>
+  <meta name="description" content="How One Humanity OS works, explained simply: every app is a tile, how search, layouts and windows work, which apps are included, how it protects you and where the project stands. With a video and pictures from the test system.">
+  <link rel="canonical" href="https://oneplanetonehumanity.com/os-doku.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="OneHumanity Labs">
+  <meta property="og:url" content="https://oneplanetonehumanity.com/os-doku.html">
+  <meta property="og:title" content="One Humanity OS, simply explained">
+  <meta property="og:description" content="The Linux distribution where every app is a tile: how you use it, what’s included and where it stands – with a video and pictures from the test system.">
+  <meta property="og:image" content="https://oneplanetonehumanity.com/img/os-vm-suche.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="One Humanity OS with four tiles: Inbox, Files, Notes and the search showing all apps">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "One Humanity OS, simply explained",
+   "description": "How One Humanity OS works: tiles instead of overlapping windows, search, layouts, included apps, security and the status of the project.",
+   "url": "https://oneplanetonehumanity.com/os-doku.html",
+   "image": "https://oneplanetonehumanity.com/img/os-vm-suche.png",
+   "dateModified": "2026-12-12",
+   "inLanguage": [
+    "en",
+    "de"
+   ],
+   "about": {
+    "@id": "https://oneplanetonehumanity.com/os.html#software"
+   },
+   "author": {
+    "@id": "https://oneplanetonehumanity.com/#org"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://oneplanetonehumanity.com/#org",
+   "name": "OneHumanity Labs",
+   "url": "https://oneplanetonehumanity.com/",
+   "logo": "https://oneplanetonehumanity.com/favicon.svg"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "OneHumanity Labs",
+     "item": "https://oneplanetonehumanity.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "One Humanity OS",
+     "item": "https://oneplanetonehumanity.com/os.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Documentation",
+     "item": "https://oneplanetonehumanity.com/os-doku.html"
+    }
+   ]
+  }
+ ]
+}
+  </script>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <script>try{var t=localStorage.getItem('onehumanity-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="stylesheet" href="assets/site.css?v=20261206a">
+  <link rel="stylesheet" href="assets/home.css?v=20261210a">
+  <link rel="stylesheet" href="assets/os.css?v=20261212a">
+</head>
+
+<body class="page home os-page doku-page">
+
+  <a class="visually-hidden" href="#main" data-i18n="skip">Skip to content</a>
+
+  <nav class="nav" id="nav">
+    <a href="index.html" class="brand" aria-label="OneHumanity Labs — home">
+      <svg width="26" height="26" class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>
+      <span class="title">OneHumanity <span class="suffix">Labs</span></span>
+    </a>
+
+    <div class="nav-actions">
+      <a class="nav-gallery-short" href="galerie.html" data-i18n="navGallery">3D gallery</a>
+      <div class="lang-menu" data-lang-menu>
+        <button type="button" class="lang-current" aria-haspopup="true" aria-expanded="false" aria-label="Language">
+          <span class="flag flag-en" aria-hidden="true"></span><span class="lang-code">EN</span>
+          <svg class="lang-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="lang-list" role="menu" hidden>
+          <button type="button" role="menuitemradio" data-lang="en"><span class="flag flag-en" aria-hidden="true"></span>English</button>
+          <button type="button" role="menuitemradio" data-lang="de"><span class="flag flag-de" aria-hidden="true"></span>Deutsch</button>
+        </div>
+      </div>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"
+              aria-label="Toggle light/dark" data-i18n-attr="aria-label:navTheme">
+        <svg width="20" height="20" class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="currentColor"/></svg>
+        <svg width="20" height="20" class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+      </button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"
+              aria-label="Menu" data-i18n-attr="aria-label:navMenu">
+        <span></span>
+      </button>
+    </div>
+
+    <div class="nav-links" id="nav-links">
+      <a class="nav-link" href="os.html" data-i18n="dkNavOverview">Overview</a>
+      <a class="nav-link" href="#bedienung" data-i18n="dkNavUse">How to use</a>
+      <a class="nav-link" href="#apps">Apps</a>
+      <a class="nav-link" href="#stand" data-i18n="dkNavStatus">Status</a>
+      <a class="nav-link" href="#technik" data-i18n="dkNavTech">Tech</a>
+      <a class="nav-link nav-link-gallery" href="galerie.html" data-i18n="navGallery">3D gallery</a>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <header class="os-hero">
+      <div class="wrap">
+        <p class="os-hero-kicker"><a href="os.html">One Humanity OS</a> <span aria-hidden="true">·</span> <span data-i18n="dkHeroKicker">Documentation, as of 12 December 2026</span></p>
+        <h1 class="home-title" data-i18n="dkHeroTitle">One Humanity OS, simply explained.</h1>
+        <p class="home-lead" data-i18n="dkHeroLead">What the system does, how you use it and where it stands – with a video and pictures from the test system.</p>
+        <div class="home-cta">
+          <a class="btn primary" href="#video" data-i18n="dkCtaVideo">Watch the video</a>
+          <a class="btn" href="#ausprobieren" data-i18n="dkCtaTry">Try it in your browser</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= IDEA + VIDEO ================= -->
+    <section id="idee" aria-labelledby="idea-title">
+      <div class="wrap">
+        <p class="kicker" data-i18n="dkIdeaKicker">The idea</p>
+        <h2 class="section-title" id="idea-title" data-i18n="dkIdeaTitle">Every app a tile. Never overlapping.</h2>
+        <div class="lead doku-text">
+          <p data-i18n="dkIdea1">One Humanity OS is its own Linux distribution: an operating system for your computer, based on Debian 13. It keeps the screen tidy. Every app gets a fixed field, a <strong>tile</strong>. Tiles sit side by side, never on top of each other. No window hides another, nothing disappears into the background.</p>
+          <p data-i18n="dkIdea2">Every app is a web page. Notes, calculator, documents, maps or any website all open the same way, in a tile.</p>
+        </div>
+
+        <figure class="doku-video" id="video">
+          <video controls preload="none" playsinline width="1920" height="1080" poster="img/os-trailer.jpg">
+            <source src="img/os-trailer.mp4" type="video/mp4">
+            <a href="img/os-trailer.mp4">One Humanity OS – video as MP4 (8&nbsp;MB)</a>
+          </video>
+          <figcaption data-i18n="dkVideoCap">Recorded in real time, 70 seconds, no sound. As of 10 December 2026: back then the bar still showed the web address. <a href="img/os-trailer.mp4">Download as MP4 (8&nbsp;MB)</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= HOW TO USE ================= -->
+    <section id="bedienung" class="tinted" aria-labelledby="use-title">
+      <div class="wrap">
+        <p class="kicker" data-i18n="dkUseKicker">How to use it</p>
+        <h2 class="section-title" id="use-title" data-i18n="dkUseTitle">This is how you use it.</h2>
+        <p class="lead doku-text" data-i18n="dkUseLead">On first start a short assistant helps: choose your language, connect to the internet, set a password, done. After that the screen is empty except for a plus. Along the bottom edge sits the bar with your desktops, favourites, clock, settings and power button.</p>
+
+        <div class="doku-steps">
+          <div class="os-row">
+            <figure><a href="img/os-vm-suche.png"><img src="img/os-vm-suche.png" width="1280" height="800" loading="lazy" decoding="async"
+                 alt="Four tiles: Inbox, Files and Notes, and at the bottom left the search showing all apps as icons" data-i18n-attr="alt:dkAlt1"></a></figure>
+            <div>
+              <h3 data-i18n="dkS1Title">Search and open</h3>
+              <p data-i18n="dkS1Text">Tap the Windows key and the search opens. Type the name of an app, a web address or a search term and press Enter. It opens in place of the active window, like a new page in a browser tab; the back arrow brings the old one back. With nothing typed, the search shows all apps.</p>
+            </div>
+          </div>
+
+          <div class="os-row flip">
+            <figure><a href="img/os-vm-mehr.png"><img src="img/os-vm-mehr.png" width="1280" height="800" loading="lazy" decoding="async"
+                 alt="Nine fields: the calculator at the top left, the other eight free, each with a plus" data-i18n-attr="alt:dkAlt2"></a></figure>
+            <div>
+              <h3 data-i18n="dkS2Title">Room for more</h3>
+              <p data-i18n="dkS2Text">Free fields show a plus. Click it and the search opens for exactly that field. The plus in the bar makes room for a new window right away: the layout grows, say from three columns to quarters. Up to nine windows fit on one screen; after that, more desktops are added.</p>
+            </div>
+          </div>
+
+          <div class="os-row">
+            <figure><a href="img/os-vm-teilen.png"><img src="img/os-vm-teilen.png" width="1280" height="800" loading="lazy" decoding="async"
+                 alt="Notes at the top, the calculator below; while the plus is dragged, the left half of the calculator’s field is highlighted with a plus" data-i18n-attr="alt:dkAlt3"></a></figure>
+            <div>
+              <h3 data-i18n="dkS3Title">Split a field</h3>
+              <p data-i18n="dkS3Text">Drag the plus from the bar onto a window. Half of its field is highlighted: that’s where the new window goes, on the side nearest the pointer. Let go and the field splits. This is how you build your own arrangement, without any template.</p>
+            </div>
+          </div>
+
+          <div class="os-row flip">
+            <figure><a href="img/os-vm-aufteilung.png"><img src="img/os-vm-aufteilung.png" width="1280" height="800" loading="lazy" decoding="async"
+                 alt="Three windows in columns: Inbox, Files and Notes; at the bottom, the menu with the seven layouts and “Anpassen” (adjust)" data-i18n-attr="alt:dkAlt4"></a></figure>
+            <div>
+              <h3 data-i18n="dkS4Title">Choose a layout</h3>
+              <p data-i18n="dkS4Text">The bar shows your desktops in miniature. Right-click them to see the layouts: full screen, halves, thirds, columns, quarters, sixths and ninths. With “Adjust” you move the borders between the windows.</p>
+            </div>
+          </div>
+
+          <div class="os-row">
+            <figure><a href="img/os-vm-kopfleiste.png"><img src="img/os-vm-kopfleiste.png" width="1280" height="800" loading="lazy" decoding="async"
+                 alt="On the left a yellow test page, on the right Notes with the slim bar at its top: back, forward, reload, “Notizen” and close" data-i18n-attr="alt:dkAlt5"></a></figure>
+            <div>
+              <h3 data-i18n="dkS5Title">A bar on every window</h3>
+              <p data-i18n="dkS5Text">Move the mouse to the top edge of a window and a slim bar appears: back, forward, reload, the name of the website or app, and close. It disappears again when the mouse moves away.</p>
+            </div>
+          </div>
+
+          <div class="os-row flip">
+            <figure><a href="img/os-vm-tauschen.png"><img src="img/os-vm-tauschen.png" width="1280" height="800" loading="lazy" decoding="async"
+                 alt="Two test pages, “Kachel A” and “Kachel B”, while one is being dragged onto the other" data-i18n-attr="alt:dkAlt6"></a></figure>
+            <div>
+              <h3 data-i18n="dkS6Title">Swap windows</h3>
+              <p data-i18n="dkS6Text">Drag a window by this bar into another field. If a window is already there, the two swap places. Double-click the bar to see the window on its own.</p>
+            </div>
+          </div>
+
+          <div class="os-row">
+            <figure><a href="img/os-vm-dateien.png"><img src="img/os-vm-dateien.png" width="1280" height="800" loading="lazy" decoding="async"
+                 alt="Files as a picker: “Datei für 127.0.0.1” (file for a test page) at the top with Cancel and Open, below it two folders and two text files" data-i18n-attr="alt:dkAlt7"></a></figure>
+            <div>
+              <h3 data-i18n="dkS7Title">Open and save files</h3>
+              <p data-i18n="dkS7Text">When a website or web app asks for a file, Files opens right in its field. The top line tells you who you’re choosing for. Double-click a file and the page has it. Whatever you export from a web app lands in Files, in the incoming folder.</p>
+            </div>
+          </div>
+
+          <div class="os-row flip">
+            <figure><a href="img/os-vm-leiste-oben.png"><img src="img/os-vm-leiste-oben.png" width="1280" height="800" loading="lazy" decoding="async"
+                 alt="The bar at the top of the screen; on the right the bar settings with colour, shape and position “Oben” (top)" data-i18n-attr="alt:dkAlt8"></a></figure>
+            <div>
+              <h3 data-i18n="dkS8Title">Bar at the bottom or top</h3>
+              <p data-i18n="dkS8Text">The bar can sit at the bottom or at the top of the screen. You choose in the settings under Bar, along with its colour, its shape and what it shows. If you like, it hides itself and comes back when the pointer rests briefly at the edge.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="doku-note" data-i18n="dkUseNote">Pages you use often you keep as favourites. A favourite can also be a whole arrangement of windows. The pictures come from automatic tests on 11 and 12 December 2026; the coloured pages are test pages. Click a picture to see it full size.</p>
+
+        <div class="os-row doku-try" id="ausprobieren">
+          <figure><a href="os-demo/"><img src="img/os-demo.png" width="1280" height="800" loading="lazy" decoding="async"
+               alt="The demo in the browser: notes on the left, the calculator on the right, in the middle the search for a new window with all apps" data-i18n-attr="alt:dkAltDemo"></a></figure>
+          <div>
+            <h3 data-i18n="dkTryTitle">Try it in your browser</h3>
+            <p data-i18n="dkTryText">The demo rebuilds the controls right in your browser: windows in the grid, the bar with the plus, search, the bar on every window, splitting fields and layouts. It shows how One Humanity OS is used, not the system itself: no Debian runs here, and websites only appear as placeholders. Notes and calculator really work. Open the search with Ctrl+K (⌘K on a Mac). Best tried on a computer; the demo is in German.</p>
+            <div class="home-cta left">
+              <a class="btn primary" href="os-demo/" data-i18n="dkTryCta">Open the demo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= APPS ================= -->
+    <section id="apps" aria-labelledby="apps-title">
+      <div class="wrap">
+        <p class="kicker">Apps</p>
+        <h2 class="section-title" id="apps-title" data-i18n="dkAppsTitle">What’s included.</h2>
+        <div class="doku-groups">
+          <div class="doku-group">
+            <h3 data-i18n="dkG1Title">On the device</h3>
+            <p data-i18n="dkG1Sub">work without internet</p>
+            <ul>
+              <li data-i18n="dkG1a"><strong>Notes</strong> save on their own</li>
+              <li data-i18n="dkG1b"><strong>Calculator</strong></li>
+              <li data-i18n="dkG1c"><strong>Files</strong> with folders and a bin</li>
+              <li data-i18n="dkG1d"><strong>Settings</strong> for Wi-Fi, sound, appearance, the bar and more</li>
+            </ul>
+          </div>
+          <div class="doku-group">
+            <h3 data-i18n="dkG2Title">From the web</h3>
+            <p data-i18n="dkG2Sub">open services, usable without an account</p>
+            <ul>
+              <li data-i18n="dkG2a"><strong>Document, spreadsheet, presentation, tasks</strong> with CryptPad, encrypted</li>
+              <li data-i18n="dkG2b"><strong>Whiteboard</strong> with Excalidraw</li>
+              <li data-i18n="dkG2c"><strong>Diagram</strong> with diagrams.net</li>
+              <li data-i18n="dkG2d"><strong>Maps</strong> with OpenStreetMap</li>
+              <li><strong>Wikipedia</strong></li>
+            </ul>
+          </div>
+        </div>
+        <p class="doku-after" data-i18n="dkAppsText">More apps are in the <strong>app store</strong>. They come from open projects on GitHub, and you install each one only after you confirm it. Any other website opens when you type its address into the search. If you want, classic desktop programs can be switched on in the settings; they run in a tile too.</p>
+      </div>
+    </section>
+
+    <!-- ================= SECURITY ================= -->
+    <section id="sicher" class="tinted" aria-labelledby="sec-title">
+      <div class="wrap">
+        <p class="kicker" data-i18n="dkSecKicker">Security and power</p>
+        <h2 class="section-title" id="sec-title" data-i18n="dkSecTitle">Safe and frugal.</h2>
+        <ul class="doku-checks">
+          <li data-i18n="dkC1">Every website runs on its own, in its own window, and can’t see the others.</li>
+          <li data-i18n="dkC2">Websites get no access to camera, microphone, location or notifications.</li>
+          <li data-i18n="dkC3">Websites can’t reach devices on your home network, such as printers or routers.</li>
+          <li data-i18n="dkC4">A website only gets the files you pick yourself.</li>
+          <li data-i18n="dkC5">A system-wide ad blocker is built in and fetches new lists every day.</li>
+          <li data-i18n="dkC6">A password protects the device. Logins to websites are stored encrypted on the device.</li>
+          <li data-i18n="dkC7">System updates are only installed with a valid digital signature.</li>
+          <li data-i18n="dkC8">Windows you aren’t using right now are paused or slowed down. That saves power. Windows playing sound keep running.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= STATUS ================= -->
+    <section id="stand" aria-labelledby="status-title">
+      <div class="wrap doku-status">
+        <p class="kicker" data-i18n="dkNavStatus">Status</p>
+        <h2 class="section-title" id="status-title" data-i18n="dkStatusTitle">Where the project stands.</h2>
+        <p class="lead" data-i18n="dkStatusLead">One Humanity OS is an early version that already works, and it is being developed further. So far it runs in a virtual machine on a Mac. There, more than 2,600 automatic tests check the code and more than 80 tests check the running system. It has not yet been tried on a real computer.</p>
+        <p class="doku-missing" data-i18n="dkMissing">Still missing:</p>
+        <ul class="os-steps">
+          <li class="next" data-i18n="dkM1">a finished version to download and install</li>
+          <li class="next" data-i18n="dkM2">testing on real computers, including touchscreens</li>
+        </ul>
+        <div class="home-cta left">
+          <a class="btn" href="os.html" data-i18n="dkCtaOverview">Overview of One Humanity OS</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TECH ================= -->
+    <section id="technik" class="tinted" aria-labelledby="tech-title">
+      <div class="wrap">
+        <p class="kicker" data-i18n="dkTechKicker">Technology</p>
+        <h2 class="section-title" id="tech-title" data-i18n="dkTechTitle">For those who want the details.</h2>
+        <dl class="doku-facts">
+          <dt>System</dt>
+          <dd data-i18n="dkT1">Debian 13 (trixie), minimal, without a desktop environment.</dd>
+          <dt data-i18n="dkT2Key">Windows</dt>
+          <dd data-i18n="dkT2">Sway arranges the windows (Wayland).</dd>
+          <dt data-i18n="dkT3Key">Tiles</dt>
+          <dd data-i18n="dkT3">Every tile is its own process with cog and WPE WebKit. WebKit is also the engine behind Safari and GNOME Web. Desktop programs run as Flatpak.</dd>
+          <dt data-i18n="dkT4Key">Control</dt>
+          <dd data-i18n="dkT4">A service in Python 3 using only the standard library: 28,928 lines in 69 files, plus 59,726 lines of tests.</dd>
+          <dt data-i18n="dkT5Key">Interface</dt>
+          <dd data-i18n="dkT5">HTML, CSS and JavaScript without a framework: 850, 1,849 and 8,180 lines.</dd>
+          <dt>cog</dt>
+          <dd data-i18n="dkT6">20 patches in C, about 4,000 new lines.</dd>
+          <dt data-i18n="dkT7Key">VM and build</dt>
+          <dd data-i18n="dkT7">Scripts with about 1,400 lines of shell.</dd>
+        </dl>
+        <p class="doku-small" data-i18n="dkTechCount">Counted with <code>git ls-files</code> and <code>wc -l</code> on 12 December 2026.</p>
+        <p class="doku-after" data-i18n="dkTechCode">The source code is free (GPL-3.0) and on GitHub, so far as of 6 December 2026. The README explains how to build the system yourself and start it in a virtual machine.</p>
+        <div class="home-cta left">
+          <a class="btn primary" href="https://github.com/DesignStraub/onehumanity-os" target="_blank" rel="noopener" data-i18n="dkCtaCode">Code on GitHub</a>
+          <a class="btn" href="https://github.com/DesignStraub/onehumanity-os#schnellstart-macos-apple-silicon" target="_blank" rel="noopener" data-i18n="dkCtaReadme">Guide in the README</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="26" height="26" class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>
+        <strong class="manifest">One Planet, One Humanity</strong>
+        <span class="small" data-i18n="footerTagline">Robotics, games, tools and 3D design from Aachen.</span>
+        <span class="small">© <span data-year>2026</span> OneHumanity Labs · MorphicMoons, Aachen</span>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h2 data-i18n="footerProjects">Projects</h2>
+          <ul class="footer-nav">
+            <li><a href="os.html">One Humanity OS</a></li>
+            <li><a href="index.html#robotics">Robotics</a></li>
+            <li><a href="index.html#games">Games</a></li>
+            <li><a href="index.html#tools">Tools</a></li>
+            <li><a href="index.html#design" data-i18n="navDesign">3D design</a></li>
+            <li><a href="tools.html#archiv" data-i18n="footerArchive">Archive &amp; history</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 data-i18n="footerOpen">Open</h2>
+          <ul class="footer-nav">
+            <li><a href="https://www.youtube.com/@OneHumanityLab" target="_blank" rel="noopener">YouTube · One Humanity Lab</a></li>
+            <li><a href="https://github.com/DesignStraub" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://makerworld.com/@MarcelloStr" target="_blank" rel="noopener">MakerWorld</a></li>
+            <li><a href="https://onehumanity.itch.io" target="_blank" rel="noopener">itch.io</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 data-i18n="footerLegal">Legal</h2>
+          <ul class="footer-nav">
+            <li><a href="impressum.html" data-i18n="navLegal">Legal notice</a></li>
+            <li><a href="datenschutz.html" data-i18n="navPrivacy">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.OH_I18N = {
+      de: {
+        skip: 'Zum Inhalt springen',
+        dkNavOverview: 'Überblick',
+        dkNavUse: 'Bedienung',
+        dkNavStatus: 'Stand',
+        dkNavTech: 'Technik',
+        dkHeroKicker: 'Dokumentation, Stand 12. Dezember 2026',
+        dkHeroTitle: 'One Humanity OS, einfach erklärt.',
+        dkHeroLead: 'Was das System macht, wie du es bedienst und wo es steht – mit Video und Bildern aus dem Testsystem.',
+        dkCtaVideo: 'Video ansehen',
+        dkCtaTry: 'Im Browser ausprobieren',
+        dkIdeaKicker: 'Worum es geht',
+        dkIdeaTitle: 'Jede App eine Kachel. Nie Überlappungen.',
+        dkIdea1: 'One Humanity OS ist eine eigene Linux-Distribution, also ein Betriebssystem für den Computer, auf Basis von Debian 13. Es hält den Bildschirm aufgeräumt: Jede App bekommt ein festes Feld, eine <strong>Kachel</strong>. Die Kacheln liegen nebeneinander, nie übereinander. Kein Fenster verdeckt ein anderes, nichts verschwindet im Hintergrund.',
+        dkIdea2: 'Jede App ist eine Webseite. Notizen, Rechner, Dokumente, Karten oder jede beliebige Website öffnen sich auf dieselbe Weise in einer Kachel.',
+        dkVideoCap: 'Aufnahme in Echtzeit, 70 Sekunden, ohne Ton. Stand 10.12.2026: Die Leiste zeigte damals noch die Adresse. <a href="img/os-trailer.mp4">Als MP4 laden (8&nbsp;MB)</a>',
+        dkUseKicker: 'Bedienung',
+        dkUseTitle: 'So bedienst du es.',
+        dkUseLead: 'Beim ersten Start hilft ein kurzer Assistent: Sprache wählen, mit dem Internet verbinden, ein Passwort festlegen, fertig. Danach ist der Bildschirm leer bis auf ein Plus. Am unteren Rand liegt die Leiste mit deinen Desktops, Favoriten, Uhr, Einstellungen und Ein/Aus.',
+        dkS1Title: 'Suchen und öffnen',
+        dkS1Text: 'Drück kurz die Windows-Taste, dann öffnet sich die Suche. Tipp den Namen einer App, eine Webadresse oder einen Suchbegriff und drück Enter. Es öffnet sich anstelle des aktiven Fensters, wie eine neue Seite im Browser-Tab; der Pfeil zurück holt das alte wieder. Ohne Text zeigt die Suche alle Apps.',
+        dkAlt1: 'Vier Kacheln: Inbox, Dateien und Notizen, unten links die Suche mit allen Apps als Symbole',
+        dkS2Title: 'Platz für mehr',
+        dkS2Text: 'Freie Felder zeigen ein Plus. Ein Klick darauf öffnet die Suche für genau dieses Feld. Mit dem Plus in der Leiste bekommt ein neues Fenster sofort Platz: Die Aufteilung wächst, etwa von drei Spalten zu Vierteln. Bis zu neun Fenster passen auf einen Bildschirm, danach kommen weitere Desktops dazu.',
+        dkAlt2: 'Neun Felder: oben links der Rechner, die anderen acht frei, jedes mit einem Plus',
+        dkS3Title: 'Felder teilen',
+        dkS3Text: 'Zieh das Plus aus der Leiste auf ein Fenster. Eine Hälfte seines Feldes wird markiert: Dort kommt das neue Fenster hin, an der Seite, die dem Zeiger am nächsten ist. Lass los, und das Feld teilt sich. So baust du dir eine eigene Anordnung, ganz ohne Vorlage.',
+        dkAlt3: 'Oben Notizen, unten der Rechner; beim Ziehen des Plus ist die linke Hälfte vom Feld des Rechners markiert',
+        dkS4Title: 'Aufteilung wählen',
+        dkS4Text: 'In der Leiste siehst du deine Desktops im Kleinen. Ein Rechtsklick darauf zeigt die Aufteilungen: ganzer Bildschirm, Hälften, Drittel, Spalten, Viertel, Sechstel und Neuntel. Mit „Anpassen“ verschiebst du die Ränder zwischen den Fenstern.',
+        dkAlt4: 'Drei Fenster in Spalten: Inbox, Dateien und Notizen; unten das Menü mit den sieben Aufteilungen und „Anpassen“',
+        dkS5Title: 'Die Leiste am Fenster',
+        dkS5Text: 'Fahr mit der Maus an die Oberkante eines Fensters. Dann erscheint eine schmale Leiste mit Zurück, Vor, Neu laden, dem Namen der Website oder App und Schließen. Sie verschwindet wieder, wenn die Maus weg ist.',
+        dkAlt5: 'Links eine gelbe Testseite, rechts Notizen mit der schmalen Leiste oben: Zurück, Vor, Neu laden, „Notizen“ und Schließen',
+        dkS6Title: 'Fenster tauschen',
+        dkS6Text: 'Zieh ein Fenster an dieser Leiste in ein anderes Feld. Liegt dort schon eins, tauschen die beiden den Platz. Ein Doppelklick auf die Leiste zeigt das Fenster allein.',
+        dkAlt6: 'Zwei Testseiten, „Kachel A“ und „Kachel B“, während eine auf die andere gezogen wird',
+        dkS7Title: 'Dateien öffnen und speichern',
+        dkS7Text: 'Will eine Website oder Web-App eine Datei von dir, öffnet sich Dateien genau in ihrem Feld. Oben steht, für wen du wählst. Ein Doppelklick auf die Datei, und die Seite hat sie. Was du in einer Web-App exportierst, landet in Dateien im Ordner „Eingang“.',
+        dkAlt7: 'Dateien als Auswahl: oben „Datei für 127.0.0.1“ (eine Testseite) mit Abbrechen und Öffnen, darunter zwei Ordner und zwei Textdateien',
+        dkS8Title: 'Leiste unten oder oben',
+        dkS8Text: 'Die Leiste kann unten oder oben am Bildschirm stehen. Das wählst du in den Einstellungen unter Leiste, dort auch Farbe, Form und was sie zeigt. Auf Wunsch blendet sie sich aus und kommt, wenn der Zeiger kurz am Rand ruht.',
+        dkAlt8: 'Die Leiste am oberen Rand; rechts die Einstellungen der Leiste mit Farbe, Form und Position „Oben“',
+        dkUseNote: 'Seiten, die du oft brauchst, merkst du dir als Favorit. Ein Favorit kann auch eine ganze Anordnung von Fenstern sein. Die Bilder stammen aus automatischen Tests vom 11. und 12. Dezember 2026, die farbigen Seiten sind Testseiten. Ein Klick zeigt ein Bild in voller Größe.',
+        dkAltDemo: 'Die Demo im Browser: links Notizen, rechts der Rechner, in der Mitte die Suche für ein neues Fenster mit allen Apps',
+        dkTryTitle: 'Im Browser ausprobieren',
+        dkTryText: 'Die Demo baut die Bedienung direkt im Browser nach: Fenster im Raster, die Leiste mit dem Plus, die Suche, die Leiste an jedem Fenster, Felder teilen und Aufteilungen. Sie zeigt, wie man One Humanity OS bedient, nicht das System selbst: Hier läuft kein Debian, und Websites erscheinen nur als Platzhalter. Notizen und Rechner funktionieren wirklich. Die Suche öffnest du dort mit Strg+K (am Mac ⌘K). Am besten am Computer ausprobieren.',
+        dkTryCta: 'Demo öffnen',
+        dkAppsTitle: 'Was dabei ist.',
+        dkG1Title: 'Auf dem Gerät',
+        dkG1Sub: 'laufen auch ohne Internet',
+        dkG1a: '<strong>Notizen</strong> speichern von selbst',
+        dkG1b: '<strong>Rechner</strong>',
+        dkG1c: '<strong>Dateien</strong> mit Ordnern und Papierkorb',
+        dkG1d: '<strong>Einstellungen</strong> für WLAN, Ton, Darstellung, Leiste und mehr',
+        dkG2Title: 'Aus dem Netz',
+        dkG2Sub: 'offene Dienste, ohne Konto nutzbar',
+        dkG2a: '<strong>Dokument, Tabelle, Präsentation, Aufgaben</strong> mit CryptPad, verschlüsselt',
+        dkG2b: '<strong>Whiteboard</strong> mit Excalidraw',
+        dkG2c: '<strong>Diagramm</strong> mit diagrams.net',
+        dkG2d: '<strong>Karten</strong> mit OpenStreetMap',
+        dkAppsText: 'Weitere Apps gibt es im <strong>App-Store</strong>. Sie kommen aus offenen Projekten auf GitHub, und jede installierst du erst nach deiner Bestätigung. Jede andere Website öffnest du, indem du ihre Adresse in die Suche tippst. Auf Wunsch lassen sich in den Einstellungen auch klassische Desktop-Programme einschalten; auch sie laufen in einer Kachel.',
+        dkSecKicker: 'Sicherheit und Strom',
+        dkSecTitle: 'Sicher und sparsam.',
+        dkC1: 'Jede Website läuft für sich in ihrem eigenen Fenster und sieht die anderen nicht.',
+        dkC2: 'Websites bekommen keinen Zugriff auf Kamera, Mikrofon, Standort oder Benachrichtigungen.',
+        dkC3: 'Websites erreichen keine Geräte in deinem Heimnetz, etwa Drucker oder Router.',
+        dkC4: 'Eine Website bekommt nur die Dateien, die du selbst auswählst.',
+        dkC5: 'Ein Werbeblocker für das ganze System ist eingebaut und holt sich täglich neue Listen.',
+        dkC6: 'Ein Passwort schützt das Gerät. Anmeldungen bei Websites liegen verschlüsselt auf dem Gerät.',
+        dkC7: 'Updates des Systems kommen nur mit gültiger digitaler Unterschrift auf das Gerät.',
+        dkC8: 'Fenster, die du gerade nicht benutzt, werden angehalten oder gebremst. Das spart Strom. Fenster mit Ton laufen weiter.',
+        dkStatusTitle: 'Stand des Projekts.',
+        dkStatusLead: 'One Humanity OS ist eine frühe, lauffähige Fassung und wird gerade weiterentwickelt. Bisher läuft es in einer virtuellen Maschine auf dem Mac. Dort prüfen über 2.600 automatische Tests den Code und über 80 Tests das laufende System. Auf einem echten Computer ist es noch nicht erprobt.',
+        dkMissing: 'Noch fehlt:',
+        dkM1: 'eine fertige Version zum Herunterladen und Installieren',
+        dkM2: 'die Erprobung auf echten Computern, auch mit Touchscreen',
+        dkCtaOverview: 'Überblick über One Humanity OS',
+        dkTechKicker: 'Technik',
+        dkTechTitle: 'Für alle, die es genauer wissen wollen.',
+        dkT1: 'Debian 13 (trixie) minimal, ohne Desktop-Umgebung.',
+        dkT2Key: 'Fenster',
+        dkT2: 'Sway ordnet die Fenster (Wayland).',
+        dkT3Key: 'Kacheln',
+        dkT3: 'Jede Kachel ist ein eigener Prozess mit cog und WPE WebKit. WebKit ist auch die Engine von Safari und GNOME Web. Desktop-Programme laufen als Flatpak.',
+        dkT4Key: 'Steuerung',
+        dkT4: 'Ein Dienst in Python 3, nur mit der Standardbibliothek: 28&#8239;928 Zeilen in 69 Dateien, dazu 59&#8239;726 Zeilen Tests.',
+        dkT5Key: 'Oberfläche',
+        dkT5: 'HTML, CSS und JavaScript ohne Framework: 850, 1&#8239;849 und 8&#8239;180 Zeilen.',
+        dkT6: '20 Patches in C, rund 4&#8239;000 neue Zeilen.',
+        dkT7Key: 'VM und Bau',
+        dkT7: 'Skripte mit rund 1&#8239;400 Zeilen Shell.',
+        dkTechCount: 'Gezählt mit <code>git ls-files</code> und <code>wc -l</code> am 12.12.2026.',
+        dkTechCode: 'Der Quellcode ist frei (GPL-3.0) und liegt auf GitHub, dort bisher mit dem Stand vom 6. Dezember 2026. Wie man das System selbst baut und in einer virtuellen Maschine startet, steht in der README.',
+        dkCtaCode: 'Code auf GitHub',
+        dkCtaReadme: 'Anleitung in der README'
+      },
+      en: {}
+    };
+    /* English lives in the HTML itself: copy it once so switching back from German works */
+    (function () {
+      var en = window.OH_I18N.en;
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var k = el.getAttribute('data-i18n');
+        if (!(k in en) && k in window.OH_I18N.de) en[k] = el.innerHTML;
+      });
+      document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
+        el.getAttribute('data-i18n-attr').split(',').forEach(function (pair) {
+          var p = pair.split(':'), a = p[0].trim(), k = (p[1] || '').trim();
+          if (k && !(k in en) && k in window.OH_I18N.de && el.hasAttribute(a)) en[k] = el.getAttribute(a);
+        });
+      });
+    })();
+  </script>
+  <script src="assets/site.js?v=20261209a"></script>
+  <script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

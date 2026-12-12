@@ -562,35 +562,37 @@ window.OH_PROJECTS = [
     de: {
       title: 'One Humanity OS',
       tagline: 'Eine ruhige Linux-Distribution: Jede App ist eine Kachel im festen Raster.',
-      text: 'Eine eigene Linux-Distribution auf Basis von Debian 13. Jede App ist eine Webseite in einer Kachel; die Kacheln liegen in einem festen Raster, überlappen nie und lassen sich nicht minimieren. Leiste und zentrale Suche sind selbst Webseiten. Anmeldungen und Cookies liegen nur im Arbeitsspeicher und sind beim Schließen einer Kachel weg (nur der Browser-Cache bleibt, je Website getrennt und begrenzt), Web-Kacheln erreichen weder das eigene Gerät noch das Heimnetz, ein Werbeblocker filtert für das ganze System. Notizen und Rechner laufen offline, Dokumente, Tabellen und Whiteboard kommen als offene Web-Apps mit. Aufteilungen lassen sich per Ränder ziehen anpassen und speichern, beim ersten Start führt eine kurze Einrichtung durch Sprache, WLAN, Zeit, Passwort und Darstellung. Der MVP startet in einer virtuellen Maschine in etwa 5 Sekunden bis zur Oberfläche.',
+      text: 'Eine eigene Linux-Distribution auf Basis von Debian 13. Jede App ist eine Webseite in einer Kachel; die Kacheln liegen in einem festen Raster, überlappen nie und lassen sich nicht minimieren. Leiste und zentrale Suche sind selbst Webseiten. Anmeldungen und Cookies liegen je Website getrennt in einem verschlüsselten Speicher auf dem Gerät, den das Passwort beim Entsperren öffnet; Web-Kacheln erreichen weder das eigene Gerät noch das Heimnetz, ein Werbeblocker filtert für das ganze System. Notizen und Rechner laufen offline, Dokumente, Tabellen und Whiteboard kommen als offene Web-Apps mit. Sieben Aufteilungen von Voll bis Neuntel, Felder lassen sich teilen und Ränder ziehen, jedes Fenster hat eine eigene Kopfleiste; beim ersten Start führt eine kurze Einrichtung durch Sprache, Tastatur, Zeitzone, WLAN und Passwort. Der MVP startet in einer virtuellen Maschine in etwa 5 Sekunden bis zur Oberfläche.',
       facts: ['Linux-Distribution · Debian 13', 'Start in ≈ 5 s', 'App-Store mit Sandbox', 'Open Source · GPL-3.0'],
       timeline: [
-        { state: 'done', text: 'Kacheln im festen Raster: Voll, Hälften, Drittel, Spalten, Viertel – auch auf zwei Bildschirmen' },
+        { state: 'done', text: 'Kacheln im festen Raster: Voll bis Neuntel, bis zu neun Fenster – auch auf zwei Bildschirmen' },
         { state: 'done', text: 'Zentrale Suche, Favoriten, Arbeitsräume und weitere Desktops' },
         { state: 'done', text: 'Netzsperre für Web-Kacheln, systemweiter Werbeblocker, Startbild mit dem Weltherz' },
         { state: 'done', text: 'Einstellungen, Sperrbildschirm, eigene Aufteilungen per Ränder ziehen, Einrichtung beim ersten Start' },
         { state: 'done', text: 'Freier App-Store: Web-Apps aus GitHub finden, prüfen, installieren – jede in eigener Sandbox' },
         { state: 'done', text: 'Stromsparen für unsichtbare Kacheln, signierte System-Updates' },
+        { state: 'done', text: 'Account-Manager: einmal entsperren, überall angemeldet' },
+        { state: 'done', text: 'Kopfleiste an jedem Fenster, Felder teilen, Dateien in Web-Apps, Desktop-Programme in strenger Sandbox (optional)' },
         { state: 'now',  text: 'MVP läuft in der VM, Code öffentlich auf GitHub' },
-        { state: 'next', text: 'Als Nächstes: Account-Manager – einmal entsperren, überall angemeldet' },
-        { state: 'next', text: 'Danach: eigenes Image für echte Geräte, Desktop-Programme in strenger Sandbox (optional)' }
+        { state: 'next', text: 'Als Nächstes: eigenes Image für echte Geräte' }
       ]
     },
     en: {
       title: 'One Humanity OS',
       tagline: 'A calm Linux distribution: every app is a tile in a fixed grid.',
-      text: 'Its own Linux distribution based on Debian 13. Every app is a web page in a tile; tiles sit in a fixed grid, never overlap and cannot be minimised. The bar and the central search are web pages themselves. Logins and cookies live only in memory and are gone when a tile closes (only the browser cache stays, kept apart per website and limited in size), web tiles can reach neither the device itself nor the home network, and an ad blocker filters for the whole system. Notes and calculator work offline; documents, spreadsheets and a whiteboard come along as open web apps. Layouts can be adjusted by dragging borders and saved, and a short setup on first start covers language, Wi-Fi, time, password and appearance. The MVP boots to the desktop in about 5 seconds in a virtual machine.',
+      text: 'Its own Linux distribution based on Debian 13. Every app is a web page in a tile; tiles sit in a fixed grid, never overlap and cannot be minimised. The bar and the central search are web pages themselves. Logins and cookies are kept per website in encrypted storage on the device, opened by the password when you unlock; web tiles can reach neither the device itself nor the home network, and an ad blocker filters for the whole system. Notes and calculator work offline; documents, spreadsheets and a whiteboard come along as open web apps. Seven layouts from full to ninths, fields can be split and borders dragged, and every window has its own title bar; a short setup on first start covers language, keyboard, time zone, Wi-Fi and password. The MVP boots to the desktop in about 5 seconds in a virtual machine.',
       facts: ['Linux distribution · Debian 13', 'Boots in ≈ 5 s', 'App store with sandbox', 'Open source · GPL-3.0'],
       timeline: [
-        { state: 'done', text: 'Tiles in a fixed grid: full, halves, thirds, columns, quarters – on two screens too' },
+        { state: 'done', text: 'Tiles in a fixed grid: full to ninths, up to nine windows – on two screens too' },
         { state: 'done', text: 'Central search, favourites, workspaces and more desktops' },
         { state: 'done', text: 'Network lock for web tiles, system-wide ad blocker, boot screen with the world heart' },
         { state: 'done', text: 'Settings, lock screen, your own layouts by dragging borders, setup on first start' },
         { state: 'done', text: 'Free app store: find, check and install web apps from GitHub – each in its own sandbox' },
         { state: 'done', text: 'Power saving for hidden tiles, signed system updates' },
+        { state: 'done', text: 'Account manager: unlock once, signed in everywhere' },
+        { state: 'done', text: 'A title bar on every window, split fields, files in web apps, desktop programs in a strict sandbox (optional)' },
         { state: 'now',  text: 'MVP runs in a VM, code public on GitHub' },
-        { state: 'next', text: 'Next: account manager – unlock once, signed in everywhere' },
-        { state: 'next', text: 'Then: its own image for real devices, desktop programs in a strict sandbox (optional)' }
+        { state: 'next', text: 'Next: its own image for real devices' }
       ]
     }
   },
