@@ -46,6 +46,7 @@ window.OH_PROJECTS = [
   {
     id: 'yusu',
     status: 'wip',
+    link: 'yusu.html',
     group: 'robotics',
     featured: true,
     image: {
@@ -209,7 +210,7 @@ window.OH_PROJECTS = [
     },
     de: {
       title: 'Yusu – OneHumanity R1',
-      tagline: 'Ein modularer Roboter in Menschengröße. Begleiter statt Diener.',
+      tagline: 'Ein modularer Roboter, etwa 1,1 m groß. Begleiter statt Diener.',
       text: 'Unser erster großer Roboter. Yusu nimmt Gesichter, Licht und Sprache wahr, leitet daraus einen eigenen emotionalen Zustand ab und zeigt ihn über leuchtende Augen und einen LED-Mund. Alles läuft lokal auf dem Gerät, ganz ohne Funk. Name, Stimme und Augenfarbe wählt, wer ihn einrichtet. Gebaut wird in Modulen, zuerst der Kopf.',
       facts: ['Komplett offline, kein Funk', 'Gesichts- und Spracherkennung lokal', 'Gedächtnis nur mit Einwilligung', 'Eigener ESP32 pro Modul', 'Zielplattform Jetson'],
       timeline: [
@@ -220,13 +221,16 @@ window.OH_PROJECTS = [
         { state: 'done', text: 'Ersteinrichtung: Name, Stimme und Augenfarbe frei wählbar' },
         { state: 'done', text: 'Hals-Servo: Der Kopf dreht sich zur Person' },
         { state: 'done', text: 'Begleit-App im Browser als Prototyp' },
-        { state: 'now',  text: 'Elektronik in den Kopf – Kameras, Display, Mikrofone – und Umzug auf den Jetson' },
-        { state: 'next', text: 'Danach: Rumpf und erste Bewegung' }
+        { state: 'done', text: 'Kopf komplett mit Elektronik, erste Tests am fertigen Kopf' },
+        { state: 'done', text: 'Winken und Antippen erkennen, sicherer Zustand bei Rechnerausfall' },
+        { state: 'done', text: 'Kopf-Revision 2 mit Modul-Anschluss konstruiert, Hand konstruiert' },
+        { state: 'now',  text: 'Kopf wird mit dem neuen Modul-Anschluss neu aufgebaut' },
+        { state: 'next', text: 'Danach: Rumpf mit Akkus und Jetson' }
       ]
     },
     en: {
       title: 'Yusu – OneHumanity R1',
-      tagline: 'A modular, human-sized robot. A companion, not a servant.',
+      tagline: 'A modular robot, about 1.1 m tall. A companion, not a servant.',
       text: 'Our first large robot. Yusu perceives faces, light and speech, derives its own emotional state from them and shows it through glowing eyes and an LED mouth. Everything runs locally on the device, with no radio at all. Whoever sets it up chooses its name, voice and eye colour. It is built in modules, head first.',
       facts: ['Fully offline, no radio', 'Local face and speech recognition', 'Memory only with consent', 'Own ESP32 per module', 'Target platform: Jetson'],
       timeline: [
@@ -237,8 +241,11 @@ window.OH_PROJECTS = [
         { state: 'done', text: 'First setup: name, voice and eye colour are yours to choose' },
         { state: 'done', text: 'Neck servo: the head turns towards the person' },
         { state: 'done', text: 'Companion app in the browser as a prototype' },
-        { state: 'now',  text: 'Electronics into the head – cameras, display, microphones – and the move to the Jetson' },
-        { state: 'next', text: 'Then: torso and first movement' }
+        { state: 'done', text: 'Head complete with electronics, first tests on the finished head' },
+        { state: 'done', text: 'Recognises a wave and a tap, safe state if the computer fails' },
+        { state: 'done', text: 'Head revision 2 with module connector designed, hand designed' },
+        { state: 'now',  text: 'The head is being rebuilt with the new module connector' },
+        { state: 'next', text: 'Then: torso with batteries and Jetson' }
       ]
     }
   },

@@ -405,3 +405,23 @@
 .why-quote{ border-left-color: var(--ink); }
 .why-quote p{ margin: 0; }
 .why-sign{ margin-top: var(--sp-3); font-size: var(--t-small); font-weight: 600; color: var(--ink-dim); letter-spacing: 0; }
+
+/* --- robotics: the real head next to the concept contours ------------------- */
+.robo-real{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.2vw, 14px);
+  max-width: 720px;
+  margin: var(--sp-4) auto 0;
+}
+.robo-real img,
+.robo-real video{
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: clamp(10px, 1.3vw, 16px);
+  background: #1d1d1f;
+}
+.robo-real video{ transform: translateY(-8px); }

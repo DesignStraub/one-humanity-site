@@ -18,7 +18,7 @@
   <script>(function(){var h=location.hash.slice(1);if(h==='os')return location.replace('os.html');if(/^(project-|kunst$|art$|apps$|online$|werkstatt$|workshop$|foyer$|start$|home$)/.test(h))location.replace('galerie.html#'+h);})();</script>
 
   <link rel="stylesheet" href="assets/site.css?v=20261206a">
-  <link rel="stylesheet" href="assets/home.css?v=20261210a">
+  <link rel="stylesheet" href="assets/home.css?v=20261220a">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -102,13 +102,23 @@
           </figure>
           <ul class="robo-facts robo-facts-right">
             <li><strong data-i18n="roboF3T">Has a mood</strong><span data-i18n="roboF3">Forms its own mood and shows it with glowing eyes.</span></li>
-            <li><strong data-i18n="roboF4T">Modular</strong><span data-i18n="roboF4">Human-sized, built in modules – the head comes first.</span></li>
+            <li><strong data-i18n="roboF4T">Modular</strong><span data-i18n="roboF4">About 1.1 m tall, built in modules – the head comes first.</span></li>
           </ul>
         </div>
 
-        <p class="robo-note" data-i18n="roboNote">Contours from the render of the whole concept. The head is being built now – with real eyes on its display.</p>
+        <p class="robo-note" data-i18n="roboNote">Contours from the render of the whole concept. The head is already built – this is how it looks today:</p>
+        <div class="robo-real">
+          <img src="img/yusu-head-desk.jpg" width="1200" height="1600" loading="lazy" decoding="async"
+               alt="Yusu’s real head on the workbench, blue eyes on its display" data-i18n-attr="alt:roboRealAlt1">
+          <video autoplay muted loop playsinline preload="none" width="540" height="960" poster="img/yusu-video-face.jpg" data-yu-motion
+                 aria-label="Video: the real head changes its expression, the LED mouth lights up" data-i18n-attr="aria-label:roboRealAlt2">
+            <source src="img/yusu-video-face.mp4" type="video/mp4">
+          </video>
+          <img src="img/yusu-now-0819.jpg" width="1050" height="1400" loading="lazy" decoding="async"
+               alt="The real head opened up: display, boards and wires inside" data-i18n-attr="alt:roboRealAlt3">
+        </div>
         <div class="home-cta">
-          <a class="btn primary" href="tools.html#project-yusu" data-i18n="yusuCtaMore">All stages</a>
+          <a class="btn primary" href="yusu.html" data-i18n="yusuCtaMore">Everything about Yusu</a>
           <a class="btn" href="galerie.html#robotics" data-i18n="yusuCtaGallery">Meet Yusu in 3D</a>
         </div>
       </div>
@@ -134,7 +144,6 @@
         <ol class="proj-grid" data-projects="rail" data-exclude="yusu" data-order="robotics,tools,design,games"></ol>
         <div class="proj-more">
           <button type="button" class="btn" data-rail-more aria-expanded="false" hidden></button>
-          <a class="btn" href="tools.html" data-i18n="rmAll">Project overview</a>
         </div>
       </div>
     </section>
@@ -150,7 +159,7 @@
           <div class="feature-text">
             <p class="kicker" data-i18n="aboutKicker">Who is behind it</p>
             <h2 class="section-title" id="ueber-title" data-i18n="aboutTitle">An independent lab from Aachen.</h2>
-            <p class="lead" data-i18n="aboutText">Founded by Marcello – software developer by profession and a trained craftsman. Code, CAD, electronics and 3D printing all happen in one workshop. For now the lab is one person; more people are meant to build here soon.</p>
+            <p class="lead" data-i18n="aboutText">Founded by Marcello in Aachen. Code, CAD, electronics and 3D printing all happen in one workshop. For now the lab is one person; more people are meant to build here soon.</p>
             <blockquote class="quote why-quote">
               <p data-i18n="whyText">OneHumanity Labs builds technology you can understand, repair and truly own: a home robot that works without the cloud, tools for focused work, and games with local roots. The lab combines experience in software development with a craftsman's trade, so both the code and the finished part are made here. Every project is shown at its real stage and, where possible, with open files.</p>
               <footer class="why-sign" data-i18n="whySign">– Marcello</footer>
@@ -212,7 +221,7 @@
           <h2 data-i18n="footerProjects">Projects</h2>
           <ul class="footer-nav">
             <li><a href="os.html">One Humanity OS</a></li>
-            <li><a href="#robotics">Robotics · Yusu</a></li>
+            <li><a href="yusu.html">Robotics · Yusu</a></li>
             <li><a href="#games">Games</a></li>
             <li><a href="#tools">Tools</a></li>
             <li><a href="#design" data-i18n="navDesign">3D design</a></li>
@@ -250,7 +259,10 @@
         heroCtaGallery: '3D-Galerie betreten',
         yusuStatus: 'In Entwicklung',
         yusuCtaGallery: 'Yusu in 3D treffen',
-        yusuCtaMore: 'Alle Etappen',
+        yusuCtaMore: 'Alles über Yusu',
+        roboRealAlt1: 'Yusus echter Kopf auf der Werkbank, blaue Augen auf dem Display',
+        roboRealAlt2: 'Video: Der echte Kopf wechselt den Ausdruck, der LED-Mund leuchtet auf',
+        roboRealAlt3: 'Der echte Kopf aufgeklappt: Display, Platinen und Kabel',
         navMore: 'Weitere Projekte',
         heroCtaRobot: 'Unseren Roboter kennenlernen',
         roboSub: 'Ein Begleiter, kein Diener.',
@@ -262,8 +274,8 @@
         roboF3T: 'Hat eine Stimmung',
         roboF3: 'Bildet eine eigene Stimmung und zeigt sie mit leuchtenden Augen.',
         roboF4T: 'Modular',
-        roboF4: 'In Menschengröße, gebaut in Modulen – zuerst der Kopf.',
-        roboNote: 'Konturen aus dem Render des Gesamtkonzepts. Gebaut wird gerade der Kopf – mit echten Augen auf dem Display.',
+        roboF4: 'Etwa 1,1 m groß, gebaut in Modulen – zuerst der Kopf.',
+        roboNote: 'Konturen aus dem Render des Gesamtkonzepts. Der Kopf ist schon gebaut – so sieht er heute aus:',
         projKicker: 'Projekte',
         projTitle: 'Und alles, woran wir sonst bauen.',
         chipAll: 'Alle',
@@ -280,7 +292,7 @@
         v3Text: 'Für Menschen gemacht, nicht für Kennzahlen.',
         aboutKicker: 'Wer dahinter steckt',
         aboutTitle: 'Ein unabhängiges Lab aus Aachen.',
-        aboutText: 'Gegründet von Marcello – Software-Entwickler von Beruf und gelernter Handwerker. Code, CAD, Elektronik und 3D-Druck entstehen in einer Werkstatt. Bisher ist das Lab eine Person; bald sollen hier weitere Menschen mitbauen.',
+        aboutText: 'Gegründet von Marcello in Aachen. Code, CAD, Elektronik und 3D-Druck entstehen in einer Werkstatt. Bisher ist das Lab eine Person; bald sollen hier weitere Menschen mitbauen.',
         whyText: 'OneHumanity Labs entwickelt Technik, die man versteht, reparieren kann und wirklich besitzt: einen Roboter für zu Hause, der ohne Cloud auskommt, Werkzeuge für konzentriertes Arbeiten und Spiele mit lokalem Bezug. Hinter dem Lab stehen Erfahrung aus der Software-Entwicklung und ein Handwerksberuf. Deshalb entsteht hier beides, Code und das fertige Teil. Jedes Projekt zeigen wir mit seinem echten Stand und, wo möglich, mit offenen Dateien.',
         whySign: '– Marcello',
         aboutAlt: 'Marcello an seinem Schreibtisch im Aachener Studio, arbeitet an einem Entwurf auf einem großen Monitor',
@@ -305,7 +317,7 @@
         heroCtaGallery: 'Enter the 3D gallery',
         yusuStatus: 'In development',
         yusuCtaGallery: 'Meet Yusu in 3D',
-        yusuCtaMore: 'All stages',
+        yusuCtaMore: 'Everything about Yusu',
         navMore: 'More projects',
         heroCtaRobot: 'Meet our robot',
         roboSub: 'A companion, not a servant.',
@@ -317,8 +329,8 @@
         roboF3T: 'Has a mood',
         roboF3: 'Forms its own mood and shows it with glowing eyes.',
         roboF4T: 'Modular',
-        roboF4: 'Human-sized, built in modules – the head comes first.',
-        roboNote: 'Contours from the render of the whole concept. The head is being built now – with real eyes on its display.',
+        roboF4: 'About 1.1 m tall, built in modules – the head comes first.',
+        roboNote: 'Contours from the render of the whole concept. The head is already built – this is how it looks today:',
         projKicker: 'Projects',
         projTitle: 'And everything else we build.',
         chipAll: 'All',
@@ -335,7 +347,7 @@
         v3Text: 'Made for people, not for metrics.',
         aboutKicker: 'Who is behind it',
         aboutTitle: 'An independent lab from Aachen.',
-        aboutText: 'Founded by Marcello – software developer by profession and a trained craftsman. Code, CAD, electronics and 3D printing all happen in one workshop. For now the lab is one person; more people are meant to build here soon.',
+        aboutText: 'Founded by Marcello in Aachen. Code, CAD, electronics and 3D printing all happen in one workshop. For now the lab is one person; more people are meant to build here soon.',
         whyText: "OneHumanity Labs builds technology you can understand, repair and truly own: a home robot that works without the cloud, tools for focused work, and games with local roots. The lab combines experience in software development with a craftsman's trade, so both the code and the finished part are made here. Every project is shown at its real stage and, where possible, with open files.",
         whySign: '– Marcello',
         aboutAlt: 'Marcello at his desk in the Aachen studio, working on a design on a large monitor',
@@ -354,7 +366,7 @@
       }
     };
   </script>
-  <script src="assets/projects.data.js?v=20261212a"></script>
+  <script src="assets/projects.data.js?v=20261220a"></script>
   <script src="assets/projects.render.js?v=20261206a"></script>
   <script>
     /* Yusu rises into place once it scrolls into view */
@@ -369,6 +381,10 @@
       }, { threshold: 0.25 });
       io.observe(stage);
     })();
+  </script>
+  <script>
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)
+      document.querySelectorAll('[data-yu-motion]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
   </script>
   <script src="assets/site.js?v=20261209a"></script>
   <script src="assets/hero-dots.js?v=20261206b" defer></script>
