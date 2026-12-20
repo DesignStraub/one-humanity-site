@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <title>Yusu – OneHumanity R1, the robot that lives with you | OneHumanity Labs</title>
+  <meta name="description" content="Everything about Yusu, the open, modular robot from Aachen: the idea, how it is built, what it can do today, where the project stands and what comes next. Offline, with consent, built to be rebuilt.">
+  <link rel="canonical" href="https://oneplanetonehumanity.com/yusu.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="OneHumanity Labs">
+  <meta property="og:url" content="https://oneplanetonehumanity.com/yusu.html">
+  <meta property="og:title" content="Yusu – the robot that lives with you">
+  <meta property="og:description" content="An open, modular robot from Aachen: a companion, not a workhorse. Idea, build, what works today and the road ahead.">
+  <meta property="og:image" content="https://oneplanetonehumanity.com/img/yusu-head-desk.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1600">
+  <meta property="og:image:alt" content="Yusu’s white low-poly head on the workbench, blue eyes glowing on its display">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "Yusu – the robot that lives with you",
+   "description": "Project documentation of Yusu (OneHumanity R1): idea, build, abilities, current state, roadmap and history.",
+   "url": "https://oneplanetonehumanity.com/yusu.html",
+   "image": "https://oneplanetonehumanity.com/img/yusu-head-desk.jpg",
+   "dateModified": "2026-12-20",
+   "inLanguage": ["en", "de"],
+   "author": { "@id": "https://oneplanetonehumanity.com/#org" }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://oneplanetonehumanity.com/#org",
+   "name": "OneHumanity Labs",
+   "url": "https://oneplanetonehumanity.com/",
+   "logo": "https://oneplanetonehumanity.com/favicon.svg"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "OneHumanity Labs", "item": "https://oneplanetonehumanity.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Robotics", "item": "https://oneplanetonehumanity.com/#robotics" },
+    { "@type": "ListItem", "position": 3, "name": "Yusu", "item": "https://oneplanetonehumanity.com/yusu.html" }
+   ]
+  }
+ ]
+}
+  </script>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <script>try{var t=localStorage.getItem('onehumanity-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="stylesheet" href="assets/site.css?v=20261206a">
+  <link rel="stylesheet" href="assets/home.css?v=20261220a">
+  <link rel="stylesheet" href="assets/os.css?v=20261212a">
+  <link rel="stylesheet" href="assets/yusu.css?v=20261220a">
+</head>
+
+<body class="page home os-page doku-page yu-page">
+
+  <a class="visually-hidden" href="#main" data-i18n="skip">Skip to content</a>
+
+  <nav class="nav" id="nav">
+    <a href="index.html" class="brand" aria-label="OneHumanity Labs — home">
+      <svg width="26" height="26" class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>
+      <span class="title">OneHumanity <span class="suffix">Labs</span></span>
+    </a>
+
+    <div class="nav-actions">
+      <a class="nav-gallery-short" href="galerie.html" data-i18n="navGallery">3D gallery</a>
+      <div class="lang-menu" data-lang-menu>
+        <button type="button" class="lang-current" aria-haspopup="true" aria-expanded="false" aria-label="Language">
+          <span class="flag flag-en" aria-hidden="true"></span><span class="lang-code">EN</span>
+          <svg class="lang-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="lang-list" role="menu" hidden>
+          <button type="button" role="menuitemradio" data-lang="en"><span class="flag flag-en" aria-hidden="true"></span>English</button>
+          <button type="button" role="menuitemradio" data-lang="de"><span class="flag flag-de" aria-hidden="true"></span>Deutsch</button>
+        </div>
+      </div>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"
+              aria-label="Toggle light/dark" data-i18n-attr="aria-label:navTheme">
+        <svg width="20" height="20" class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="currentColor"/></svg>
+        <svg width="20" height="20" class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+      </button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"
+              aria-label="Menu" data-i18n-attr="aria-label:navMenu">
+        <span></span>
+      </button>
+    </div>
+
+    <div class="nav-links" id="nav-links">
+      <a class="nav-link" href="#idee" data-i18n="yuNavIdea">Idea</a>
+      <a class="nav-link" href="#aufbau" data-i18n="yuNavBuild">Build</a>
+      <a class="nav-link" href="#heute" data-i18n="yuNavToday">Today</a>
+      <a class="nav-link" href="#fahrplan" data-i18n="yuNavRoad">Roadmap</a>
+      <a class="nav-link" href="#chronik" data-i18n="yuNavLog">History</a>
+      <a class="nav-link nav-link-gallery" href="galerie.html#robotics" data-i18n="navGallery">3D gallery</a>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <header class="os-hero">
+      <div class="wrap">
+        <p class="os-hero-kicker"><a href="index.html#robotics">Robotics</a> <span aria-hidden="true">·</span> <span data-i18n="yuHeroKicker">Project documentation, as of 20 December 2026</span></p>
+        <h1 class="home-title" data-i18n="yuHeroTitle">Yusu, the robot that lives with you.</h1>
+        <p class="home-lead" data-i18n="yuHeroLead">OneHumanity R1 – an open, modular robot from Aachen. Here is all of it: the idea, how it is built, what it can do today, where it stands and what comes next.</p>
+        <div class="home-cta">
+          <a class="btn primary" href="#heute" data-i18n="yuCtaToday">What it can do today</a>
+          <a class="btn" href="galerie.html#robotics" data-i18n="yuCtaGallery">Meet Yusu in 3D</a>
+        </div>
+
+        <div class="yu-hero-media">
+          <figure>
+            <img src="img/yusu-head-desk.jpg" width="1200" height="1600" decoding="async"
+                 alt="Yusu’s white low-poly head on the workbench, blue eyes on its display, tools and a power supply behind it" data-i18n-attr="alt:yuAltDesk">
+          </figure>
+          <figure>
+            <video autoplay muted loop playsinline preload="metadata" width="540" height="960" poster="img/yusu-video-face.jpg" data-yu-motion
+                   aria-label="Video: the head changes its expression, the LED mouth lights up" data-i18n-attr="aria-label:yuAltFace">
+              <source src="img/yusu-video-face.mp4" type="video/mp4">
+            </video>
+          </figure>
+          <figure>
+            <img src="img/yusu-now-0819.jpg" width="1050" height="1400" decoding="async"
+                 alt="The head opened up on the silicone mat: display, boards and red and black wires inside" data-i18n-attr="alt:yuAltOpen">
+          </figure>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= IDEA ================= -->
+    <section id="idee" class="tinted" aria-labelledby="idea-title">
+      <div class="wrap">
+        <p class="kicker" data-i18n="yuIdeaKicker">The idea</p>
+        <h2 class="section-title" id="idea-title" data-i18n="yuIdeaTitle">A companion, not a workhorse.</h2>
+        <div class="lead doku-text">
+          <p data-i18n="yuIdea1">Most robots are built to work. Yusu is meant to live with people: notice who is in the room and how they are, show its own mood with glowing eyes and an LED mouth, talk, and remember what matters to you – if you want it to.</p>
+          <p data-i18n="yuIdea2">Yusu is clearly a robot. It has display eyes instead of a human face and never pretends to be a person. When finished it will be about 1.1&nbsp;m tall and built from modules. The head comes first, and with a computer next to it on the table, the head alone is already a complete Yusu.</p>
+        </div>
+        <ul class="doku-checks">
+          <li data-i18n="yuP1"><strong>Offline.</strong> No Wi-Fi, no Bluetooth, no cloud. Everything runs on its own hardware; updates come by cable or USB stick.</li>
+          <li data-i18n="yuP2"><strong>Remembers only with consent.</strong> Yusu remembers a face or a fact only once you have introduced yourself and agreed. It stores no pictures, only numbers. “Forget me” deletes everything. Passwords and health data are never stored.</li>
+          <li data-i18n="yuP3"><strong>You can always see the camera.</strong> Three LEDs at heart height will show whenever the camera is on. They sit in the torso, so the head on its own does not have this yet – that is still open.</li>
+          <li data-i18n="yuP4"><strong>Friendly by design.</strong> A positive character: no guilt-tripping, no manipulation, and anger is not returned.</li>
+          <li data-i18n="yuP5"><strong>Modular.</strong> The same connector at the neck, shoulders and hips. Every module has its own small controller and works on its own.</li>
+          <li data-i18n="yuP6"><strong>Built to be rebuilt.</strong> As much as possible comes out of a 3D printer, with a short shopping list. Plans and code will be published, free for non-commercial use.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= BUILD ================= -->
+    <section id="aufbau" aria-labelledby="build-title">
+      <div class="wrap">
+        <p class="kicker" data-i18n="yuBuildKicker">How it is built</p>
+        <h2 class="section-title" id="build-title" data-i18n="yuBuildTitle">Head, connector, torso, brain.</h2>
+        <p class="lead doku-text" data-i18n="yuBuildLead">Yusu is designed in CAD and printed in the workshop. This is what the parts do – and which of them already exist.</p>
+
+        <div class="doku-steps">
+          <div class="os-row">
+            <figure class="yu-portrait">
+              <video controls muted loop playsinline preload="none" width="540" height="676" poster="img/yusu-video-exploded.jpg">
+                <source src="img/yusu-video-exploded.mp4" type="video/mp4">
+              </video>
+              <figcaption data-i18n="yuCapExploded">The head in CAD, taken apart: shell, visor, electronics frame, neck and stand.</figcaption>
+            </figure>
+            <div>
+              <h3 data-i18n="yuB1Title">The head</h3>
+              <p data-i18n="yuB1Text">A white low-poly shell with a translucent visor. Behind it, a round 4-inch display shows the eyes; below it, six LEDs form the mouth. Two cameras (front and back), two microphones, a speaker and a motion sensor are inside. A servo in the neck turns the head towards the person speaking. Built, printed and assembled – version&nbsp;8 since the end of November.</p>
+            </div>
+          </div>
+
+          <div class="os-row flip">
+            <figure class="yu-portrait"><img src="img/yusu-modulport.jpg" width="1000" height="1166" loading="lazy" decoding="async"
+                 alt="CAD render of the module connector: a round plug part above its socket" data-i18n-attr="alt:yuAltPort"></figure>
+            <div>
+              <h3 data-i18n="yuB2Title">The module connector</h3>
+              <p data-i18n="yuB2Text">One connector for the neck, shoulders and hips, so every module fits everywhere. It carries power, a data bus, USB, a safety circuit and an ID. Power only flows once a module is locked in place. Since December there is also a magnetic version for the head. Designed; first test prints made.</p>
+            </div>
+          </div>
+
+          <div class="os-row">
+            <figure class="yu-portrait"><img src="img/yusu-torso-skeleton.jpg" width="1000" height="1250" loading="lazy" decoding="async"
+                 alt="CAD render of the torso skeleton: aluminium spine, battery cage and electronics, the head on top" data-i18n-attr="alt:yuAltSkeleton"></figure>
+            <div>
+              <h3 data-i18n="yuB3Title">The torso</h3>
+              <p data-i18n="yuB3Text">An aluminium skeleton carries everything; the printed shell is made of eleven parts. Two 18&nbsp;V power tool batteries slide into the pelvis like drawers, and one can be swapped while Yusu keeps running. The computer sits in an air duct, the rest of the electronics stays dry. A red stop button and the camera LEDs sit on the chest. So far in CAD only.</p>
+            </div>
+          </div>
+
+          <div class="os-row flip">
+            <figure><img src="img/yusu-eyes-display.jpg" width="1440" height="480" loading="lazy" decoding="async"
+                 alt="Three pairs of glowing blue eyes on black, rendered in the display’s pixel grid" data-i18n-attr="alt:yuAltEyes"></figure>
+            <div>
+              <h3 data-i18n="yuB4Title">The brain</h3>
+              <p data-i18n="yuB4Text">Today a computer on the desk does the thinking. Later an Nvidia Jetson in the torso will. Each module also has its own ESP32 microcontroller for quick reflexes and a safe state: if the main computer fails, the head shows that it is sleeping. The software sees faces and expressions, forms a mood that follows the people in the room, has a day-night rhythm and sorts its memories at night.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TODAY ================= -->
+    <section id="heute" class="tinted" aria-labelledby="today-title">
+      <div class="wrap">
+        <p class="kicker" data-i18n="yuTodayKicker">What works</p>
+        <h2 class="section-title" id="today-title" data-i18n="yuTodayTitle">What Yusu can do today.</h2>
+        <p class="lead doku-text" data-i18n="yuTodayLead">Each ability is marked honestly. Tested means: tried out on the real head, in live tests with two people up to mid-December.</p>
+        <ul class="yu-legend">
+          <li><span class="yu-badge ok" data-i18n="yuOk">Tested</span></li>
+          <li><span class="yu-badge built" data-i18n="yuBuilt">Built, not tested yet</span></li>
+          <li><span class="yu-badge idea" data-i18n="yuIdeaBadge">Planned</span></li>
+        </ul>
+
+        <div class="yu-clips">
+          <figure class="yu-clip">
+            <video controls muted loop playsinline preload="none" width="540" height="960" poster="img/yusu-video-neck.jpg">
+              <source src="img/yusu-video-neck.mp4" type="video/mp4">
+            </video>
+            <figcaption><strong data-i18n="yuClip1T">Turns its head</strong> <span data-i18n="yuClip1">The neck servo follows the face it sees.</span></figcaption>
+          </figure>
+          <figure class="yu-clip">
+            <video controls muted loop playsinline preload="none" width="540" height="960" poster="img/yusu-video-tap.jpg">
+              <source src="img/yusu-video-tap.mp4" type="video/mp4">
+            </video>
+            <figcaption><strong data-i18n="yuClip2T">A tap on the forehead</strong> <span data-i18n="yuClip2">The camera notices it, and Yusu is pleased.</span></figcaption>
+          </figure>
+          <figure class="yu-clip">
+            <video controls muted loop playsinline preload="none" width="540" height="960" poster="img/yusu-video-blush.jpg">
+              <source src="img/yusu-video-blush.mp4" type="video/mp4">
+            </video>
+            <figcaption><strong data-i18n="yuClip3T">Bashful</strong> <span data-i18n="yuClip3">Crescent eyes and red cheeks.</span></figcaption>
+          </figure>
+        </div>
+
+        <ul class="yu-abilities">
+          <li><span class="yu-badge ok" data-i18n="yuOk">Tested</span><span data-i18n="yuA1"><strong>Shows its mood</strong> with eyes on the display and an LED mouth – content, joyful, surprised, tired, bashful.</span></li>
+          <li><span class="yu-badge ok" data-i18n="yuOk">Tested</span><span data-i18n="yuA2"><strong>Sees faces and expressions</strong> and lets the mood in the room shape its own.</span></li>
+          <li><span class="yu-badge ok" data-i18n="yuOk">Tested</span><span data-i18n="yuA3"><strong>Turns its head</strong> towards the person it is looking at.</span></li>
+          <li><span class="yu-badge ok" data-i18n="yuOk">Tested</span><span data-i18n="yuA4"><strong>Talks.</strong> It wakes up at “Hey Yusu”, understands speech and answers in its own voice – all on the computer next to it.</span></li>
+          <li><span class="yu-badge ok" data-i18n="yuOk">Tested</span><span data-i18n="yuA5"><strong>First setup:</strong> you choose its name, voice and eye colour.</span></li>
+          <li><span class="yu-badge ok" data-i18n="yuOk">Tested</span><span data-i18n="yuA6"><strong>Memory with consent:</strong> it remembers people and facts only after you agree, and forgets everything when asked.</span></li>
+          <li><span class="yu-badge ok" data-i18n="yuOk">Tested</span><span data-i18n="yuA7"><strong>Notices a wave and a tap</strong> on the forehead.</span></li>
+          <li><span class="yu-badge ok" data-i18n="yuOk">Tested</span><span data-i18n="yuA8"><strong>Small skills:</strong> time, timer, jokes and riddles.</span></li>
+          <li><span class="yu-badge ok" data-i18n="yuOk">Tested</span><span data-i18n="yuA9"><strong>Safe state:</strong> if the computer stops, the head shows that it is sleeping.</span></li>
+          <li><span class="yu-badge built" data-i18n="yuBuilt">Built, not tested yet</span><span data-i18n="yuA10"><strong>Interrupting:</strong> say “Hey Yusu” while it is talking and it stops to listen.</span></li>
+          <li><span class="yu-badge built" data-i18n="yuBuilt">Built, not tested yet</span><span data-i18n="yuA11"><strong>Being stroked,</strong> felt through the motion sensor in the head.</span></li>
+          <li><span class="yu-badge idea" data-i18n="yuIdeaBadge">Planned</span><span data-i18n="yuA12"><strong>Body sense and battery level</strong> – so far only simulated.</span></li>
+          <li><span class="yu-badge idea" data-i18n="yuIdeaBadge">Planned</span><span data-i18n="yuA13"><strong>The camera LEDs</strong> on the chest, together with the torso.</span></li>
+          <li><span class="yu-badge idea" data-i18n="yuIdeaBadge">Planned</span><span data-i18n="yuA14"><strong>Everything below the neck:</strong> torso, arms, hands and moving around.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= CURRENT STATE ================= -->
+    <section id="stand" aria-labelledby="now-title">
+      <div class="wrap">
+        <p class="kicker" data-i18n="yuNowKicker">Current state · December 2026</p>
+        <h2 class="section-title" id="now-title" data-i18n="yuNowTitle">On the bench right now.</h2>
+        <div class="yu-now">
+          <div class="doku-text lead">
+            <p data-i18n="yuNow1">Head version&nbsp;8 has been printed and fully assembled since the end of November; every tested ability above runs on it. The second revision of the head is designed: tidier inside, ready for the module connector, with a magnetic mount. Its print files have been ready since 7&nbsp;December and the first parts are printed.</p>
+            <p data-i18n="yuNow2">Right now the head is taken apart – it goes back together with the new connector, around the beginning of January. In parallel, the hand has been designed: three fingers and a thumb, based on an open hand design. Nothing of it is printed yet.</p>
+          </div>
+          <div class="yu-now-pics">
+            <figure>
+              <img src="img/yusu-r2.jpg" width="1000" height="1100" loading="lazy" decoding="async"
+                   alt="CAD render of head revision 2 on its neck module: white shell, blue-tinted visor, black collar" data-i18n-attr="alt:yuAltR2">
+              <figcaption data-i18n="yuCapR2">Head revision 2 with the module connector, in CAD.</figcaption>
+            </figure>
+            <figure>
+              <img src="img/yusu-hand.jpg" width="1600" height="922" loading="lazy" decoding="async"
+                   alt="Overview of the hand in CAD from six angles: three fingers and a thumb on a palm" data-i18n-attr="alt:yuAltHand">
+              <figcaption data-i18n="yuCapHand">The hand in CAD: three fingers and a thumb.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ROADMAP ================= -->
+    <section id="fahrplan" class="tinted" aria-labelledby="road-title">
+      <div class="wrap">
+        <p class="kicker" data-i18n="yuRoadKicker">Roadmap</p>
+        <h2 class="section-title" id="road-title" data-i18n="yuRoadTitle">From head to whole robot.</h2>
+        <p class="lead doku-text" data-i18n="yuRoadLead">Yusu grows in five stages. Each stage is complete in itself, so there is something that works at every point along the way.</p>
+        <ol class="yu-stages">
+          <li>
+            <img src="img/yusu-now-0820.jpg" width="1050" height="1400" loading="lazy" decoding="async" alt="The real head on the workbench with blue eyes on its display" data-i18n-attr="alt:yuAltS1">
+            <h3 data-i18n="yuS1T">Head on the table</h3>
+            <span class="yu-badge ok" data-i18n="yuS1B">Works today</span>
+            <p data-i18n="yuS1">Head, stand and a computer next to it: sees, talks, shows its mood.</p>
+          </li>
+          <li>
+            <img src="img/yusu-r2.jpg" width="1000" height="1100" loading="lazy" decoding="async" alt="CAD render of head revision 2 on the module connector" data-i18n-attr="alt:yuAltS2">
+            <h3 data-i18n="yuS2T">Head as a module</h3>
+            <span class="yu-badge built" data-i18n="yuS2B">Next</span>
+            <p data-i18n="yuS2">Revision 2: the stand gets the module connector, so the head can later sit on the body.</p>
+          </li>
+          <li class="later">
+            <img src="img/yusu-torso-v4.jpg" width="1024" height="1280" loading="lazy" decoding="async" alt="CAD render of the torso: white faceted plates on a black core" data-i18n-attr="alt:yuAltS3">
+            <h3 data-i18n="yuS3T">Torso</h3>
+            <span class="yu-badge idea" data-i18n="yuS3B">In CAD</span>
+            <p data-i18n="yuS3">Skeleton, shell, batteries and the Jetson. Then Yusu thinks on its own hardware.</p>
+          </li>
+          <li class="later">
+            <img src="img/yusu-hand.jpg" width="1600" height="922" loading="lazy" decoding="async" alt="The hand in CAD" data-i18n-attr="alt:yuAltS4">
+            <h3 data-i18n="yuS4T">Arms and hands</h3>
+            <span class="yu-badge idea" data-i18n="yuS4B">Hand in CAD</span>
+            <p data-i18n="yuS4">Plugged into the shoulder connectors. The hand is designed, the arms come after.</p>
+          </li>
+          <li class="later">
+            <img src="img/yusu-body-concept.jpg" width="1000" height="1500" loading="lazy" decoding="async" alt="Render of the whole robot: slim, white low-poly plates, black joints" data-i18n-attr="alt:yuAltS5">
+            <h3 data-i18n="yuS5T">Moving around</h3>
+            <span class="yu-badge idea" data-i18n="yuS5B">Concept</span>
+            <p data-i18n="yuS5">First a driving base, later legs. Walking needs stronger drives than today’s servos.</p>
+          </li>
+        </ol>
+        <p class="doku-after" data-i18n="yuRoadAlso"><strong>Also coming:</strong> a longer video about Yusu and more short ones on YouTube, then the code and print files in a public repository – free for non-commercial use.</p>
+      </div>
+    </section>
+
+    <!-- ================= HISTORY ================= -->
+    <section id="chronik" aria-labelledby="log-title">
+      <div class="wrap">
+        <p class="kicker" data-i18n="yuLogKicker">History</p>
+        <h2 class="section-title" id="log-title" data-i18n="yuLogTitle">How Yusu came about.</h2>
+        <ol class="yu-chronik">
+          <li><time datetime="2026-12-19" data-i18n="yuD1">19 Dec 2026</time><span data-i18n="yuL1">Interrupting while it speaks is built in – not yet tested on the head.</span></li>
+          <li><time datetime="2026-12-14" data-i18n="yuD2">14 Dec</time><span data-i18n="yuL2">Safe state: if the computer fails, the head shows that it is sleeping.</span></li>
+          <li><time datetime="2026-12-11" data-i18n="yuD3">11–14 Dec</time><span data-i18n="yuL3">The hand is designed: three fingers and a thumb.</span></li>
+          <li><time datetime="2026-12-12" data-i18n="yuD4">12 Dec</time><span data-i18n="yuL4">Fifth short video.</span></li>
+          <li><time datetime="2026-12-06" data-i18n="yuD5">6–7 Dec</time><span data-i18n="yuL5">Magnetic module connector, print files for head revision 2, being stroked (firmware).</span></li>
+          <li><time datetime="2026-11-23" data-i18n="yuD6">23–24 Nov</time><span data-i18n="yuL6">Head revision 2 designed, torso version 4 with two batteries, recognising a wave.</span></li>
+          <li><time datetime="2026-11-21" data-i18n="yuD7">21 Nov</time><span data-i18n="yuL7">First test on the finished head.</span></li>
+          <li><time datetime="2026-11-20" data-i18n="yuD8">20 Nov</time><span data-i18n="yuL8">The LED mouth lights up.</span></li>
+          <li><time datetime="2026-11-17" data-i18n="yuD9">17 Nov</time><span data-i18n="yuL9">First torso and the module connector.</span></li>
+          <li><time datetime="2026-11-16" data-i18n="yuD10">16 Nov</time><span data-i18n="yuL10">“The head alone is Yusu”: smooth visor, third short video.</span></li>
+          <li><time datetime="2026-11-15" data-i18n="yuD11">15 Nov</time><span data-i18n="yuL11">The neck turns the head towards a person.</span></li>
+          <li><time datetime="2026-11-01" data-i18n="yuD12">1 Nov</time><span data-i18n="yuL12">Concept for the whole body, second short video.</span></li>
+          <li><time datetime="2026-10-30" data-i18n="yuD13">30 Oct</time><span data-i18n="yuL13">The name Yusu is chosen; first short video.</span></li>
+          <li><time datetime="2026-10-24" data-i18n="yuD14">24–29 Oct</time><span data-i18n="yuL14">Head version 8 with visor, circuit diagram.</span></li>
+          <li><time datetime="2026-10-23" data-i18n="yuD15">23 Oct</time><span data-i18n="yuL15">First version of the software.</span></li>
+          <li><time datetime="2026-10-07" data-i18n="yuD16">Oct 2026</time><span data-i18n="yuL16">Teaching the computer facial expressions; head design begins on 11 October.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= TECH ================= -->
+    <section id="technik" class="tinted" aria-labelledby="tech-title">
+      <div class="wrap">
+        <p class="kicker" data-i18n="yuTechKicker">Technology</p>
+        <h2 class="section-title" id="tech-title" data-i18n="yuTechTitle">For those who want the details.</h2>
+        <dl class="doku-facts">
+          <dt data-i18n="yuT1Key">Size</dt>
+          <dd data-i18n="yuT1">About 1.1&nbsp;m when finished: head about 19&nbsp;cm, torso about 39&nbsp;cm.</dd>
+          <dt data-i18n="yuT2Key">Eyes and mouth</dt>
+          <dd data-i18n="yuT2">Round 4-inch display with an ESP32-S3, mouth with six LEDs.</dd>
+          <dt data-i18n="yuT3Key">Senses</dt>
+          <dd data-i18n="yuT3">Front and back camera, two microphones (ReSpeaker), speaker, motion sensor.</dd>
+          <dt data-i18n="yuT4Key">Neck</dt>
+          <dd data-i18n="yuT4">Servo STS3215.</dd>
+          <dt data-i18n="yuT5Key">Speech</dt>
+          <dd data-i18n="yuT5">Wake word “Hey Yusu”, speech recognition with Whisper, a small local language model via Ollama, voice with Piper – all offline.</dd>
+          <dt data-i18n="yuT6Key">Computer</dt>
+          <dd data-i18n="yuT6">Today a computer on the desk; later an Nvidia Jetson in the torso. One ESP32 per module.</dd>
+          <dt data-i18n="yuT7Key">Power</dt>
+          <dd data-i18n="yuT7">Two 18&nbsp;V power tool batteries in the pelvis (planned).</dd>
+          <dt data-i18n="yuT8Key">Connector</dt>
+          <dd data-i18n="yuT8">The same module connector at the neck, shoulders and hips: power, data bus, USB, safety circuit, ID.</dd>
+          <dt data-i18n="yuT9Key">Licence</dt>
+          <dd data-i18n="yuT9">Planned: software free for non-commercial use, CAD and documentation under CC BY-NC-SA 4.0.</dd>
+        </dl>
+        <p class="doku-after" data-i18n="yuTechCode">The code and print files are not public yet; they will follow together with the video. The design of the hand is already on GitHub. News appears first on YouTube.</p>
+        <div class="home-cta left">
+          <a class="btn primary" href="https://www.youtube.com/@OneHumanityLab" target="_blank" rel="noopener" data-i18n="yuCtaYt">Updates on YouTube</a>
+          <a class="btn" href="https://github.com/DesignStraub/AmazingHand-generic" target="_blank" rel="noopener" data-i18n="yuCtaHand">The hand on GitHub</a>
+          <a class="btn" href="galerie.html#robotics" data-i18n="yuCtaGallery">Meet Yusu in 3D</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="26" height="26" class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>
+        <strong class="manifest">One Planet, One Humanity</strong>
+        <span class="small" data-i18n="footerTagline">Robotics, games, tools and 3D design from Aachen.</span>
+        <span class="small">© <span data-year>2026</span> OneHumanity Labs · MorphicMoons, Aachen</span>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h2 data-i18n="footerProjects">Projects</h2>
+          <ul class="footer-nav">
+            <li><a href="yusu.html">Yusu</a></li>
+            <li><a href="os.html">One Humanity OS</a></li>
+            <li><a href="index.html#projekte" data-i18n="yuFooterMore">More projects</a></li>
+            <li><a href="tools.html#archiv" data-i18n="footerArchive">Archive &amp; history</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 data-i18n="footerOpen">Open</h2>
+          <ul class="footer-nav">
+            <li><a href="https://www.youtube.com/@OneHumanityLab" target="_blank" rel="noopener">YouTube · One Humanity Lab</a></li>
+            <li><a href="https://github.com/DesignStraub" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://makerworld.com/@MarcelloStr" target="_blank" rel="noopener">MakerWorld</a></li>
+            <li><a href="https://onehumanity.itch.io" target="_blank" rel="noopener">itch.io</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 data-i18n="footerLegal">Legal</h2>
+          <ul class="footer-nav">
+            <li><a href="impressum.html" data-i18n="navLegal">Legal notice</a></li>
+            <li><a href="datenschutz.html" data-i18n="navPrivacy">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.OH_I18N = {
+      de: {
+        skip: 'Zum Inhalt springen',
+        yuNavIdea: 'Idee',
+        yuNavBuild: 'Aufbau',
+        yuNavToday: 'Heute',
+        yuNavRoad: 'Fahrplan',
+        yuNavLog: 'Chronik',
+        yuHeroKicker: 'Projektdokumentation, Stand 20. Dezember 2026',
+        yuHeroTitle: 'Yusu, der Roboter, der mit dir lebt.',
+        yuHeroLead: 'OneHumanity R1 – ein offener, modularer Roboter aus Aachen. Hier steht alles: die Idee, wie er gebaut ist, was er heute kann, wo er steht und was als Nächstes kommt.',
+        yuCtaToday: 'Was er heute kann',
+        yuCtaGallery: 'Yusu in 3D treffen',
+        yuAltDesk: 'Yusus weißer Low-Poly-Kopf auf der Werkbank, blaue Augen auf dem Display, dahinter Werkzeug und ein Netzteil',
+        yuAltFace: 'Video: Der Kopf wechselt den Ausdruck, der LED-Mund leuchtet auf',
+        yuAltOpen: 'Der aufgeklappte Kopf auf der Silikonmatte: Display, Platinen und rote und schwarze Kabel',
+        yuIdeaKicker: 'Worum es geht',
+        yuIdeaTitle: 'Ein Begleiter, kein Arbeitstier.',
+        yuIdea1: 'Die meisten Roboter werden zum Arbeiten gebaut. Yusu soll mit Menschen zusammenleben: merken, wer im Raum ist und wie es den Leuten geht, die eigene Stimmung mit leuchtenden Augen und einem LED-Mund zeigen, sprechen und sich merken, was dir wichtig ist – wenn du das willst.',
+        yuIdea2: 'Yusu ist sichtbar ein Roboter. Er hat Display-Augen statt eines Menschengesichts und gibt sich nie als Mensch aus. Fertig wird er etwa 1,1&nbsp;m groß und besteht aus Modulen. Zuerst kommt der Kopf, und mit einem Rechner daneben auf dem Tisch ist schon der Kopf allein ein vollständiger Yusu.',
+        yuP1: '<strong>Offline.</strong> Kein WLAN, kein Bluetooth, keine Cloud. Alles läuft auf der eigenen Hardware, Updates kommen per Kabel oder USB-Stick.',
+        yuP2: '<strong>Merkt sich nur etwas mit Einwilligung.</strong> Yusu merkt sich ein Gesicht oder etwas über dich erst, wenn du dich vorgestellt und zugestimmt hast. Er speichert keine Bilder, nur Zahlen. „Vergiss mich“ löscht alles. Passwörter und Gesundheitsdaten speichert er nie.',
+        yuP3: '<strong>Die Kamera ist immer sichtbar.</strong> Drei LEDs auf Herzhöhe zeigen künftig an, wann die Kamera läuft. Sie sitzen im Rumpf – der Kopf allein hat diese Anzeige noch nicht, das ist noch offen.',
+        yuP4: '<strong>Freundlich gebaut.</strong> Ein positiver Charakter: keine Schuldgefühle, keine Manipulation, und Wut gibt er nicht zurück.',
+        yuP5: '<strong>Modular.</strong> Derselbe Anschluss an Hals, Schultern und Hüften. Jedes Modul hat einen eigenen kleinen Controller und funktioniert auch allein.',
+        yuP6: '<strong>Zum Nachbauen gedacht.</strong> So viel wie möglich kommt aus dem 3D-Drucker, mit kurzer Einkaufsliste. Pläne und Code werden veröffentlicht, frei für nicht-kommerzielle Nutzung.',
+        yuBuildKicker: 'Aufbau',
+        yuBuildTitle: 'Kopf, Anschluss, Rumpf, Gehirn.',
+        yuBuildLead: 'Yusu wird im CAD konstruiert und in der Werkstatt gedruckt. Das machen die Teile – und das gibt es davon schon.',
+        yuCapExploded: 'Der Kopf im CAD, auseinandergenommen: Schale, Visier, Elektronikrahmen, Hals und Ständer.',
+        yuB1Title: 'Der Kopf',
+        yuB1Text: 'Eine weiße Low-Poly-Schale mit durchscheinendem Visier. Dahinter zeigt ein rundes 4-Zoll-Display die Augen, darunter bilden sechs LEDs den Mund. Innen sitzen zwei Kameras (vorne und hinten), zwei Mikrofone, ein Lautsprecher und ein Lagesensor. Ein Servo im Hals dreht den Kopf zu der Person, die spricht. Konstruiert, gedruckt und zusammengebaut – Version&nbsp;8 seit Ende November.',
+        yuAltPort: 'CAD-Render des Modul-Anschlusses: ein runder Steckteil über seiner Aufnahme',
+        yuB2Title: 'Der Modul-Anschluss',
+        yuB2Text: 'Ein Anschluss für Hals, Schultern und Hüften, damit jedes Modul überall passt. Er führt Strom, einen Datenbus, USB, einen Sicherheitskreis und eine Kennung. Strom fließt erst, wenn ein Modul sicher eingerastet ist. Seit Dezember gibt es für den Kopf auch eine Variante mit Magneten. Konstruiert, erste Probedrucke gemacht.',
+        yuAltSkeleton: 'CAD-Render des Rumpf-Skeletts: Alu-Wirbelsäule, Akkukäfig und Elektronik, oben der Kopf',
+        yuB3Title: 'Der Rumpf',
+        yuB3Text: 'Ein Skelett aus Aluminium trägt alles, die gedruckte Schale besteht aus elf Teilen. Zwei 18-V-Werkzeugakkus schieben sich wie Schubladen ins Becken, einer lässt sich im laufenden Betrieb wechseln. Der Rechner sitzt in einem Luftschacht, die übrige Elektronik bleibt trocken. Auf der Brust sitzen eine rote Stopp-Taste und die Kamera-LEDs. Bisher nur im CAD.',
+        yuAltEyes: 'Drei Augenpaare in leuchtendem Blau auf schwarzem Grund, im Pixelraster des Displays',
+        yuB4Title: 'Das Gehirn',
+        yuB4Text: 'Heute denkt ein Rechner auf dem Schreibtisch, später ein Nvidia Jetson im Rumpf. Jedes Modul hat zusätzlich einen eigenen ESP32-Mikrocontroller für schnelle Reflexe und einen sicheren Zustand: Fällt der Hauptrechner aus, zeigt der Kopf, dass er schläft. Die Software erkennt Gesichter und Mimik, bildet eine Stimmung, die sich nach den Menschen im Raum richtet, hat einen Tag-Nacht-Rhythmus und sortiert nachts ihre Erinnerungen.',
+        yuTodayKicker: 'Was läuft',
+        yuTodayTitle: 'Was Yusu heute kann.',
+        yuTodayLead: 'Jede Fähigkeit ist ehrlich markiert. Getestet heißt: am echten Kopf ausprobiert, in Live-Tests mit zwei Personen bis Mitte Dezember.',
+        yuOk: 'Getestet',
+        yuBuilt: 'Gebaut, noch nicht getestet',
+        yuIdeaBadge: 'Geplant',
+        yuClip1T: 'Dreht den Kopf',
+        yuClip1: 'Der Hals-Servo folgt dem Gesicht, das er sieht.',
+        yuClip2T: 'Antippen an der Stirn',
+        yuClip2: 'Die Kamera bemerkt es, und Yusu freut sich.',
+        yuClip3T: 'Verlegen',
+        yuClip3: 'Halbmond-Augen und rote Wangen.',
+        yuA1: '<strong>Zeigt seine Stimmung</strong> mit Augen auf dem Display und einem LED-Mund – zufrieden, freudig, überrascht, müde, verlegen.',
+        yuA2: '<strong>Erkennt Gesichter und Mimik</strong> und lässt die Stimmung im Raum in seine eigene einfließen.',
+        yuA3: '<strong>Dreht den Kopf</strong> zu der Person, die er ansieht.',
+        yuA4: '<strong>Spricht.</strong> Er wacht bei „Hey Yusu“ auf, versteht Sprache und antwortet mit eigener Stimme – alles auf dem Rechner neben ihm.',
+        yuA5: '<strong>Ersteinrichtung:</strong> Du wählst Namen, Stimme und Augenfarbe.',
+        yuA6: '<strong>Gedächtnis mit Einwilligung:</strong> Er merkt sich Menschen und Dinge erst nach deinem Ja und vergisst alles, wenn du es willst.',
+        yuA7: '<strong>Bemerkt Winken und Antippen</strong> an der Stirn.',
+        yuA8: '<strong>Kleine Fähigkeiten:</strong> Uhrzeit, Timer, Witze und Rätsel.',
+        yuA9: '<strong>Sicherer Zustand:</strong> Stoppt der Rechner, zeigt der Kopf, dass er schläft.',
+        yuA10: '<strong>Unterbrechen:</strong> Sag „Hey Yusu“, während er spricht, und er hört zu.',
+        yuA11: '<strong>Streicheln,</strong> gespürt über den Lagesensor im Kopf.',
+        yuA12: '<strong>Körpergefühl und Akkustand</strong> – bisher nur simuliert.',
+        yuA13: '<strong>Die Kamera-LEDs</strong> auf der Brust, zusammen mit dem Rumpf.',
+        yuA14: '<strong>Alles unterhalb des Halses:</strong> Rumpf, Arme, Hände und Fortbewegung.',
+        yuNowKicker: 'Aktueller Stand · Dezember 2026',
+        yuNowTitle: 'Gerade auf der Werkbank.',
+        yuNow1: 'Kopf-Version&nbsp;8 ist seit Ende November gedruckt und komplett zusammengebaut, alle getesteten Fähigkeiten oben laufen darauf. Die zweite Revision des Kopfes ist konstruiert: innen aufgeräumter, bereit für den Modul-Anschluss, mit Magnethalterung. Die Druckdateien sind seit dem 7.&nbsp;Dezember fertig, die ersten Teile gedruckt.',
+        yuNow2: 'Gerade ist der Kopf zerlegt – er wird mit dem neuen Anschluss wieder zusammengebaut, etwa Anfang Januar. Parallel ist die Hand konstruiert: drei Finger und ein Daumen, auf Basis eines offenen Hand-Designs. Gedruckt ist davon noch nichts.',
+        yuAltR2: 'CAD-Render der Kopf-Revision 2 auf dem Halsmodul: weiße Schale, bläulich getöntes Visier, schwarzer Kragen',
+        yuCapR2: 'Kopf-Revision 2 mit Modul-Anschluss, im CAD.',
+        yuAltHand: 'Übersicht der Hand im CAD aus sechs Ansichten: drei Finger und ein Daumen an einer Handfläche',
+        yuCapHand: 'Die Hand im CAD: drei Finger und ein Daumen.',
+        yuRoadKicker: 'Fahrplan',
+        yuRoadTitle: 'Vom Kopf zum ganzen Roboter.',
+        yuRoadLead: 'Yusu wächst in fünf Stufen. Jede Stufe ist für sich vollständig, so gibt es auf dem ganzen Weg etwas, das funktioniert.',
+        yuAltS1: 'Der echte Kopf auf der Werkbank mit blauen Augen auf dem Display',
+        yuS1T: 'Kopf auf dem Tisch',
+        yuS1B: 'Läuft heute',
+        yuS1: 'Kopf, Ständer und ein Rechner daneben: sieht, spricht, zeigt seine Stimmung.',
+        yuAltS2: 'CAD-Render der Kopf-Revision 2 auf dem Modul-Anschluss',
+        yuS2T: 'Kopf als Modul',
+        yuS2B: 'Als Nächstes',
+        yuS2: 'Revision 2: Der Ständer bekommt den Modul-Anschluss, damit der Kopf später auf den Körper passt.',
+        yuAltS3: 'CAD-Render des Rumpfs: weiße facettierte Platten auf schwarzem Kern',
+        yuS3T: 'Rumpf',
+        yuS3B: 'Im CAD',
+        yuS3: 'Skelett, Schale, Akkus und der Jetson. Dann denkt Yusu auf eigener Hardware.',
+        yuAltS4: 'Die Hand im CAD',
+        yuS4T: 'Arme und Hände',
+        yuS4B: 'Hand im CAD',
+        yuS4: 'Gesteckt in die Schulter-Anschlüsse. Die Hand ist konstruiert, die Arme folgen.',
+        yuAltS5: 'Render des ganzen Roboters: schlank, weiße Low-Poly-Platten, schwarze Gelenke',
+        yuS5T: 'Fortbewegung',
+        yuS5B: 'Konzept',
+        yuS5: 'Zuerst eine Fahrbasis, später Beine. Zum Laufen braucht es stärkere Antriebe als die heutigen Servos.',
+        yuRoadAlso: '<strong>Außerdem geplant:</strong> ein längeres Video über Yusu und weitere kurze auf YouTube, danach Code und Druckdateien in einem öffentlichen Repository – frei für nicht-kommerzielle Nutzung.',
+        yuLogKicker: 'Chronik',
+        yuLogTitle: 'So ist Yusu entstanden.',
+        yuD1: '19.12.2026', yuL1: 'Unterbrechen beim Sprechen ist eingebaut – am Kopf noch nicht getestet.',
+        yuD2: '14.12.', yuL2: 'Sicherer Zustand: Fällt der Rechner aus, zeigt der Kopf, dass er schläft.',
+        yuD3: '11.–14.12.', yuL3: 'Die Hand ist konstruiert: drei Finger und ein Daumen.',
+        yuD4: '12.12.', yuL4: 'Fünftes kurzes Video.',
+        yuD5: '6.–7.12.', yuL5: 'Modul-Anschluss mit Magneten, Druckdateien für Kopf-Revision 2, Streicheln (Firmware).',
+        yuD6: '23.–24.11.', yuL6: 'Kopf-Revision 2 konstruiert, Rumpf-Version 4 mit zwei Akkus, Winken erkennen.',
+        yuD7: '21.11.', yuL7: 'Erster Test am fertigen Kopf.',
+        yuD8: '20.11.', yuL8: 'Der LED-Mund leuchtet.',
+        yuD9: '17.11.', yuL9: 'Erster Rumpf und der Modul-Anschluss.',
+        yuD10: '16.11.', yuL10: '„Der Kopf allein ist Yusu“: glattes Visier, drittes kurzes Video.',
+        yuD11: '15.11.', yuL11: 'Der Hals dreht den Kopf zu einer Person.',
+        yuD12: '1.11.', yuL12: 'Konzept für den ganzen Körper, zweites kurzes Video.',
+        yuD13: '30.10.', yuL13: 'Der Name Yusu steht fest, erstes kurzes Video.',
+        yuD14: '24.–29.10.', yuL14: 'Kopf-Version 8 mit Visier, Schaltplan.',
+        yuD15: '23.10.', yuL15: 'Erste Version der Software.',
+        yuD16: 'Oktober 2026', yuL16: 'Dem Rechner Mimik beibringen; ab dem 11. Oktober Entwurf des Kopfes.',
+        yuTechKicker: 'Technik',
+        yuTechTitle: 'Für alle, die es genau wissen wollen.',
+        yuT1Key: 'Größe', yuT1: 'Fertig etwa 1,1&nbsp;m: Kopf etwa 19&nbsp;cm, Rumpf etwa 39&nbsp;cm.',
+        yuT2Key: 'Augen und Mund', yuT2: 'Rundes 4-Zoll-Display mit ESP32-S3, Mund mit sechs LEDs.',
+        yuT3Key: 'Sinne', yuT3: 'Kamera vorne und hinten, zwei Mikrofone (ReSpeaker), Lautsprecher, Lagesensor.',
+        yuT4Key: 'Hals', yuT4: 'Servo STS3215.',
+        yuT5Key: 'Sprache', yuT5: 'Weckwort „Hey Yusu“, Spracherkennung mit Whisper, ein kleines lokales Sprachmodell über Ollama, Stimme mit Piper – alles offline.',
+        yuT6Key: 'Rechner', yuT6: 'Heute ein Rechner auf dem Schreibtisch, später ein Nvidia Jetson im Rumpf. Ein ESP32 pro Modul.',
+        yuT7Key: 'Strom', yuT7: 'Zwei 18-V-Werkzeugakkus im Becken (geplant).',
+        yuT8Key: 'Anschluss', yuT8: 'Derselbe Modul-Anschluss an Hals, Schultern und Hüften: Strom, Datenbus, USB, Sicherheitskreis, Kennung.',
+        yuT9Key: 'Lizenz', yuT9: 'Geplant: Software frei für nicht-kommerzielle Nutzung, CAD und Doku unter CC BY-NC-SA 4.0.',
+        yuTechCode: 'Code und Druckdateien sind noch nicht öffentlich, sie folgen zusammen mit dem Video. Das Design der Hand liegt schon auf GitHub. Neues gibt es zuerst auf YouTube.',
+        yuCtaYt: 'Updates auf YouTube',
+        yuCtaHand: 'Die Hand auf GitHub',
+        yuFooterMore: 'Weitere Projekte'
+      },
+      en: {}
+    };
+    /* English lives in the HTML itself: copy it once so switching back from German works */
+    (function () {
+      var en = window.OH_I18N.en;
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var k = el.getAttribute('data-i18n');
+        if (!(k in en) && k in window.OH_I18N.de) en[k] = el.innerHTML;
+      });
+      document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
+        el.getAttribute('data-i18n-attr').split(',').forEach(function (pair) {
+          var p = pair.split(':'), a = p[0].trim(), k = (p[1] || '').trim();
+          if (k && !(k in en) && k in window.OH_I18N.de && el.hasAttribute(a)) en[k] = el.getAttribute(a);
+        });
+      });
+    })();
+    /* the hero clip only plays for people who don't ask for less motion */
+    (function () {
+      if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.querySelectorAll('[data-yu-motion]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+    })();
+  </script>
+  <script src="assets/site.js?v=20261209a"></script>
+  <script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
