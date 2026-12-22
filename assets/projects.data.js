@@ -606,6 +606,72 @@ window.OH_PROJECTS = [
 
   /* ---------------------------------------------------------------- */
   {
+    id: 'ki-os',
+    status: 'new',
+    featured: true,
+    group: 'tools',
+    art: {
+      src: 'img/art-ki-os.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung von KI-OS: ein dunkler Bildschirm mit einem Gehirn aus Linien, einem kurzen Gespräch und einer Dokument-Seite, davor eine Sprechblase „Hey Jarvis“',
+        en: 'Drawing of KI-OS: a dark screen with a brain made of lines, a short conversation and a document page, in front of it a speech bubble saying “Hey Jarvis”'
+      }
+    },
+    image: {
+      src: 'img/ki-os-farbe.jpg',
+      w: 1600, h: 900,
+      alt: {
+        de: 'Screenshot: Jarvis im Vollbild – links das holografische Gehirn und das Gespräch, rechts eine Seite „So redet Jarvis mit Claude Code“, unten das Eingabefeld mit Mikrofon',
+        en: 'Screenshot: Jarvis in full screen – on the left the holographic brain and the conversation, on the right a page explaining how Jarvis talks to Claude Code, at the bottom the input field with a microphone'
+      }
+    },
+    gallery: [
+      {
+        src: 'img/ki-os-sw.jpg', w: 1600, h: 900,
+        caption: { de: 'Dieselbe Ansicht in Schwarz-Weiß', en: 'The same view in black and white' },
+        alt: {
+          de: 'Screenshot: Jarvis in der Schwarz-Weiß-Version mit Gehirn, Gespräch und Dokument-Seite',
+          en: 'Screenshot: Jarvis in the black-and-white version with the brain, the conversation and the document page'
+        }
+      }
+    ],
+    build: {
+      href: 'https://github.com/DesignStraub/ki-os',
+      label: { de: 'Code auf GitHub', en: 'Code on GitHub' }
+    },
+    de: {
+      title: 'KI-OS',
+      tagline: 'Jarvis – eine Sprach-Oberfläche für Claude Code: sprechen statt tippen.',
+      text: 'Ein Vollbild-Fenster, in dem man mit Claude Code spricht. „Hey Jarvis“ weckt es auf, die Antwort kommt kurz gesprochen, und Ausführliches wie Listen, Code oder Dokumente steht als eigene Seite neben dem Gespräch. Freigaben erscheinen als Karte mit Erlauben und Ablehnen – entscheiden tut immer der Mensch. Spracherkennung und Stimme laufen auf dem Gerät. Jarvis hängt sich als Kanal an das unveränderte Claude Code und nutzt nur dessen offizielle Schnittstellen. Als Gesicht dient ein holografisches Gehirn, in Farbe oder Schwarz-Weiß. Später soll daraus ein Gerät werden: ein schlankes Debian, das direkt in Jarvis startet.',
+      facts: ['Für Claude Code · macOS', 'Sprache auf dem Gerät', 'Wachwort „Hey Jarvis“', 'Open Source · GPL-3.0'],
+      timeline: [
+        { state: 'done', text: 'Kanal für Claude Code: Nachrichten, Antworten und Freigaben im Fenster' },
+        { state: 'done', text: 'Vollbild-App mit Sprechblasen und einer Seite für Ausführliches' },
+        { state: 'done', text: 'Spracheingabe, Wachwort „Hey Jarvis“ und Vorlesen auf dem Gerät' },
+        { state: 'done', text: 'Holografisches Gehirn als Animation, Schwarz-Weiß-Version' },
+        { state: 'now',  text: 'Version 0.3 als Vorschau auf dem Mac, Code öffentlich auf GitHub' },
+        { state: 'next', text: 'Als Nächstes: Alltagstest mit Sprache, danach ein eigenes Gerät auf Debian' }
+      ]
+    },
+    en: {
+      title: 'KI-OS',
+      tagline: 'Jarvis – a voice interface for Claude Code: talk instead of type.',
+      text: 'A full-screen window for talking to Claude Code. “Hey Jarvis” wakes it up, the answer comes back short and spoken, and longer things such as lists, code or documents appear as a page of their own next to the conversation. Permission requests show up as a card with Allow and Deny – a person always decides. Speech recognition and voice run on the device. Jarvis plugs into an unmodified Claude Code as a channel and uses only its official interfaces. Its face is a holographic brain, in colour or black and white. Later it is meant to become a device: a slim Debian that boots straight into Jarvis.',
+      facts: ['For Claude Code · macOS', 'Speech on the device', 'Wake word “Hey Jarvis”', 'Open source · GPL-3.0'],
+      timeline: [
+        { state: 'done', text: 'Channel for Claude Code: messages, answers and permission requests in the window' },
+        { state: 'done', text: 'Full-screen app with speech bubbles and a page for longer answers' },
+        { state: 'done', text: 'Speech input, the wake word “Hey Jarvis” and read-aloud on the device' },
+        { state: 'done', text: 'Holographic brain as the animation, black-and-white version' },
+        { state: 'now',  text: 'Version 0.3 as a preview on the Mac, code public on GitHub' },
+        { state: 'next', text: 'Next: everyday testing with speech, then a device of its own on Debian' }
+      ]
+    }
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
     id: 'tubeshield',
     status: 'new',
     featured: true,
