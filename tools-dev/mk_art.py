@@ -509,7 +509,89 @@ def ws_electronics():
     svg('art-ws-electronics.svg', 'Drawing of the electronics corner: a soldering station, a circuit board with chips and a multimeter on the workshop desk', b)
 
 
+# --- KI-OS: Jarvis on a screen – brain made of lines, chat, a document page --------
+def kios():
+    w = '#fff'
+    b = (floor(600, 806, 230, 12, .08) +
+         '<rect x="572" y="748" width="56" height="44" fill="#d2d2d7"/>'
+         '<rect x="470" y="786" width="260" height="14" rx="7" fill="#d2d2d7"/>'
+         '<g filter="url(#d)"><rect x="150" y="150" width="900" height="600" rx="22" fill="#1d1d1f"/></g>')
+    # header: name, connected dot, four buttons (the first one, the wake word, is on)
+    b += bar(184, 172, 74, 9, .55, w) + f'<circle cx="276" cy="176.5" r="4.5" fill="{w}" opacity=".55"/>' + bar(286, 172, 54, 9, .25, w)
+    for i, o in enumerate((.95, .35, .35, .35)):
+        b += f'<circle cx="{934 + i * 28}" cy="177" r="7" fill="{w}" opacity="{o}"/>'
+    # brain, side view, drawn with white lines (frontal lobe on the left)
+    hirn = ('M-150 20C-165-40-120-95-55-100C0-118 70-110 110-80C150-55 160-5 140 30'
+            'C125 55 95 60 70 52C40 70-10 72-45 62C-85 72-140 60-150 20Z')
+    falten = [
+        ('M-95 25C-60 10-20 20 10 0C30-12 50-10 70-20', .85),
+        ('M10-112C0-80 20-60 5-35C-5-20 0-5-5 5', .8),
+        ('M-130-20C-110-40-90-30-80-55C-70-75-45-70-40-95', .6),
+        ('M-60-40C-40-50-30-30-10-45C5-55 0-75-20-85', .55),
+        ('M40-90C50-70 70-75 80-55C90-35 115-40 125-20', .6),
+        ('M30-40C50-30 60-45 80-30C95-20 100 0 120 5', .55),
+        ('M-125 42C-105 30-85 46-62 38', .5),
+        ('M18 30C40 18 62 34 92 24', .5),
+        ('M-140-5C-125 0-118-12-100-8', .45),
+        ('M60-100C65-92 80-95 92-88', .45),
+    ]
+    b += '<g transform="translate(380 330)" fill="none" stroke-linecap="round" stroke-linejoin="round">'
+    b += f'<path d="{hirn}" stroke="{w}" stroke-width="4"/>'
+    for d, o in falten:
+        b += f'<path d="{d}" stroke="{w}" stroke-width="3" opacity="{o}"/>'
+    # cerebellum with its fine stripes, brain stem
+    b += (f'<path d="M60 55C70 40 130 35 145 55C155 75 120 92 90 88C70 85 55 72 60 55Z" stroke="{w}" stroke-width="3.2"/>'
+          f'<path d="M72 62C95 52 125 52 140 62M70 72C95 64 125 66 138 74M78 82C98 78 118 80 128 84" stroke="{w}" stroke-width="2.4" opacity=".55"/>'
+          f'<path d="M50 74C53 90 55 102 57 114M72 82C72 94 73 104 75 114" stroke="{w}" stroke-width="3" opacity=".75"/>')
+    # neural net: nodes on the folds, thin links
+    knoten = [(-110, -30), (-62, -62), (-12, -46), (8, -84), (52, -60), (96, -36), (-70, 30), (0, 8), (64, -16), (112, 12)]
+    for a, c in [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (1, 6), (6, 7), (7, 2), (7, 8), (8, 4), (8, 9), (5, 9)]:
+        (x1, y1), (x2, y2) = knoten[a], knoten[c]
+        b += f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{w}" stroke-width="2" opacity=".28"/>'
+    for i, (x, y) in enumerate(knoten):
+        if i in (3, 7):
+            b += f'<circle cx="{x}" cy="{y}" r="13" fill="{w}" opacity=".16" stroke="none"/>'
+        b += f'<circle cx="{x}" cy="{y}" r="5" fill="{w}" stroke="none"/>'
+    b += '</g>'
+    # platform rings under the brain, status line
+    b += (f'<ellipse cx="400" cy="480" rx="160" ry="22" fill="none" stroke="{w}" stroke-width="3" opacity=".4"/>'
+          f'<ellipse cx="400" cy="480" rx="198" ry="30" fill="none" stroke="{w}" stroke-width="2" opacity=".2" stroke-dasharray="22 12"/>'
+          f'<path d="M446 452L432 480M446 452L460 480" stroke="{w}" stroke-width="1.6" opacity=".3"/>' + bar(370, 520, 60, 7, .4, w))
+    # conversation: question (outlined) and the short answer
+    b += (f'<rect x="372" y="556" width="236" height="38" rx="10" fill="none" stroke="{w}" stroke-width="2" opacity=".45"/>' + bar(390, 571, 160, 8, .6, w) +
+          f'<rect x="182" y="606" width="350" height="76" rx="12" fill="{w}" opacity=".1"/>' +
+          bar(204, 626, 270, 9, .8, w) + bar(204, 646, 300, 9, .8, w) + bar(204, 666, 150, 9, .5, w))
+    # input field with microphone and send button
+    b += (f'<rect x="320" y="700" width="560" height="34" rx="8" fill="{w}" fill-opacity=".05" stroke="{w}" stroke-opacity=".35" stroke-width="2"/>'
+          f'<circle cx="340" cy="717" r="11" fill="none" stroke="{w}" stroke-width="2.4" opacity=".7"/>'
+          f'<rect x="337" y="710" width="6" height="10" rx="3" fill="{w}" opacity=".7"/>' + bar(362, 713, 110, 8, .3, w) +
+          f'<circle cx="862" cy="717" r="12" fill="{w}"/><path d="M856 717h11m-4-4 4 4-4 4" stroke="{K}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+    # the page with the longer answer: title, list, a small table, a quote
+    b += ('<g filter="url(#s)"><rect x="650" y="210" width="370" height="462" rx="12" fill="#fff"/></g>'
+          '<rect x="650" y="210" width="370" height="54" rx="12" fill="#f5f5f7"/><rect x="650" y="250" width="370" height="14" fill="#f5f5f7"/>' +
+          bar(674, 232, 170, 10, .85) + bar(930, 231, 36, 12, .18) + bar(974, 231, 24, 12, .18) +
+          bar(674, 290, 130, 12, .8))
+    y = 318
+    for wb in (280, 250, 300, 210):
+        b += f'<circle cx="680" cy="{y + 4}" r="4" fill="{K}" opacity=".5"/>' + bar(694, y, wb, 9, .3)
+        y += 26
+    b += bar(674, y + 16, 110, 12, .8)
+    y += 46
+    for i in range(4):
+        b += bar(674, y, 60, 9, .55) + bar(760, y, 150 + (i % 2) * 40, 9, .25)
+        b += f'<line x1="674" y1="{y + 20}" x2="996" y2="{y + 20}" stroke="{K}" stroke-width="1.5" opacity=".1"/>'
+        y += 32
+    b += (f'<rect x="680" y="{y + 10}" width="4" height="40" rx="2" fill="{K}" opacity=".55"/>' +
+          bar(696, y + 14, 270, 9, .3) + bar(696, y + 34, 200, 9, .3))
+    # outside the screen: someone says the wake word
+    b += ('<g filter="url(#d)"><rect x="62" y="92" width="268" height="72" rx="36" fill="#fff"/>'
+          '<path d="M262 158 L300 196 L232 162 Z" fill="#fff"/></g>'
+          '<text x="196" y="140" text-anchor="middle" font-size="36" font-weight="600" fill="#1d1d1f">Hey Jarvis</text>')
+    svg('art-ki-os.svg', 'Drawing of KI-OS: a dark screen with a brain made of lines, a short conversation and a document page, and a speech bubble saying “Hey Jarvis”', b)
+
+
 studio()
 ws_bench()
 ws_printer()
 ws_electronics()
+kios()
