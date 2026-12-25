@@ -672,6 +672,55 @@ window.OH_PROJECTS = [
 
   /* ---------------------------------------------------------------- */
   {
+    id: 'gem-css',
+    status: 'new',
+    link: 'https://designstraub.github.io/gem-css/docs.html',
+    featured: true,
+    group: 'tools',
+    art: {
+      src: 'img/art-gem-css.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung von GEM CSS: eine Webseite mit großem Yin-Yang-Zeichen, darunter ein Button, über den eine Münze rollt, und vier Linien-Icons',
+        en: 'Drawing of GEM CSS: a web page with a large yin-yang sign, below it a button with a coin rolling across it, and four line icons'
+      }
+    },
+    demo: {
+      href: 'https://designstraub.github.io/gem-css/',
+      label: { de: 'Ansehen und ausprobieren', en: 'See it and try it' }
+    },
+    build: {
+      href: 'https://github.com/DesignStraub/gem-css',
+      label: { de: 'Code auf GitHub', en: 'Code on GitHub' }
+    },
+    de: {
+      title: 'GEM CSS',
+      tagline: 'Ein Web-Framework in Schwarz und Weiß, mit einem gemeinsamen Rhythmus.',
+      text: 'Ein Skript einbinden, normales HTML schreiben, fertig. Icons kommen über ein Attribut und bewegen sich von selbst: Die Glocke schwingt, das Auge blinzelt. Über den Signatur-Button rollt eine Yin-Yang-Münze und kehrt die Farben hinter sich um. Alle Bewegungen folgen einem Atemzug, und nach kurzer Zeit wird es still. Für KIs gibt es eine kurze Anleitung in einer Datei und eine eingebaute Prüfung, die sagt, was zu ändern ist.',
+      facts: ['Eine Datei, ≈ 17 KB', '66 bewegte Icons', 'Anleitung für KIs', 'Open Source · MIT'],
+      timeline: [
+        { state: 'done', text: 'Bausteine für ganze Seiten: Buttons, Formulare, Navigation, Dialoge, Karten' },
+        { state: 'done', text: '66 Icons, zehn Bewegungen, Hell und Dunkel' },
+        { state: 'now',  text: 'Version 0.1 mit Doku, bisher nur in Chromium geprüft' },
+        { state: 'next', text: 'Als Nächstes: Safari und Firefox prüfen, danach diese Website umstellen' }
+      ]
+    },
+    en: {
+      title: 'GEM CSS',
+      tagline: 'A web framework in black and white, with one shared rhythm.',
+      text: 'Add one script, write plain HTML, done. Icons come from an attribute and move on their own: the bell swings, the eye blinks. A yin-yang coin rolls across the signature button and inverts the colours behind it. All movement follows one breath, and after a short while it rests. For AIs there is a short guide in a single file and a built-in check that says what to change.',
+      facts: ['One file, ≈ 17 KB', '66 moving icons', 'A guide for AIs', 'Open source · MIT'],
+      timeline: [
+        { state: 'done', text: 'Building blocks for whole pages: buttons, forms, navigation, dialogs, cards' },
+        { state: 'done', text: '66 icons, ten motions, light and dark' },
+        { state: 'now',  text: 'Version 0.1 with docs, so far checked in Chromium only' },
+        { state: 'next', text: 'Next: check Safari and Firefox, then move this website over' }
+      ]
+    }
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
     id: 'tubeshield',
     status: 'new',
     featured: true,

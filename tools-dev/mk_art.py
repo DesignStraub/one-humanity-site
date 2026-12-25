@@ -590,8 +590,40 @@ def kios():
     svg('art-ki-os.svg', 'Drawing of KI-OS: a dark screen with a brain made of lines, a short conversation and a document page, and a speech bubble saying “Hey Jarvis”', b)
 
 
+# --- GEM CSS: a page with the rolling yin-yang button -------------------------
+def gemcss():
+    def coin(cx, cy, r, turn=0):
+        h = r / 2
+        return (f'<g transform="translate({cx} {cy}) rotate({turn})"><circle r="{r}" fill="#fff"/>'
+                f'<path d="M0 {-r}A{h} {h} 0 0 1 0 0A{h} {h} 0 0 0 0 {r}A{r} {r} 0 0 0 0 {-r}Z" fill="{K}"/>'
+                f'<circle cy="{-h}" r="{r * .14:.1f}" fill="{K}"/><circle cy="{h}" r="{r * .14:.1f}" fill="#fff"/>'
+                f'<circle r="{r}" fill="none" stroke="{K}" stroke-width="{3 if r > 60 else 2.4}"/></g>')
+    b = floor(600, 772, 400)
+    b += ('<g filter="url(#d)"><rect x="190" y="150" width="820" height="600" rx="26" fill="#fff"/></g>'
+          '<rect x="222" y="178" width="756" height="52" rx="26" fill="#f5f5f7"/>'
+          f'<path d="M256 190l14 14-14 14-14-14z" fill="{K}"/>' + bar(284, 199, 84, 10, .7))
+    for x in (700, 768, 836):
+        b += bar(x, 200, 44, 8, .3)
+    b += coin(946, 204, 14)
+    b += coin(600, 392, 124)
+    # the button, half way: black where the coin has been, white where it has not
+    b += (f'<clipPath id="g"><rect x="450" y="560" width="300" height="72" rx="36"/></clipPath>'
+          f'<g clip-path="url(#g)"><rect x="450" y="560" width="300" height="72" fill="#fff"/><rect x="450" y="560" width="168" height="72" fill="{K}"/></g>'
+          f'<rect x="450" y="560" width="300" height="72" rx="36" fill="none" stroke="{K}" stroke-width="3"/>' +
+          bar(490, 591, 76, 11, .9, '#fff') + bar(662, 591, 50, 11, .8) + coin(618, 596, 29, 120))
+    # four icons from the set: heart, bell, eye, leaf
+    icons = ['M12 20S4 15 4 9.2A4.200 4.200 0 0 1 12 7.400 4.200 4.200 0 0 1 20 9.200C20 15 12 20 12 20z',
+             'M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 20.500a2.200 2.200 0 0 0 4 0',
+             'M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM9.200 12a2.800 2.800 0 1 0 5.600 0 2.800 2.800 0 1 0-5.600 0',
+             'M5 19C4 10 9 4.500 19.500 4.500 19.500 15 14 20 5 19zM5 19l8-8']
+    for i, d in enumerate(icons):
+        b += f'<path transform="translate({445 + i * 90} 668) scale(1.7)" d="{d}" fill="none" stroke="{K}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
+    svg('art-gem-css.svg', 'Drawing of GEM CSS: a web page with a large yin-yang sign, a button with a coin rolling across it, and four line icons', b)
+
+
 studio()
 ws_bench()
 ws_printer()
 ws_electronics()
 kios()
+gemcss()
