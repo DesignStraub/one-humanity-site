@@ -78,6 +78,9 @@ Konzept, wie daraus ein Baukasten für alle werden kann (Datenformat `museum.dat
 
 `tools.html` („Alle Projekte“): Sprung-Chips, große Karten mit allen Etappen je Bereich (Reihenfolge Robotics → Tools → 3D-Design → Games, Games zuletzt – Marcello, 09.12.2026), 3D-Design-Karten, Archiv als kompakte Liste (`data-projects="index:archive"`).
 
+## Nachrichten (`nachrichten.html`)
+Seit 28.12.2026 (Marcello): tägliche Nachrichtenübersicht ohne reißerische Sprache, mit Faktencheck, Rückfrage und Quellen; Ton umschaltbar (sachlich, sarkastisch, kindlich; steht nur in der Adresse, z. B. `#kindlich`, nichts wird gespeichert). Nur Deutsch. **Erste Seite mit GEM CSS** statt `site.css` (`assets/vendor/gem.js`, Version 0.9.0 aus dem Repo `gem-css`, lokal statt CDN); nach Änderungen `GEM.check()` in der Konsole, muss `[]` liefern. Inhalt steht allein in `nachrichten/ausgabe.json` und wird jeden Morgen um 7 Uhr von der geplanten Claude-Aufgabe `nachrichten-ohne-alarm` direkt auf `main` ersetzt (GitHub-API, ohne lokalen Checkout) – die Datei hier nicht von Hand pflegen, vor lokaler Arbeit `git pull`. Der KI-Hinweis unten auf der Seite bleibt stehen.
+
 ## Links
 - YouTube (One Humanity Lab): https://www.youtube.com/@OneHumanityLab
 - GitHub: https://github.com/DesignStraub
