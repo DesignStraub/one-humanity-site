@@ -4,93 +4,208 @@
  "kurz": "Heute musst du höchstens eines tun: bis zum 30. Dezember tanken, falls du ein Auto mit Verbrenner fährst. Alles andere darfst du in Ruhe wissen.",
  "meldungen": [
   {
-   "id": "tanken", "thema": "Alltag",
+   "id": "tanken",
+   "thema": "Alltag",
    "titel": "Der Tankrabatt endet, der Preisdeckel kommt erst am 6. Januar",
    "sachlich": "Zum Jahresende fallen der Tankrabatt von rund 17 Cent pro Liter und die 12-Uhr-Regel weg. Der neue Höchstpreis für Super E5, Super E10 und Diesel gilt erst ab dem 6. Januar, 12 Uhr. Dazwischen greift keine der Regeln. Der Deckel läuft zunächst bis Ende April.",
    "sarkastisch": "Die Regierung schafft den Rabatt ab und führt den Deckel ein, nur eben nicht am selben Tag. Dazwischen liegen fünf Tage, in denen der freie Markt mal zeigen darf, was er kann. Der Deckel orientiert sich dann an den teureren Großhandelsregionen. Man will ja niemanden überfordern.",
    "kindlich": "Benzin war eine Weile etwas billiger, weil der Staat geholfen hat. Diese Hilfe hört an Silvester auf. Am 6. Januar kommt eine neue Regel: Teurer als eine bestimmte Zahl darf Benzin dann nicht sein. In den Tagen dazwischen passt gerade keiner auf.",
    "dich": "Bei 50 Litern geht es um etwa 8,50 Euro, falls der Wegfall voll durchschlägt. Der ADAC rät, bis zum 30. Dezember zu tanken, am besten am späten Vormittag.",
    "urteil": "Belegt",
-   "check": ["Termine und Rabatthöhe stimmen bei ADAC und tagesschau überein.", "Wie hoch der Deckel wird, weiß noch niemand. Der erste Wert soll am 5. Januar veröffentlicht werden."],
+   "check": [
+    "Termine und Rabatthöhe stimmen bei ADAC und tagesschau überein.",
+    "Wie hoch der Deckel wird, weiß noch niemand. Der erste Wert soll am 5. Januar veröffentlicht werden."
+   ],
    "frage": "Senkt der Deckel die Preise überhaupt? Das Forschungsinstitut RWI erwartet nur eine geringe Entlastung. Er bremst eher Ausschläge nach oben.",
-   "quellen": [["ADAC", "https://www.adac.de/verkehr/tanken-kraftstoff-antrieb/benzin-und-diesel/spritpreisdeckel/"], ["tagesschau", "https://www.tagesschau.de/inland/innenpolitik/tanken-jahreswechsel-100.html"]]
+   "quellen": [
+    [
+     "ADAC",
+     "https://www.adac.de/verkehr/tanken-kraftstoff-antrieb/benzin-und-diesel/spritpreisdeckel/"
+    ],
+    [
+     "tagesschau",
+     "https://www.tagesschau.de/inland/innenpolitik/tanken-jahreswechsel-100.html"
+    ]
+   ]
   },
   {
-   "id": "industrie", "thema": "Wirtschaft",
+   "id": "industrie",
+   "thema": "Wirtschaft",
    "titel": "28 Prozent der Industriebetriebe planen Stellenabbau, etwas weniger als im Sommer",
    "sachlich": "In der Herbstumfrage der DIHK wollen 28 Prozent der Industriebetriebe in den nächsten zwölf Monaten Personal abbauen. 12 Prozent wollen einstellen, 60 Prozent planen keine Änderung. Im Frühsommer lag der Anteil mit Abbauplänen noch bei 31 Prozent. In der Autoindustrie sind es 46 Prozent.",
    "sarkastisch": "Eilmeldung aus dem November: Eine sieben Wochen alte Umfrage wurde zwischen den Jahren neu entdeckt. Dass der Wert seit dem Sommer besser geworden ist, muss beim Auspacken unter den Tisch gefallen sein. Der Verband wünscht sich übrigens weniger Bürokratie. Wer hätte das gedacht.",
    "kindlich": "Viele Fabriken wurden gefragt: Braucht ihr nächstes Jahr mehr oder weniger Leute? Von zehn Fabriken sagten sechs: Es bleibt, wie es ist. Etwa drei sagten: weniger. Eine sagte: mehr. Im Sommer war die Antwort noch ein bisschen trauriger.",
    "dich": "Die Umfrage zeigt Pläne, keine Kündigungen. Aufmerksam sein lohnt sich vor allem, wenn du in der Autoindustrie arbeitest.",
    "urteil": "Schief dargestellt",
-   "schlagzeile": ["Jeder vierte Industriebetrieb streicht Stellen", "tagesschau, 27. Dezember"],
-   "check": ["Die Zahl stimmt, sie steht im Originalbericht der DIHK.", "Neu ist sie nicht: Die Umfrage erschien Anfang November.", "Aus „plant“ wurde in der Überschrift „streicht“, und die leichte Verbesserung fehlt im Artikel."],
+   "schlagzeile": [
+    "Jeder vierte Industriebetrieb streicht Stellen",
+    "tagesschau, 27. Dezember"
+   ],
+   "check": [
+    "Die Zahl stimmt, sie steht im Originalbericht der DIHK.",
+    "Neu ist sie nicht: Die Umfrage erschien Anfang November.",
+    "Aus „plant“ wurde in der Überschrift „streicht“, und die leichte Verbesserung fehlt im Artikel."
+   ],
    "frage": "Wer spricht hier? Die DIHK vertritt Unternehmen und wirbt für niedrigere Kosten und weniger Vorschriften. Der langfristige Rückgang ist trotzdem real: Sie nennt über 600.000 verlorene Industriestellen seit 2019.",
-   "quellen": [["DIHK-Originalbericht (PDF)", "https://www.dihk.de/resource/blob/192434/adcc51ce5734c6fef773cc6d91287449/dihk-konjunkturumfrage-herbst-2026-data.pdf"], ["tagesschau", "https://www.tagesschau.de/wirtschaft/unternehmen/dihk-stellenabbau-2027-100.html"]]
+   "quellen": [
+    [
+     "DIHK-Originalbericht (PDF)",
+     "https://www.dihk.de/resource/blob/192434/adcc51ce5734c6fef773cc6d91287449/dihk-konjunkturumfrage-herbst-2026-data.pdf"
+    ],
+    [
+     "tagesschau",
+     "https://www.tagesschau.de/wirtschaft/unternehmen/dihk-stellenabbau-2027-100.html"
+    ]
+   ]
   },
   {
-   "id": "facharzt", "thema": "Gesundheit",
+   "id": "facharzt",
+   "thema": "Gesundheit",
    "titel": "Streit um schnellere Facharzttermine, getestet wird frühestens Ende 2027",
    "sachlich": "Gesundheitsminister Linnemann will dringende Facharzttermine binnen sieben Werktagen garantieren, wenn die Hausarztpraxis die Dringlichkeit feststellt. Den Krankenkassen reicht das nicht. Sie fordern Fristen, die sich nach dem medizinischen Bedarf richten. Der Test soll Ende 2027 in zwei bis drei Bundesländern beginnen.",
    "sarkastisch": "Es gibt bald eine Garantie auf schnelle Termine. Bald heißt: in rund einem Jahr, in zwei bis drei Bundesländern, zur Probe, wenn es dringend ist. Auf den Termin für die Termingarantie wartet man also deutlich länger als auf den Facharzt.",
    "kindlich": "Wenn dir etwas sehr wehtut, sollst du schneller zu einem Spezialarzt dürfen. Das möchte der Gesundheitsminister. Die Krankenkassen sagen: Gute Idee, aber was ist mit allen anderen? Jetzt reden sie darüber, und ausprobiert wird es erst in einem Jahr.",
    "dich": "Für dich ändert sich vorerst nichts.",
    "urteil": "Belegt",
-   "check": ["Pläne und Zeitrahmen stimmen in mehreren Berichten überein.", "Dass 95 Prozent der Fälle nicht erfasst wären, ist eine Schätzung der Krankenkassen und keine unabhängige Zahl."],
+   "check": [
+    "Pläne und Zeitrahmen stimmen in mehreren Berichten überein.",
+    "Dass 95 Prozent der Fälle nicht erfasst wären, ist eine Schätzung der Krankenkassen und keine unabhängige Zahl."
+   ],
    "frage": "Schafft eine Garantie mehr Termine oder verteilt sie nur die vorhandenen um? Laut einer Kassenumfrage warten gesetzlich Versicherte im Schnitt zwei Wochen.",
-   "quellen": [["tagesschau", "https://www.tagesschau.de/inland/innenpolitik/facharzt-termin-debatte-100.html"], ["medconweb", "https://www.medconweb.de/blog/finanzierung/gkv-spitzenverband-kritisiert-sieben-tage-garantie/"]]
+   "quellen": [
+    [
+     "tagesschau",
+     "https://www.tagesschau.de/inland/innenpolitik/facharzt-termin-debatte-100.html"
+    ],
+    [
+     "medconweb",
+     "https://www.medconweb.de/blog/finanzierung/gkv-spitzenverband-kritisiert-sieben-tage-garantie/"
+    ]
+   ]
   },
   {
-   "id": "serbien", "thema": "Europa",
+   "id": "serbien",
+   "thema": "Europa",
    "titel": "Serbien: Kandidat der Studentenbewegung gewinnt laut Prognose die Präsidentenwahl",
    "sachlich": "Der Chemieprofessor Radomir Saičić kommt laut der Wahlforschungsgruppe CRTA auf 83,7 Prozent. Die Studentenliste hatte schon im Oktober die Parlamentswahl gewonnen. Damit verliert das Lager des langjährigen Machthabers Vučić auch das höchste Amt. Das amtliche Ergebnis steht noch aus.",
    "sarkastisch": "Vučićs Partei hat die Wahl boykottiert und sie, man glaubt es kaum, nicht gewonnen. Das neue Staatsoberhaupt ist Chemieprofessor und kennt sich immerhin mit instabilen Verbindungen aus. In der Politik dürfte das helfen.",
    "kindlich": "In Serbien haben viele Studentinnen und Studenten lange protestiert, weil sie faire Regeln wollten. Jetzt hat ein Professor, der ihnen geholfen hat, die Wahl zum Präsidenten gewonnen. Die Stimmen werden noch fertig gezählt.",
    "dich": "Kein direkter Einfluss auf deinen Alltag. Für Europa ist es wichtig, weil Saičić Reformen für einen EU-Beitritt will, Sanktionen gegen Russland aber ablehnt.",
    "urteil": "Teilweise offen",
-   "check": ["Alle Berichte stützen sich auf dieselbe Prognose. Viele Medien sind hier also nicht viele Belege.", "Die Wahlbeteiligung lag laut CRTA bei nur 33,2 Prozent."],
+   "check": [
+    "Alle Berichte stützen sich auf dieselbe Prognose. Viele Medien sind hier also nicht viele Belege.",
+    "Die Wahlbeteiligung lag laut CRTA bei nur 33,2 Prozent."
+   ],
    "frage": "Was bedeuten 83,7 Prozent? Bezogen auf alle Wahlberechtigten ist das gut ein Viertel. Das Lager Vučićs blieb der Wahl fern, und das Amt ist vor allem repräsentativ.",
-   "quellen": [["tagesschau", "https://www.tagesschau.de/ausland/europa/serbien-praesident-wahl-100.html"], ["BBC", "https://www.bbc.co.uk/news/articles/cw2447qzr0vro"]]
+   "quellen": [
+    [
+     "tagesschau",
+     "https://www.tagesschau.de/ausland/europa/serbien-praesident-wahl-100.html"
+    ],
+    [
+     "BBC",
+     "https://www.bbc.co.uk/news/articles/cw2447qzr0vro"
+    ]
+   ]
   },
   {
-   "id": "kuba", "thema": "Welt",
+   "id": "kuba",
+   "thema": "Welt",
    "titel": "USA verstärken ihr Militär nahe Kuba, entschieden ist nichts",
    "sachlich": "Die USA halten Übungen nahe Kuba ab und haben mindestens 22 Tankflugzeuge nach Florida verlegt. Präsident Trump will in den nächsten Wochen über einen Einsatz entscheiden. Kubas Regierung sagt, sie sei vorbereitet. Im US-Kongress warnen Stimmen aus beiden Parteien vor einem Angriff.",
    "sarkastisch": "Zweiundzwanzig Tankflugzeuge treffen sich zufällig in Florida, und das Militär möchte dazu lieber nichts sagen. Trump entscheidet „in den nächsten Wochen“, der bewährten Maßeinheit für alles zwischen morgen und nie.",
    "kindlich": "Die USA und Kuba streiten schon sehr lange. Jetzt haben die USA Flugzeuge und Schiffe in die Nähe gebracht, um stark auszusehen. Ob mehr passiert, ist nicht entschieden. Viele Leute in den USA sagen: Lasst das lieber.",
    "dich": "Du musst nichts tun. Neu bewerten lohnt sich erst, wenn eine Entscheidung fällt.",
    "urteil": "Teilweise offen",
-   "check": ["Übungen und Flugzeugverlegung sind durch US-Militärkreise und Flugdaten belegt.", "Die Absicht dahinter ist Spekulation. Laut CBS ist der Aufmarsch kleiner als der vor dem Venezuela-Einsatz im Januar."],
+   "check": [
+    "Übungen und Flugzeugverlegung sind durch US-Militärkreise und Flugdaten belegt.",
+    "Die Absicht dahinter ist Spekulation. Laut CBS ist der Aufmarsch kleiner als der vor dem Venezuela-Einsatz im Januar."
+   ],
    "frage": "Vorbereitung oder Drohkulisse? Beides sähe von außen gleich aus. Wer schon einen Zeitpunkt nennt, weiß mehr, als öffentlich belegt ist.",
-   "quellen": [["DW", "https://www.dw.com/de/kuba-sieht-sich-für-möglichen-us-militäreinsatz-gewappnet/a-80299737"], ["CBS News", "https://www.cbsnews.com/news/united-states-cuba-military-activity-havana/"], ["tagesschau", "https://www.tagesschau.de/ausland/amerika/faq-usa-kuba-drohungen-100.html"]]
+   "quellen": [
+    [
+     "DW",
+     "https://www.dw.com/de/kuba-sieht-sich-für-möglichen-us-militäreinsatz-gewappnet/a-80299737"
+    ],
+    [
+     "CBS News",
+     "https://www.cbsnews.com/news/united-states-cuba-military-activity-havana/"
+    ],
+    [
+     "tagesschau",
+     "https://www.tagesschau.de/ausland/amerika/faq-usa-kuba-drohungen-100.html"
+    ]
+   ]
   },
   {
-   "id": "ukraine", "thema": "Europa",
+   "id": "ukraine",
+   "thema": "Europa",
    "titel": "Ukraine: Angriffe nach der Weihnachtspause, Finnland klärt Raketenfund auf",
    "sachlich": "Nach dem Ende der zweitägigen Waffenruhe wurden bei russischen Angriffen in der Ukraine mindestens zwölf Menschen getötet. Zwei weitere Feuerpausen sind geplant: am 31. Dezember und 1. Januar sowie am 6. und 7. Januar. Finnland bestätigte, dass das am 23. Dezember abgeschossene Objekt ein russischer Marschflugkörper war.",
    "kindlich": "In der Ukraine ist leider immer noch Krieg, und Menschen sind gestorben. Über Weihnachten gab es eine kurze Pause. An Neujahr soll es wieder eine geben. In Finnland ist eine Rakete in die falsche Richtung geflogen und wurde gestoppt. Viele Erwachsene arbeiten daran, dass es sicher bleibt.",
    "dich": "Kein Handlungsbedarf. Finnlands Präsident sieht derzeit keinen Grund anzunehmen, dass Russland Finnland absichtlich angegriffen hat.",
    "urteil": "Teilweise offen",
-   "check": ["Der Raketentyp Ch-101 ist durch die finnische Polizei bestätigt. Ziel und Sprengstoffmenge werden noch untersucht.", "Opferzahlen stammen von ukrainischen Behörden. Angaben beider Kriegsparteien lassen sich kaum unabhängig prüfen."],
+   "check": [
+    "Der Raketentyp Ch-101 ist durch die finnische Polizei bestätigt. Ziel und Sprengstoffmenge werden noch untersucht.",
+    "Opferzahlen stammen von ukrainischen Behörden. Angaben beider Kriegsparteien lassen sich kaum unabhängig prüfen."
+   ],
    "frage": "Ist das ein Angriff auf die NATO? Dafür gibt es bisher keinen Beleg. Ernst ist der Vorfall trotzdem, Finnland hat den russischen Botschafter einbestellt.",
-   "quellen": [["tagesschau", "https://www.tagesschau.de/ausland/europa/ukraine-angriffe-224.html"], ["Deutschlandfunk", "https://www.deutschlandfunk.de/abgeschossenes-flugobjekt-war-russischer-marschflugkoerper-vom-typ-kh-102.html"], ["Kyiv Independent", "https://kyivindependent.com/finland-confirms-russian-kh-101-cruise-missile-violated-national-airspace/"]]
+   "quellen": [
+    [
+     "tagesschau",
+     "https://www.tagesschau.de/ausland/europa/ukraine-angriffe-224.html"
+    ],
+    [
+     "Deutschlandfunk",
+     "https://www.deutschlandfunk.de/abgeschossenes-flugobjekt-war-russischer-marschflugkoerper-vom-typ-kh-102.html"
+    ],
+    [
+     "Kyiv Independent",
+     "https://kyivindependent.com/finland-confirms-russian-kh-101-cruise-missile-violated-national-airspace/"
+    ]
+   ]
   },
   {
-   "id": "ebola", "thema": "Gesundheit",
+   "id": "ebola",
+   "thema": "Gesundheit",
    "titel": "Ebola im Kongo bleibt schwer, das Risiko in Europa sehr gering",
    "sachlich": "In der Demokratischen Republik Kongo sind seit Mai 13.759 Ebola-Fälle bestätigt, 6.917 Menschen starben (Stand 21. Dezember). Zuletzt kamen in sechs Tagen 367 Fälle hinzu. 3.885 Erkrankte sind genesen. Die EU-Gesundheitsbehörde ECDC schätzt das Ansteckungsrisiko für Menschen in Europa als sehr gering ein.",
    "kindlich": "In einem Land in Afrika, dem Kongo, sind viele Menschen sehr krank geworden, und viele sind gestorben. Das ist traurig. Ärztinnen und Helfer arbeiten jeden Tag dagegen an, und Tausende sind schon wieder gesund. Bei uns ist es sehr, sehr unwahrscheinlich, sich anzustecken.",
    "dich": "In Europa musst du nichts tun. Bei einer Reise in die betroffene Region vorher ärztlich beraten lassen.",
    "urteil": "Belegt",
-   "check": ["Zahlen und Risikoeinschätzung kommen direkt von der ECDC.", "Kongos Behörden melden inzwischen rund 14.000 Fälle. Die Daten werden laufend korrigiert."],
+   "check": [
+    "Zahlen und Risikoeinschätzung kommen direkt von der ECDC.",
+    "Kongos Behörden melden inzwischen rund 14.000 Fälle. Die Daten werden laufend korrigiert."
+   ],
    "frage": "Warum hört man so wenig davon? Der Ausbruch ist sehr groß, aber weit weg. Geringes Risiko für uns heißt nicht geringe Bedeutung.",
-   "quellen": [["ECDC", "https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026/2026-12-23"], ["ABC News", "https://www.abc.net.au/news/2026-12-26/conflict-in-congo-disrupts-ebola-treament-as-death-toll-rises/107538296"]]
+   "quellen": [
+    [
+     "ECDC",
+     "https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026/2026-12-23"
+    ],
+    [
+     "ABC News",
+     "https://www.abc.net.au/news/2026-12-26/conflict-in-congo-disrupts-ebola-treament-as-death-toll-rises/107538296"
+    ]
+   ]
   }
  ],
  "weggelassen": [
-  ["Einzelne Gewalttaten und Unglücke", "Schlimm für die Betroffenen, aber ohne Nutzen für deine Entscheidungen."],
-  ["Politiker kritisiert Politiker", "Reine Wortgefechte ohne Beschluss."],
-  ["Böllerverbot", "Für dieses Silvester ist bundesweit nichts entschieden."],
-  ["Sport und Prominente", "Kein Trigger, nur nicht Aufgabe dieser Seite."]
+  [
+   "Einzelne Gewalttaten und Unglücke",
+   "Schlimm für die Betroffenen, aber ohne Nutzen für deine Entscheidungen."
+  ],
+  [
+   "Politiker kritisiert Politiker",
+   "Reine Wortgefechte ohne Beschluss."
+  ],
+  [
+   "Böllerverbot",
+   "Für dieses Silvester ist bundesweit nichts entschieden."
+  ],
+  [
+   "Sport und Prominente",
+   "Kein Trigger, nur nicht Aufgabe dieser Seite."
+  ]
  ]
 }
