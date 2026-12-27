@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nachrichten ohne Alarm — OneHumanity Labs</title>
+  <meta name="description" content="Jeden Tag das Wichtige aus den Nachrichten, ruhig erzählt. Mit Faktencheck, Rückfrage und Quellen, auf Wunsch sarkastisch oder für Kinder erklärt.">
+  <link rel="canonical" href="https://oneplanetonehumanity.com/nachrichten.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- GEM CSS 0.9.0, lokal statt CDN. Anleitung: https://designstraub.github.io/gem-css/llms.txt -->
+  <script src="assets/vendor/gem.js?v=0.9.0"></script>
+  <script>try{var t=localStorage.getItem('onehumanity-theme');if(t)GEM.theme(t==='dark'?'yin':'yang')}catch(e){}</script>
+  <style>
+    .logo{width:26px;height:26px;fill:currentColor;vertical-align:middle;margin-right:8px}
+    #ton{position:sticky;top:46px;z-index:3;width:fit-content;max-width:100%;margin:0 auto clamp(20px,4vw,40px)}
+    #ton legend{opacity:0}
+    article [gem=split]{align-items:start}
+    article{padding-block:clamp(28px,5vw,56px);scroll-margin-top:140px}
+    article+article{border-top:1px solid var(--line)}
+    article>h2{max-width:24ch;text-wrap:balance}
+    article [gem=row] a{padding-block:6px}
+  </style>
+</head>
+<body>
+  <header gem="bar">
+    <a href="index.html" aria-label="OneHumanity Labs, Startseite"><svg class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>OneHumanity Labs</a>
+    <nav><a href="index.html#robotics">Robotics</a><a href="tools.html">Alle Projekte</a><a href="nachrichten.html" aria-current="page">Nachrichten</a></nav>
+    <button gem="theme"></button>
+  </header>
+
+  <main id="main">
+    <section gem="hero" style="min-height:0">
+      <p><time id="datum"></time></p>
+      <h1>Nachrichten ohne Alarm</h1>
+      <p id="kurz" aria-live="polite">Die Ausgabe wird geladen …</p>
+    </section>
+
+    <section>
+      <fieldset gem="choice" id="ton">
+        <legend>Ton</legend>
+        <label><input type="radio" name="ton" value="sachlich" checked> Sachlich</label>
+        <label><input type="radio" name="ton" value="sarkastisch"> Sarkastisch</label>
+        <label><input type="radio" name="ton" value="kindlich"> Kindlich</label>
+      </fieldset>
+      <div id="meldungen"></div>
+      <noscript><p>Diese Seite braucht JavaScript, um die Ausgabe anzuzeigen.</p></noscript>
+    </section>
+
+    <section tone="yin" id="weg" hidden>
+      <h2>Bewusst weggelassen</h2>
+      <div gem="grid" id="weggelassen" style="--min:220px"></div>
+    </section>
+
+    <section>
+      <h2>So entsteht die Ausgabe</h2>
+      <p>Eine KI wählt jeden Morgen aus öffentlichen Nachrichtenquellen aus, fasst in eigenen Worten zusammen und prüft die wichtigsten Angaben an weiteren Quellen. Kein Mensch liest vor dem Erscheinen gegen. Die KI kann sich irren, deshalb steht unter jeder Meldung, woher sie kommt.</p>
+      <p>Fehler gefunden? Schreib an <a href="mailto:morphicmoons@protonmail.com">morphicmoons@protonmail.com</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="jahr">2026</span> OneHumanity Labs · MorphicMoons, Aachen</p>
+    <p><a href="index.html">Startseite</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+  </footer>
+
+  <script>
+  (() => {
+    const $ = id => document.getElementById(id)
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';')
+    const link = u => /^https:\/\//.test(u) ? esc(u) : '#'
+    const toene = ['sachlich', 'sarkastisch', 'kindlich']
+    const icon = u => /schief/i.test(u) ? 'warning' : /offen/i.test(u) ? 'question' : 'check'
+    let daten
+
+    const karte = m => `<article id="${esc(m.id)}">
+      <p><small>${esc(m.thema)}</small></p>
+      <h2>${esc(m.titel)}</h2>
+      <div gem="split">
+        <div>
+          <p data-text></p>
+          <p data-hinweis hidden><small>Hier bleibt es sachlich, denn es geht um Menschen, die gestorben sind.</small></p>
+          <div gem="note" icon="user"><b>Für dich</b><p>${esc(m.dich)}</p></div>
+        </div>
+        <div gem="card">
+          <p><span gem="${m.urteil === 'Schief dargestellt' ? 'badge' : 'chip'}" icon="${icon(m.urteil)}">${esc(m.urteil)}</span></p>
+          ${m.schlagzeile ? `<p>Überschrift im Original: „${esc(m.schlagzeile[0])}“ (${esc(m.schlagzeile[1])})</p>` : ''}
+          <h3>Faktencheck</h3>
+          <ul>${m.check.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+          <h3>Nachgefragt</h3>
+          <p>${esc(m.frage)}</p>
+          <div gem="row">${m.quellen.map(([n, u]) => `<a href="${link(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</div>
+        </div>
+      </div>
+    </article>`
+
+    // Der Ton steht in der Adresse (#sarkastisch), gespeichert wird nichts.
+    const setzeTon = ton => {
+      document.querySelector(`#ton [value=${ton}]`).checked = true
+      if (!daten) return
+      const oben = [...document.querySelectorAll('article')].find(a => a.getBoundingClientRect().bottom > 150)
+      const vorher = oben?.getBoundingClientRect().top
+      for (const m of daten.meldungen) {
+        const a = $(m.id)
+        a.querySelector('[data-text]').textContent = m[ton] || m.sachlich
+        a.querySelector('[data-hinweis]').hidden = !!m[ton]
+      }
+      if (oben && vorher < 150) scrollBy({ top: oben.getBoundingClientRect().top - vorher, behavior: 'instant' })
+    }
+    const tonAusAdresse = () => toene.find(t => '#' + t === location.hash) || 'sachlich'
+
+    $('ton').addEventListener('change', e => { history.replaceState(null, '', '#' + e.target.value); setzeTon(e.target.value) })
+    addEventListener('hashchange', () => setzeTon(tonAusAdresse()))
+    $('jahr').textContent = new Date().getFullYear()
+
+    fetch('nachrichten/ausgabe.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw r.status; return r.json() }).then(d => {
+      const [j, m, t] = d.datum.split('-')
+      $('datum').dateTime = d.datum
+      $('datum').textContent = new Date(j, m - 1, t).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + d.stand
+      $('kurz').textContent = d.kurz
+      $('meldungen').innerHTML = d.meldungen.map(karte).join('')
+      $('weggelassen').innerHTML = d.weggelassen.map(([a, b]) => `<div><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('')
+      $('weg').hidden = false
+      daten = d
+      setzeTon(tonAusAdresse())
+    }).catch(() => { $('kurz').textContent = 'Die Ausgabe konnte nicht geladen werden. Bitte lade die Seite neu.' })
+  })()
+  </script>
+  <script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
