@@ -42,9 +42,9 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = color;
-    var size = Math.min(h * 1.02, w * 1.15);      // head height on screen
+    var size = Math.min(h * 0.88, w * 1.15);      // head height on screen
     var scale = size / headH;                     // px per mm
-    var cx = w / 2, cy = h * 0.53;
+    var cx = w / 2, cy = h * 0.5;
     var ca = Math.cos(angle), sa = Math.sin(angle);
     var tilt = 0.12 + Math.sin(angle * 0.5) * 0.03, ct = Math.cos(tilt), st = Math.sin(tilt);
     var D = 520;                                  // camera distance in mm
@@ -133,7 +133,7 @@
   }
   // follow the light/dark switch
   new MutationObserver(function () { readColor(); draw(); })
-    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'tone'] });
   if (window.matchMedia) {
     var mq = window.matchMedia('(prefers-color-scheme: dark)');
     if (mq.addEventListener) mq.addEventListener('change', function () { readColor(); draw(); });

@@ -1,0 +1,45 @@
+/* What every page needs on top of GEM CSS. */
+.logo { width: 24px; height: 24px; margin-right: 10px; }
+.lead { font-size: clamp(19px, 2vw, 24px); line-height: 1.45; }
+.kick { margin-bottom: 10px; color: var(--ink-2); font-size: 14px; font-weight: 600; }
+.after { margin-top: 28px; }
+.jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding-block: 10px; border-block: 1px solid var(--line); }
+.jump a { padding: 10px 16px; border-radius: 99px; font-size: 16px; font-weight: 600; text-decoration: none; } .jump a:hover { background: var(--surface-2); }
+.jump + section { border-top: 0 !important; }
+main > section > :is([gem=grid], [gem=split], [gem=carousel], [gem=gallery], [gem=steps], [gem=timeline], [gem=media], [gem=row], .data, details):not(:first-child) { margin-top: 32px; }
+main > section > :is([gem=grid], [gem=split], [gem=carousel], .data):not(:last-child) { margin-bottom: 0; }
+figcaption { margin-top: 10px; font-size: 14px; color: var(--ink-2); }
+figcaption strong { display: block; color: var(--ink); font-size: 16px; }
+
+/* picture and text side by side, every second pair the other way round */
+.pairs { display: grid; gap: clamp(48px, 7vw, 96px); margin-top: clamp(32px, 5vw, 56px); }
+@media (min-width: 860px) { .flip > :first-child { order: 2; } }
+.tall { width: min(100%, 400px); justify-self: center; }
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: min(100%, 980px); }
+
+/* name and value, one row each */
+.data { margin-top: 28px; } .data > div { display: grid; grid-template-columns: minmax(8em, 1fr) 3fr; gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.data dd { margin: 0; max-width: var(--measure); }
+@media (max-width: 560px) { .data > div { grid-template-columns: 1fr; } }
+
+.legal h2 { margin-top: 44px; font-size: 22px; letter-spacing: -.01em; }
+.legal h1 { font-size: clamp(36px, 6vw, 64px); overflow-wrap: anywhere; hyphens: auto; }
+.planned { border-style: dashed; color: var(--ink-2); }
+.able { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); column-gap: 48px; margin-top: 28px; }
+.able > li { display: grid; align-content: start; justify-items: start; gap: 8px; margin: 0; padding: 16px 0; border-top: 1px solid var(--line); }
+
+/* tools.html */
+.project { padding-block: 44px; scroll-margin-top: 80px; } .project + .project { border-top: 1px solid var(--line); }
+.project > details { margin-top: 24px; } .project > details + details { margin-top: 0; }
+.project h3 { margin-top: 14px; font-size: clamp(26px, 3vw, 38px); } .project .lead { margin-bottom: .6em; }
+.project summary small { font-weight: 400; color: var(--ink-2); }
+.facts-row { gap: 8px !important; margin-block: 18px 22px !important; }
+[gem=card][id^=project-] { scroll-margin-top: 80px; } [gem=card] > img:first-child { height: auto; aspect-ratio: 4/3; object-fit: cover; }
+[gem=card] > [gem=row] { margin-top: 18px; }
+
+/* sub pages: a hero as tall as its text, and air after loose text */
+#main > [gem=hero] { min-height: 0; } [gem=hero] > div:not([gem], .shots) > * { margin-inline: auto; } [gem=hero] .kick { margin-bottom: 18px; }
+#main div:not([gem], .data) + :is(blockquote, [gem=row]), #main div > p + [gem=row]:not(.facts-row) { margin-top: 26px; }
+.symbol { width: 96px; height: 96px; }
+.two { display: flex; } .two > * { flex: 1; }
+#funktionen > [gem=split] + [gem=split] { margin-top: clamp(48px, 7vw, 96px); } #stand > [gem=split] { align-items: start; }

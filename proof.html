@@ -1,233 +1,147 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <title>Proof — OneHumanity Labs</title>
-  <meta name="description" content="Proof: see your day as it actually was. No tracking, no pressure, no pretending.">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#faf6ef" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d1219" media="(prefers-color-scheme: dark)">
-  <script>try{var t=localStorage.getItem('onehumanity-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-  <link rel="stylesheet" href="assets/site.css?v=20261220a">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/vendor/gem.js?v=0.9.0"></script>
+<script>try{var t=localStorage.getItem('onehumanity-theme');if(t)GEM.theme(t==='dark'?'yin':'yang')}catch(e){}</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Proof — OneHumanity Labs</title>
+<meta name="description" content="Proof: see your day as it actually was. No tracking, no pressure, no pretending.">
+<link rel="stylesheet" href="assets/page.css?v=20261228g">
 </head>
-
-<body class="page">
-
-  <a class="visually-hidden" href="#main">Skip to content</a>
-
-  <nav class="nav" id="nav">
-    <a href="index.html" class="brand" aria-label="OneHumanity Labs — home">
-      <svg width="26" height="26" class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>
-      <span class="title">OneHumanity <span class="suffix">Labs</span></span>
-    </a>
-
-    <div class="nav-actions">
-      <a class="nav-gallery-short" href="galerie.html" data-i18n="navGallery">3D gallery</a>
-      <div class="lang-menu" data-lang-menu>
-        <button type="button" class="lang-current" aria-haspopup="true" aria-expanded="false" aria-label="Language">
-          <span class="flag flag-en" aria-hidden="true"></span><span class="lang-code">EN</span>
-          <svg class="lang-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="lang-list" role="menu" hidden>
-          <button type="button" role="menuitemradio" data-lang="en"><span class="flag flag-en" aria-hidden="true"></span>English</button>
-          <button type="button" role="menuitemradio" data-lang="de"><span class="flag flag-de" aria-hidden="true"></span>Deutsch</button>
-        </div>
-      </div>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"
-              aria-label="Toggle light/dark" data-i18n-attr="aria-label:navTheme">
-        <svg width="20" height="20" class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="currentColor"/></svg>
-        <svg width="20" height="20" class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
-      </button>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"
-              aria-label="Menu" data-i18n-attr="aria-label:navMenu">
-        <span></span>
-      </button>
-    </div>
-
-    <div class="nav-links" id="nav-links">
-      <a class="nav-link" href="index.html#projekte" data-i18n="navProjects">Projects</a>
-      <a class="nav-link" href="tools.html" data-i18n="navAllProjects">All projects</a>
-      <a class="nav-link" href="index.html#mitmachen" data-i18n="navJoin">Take part</a>
-      <a class="nav-link" href="tools.html#archiv" data-i18n="navArchive">Archive</a>
-      <a class="nav-link nav-link-gallery" href="galerie.html" data-i18n="navGallery">3D gallery</a>
-    </div>
+<body>
+<header gem="bar">
+  <a href="index.html"><svg class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>OneHumanity Labs</a>
+  <nav>
+    <a href="yusu.html">Robotics</a>
+    <a href="tools.html" data-de="Prototypen">Prototypes</a>
+    <a href="nachrichten.html" hreflang="de" data-de="Nachrichten">News (DE)</a>
+    <a href="galerie.html" data-de="3D-Galerie">3D gallery</a>
   </nav>
+  <button gem="quiet" icon="search" commandfor="find" command="show-modal" aria-label="Search" data-de-aria-label="Suchen" tip="⌘K"></button>
+  <button gem="quiet" popovertarget="language" aria-label="Language" data-de-aria-label="Sprache"><span data-de="DE">EN</span></button>
+  <button gem="theme"></button>
+</header>
+<div popover gem="menu" id="language">
+  <button icon="flag-gb" data-lang="en">English</button>
+  <button icon="flag-de" data-lang="de">Deutsch</button>
+</div>
+<dialog gem="palette" id="find"></dialog>
 
-  <main id="main">
-
-    <header class="hero" id="top">
-      <span class="orb a" aria-hidden="true"></span>
-      <div class="hero-inner">
-        <div data-lang-content="en" class="active reveal">
-          <p class="kicker">Tool</p>
-          <h1 class="h-hero">Proof</h1>
+<main id="main">
+<section id="top" gem="hero">
+        <div data-lang-content="en">
+          <p class="kick">Tool</p>
+          <h1>Proof</h1>
           <p class="lead">See your day as it actually was. No tracking. No pressure. No pretending.</p>
         </div>
-        <div data-lang-content="de" class="reveal">
-          <p class="kicker">Tool</p>
-          <h1 class="h-hero">Proof</h1>
+        <div data-lang-content="de" hidden>
+          <p class="kick">Tool</p>
+          <h1>Proof</h1>
           <p class="lead">Sieh deinen Tag, wie er wirklich war. Kein Tracking. Kein Druck. Kein Schönreden.</p>
         </div>
-        <a href="#why" class="arrow-down reveal" aria-label="Scroll down"></a>
-      </div>
-    </header>
-
-    <section id="why">
-      <div class="wrap">
-        <div data-lang-content="en" class="active reveal">
-          <p class="kicker">Why</p>
-          <h2 class="section-title">Most people never see their own days.</h2>
-          <div class="lead">
+    </section>
+<section id="why">
+        <div data-lang-content="en">
+          <p class="kick">Why</p>
+          <h2>Most people never see their own days.</h2>
+          <div>
             <p>Many people feel like they could do more with their life. But most don’t actually see what their days look like.</p>
             <p>Not in theory. Not in plans. In reality.</p>
           </div>
         </div>
-        <div data-lang-content="de" class="reveal">
-          <p class="kicker">Warum</p>
-          <h2 class="section-title">Die meisten Menschen sehen ihre eigenen Tage nie.</h2>
-          <div class="lead">
+        <div data-lang-content="de" hidden>
+          <p class="kick">Warum</p>
+          <h2>Die meisten Menschen sehen ihre eigenen Tage nie.</h2>
+          <div>
             <p>Viele Menschen haben das Gefühl, sie könnten mehr aus ihrem Leben machen. Aber die meisten sehen nie, wie ihre Tage wirklich aussehen.</p>
             <p>Nicht in der Theorie. Nicht in Plänen. In der Realität.</p>
           </div>
         </div>
-      </div>
     </section>
-
-    <section id="how" class="on-deep">
-      <div class="wrap">
-        <div data-lang-content="en" class="active reveal">
-          <p class="kicker">How</p>
-          <h2 class="section-title">Three moves, nothing else</h2>
-          <ol class="steps">
-            <li class="step">
-              <h3 class="h3">Place what happened</h3>
+<section id="how" tone="yin">
+        <div data-lang-content="en">
+          <p class="kick">How</p>
+          <h2>Three moves, nothing else</h2>
+          <ol gem="steps">
+            <li>
+              <h3>Place what happened</h3>
               <p>Just one token. No thinking, no categories, no writing.</p>
             </li>
-            <li class="step">
-              <h3 class="h3">White or black</h3>
+            <li>
+              <h3>White or black</h3>
               <p>Your interpretation. No rules, no scoring, nobody grading you.</p>
             </li>
-            <li class="step">
-              <h3 class="h3">Move it tomorrow</h3>
+            <li>
+              <h3>Move it tomorrow</h3>
               <p>Yesterday stays. Today resets.</p>
             </li>
           </ol>
         </div>
-        <div data-lang-content="de" class="reveal">
-          <p class="kicker">Wie</p>
-          <h2 class="section-title">Drei Bewegungen, sonst nichts</h2>
-          <ol class="steps">
-            <li class="step">
-              <h3 class="h3">Leg hin, was passiert ist</h3>
+        <div data-lang-content="de" hidden>
+          <p class="kick">Wie</p>
+          <h2>Drei Bewegungen, sonst nichts</h2>
+          <ol gem="steps">
+            <li>
+              <h3>Leg hin, was passiert ist</h3>
               <p>Nur ein Token. Kein Nachdenken, keine Kategorien, kein Schreiben.</p>
             </li>
-            <li class="step">
-              <h3 class="h3">Weiß oder schwarz</h3>
+            <li>
+              <h3>Weiß oder schwarz</h3>
               <p>Deine Interpretation. Keine Regeln, keine Punkte, niemand bewertet dich.</p>
             </li>
-            <li class="step">
-              <h3 class="h3">Morgen wird es bewegt</h3>
+            <li>
+              <h3>Morgen wird es bewegt</h3>
               <p>Gestern bleibt. Heute setzt sich zurück.</p>
             </li>
           </ol>
         </div>
-
-        <div class="grid cols-3 reveal" style="margin-top:var(--sp-6)">
-          <figure class="ph square">
-            <svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 3-2 6 4"/>
-            </svg>
-            <figcaption class="ph-label" data-i18n="ph1">Photo: placing a token</figcaption>
-          </figure>
-          <figure class="ph square">
-            <svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 3-2 6 4"/>
-            </svg>
-            <figcaption class="ph-label" data-i18n="ph2">Photo: white and black</figcaption>
-          </figure>
-          <figure class="ph square">
-            <svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 3-2 6 4"/>
-            </svg>
-            <figcaption class="ph-label" data-i18n="ph3">Photo: a finished day</figcaption>
-          </figure>
+        <div gem="grid" style="--min:300px">
+          <div gem="empty" icon="image"><p data-i18n="ph1">Photo: placing a token</p></div>
+          <div gem="empty" icon="image"><p data-i18n="ph2">Photo: white and black</p></div>
+          <div gem="empty" icon="image"><p data-i18n="ph3">Photo: a finished day</p></div>
         </div>
-      </div>
     </section>
-
-    <section id="meaning">
-      <div class="wrap">
-        <div data-lang-content="en" class="active reveal">
-          <p class="kicker">Meaning</p>
-          <h2 class="section-title">It doesn’t guide you. It reflects you.</h2>
-          <div class="lead">
+<section id="meaning">
+        <div data-lang-content="en">
+          <p class="kick">Meaning</p>
+          <h2>It doesn’t guide you. It reflects you.</h2>
+          <div>
             <p>Proof is not here to guide you. It simply reflects what is already there.</p>
             <p>A good day. A distracted day. A real day.</p>
             <p>Use it on its own — or combine it with your <a href="Mode-system-guide.html">mode</a> and your <a href="lifebar.html">LifeBar</a>. Intention meets reality.</p>
           </div>
-          <p class="quote">Intention meets reality.</p>
+          <blockquote>Intention meets reality.</blockquote>
         </div>
-        <div data-lang-content="de" class="reveal">
-          <p class="kicker">Bedeutung</p>
-          <h2 class="section-title">Es führt dich nicht. Es spiegelt dich.</h2>
-          <div class="lead">
+        <div data-lang-content="de" hidden>
+          <p class="kick">Bedeutung</p>
+          <h2>Es führt dich nicht. Es spiegelt dich.</h2>
+          <div>
             <p>Proof ist nicht da, um dich zu führen. Es spiegelt einfach, was schon da ist.</p>
             <p>Ein guter Tag. Ein zerstreuter Tag. Ein echter Tag.</p>
             <p>Nutz es allein — oder kombiniere es mit deinem <a href="Mode-system-guide.html">Modus</a> und deiner <a href="lifebar.html">LifeBar</a>. Absicht trifft Realität.</p>
           </div>
-          <p class="quote">Absicht trifft Realität.</p>
+          <blockquote>Absicht trifft Realität.</blockquote>
         </div>
-
-        <div class="btn-row reveal">
-          <a class="btn primary" href="tools.html" data-i18n="allTools">All projects</a>
+        <div gem="row" class="after">
+          <a href="tools.html" data-i18n="allTools" gem="button">All projects</a>
         </div>
-      </div>
     </section>
+</main>
 
-  </main>
+<footer>
+  <div gem="grid" style="--min:200px">
+    <div><h3>One Planet, One Humanity</h3><p data-de="Robotik, Prototypen, Werkzeuge und 3D-Design aus Aachen.">Robotics, prototypes, tools and 3D design from Aachen.</p><p>© <span data-year>2026</span> OneHumanity Labs · MorphicMoons, Aachen</p><p><span data-de="Gebaut mit">Built with</span> <a href="https://designstraub.github.io/gem-css/">GEM CSS</a></p></div>
+    <nav aria-label="Projects" data-de-aria-label="Projekte"><h4 data-de="Projekte">Projects</h4><p><a href="yusu.html">Yusu</a><br><a href="os.html">One Humanity OS</a><br><a href="tools.html" data-de="Alle Projekte">All projects</a><br><a href="nachrichten.html" lang="de">Nachrichten ohne Alarm</a><br><a href="tools.html#archiv" data-de="Archiv &amp; Historie">Archive &amp; history</a><br><a href="galerie.html" data-de="3D-Galerie">3D gallery</a></p></nav>
+    <nav aria-label="Open" data-de-aria-label="Offen"><h4 data-de="Offen">Open</h4><p><a href="https://www.youtube.com/@OneHumanityLab">YouTube</a><br><a href="https://github.com/DesignStraub">GitHub</a><br><a href="https://makerworld.com/@MarcelloStr">MakerWorld</a><br><a href="https://onehumanity.itch.io">itch.io</a></p></nav>
+    <nav aria-label="Legal" data-de-aria-label="Rechtliches"><h4 data-de="Rechtliches">Legal</h4><p><a href="impressum.html" data-de="Impressum">Legal notice</a><br><a href="datenschutz.html" data-de="Datenschutz">Privacy</a></p></nav>
+  </div>
+</footer>
+<button gem="top"></button>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <svg width="26" height="26" class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>
-        <strong class="manifest">One Planet, One Humanity</strong>
-        <span class="small" data-i18n="footerTagline">Robotics, prototypes, tools and 3D design from Aachen.</span>
-        <span class="small">© <span data-year>2026</span> OneHumanity Labs · MorphicMoons, Aachen</span>
-      </div>
-      <div class="footer-cols">
-        <div class="footer-col">
-          <h2 data-i18n="footerProjects">Projects</h2>
-          <ul class="footer-nav">
-            <li><a href="yusu.html">Robotics · Yusu</a></li>
-            <li><a href="index.html#tools">Tools</a></li>
-            <li><a href="index.html#design" data-i18n="navDesign">3D design</a></li>
-            <li><a href="tools.html#archiv" data-i18n="footerArchive">Archive &amp; history</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h2 data-i18n="footerOpen">Open</h2>
-          <ul class="footer-nav">
-            <li><a href="https://www.youtube.com/@OneHumanityLab" target="_blank" rel="noopener">YouTube · One Humanity Lab</a></li>
-            <li><a href="https://github.com/DesignStraub" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a href="https://makerworld.com/@MarcelloStr" target="_blank" rel="noopener">MakerWorld</a></li>
-            <li><a href="https://onehumanity.itch.io" target="_blank" rel="noopener">itch.io</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h2 data-i18n="footerLegal">Legal</h2>
-          <ul class="footer-nav">
-            <li><a href="impressum.html" data-i18n="navLegal">Legal notice</a></li>
-            <li><a href="datenschutz.html" data-i18n="navPrivacy">Privacy</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script>
+<script>
     window.OH_I18N = {
       de: {
         ph1: 'Foto: ein Token legen',
@@ -242,8 +156,9 @@
         allTools: 'All projects'
       }
     };
-  </script>
-  <script src="assets/site.js?v=20261228a"></script>
-  <script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</script>
+<script src="assets/projects.data.js?v=20261228g"></script>
+<script src="assets/page.js?v=20261228g"></script>
+<script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

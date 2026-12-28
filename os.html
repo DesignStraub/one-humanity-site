@@ -1,449 +1,317 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <title>One Humanity OS – open-source Linux distribution for focus | OneHumanity Labs</title>
-  <meta name="description" content="One Humanity OS is its own Linux distribution based on Debian 13: a calm desktop where every app is a tile in a fixed grid. App store with sandbox, system-wide ad blocker, no account, no cloud. Open source under GPL-3.0.">
-  <link rel="canonical" href="https://oneplanetonehumanity.com/os.html">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="OneHumanity Labs">
-  <meta property="og:url" content="https://oneplanetonehumanity.com/os.html">
-  <meta property="og:title" content="One Humanity OS – open-source Linux distribution for focus">
-  <meta property="og:description" content="Its own Linux distribution based on Debian 13. Every app is a tile in a fixed grid – nothing overlaps, nothing distracts. Open source.">
-  <meta property="og:image" content="https://oneplanetonehumanity.com/img/os-boot.jpg">
-  <meta property="og:image:width" content="960">
-  <meta property="og:image:height" content="600">
-  <meta property="og:image:alt" content="The boot screen of One Humanity OS with the world heart">
-  <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/vendor/gem.js?v=0.9.0"></script>
+<script>try{var t=localStorage.getItem('onehumanity-theme');if(t)GEM.theme(t==='dark'?'yin':'yang')}catch(e){}</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>One Humanity OS – open-source Linux distribution for focus | OneHumanity Labs</title>
+<meta name="description" content="One Humanity OS is its own Linux distribution based on Debian 13: a calm desktop where every app is a tile in a fixed grid. App store with sandbox, system-wide ad blocker, no account, no cloud. Open source under GPL-3.0.">
+<link rel="canonical" href="https://oneplanetonehumanity.com/os.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OneHumanity Labs">
+<meta property="og:url" content="https://oneplanetonehumanity.com/os.html">
+<meta property="og:title" content="One Humanity OS – open-source Linux distribution for focus">
+<meta property="og:description" content="Its own Linux distribution based on Debian 13. Every app is a tile in a fixed grid – nothing overlaps, nothing distracts. Open source.">
+<meta property="og:image" content="https://oneplanetonehumanity.com/img/os-boot.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="The boot screen of One Humanity OS with the world heart">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@graph": [
+{
+ "@type": "SoftwareApplication",
+ "@id": "https://oneplanetonehumanity.com/os.html#software",
+ "name": "One Humanity OS",
+ "alternateName": [
+  "OneHumanity OS",
+  "One Humanity Linux"
+ ],
+ "description": "Its own Linux distribution based on Debian 13: a desktop for focus where every app is a tile in a fixed grid. App store for open web apps from GitHub, each in its own sandbox; system-wide ad blocker; no account, no cloud.",
+ "applicationCategory": "OperatingSystem",
+ "applicationSubCategory": "Linux distribution",
+ "operatingSystem": "Linux (Debian 13)",
+ "url": "https://oneplanetonehumanity.com/os.html",
+ "image": "https://oneplanetonehumanity.com/img/os-boot.jpg",
+ "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "EUR"
+ },
+ "softwareVersion": "MVP",
+ "inLanguage": [
+  "de",
+  "en"
+ ],
+ "author": {
+  "@id": "https://oneplanetonehumanity.com/#org"
+ },
+ "sameAs": [
+  "https://github.com/DesignStraub/onehumanity-os"
+ ]
+},
+{
+ "@type": "SoftwareSourceCode",
+ "name": "One Humanity OS",
+ "codeRepository": "https://github.com/DesignStraub/onehumanity-os",
+ "programmingLanguage": [
+  "Python",
+  "JavaScript",
+  "HTML"
+ ],
+ "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+ "targetProduct": {
+  "@id": "https://oneplanetonehumanity.com/os.html#software"
+ },
+ "author": {
+  "@id": "https://oneplanetonehumanity.com/#org"
+ }
+},
+{
+ "@type": "Organization",
+ "@id": "https://oneplanetonehumanity.com/#org",
+ "name": "OneHumanity Labs",
+ "url": "https://oneplanetonehumanity.com/",
+ "logo": "https://oneplanetonehumanity.com/favicon.svg",
+ "sameAs": [
+  "https://github.com/DesignStraub",
+  "https://www.youtube.com/@OneHumanityLab"
+ ]
+},
+{
+ "@type": "BreadcrumbList",
+ "itemListElement": [
   {
-   "@type": "SoftwareApplication",
-   "@id": "https://oneplanetonehumanity.com/os.html#software",
-   "name": "One Humanity OS",
-   "alternateName": [
-    "OneHumanity OS",
-    "One Humanity Linux"
-   ],
-   "description": "Its own Linux distribution based on Debian 13: a desktop for focus where every app is a tile in a fixed grid. App store for open web apps from GitHub, each in its own sandbox; system-wide ad blocker; no account, no cloud.",
-   "applicationCategory": "OperatingSystem",
-   "applicationSubCategory": "Linux distribution",
-   "operatingSystem": "Linux (Debian 13)",
-   "url": "https://oneplanetonehumanity.com/os.html",
-   "image": "https://oneplanetonehumanity.com/img/os-boot.jpg",
-   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
-   "isAccessibleForFree": true,
-   "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "EUR"
-   },
-   "softwareVersion": "MVP",
-   "inLanguage": [
-    "de",
-    "en"
-   ],
-   "author": {
-    "@id": "https://oneplanetonehumanity.com/#org"
-   },
-   "sameAs": [
-    "https://github.com/DesignStraub/onehumanity-os"
-   ]
-  },
-  {
-   "@type": "SoftwareSourceCode",
-   "name": "One Humanity OS",
-   "codeRepository": "https://github.com/DesignStraub/onehumanity-os",
-   "programmingLanguage": [
-    "Python",
-    "JavaScript",
-    "HTML"
-   ],
-   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
-   "targetProduct": {
-    "@id": "https://oneplanetonehumanity.com/os.html#software"
-   },
-   "author": {
-    "@id": "https://oneplanetonehumanity.com/#org"
-   }
-  },
-  {
-   "@type": "Organization",
-   "@id": "https://oneplanetonehumanity.com/#org",
+   "@type": "ListItem",
+   "position": 1,
    "name": "OneHumanity Labs",
-   "url": "https://oneplanetonehumanity.com/",
-   "logo": "https://oneplanetonehumanity.com/favicon.svg",
-   "sameAs": [
-    "https://github.com/DesignStraub",
-    "https://www.youtube.com/@OneHumanityLab"
-   ]
+   "item": "https://oneplanetonehumanity.com/"
   },
   {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "OneHumanity Labs",
-     "item": "https://oneplanetonehumanity.com/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "One Humanity OS",
-     "item": "https://oneplanetonehumanity.com/os.html"
-    }
-   ]
+   "@type": "ListItem",
+   "position": 2,
+   "name": "One Humanity OS",
+   "item": "https://oneplanetonehumanity.com/os.html"
   }
  ]
 }
-  </script>
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-  <script>try{var t=localStorage.getItem('onehumanity-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-  <link rel="stylesheet" href="assets/site.css?v=20261220a">
-  <link rel="stylesheet" href="assets/home.css?v=20261220b">
-  <link rel="stylesheet" href="assets/os.css?v=20261212a">
+ ]
+}
+</script>
+<link rel="stylesheet" href="assets/page.css?v=20261228g">
 </head>
-
-<body class="page home os-page">
-
-  <a class="visually-hidden" href="#main" data-i18n="skip">Skip to content</a>
-
-  <nav class="nav" id="nav">
-    <a href="index.html" class="brand" aria-label="OneHumanity Labs — home">
-      <svg width="26" height="26" class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>
-      <span class="title">OneHumanity <span class="suffix">Labs</span></span>
-    </a>
-
-    <div class="nav-actions">
-      <a class="nav-gallery-short" href="galerie.html" data-i18n="navGallery">3D gallery</a>
-      <div class="lang-menu" data-lang-menu>
-        <button type="button" class="lang-current" aria-haspopup="true" aria-expanded="false" aria-label="Language">
-          <span class="flag flag-en" aria-hidden="true"></span><span class="lang-code">EN</span>
-          <svg class="lang-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="lang-list" role="menu" hidden>
-          <button type="button" role="menuitemradio" data-lang="en"><span class="flag flag-en" aria-hidden="true"></span>English</button>
-          <button type="button" role="menuitemradio" data-lang="de"><span class="flag flag-de" aria-hidden="true"></span>Deutsch</button>
-        </div>
-      </div>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"
-              aria-label="Toggle light/dark" data-i18n-attr="aria-label:navTheme">
-        <svg width="20" height="20" class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="currentColor"/></svg>
-        <svg width="20" height="20" class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
-      </button>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"
-              aria-label="Menu" data-i18n-attr="aria-label:navMenu">
-        <span></span>
-      </button>
-    </div>
-
-    <div class="nav-links" id="nav-links">
-      <a class="nav-link" href="#warum" data-i18n="osNavWhy">Why</a>
-      <a class="nav-link" href="#funktionen" data-i18n="osNavFeatures">Features</a>
-      <a class="nav-link" href="#stand" data-i18n="osNavStatus">Status</a>
-      <a class="nav-link" href="os-doku.html" data-i18n="osNavDocs">Documentation</a>
-      <a class="nav-link" href="index.html#projekte" data-i18n="osNavProjects">All projects</a>
-      <a class="nav-link nav-link-gallery" href="galerie.html" data-i18n="navGallery">3D gallery</a>
-    </div>
+<body>
+<header gem="bar">
+  <a href="index.html"><svg class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>OneHumanity Labs</a>
+  <nav>
+    <a href="yusu.html">Robotics</a>
+    <a href="tools.html" data-de="Prototypen">Prototypes</a>
+    <a href="nachrichten.html" hreflang="de" data-de="Nachrichten">News (DE)</a>
+    <a href="galerie.html" data-de="3D-Galerie">3D gallery</a>
   </nav>
+  <button gem="quiet" icon="search" commandfor="find" command="show-modal" aria-label="Search" data-de-aria-label="Suchen" tip="⌘K"></button>
+  <button gem="quiet" popovertarget="language" aria-label="Language" data-de-aria-label="Sprache"><span data-de="DE">EN</span></button>
+  <button gem="theme"></button>
+</header>
+<div popover gem="menu" id="language">
+  <button icon="flag-gb" data-lang="en">English</button>
+  <button icon="flag-de" data-lang="de">Deutsch</button>
+</div>
+<dialog gem="palette" id="find"></dialog>
 
-  <main id="main">
-
-    <!-- ================= HERO ================= -->
-    <header class="os-hero">
-      <div class="wrap">
-        <p class="os-hero-kicker"><span class="announce-tag" data-i18n="annTag">New</span> <span data-i18n="osHeroKicker">Linux distribution · open source · MVP</span></p>
-        <h1 class="home-title">One Humanity OS</h1>
-        <p class="os-hero-claim" data-i18n="osHeroTitle">Get work done.</p>
-        <p class="home-lead" data-i18n="osHeroLead">Its own Linux distribution, based on Debian 13 – for focus instead of information overload. Every app is a tile in a fixed grid: nothing overlaps, nothing pops up, nothing competes for your attention.</p>
-        <div class="home-cta">
-          <a class="btn primary" href="https://github.com/DesignStraub/onehumanity-os" target="_blank" rel="noopener" data-i18n="osCtaCode">Code on GitHub</a>
-          <a class="btn" href="#warum" data-i18n="osCtaWhy">What’s different</a>
+<main id="main">
+<section gem="hero" id="top">
+        <p><span data-i18n="annTag" gem="chip">New</span> <span data-i18n="osHeroKicker">Linux distribution · open source · MVP</span></p>
+        <h1>One Humanity OS</h1>
+        <p data-i18n="osHeroTitle" class="lead">Get work done.</p>
+        <p data-i18n="osHeroLead" class="lead">Its own Linux distribution, based on Debian 13 – for focus instead of information overload. Every app is a tile in a fixed grid: nothing overlaps, nothing pops up, nothing competes for your attention.</p>
+        <div gem="row">
+          <a href="https://github.com/DesignStraub/onehumanity-os" target="_blank" rel="noopener" data-i18n="osCtaCode" gem="button">Code on GitHub</a>
+          <a href="#warum" data-i18n="osCtaWhy" gem="ghost">What’s different</a>
         </div>
-        <figure class="os-hero-shot">
-          <img src="img/os-desktop.svg" width="1280" height="800"
-               alt="One Humanity OS: three tiles in a fixed grid – a document, notes and a calculator – with the bar below: search, layouts, favourites and clock"
-               data-i18n-attr="alt:osAltDesktop">
+        <figure gem="media" style="--ratio:1280/800">
+          <img src="img/os-desktop.svg" width="1280" height="800" alt="One Humanity OS: three tiles in a fixed grid – a document, notes and a calculator – with the bar below: search, layouts, favourites and clock" data-i18n-attr="alt:osAltDesktop">
         </figure>
-      </div>
-    </header>
-
-    <!-- ================= WHY ================= -->
-    <section id="warum" class="tinted" aria-labelledby="why-title">
-      <div class="wrap">
-        <p class="kicker" data-i18n="osWhyKicker">Compared with a usual desktop</p>
-        <h2 class="section-title" id="why-title" data-i18n="osWhyTitle">Less on the screen. More done.</h2>
-        <p class="lead os-narrow" data-i18n="osWhyLead">Usual systems show everything at once: piles of windows, pop-ups, badges, ads. One Humanity OS leaves out what pulls you away – and keeps what you’re working on.</p>
-
-        <figure class="os-compare">
-          <img src="img/os-compare.svg" width="1280" height="440" loading="lazy"
-               alt="Left: a usual desktop with overlapping windows, pop-ups and badges. Right: One Humanity OS with three calm tiles in a fixed grid"
-               data-i18n-attr="alt:osAltCompare">
-          <figcaption><span data-i18n="osCmpLeft">Usual desktop</span><span>One Humanity OS</span></figcaption>
+    </section>
+<nav class="jump" aria-label="On this page" data-de-aria-label="Auf dieser Seite">
+  <a href="#warum" data-i18n="osNavWhy">Why</a>
+  <a href="#funktionen" data-i18n="osNavFeatures">Features</a>
+  <a href="#stand" data-i18n="osNavStatus">Status</a>
+  <a href="os-doku.html" data-i18n="osNavDocs">Documentation</a>
+</nav>
+<section id="warum">
+        <p data-i18n="osWhyKicker" class="kick">Compared with a usual desktop</p>
+        <h2 data-i18n="osWhyTitle">Less on the screen. More done.</h2>
+        <p data-i18n="osWhyLead" class="lead">Usual systems show everything at once: piles of windows, pop-ups, badges, ads. One Humanity OS leaves out what pulls you away – and keeps what you’re working on.</p>
+        <figure gem="media" style="--ratio:1280/440">
+          <img src="img/os-compare.svg" width="1280" height="440" loading="lazy" alt="Left: a usual desktop with overlapping windows, pop-ups and badges. Right: One Humanity OS with three calm tiles in a fixed grid" data-i18n-attr="alt:osAltCompare">
+          <figcaption class="two"><span data-i18n="osCmpLeft">Usual desktop</span><span>One Humanity OS</span></figcaption>
         </figure>
-
-        <ol class="os-why">
-          <li>
+        <div gem="grid" style="--min:300px"><div>
             <h3 data-i18n="osW1Title">Focus instead of window chaos</h3>
             <p data-i18n="osW1Text">Tiles sit in a fixed grid. Nothing overlaps, nothing disappears behind something else, nothing gets minimised and forgotten.</p>
-          </li>
-          <li>
+          </div><div>
             <h3 data-i18n="osW2Title">Less information overload</h3>
             <p data-i18n="osW2Text">No pop-up windows, no red counters, no suggestions. An ad blocker filters for the whole system – in every tile.</p>
-          </li>
-          <li>
+          </div><div>
             <h3 data-i18n="osW3Title">Ready in five seconds</h3>
             <p data-i18n="osW3Text">From kernel start to the desktop in about 5 seconds. No parade of logos – the world heart, then your tiles. Set up once on first start, done.</p>
-          </li>
-          <li>
+          </div><div>
             <h3 data-i18n="osW4Title">Private without effort</h3>
             <p data-i18n="osW4Text">Logins and cookies stay on the device, encrypted and kept apart per website; your password opens them when you unlock. The browser cache is kept apart per website too. No account, no cloud.</p>
-          </li>
-          <li>
+          </div><div>
             <h3 data-i18n="osW5Title">Sealed by design</h3>
             <p data-i18n="osW5Text">Web tiles reach neither the device itself nor your home network. Apps from the store run in their own sandbox. The user profile has no terminal and no admin rights.</p>
-          </li>
-          <li>
+          </div><div>
             <h3 data-i18n="osW6Title">Its own Linux distribution</h3>
             <p data-i18n="osW6Text">Debian 13 as the base, Sway for the tiles and a small daemon written only with Python’s standard library. Light, open source under GPL-3.0.</p>
-          </li>
-        </ol>
-      </div>
+          </div></div>
     </section>
-
-    <!-- ================= FEATURES ================= -->
-    <section id="funktionen" class="os-rows" aria-label="Features" data-i18n-attr="aria-label:osNavFeatures">
-      <div class="wrap">
-
-        <div class="os-row">
-          <figure><img src="img/os-layouts.svg" width="1280" height="606" loading="lazy"
-               alt="Five of the seven layouts: full, halves, thirds, columns and quarters" data-i18n-attr="alt:osAltLayouts"></figure>
+<section id="funktionen" aria-label="Features" data-i18n-attr="aria-label:osNavFeatures">
+        <div gem="split">
+          <figure gem="media" style="--ratio:1280/606"><img src="img/os-layouts.svg" width="1280" height="606" loading="lazy" alt="Five of the seven layouts: full, halves, thirds, columns and quarters" data-i18n-attr="alt:osAltLayouts"></figure>
           <div>
-            <p class="kicker" data-i18n="osR1Kicker">Layouts</p>
-            <h2 class="section-title" data-i18n="osR1Title">Seven layouts. Plus your own.</h2>
-            <p class="lead" data-i18n="osR1Text">Full, halves, thirds, columns, quarters, sixths and ninths – chosen in the bar or with a shortcut. The plus in the bar makes room for one more window; dragged onto a window, it splits that window’s field. Up to nine tiles fit on a screen, more go to further desktops; Super+Tab switches. Two screens each keep their own layout.</p>
+            <p data-i18n="osR1Kicker" class="kick">Layouts</p>
+            <h2 data-i18n="osR1Title">Seven layouts. Plus your own.</h2>
+            <p data-i18n="osR1Text" class="lead">Full, halves, thirds, columns, quarters, sixths and ninths – chosen in the bar or with a shortcut. The plus in the bar makes room for one more window; dragged onto a window, it splits that window’s field. Up to nine tiles fit on a screen, more go to further desktops; Super+Tab switches. Two screens each keep their own layout.</p>
           </div>
         </div>
-
-        <div class="os-row flip">
-          <figure><img src="img/os-resize.svg" width="1280" height="800" loading="lazy"
-               alt="Adjusting a layout: the border between two tiles is dragged to the right and snaps into the grid; the bar shows a name field, save and cancel" data-i18n-attr="alt:osAltResize"></figure>
+        <div gem="split" class="flip">
+          <figure gem="media" style="--ratio:1280/800"><img src="img/os-resize.svg" width="1280" height="800" loading="lazy" alt="Adjusting a layout: the border between two tiles is dragged to the right and snaps into the grid; the bar shows a name field, save and cancel" data-i18n-attr="alt:osAltResize"></figure>
           <div>
-            <p class="kicker" data-i18n="osR4Kicker">Adjust</p>
-            <h2 class="section-title" data-i18n="osR4Title">Drag the borders. It snaps.</h2>
-            <p class="lead" data-i18n="osR4Text">Want the document a little wider? Press Super+R or click in the bar and drag the borders between tiles. They snap into a fine grid, so nothing ends up crooked. Give the result a name and save it – it’s there again after a restart.</p>
+            <p data-i18n="osR4Kicker" class="kick">Adjust</p>
+            <h2 data-i18n="osR4Title">Drag the borders. It snaps.</h2>
+            <p data-i18n="osR4Text" class="lead">Want the document a little wider? Press Super+R or click in the bar and drag the borders between tiles. They snap into a fine grid, so nothing ends up crooked. Give the result a name and save it – it’s there again after a restart.</p>
           </div>
         </div>
-
-        <div class="os-row">
-          <figure><img src="img/os-search.svg" width="1280" height="800" loading="lazy"
-               alt="The central search over the active tile: “wiki” typed, Wikipedia selected" data-i18n-attr="alt:osAltSearch"></figure>
+        <div gem="split">
+          <figure gem="media" style="--ratio:1280/800"><img src="img/os-search.svg" width="1280" height="800" loading="lazy" alt="The central search over the active tile: “wiki” typed, Wikipedia selected" data-i18n-attr="alt:osAltSearch"></figure>
           <div>
-            <p class="kicker" data-i18n="osR2Kicker">Search</p>
-            <h2 class="section-title" data-i18n="osR2Title">One search for everything.</h2>
-            <p class="lead" data-i18n="osR2Text">Tap Super and type: addresses, open tiles, favourites, workspaces, apps and system commands. Enter opens it in place of the active tile, like a new page in a browser tab – Back brings the old one back. Shift+Enter opens it in a free field instead. Nothing found? Then it searches the web.</p>
+            <p data-i18n="osR2Kicker" class="kick">Search</p>
+            <h2 data-i18n="osR2Title">One search for everything.</h2>
+            <p data-i18n="osR2Text" class="lead">Tap Super and type: addresses, open tiles, favourites, workspaces, apps and system commands. Enter opens it in place of the active tile, like a new page in a browser tab – Back brings the old one back. Shift+Enter opens it in a free field instead. Nothing found? Then it searches the web.</p>
           </div>
         </div>
-
-        <div class="os-row flip">
-          <figure><img src="img/os-apps.svg" width="1280" height="800" loading="lazy"
-               alt="The search without text shows all apps: notes, calculator, document, spreadsheet, slides, tasks, whiteboard, diagram, maps and Wikipedia" data-i18n-attr="alt:osAltApps"></figure>
+        <div gem="split" class="flip">
+          <figure gem="media" style="--ratio:1280/800"><img src="img/os-apps.svg" width="1280" height="800" loading="lazy" alt="The search without text shows all apps: notes, calculator, document, spreadsheet, slides, tasks, whiteboard, diagram, maps and Wikipedia" data-i18n-attr="alt:osAltApps"></figure>
           <div>
-            <p class="kicker" data-i18n="osR3Kicker">Apps</p>
-            <h2 class="section-title" data-i18n="osR3Title">Apps that are already there.</h2>
-            <p class="lead" data-i18n="osR3Text">Notes and calculator work offline and save locally. Documents, spreadsheets, slides and tasks (CryptPad, encrypted), whiteboard, diagrams, maps and Wikipedia come along as open web apps – no installing, no updating.</p>
+            <p data-i18n="osR3Kicker" class="kick">Apps</p>
+            <h2 data-i18n="osR3Title">Apps that are already there.</h2>
+            <p data-i18n="osR3Text" class="lead">Notes and calculator work offline and save locally. Documents, spreadsheets, slides and tasks (CryptPad, encrypted), whiteboard, diagrams, maps and Wikipedia come along as open web apps – no installing, no updating.</p>
           </div>
         </div>
-
-        <div class="os-row">
-          <figure><img src="img/os-store.svg" width="1280" height="800" loading="lazy"
-               alt="The app store searches GitHub for open web apps; before installing it shows source, version, checksum and the one site the app may reach" data-i18n-attr="alt:osAltStore"></figure>
+        <div gem="split">
+          <figure gem="media" style="--ratio:1280/800"><img src="img/os-store.svg" width="1280" height="800" loading="lazy" alt="The app store searches GitHub for open web apps; before installing it shows source, version, checksum and the one site the app may reach" data-i18n-attr="alt:osAltStore"></figure>
           <div>
-            <p class="kicker" data-i18n="osR5Kicker">App store · runs in the VM</p>
-            <h2 class="section-title" data-i18n="osR5Title">An app store that searches GitHub.</h2>
-            <p class="lead" data-i18n="osR5Text">Open web apps come straight from GitHub repositories. Before installing you see the source, version, checksum and every site the app may talk to. The store offers updates – the previous version is kept.</p>
+            <p data-i18n="osR5Kicker" class="kick">App store · runs in the VM</p>
+            <h2 data-i18n="osR5Title">An app store that searches GitHub.</h2>
+            <p data-i18n="osR5Text" class="lead">Open web apps come straight from GitHub repositories. Before installing you see the source, version, checksum and every site the app may talk to. The store offers updates – the previous version is kept.</p>
           </div>
         </div>
-
-        <div class="os-row flip">
-          <figure><img src="img/os-sandbox.svg" width="1280" height="800" loading="lazy"
-               alt="An app inside its sandbox: it reaches only the site from its manifest; files, home network, system and other sites stay closed" data-i18n-attr="alt:osAltSandbox"></figure>
+        <div gem="split" class="flip">
+          <figure gem="media" style="--ratio:1280/800"><img src="img/os-sandbox.svg" width="1280" height="800" loading="lazy" alt="An app inside its sandbox: it reaches only the site from its manifest; files, home network, system and other sites stay closed" data-i18n-attr="alt:osAltSandbox"></figure>
           <div>
-            <p class="kicker" data-i18n="osR6Kicker">Sandbox</p>
-            <h2 class="section-title" data-i18n="osR6Title">Every app in its own sandbox.</h2>
-            <p class="lead" data-i18n="osR6Text">An app reads only its own files and reaches only the sites listed in its manifest. Your files, your home network, the system and every other site stay closed. Desktop programs (Flatpak) can be switched on as an optional extra – just as strict: they see only the files you pick in the dialog and get no network until you allow it.</p>
+            <p data-i18n="osR6Kicker" class="kick">Sandbox</p>
+            <h2 data-i18n="osR6Title">Every app in its own sandbox.</h2>
+            <p data-i18n="osR6Text" class="lead">An app reads only its own files and reaches only the sites listed in its manifest. Your files, your home network, the system and every other site stay closed. Desktop programs (Flatpak) can be switched on as an optional extra – just as strict: they see only the files you pick in the dialog and get no network until you allow it.</p>
           </div>
         </div>
-
-        <div class="os-row">
-          <figure><img src="img/os-accounts.svg" width="1280" height="800" loading="lazy"
-               alt="Unlock once with the password, then every tile is signed in; logins are kept per website in encrypted storage" data-i18n-attr="alt:osAltAccounts"></figure>
+        <div gem="split">
+          <figure gem="media" style="--ratio:1280/800"><img src="img/os-accounts.svg" width="1280" height="800" loading="lazy" alt="Unlock once with the password, then every tile is signed in; logins are kept per website in encrypted storage" data-i18n-attr="alt:osAltAccounts"></figure>
           <div>
-            <p class="kicker" data-i18n="osR7Kicker">Account manager</p>
-            <h2 class="section-title" data-i18n="osR7Title">Unlock once. Signed in everywhere.</h2>
-            <p class="lead" data-i18n="osR7Text">Enter your password once at start – after that you stay signed in to your websites. Logins are kept per website in encrypted storage on the device. No account with us, no cloud. Signing out closes the storage again.</p>
+            <p data-i18n="osR7Kicker" class="kick">Account manager</p>
+            <h2 data-i18n="osR7Title">Unlock once. Signed in everywhere.</h2>
+            <p data-i18n="osR7Text" class="lead">Enter your password once at start – after that you stay signed in to your websites. Logins are kept per website in encrypted storage on the device. No account with us, no cloud. Signing out closes the storage again.</p>
           </div>
         </div>
-
-      </div>
     </section>
-
-    <!-- ================= DARK: SETTINGS + LOCK ================= -->
-    <section class="os on-deep" aria-labelledby="calm-title">
-      <div class="wrap">
-        <div class="os-head">
-          <p class="os-kicker" data-i18n="osDarkKicker">Setup · settings · lock screen</p>
-          <h2 class="os-title" id="calm-title" data-i18n="osDarkTitle">Calm down to the details.</h2>
-          <p class="os-sub" data-i18n="osDarkSub">Black and white by default, German and English, everything in one place.</p>
-        </div>
-
-        <div class="os-pair os-trio">
-          <figure>
-            <img src="img/os-setup.svg" width="1280" height="800" loading="lazy"
-                 alt="Setup on first start: a dark card with the world heart, a choice of language, keyboard layouts and a next button" data-i18n-attr="alt:osAltSetup">
+<section tone="yin">
+          <p data-i18n="osDarkKicker" class="kick">Setup · settings · lock screen</p>
+          <h2 data-i18n="osDarkTitle">Calm down to the details.</h2>
+          <p data-i18n="osDarkSub" class="lead">Black and white by default, German and English, everything in one place.</p>
+        <div gem="grid" style="--min:300px">
+          <figure gem="media" style="--ratio:1280/800">
+            <img src="img/os-setup.svg" width="1280" height="800" loading="lazy" alt="Setup on first start: a dark card with the world heart, a choice of language, keyboard layouts and a next button" data-i18n-attr="alt:osAltSetup">
             <figcaption>
               <strong data-i18n="osSetupTitle">Set up once</strong>
               <span data-i18n="osSetupText">On first start: language, keyboard and time zone, then Wi-Fi and a password – a few short steps, then straight to work. No account needed.</span>
             </figcaption>
           </figure>
-          <figure>
-            <img src="img/os-settings.svg" width="1280" height="800" loading="lazy"
-                 alt="The settings tile in dark mode: a sidebar with areas, switches, colours and segmented controls" data-i18n-attr="alt:osAltSettings">
+          <figure gem="media" style="--ratio:1280/800">
+            <img src="img/os-settings.svg" width="1280" height="800" loading="lazy" alt="The settings tile in dark mode: a sidebar with areas, switches, colours and segmented controls" data-i18n-attr="alt:osAltSettings">
             <figcaption>
               <strong data-i18n="osSetTitle">Settings you understand</strong>
               <span data-i18n="osSetText">Sound, brightness, Wi-Fi, Bluetooth, appearance, bar, keyboard, language, energy – with a filter at the top. System changes run only through a service with fixed commands.</span>
             </figcaption>
           </figure>
-          <figure>
-            <img src="img/os-lock.svg" width="1280" height="800" loading="lazy"
-                 alt="The lock screen: a large clock, the date and one round unlock button on black" data-i18n-attr="alt:osAltLock">
+          <figure gem="media" style="--ratio:1280/800">
+            <img src="img/os-lock.svg" width="1280" height="800" loading="lazy" alt="The lock screen: a large clock, the date and one round unlock button on black" data-i18n-attr="alt:osAltLock">
             <figcaption>
               <strong data-i18n="osLockTitle">Locked means locked</strong>
               <span data-i18n="osLockText">Clock, date, one button. Locks automatically when idle, waits longer after wrong passwords and starts locked again after a restart.</span>
             </figcaption>
           </figure>
         </div>
-
-        <ul class="os-stats">
-          <li><strong>≈ 5 s</strong><span data-i18n="osStat1">from kernel start to the desktop</span></li>
-          <li><strong>≈ 620 MB</strong><span data-i18n="osStat2">memory for the whole system without tiles</span></li>
-          <li><strong>0</strong><span data-i18n="osStat3">dependencies beyond Python’s standard library</span></li>
-        </ul>
-      </div>
+        <div gem="grid" style="--min:200px"><div gem="stat"><b>≈ 5 s</b> <span data-i18n="osStat1">from kernel start to the desktop</span></div><div gem="stat"><b>≈ 620 MB</b> <span data-i18n="osStat2">memory for the whole system without tiles</span></div><div gem="stat"><b>0</b> <span data-i18n="osStat3">dependencies beyond Python’s standard library</span></div></div>
     </section>
-
-    <!-- ================= STATUS ================= -->
-    <section id="stand" aria-labelledby="status-title">
-      <div class="wrap os-status">
-        <figure class="os-status-shot">
-          <img src="img/os-boot.jpg" width="960" height="600" loading="lazy"
-               alt="Boot screen: the white world heart on black with a progress bar below" data-i18n-attr="alt:osAltBoot">
+<section id="stand">
+      <div gem="split">
+        <figure gem="media" style="--ratio:960/600">
+          <img src="img/os-boot.jpg" width="960" height="600" loading="lazy" alt="Boot screen: the white world heart on black with a progress bar below" data-i18n-attr="alt:osAltBoot">
           <figcaption data-i18n="osBootCap">The real boot screen, recorded in the virtual machine.</figcaption>
         </figure>
         <div>
-          <p class="kicker" data-i18n="osStatusKicker">Status</p>
-          <h2 class="section-title" id="status-title" data-i18n="osStatusTitle">Where it stands.</h2>
-          <p class="lead" data-i18n="osStatusLead">Honestly: an MVP. It runs in a virtual machine. More than 2,600 automatic tests check the code, more than 80 the running system in the VM. An image for real devices is the next big step.</p>
-          <ul class="os-steps">
-            <li class="done" data-i18n="osS1">Tiles in a fixed grid, more desktops, two screens</li>
-            <li class="done" data-i18n="osS2">Central search, favourites, workspaces, included apps</li>
-            <li class="done" data-i18n="osS3">Network lock, system-wide ad blocker, boot screen with the world heart</li>
-            <li class="done" data-i18n="osS4">Settings, lock screen, black-and-white bar in German and English</li>
-            <li class="done" data-i18n="osS7">Drag your own layouts, setup on first start, browser cache per website</li>
-            <li class="done" data-i18n="osS9">Free app store: find, check and install web apps from GitHub – each in its own sandbox</li>
-            <li class="done" data-i18n="osS10">Power saving for hidden tiles, signed system updates</li>
-            <li class="done" data-i18n="osS11">Account manager: unlock once, signed in everywhere</li>
-            <li class="done" data-i18n="osS12">Desktop programs in a strict sandbox (optional)</li>
-            <li class="done" data-i18n="osS13">Up to nine windows per screen, a bar on every window, split fields by dragging</li>
-            <li class="done" data-i18n="osS14">Files in web apps, the bar at the bottom or top</li>
-            <li class="now" data-i18n="osS5">MVP runs in the VM, code public on GitHub</li>
-            <li class="next" data-i18n="osS6">Next: its own image for real devices</li>
-          </ul>
-          <div class="home-cta left">
-            <a class="btn primary" href="os-doku.html" data-i18n="osCtaDocs">Read the documentation</a>
-            <a class="btn" href="https://github.com/DesignStraub/onehumanity-os" target="_blank" rel="noopener" data-i18n="osCtaCode">Code on GitHub</a>
-            <a class="btn" href="index.html#projekte" data-i18n="osNavProjects">All projects</a>
+          <p data-i18n="osStatusKicker" class="kick">Status</p>
+          <h2 data-i18n="osStatusTitle">Where it stands.</h2>
+          <p data-i18n="osStatusLead" class="lead">Honestly: an MVP. It runs in a virtual machine. More than 2,600 automatic tests check the code, more than 80 the running system in the VM. An image for real devices is the next big step.</p>
+          <ol gem="timeline">
+            <li data-i18n="osS1">Tiles in a fixed grid, more desktops, two screens</li>
+            <li data-i18n="osS2">Central search, favourites, workspaces, included apps</li>
+            <li data-i18n="osS3">Network lock, system-wide ad blocker, boot screen with the world heart</li>
+            <li data-i18n="osS4">Settings, lock screen, black-and-white bar in German and English</li>
+            <li data-i18n="osS7">Drag your own layouts, setup on first start, browser cache per website</li>
+            <li data-i18n="osS9">Free app store: find, check and install web apps from GitHub – each in its own sandbox</li>
+            <li data-i18n="osS10">Power saving for hidden tiles, signed system updates</li>
+            <li data-i18n="osS11">Account manager: unlock once, signed in everywhere</li>
+            <li data-i18n="osS12">Desktop programs in a strict sandbox (optional)</li>
+            <li data-i18n="osS13">Up to nine windows per screen, a bar on every window, split fields by dragging</li>
+            <li data-i18n="osS14">Files in web apps, the bar at the bottom or top</li>
+            <li data-i18n="osS5" aria-current="true">MVP runs in the VM, code public on GitHub</li>
+            <li data-i18n="osS6">Next: its own image for real devices</li>
+          </ol>
+          <div gem="row" class="after">
+            <a href="os-doku.html" data-i18n="osCtaDocs" gem="button">Read the documentation</a>
+            <a href="https://github.com/DesignStraub/onehumanity-os" target="_blank" rel="noopener" data-i18n="osCtaCode" gem="ghost">Code on GitHub</a>
+            <a href="index.html#projekte" data-i18n="osNavProjects" gem="ghost">All projects</a>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- ================= FAQ ================= -->
-    <section id="fragen" class="tinted" aria-labelledby="faq-title">
-      <div class="wrap">
-        <p class="kicker" data-i18n="osFaqKicker">Questions</p>
-        <h2 class="section-title" id="faq-title" data-i18n="osFaqTitle">One Humanity OS in brief.</h2>
-        <div class="os-faq">
-          <div>
-            <h3 data-i18n="osFaq1Q">What is One Humanity OS?</h3>
-            <p data-i18n="osFaq1A">Its own Linux distribution for focused work. Every app runs as a tile in a fixed grid; the bar, the central search and the settings are part of the system.</p>
-          </div>
-          <div>
-            <h3 data-i18n="osFaq2Q">What is it based on?</h3>
-            <p data-i18n="osFaq2A">Debian 13 (trixie) with the Sway compositor. On top runs a small daemon written only with Python’s standard library; web apps run in WPE WebKit.</p>
-          </div>
-          <div>
-            <h3 data-i18n="osFaq3Q">Can I install it yet?</h3>
-            <p data-i18n="osFaq3A">Not yet. The MVP runs in a virtual machine and is tested automatically there. An image for real devices is the next big step – the code is already public on GitHub.</p>
-          </div>
-          <div>
-            <h3 data-i18n="osFaq4Q">What does it cost?</h3>
-            <p data-i18n="osFaq4A">Nothing. One Humanity OS is open source under GPL-3.0 – no account, no subscription, no cloud.</p>
-          </div>
-        </div>
-      </div>
+<section id="fragen">
+        <p data-i18n="osFaqKicker" class="kick">Questions</p>
+        <h2 data-i18n="osFaqTitle">One Humanity OS in brief.</h2>
+        <div><details><summary><span data-i18n="osFaq1Q">What is One Humanity OS?</span></summary><p data-i18n="osFaq1A">Its own Linux distribution for focused work. Every app runs as a tile in a fixed grid; the bar, the central search and the settings are part of the system.</p></details><details><summary><span data-i18n="osFaq2Q">What is it based on?</span></summary><p data-i18n="osFaq2A">Debian 13 (trixie) with the Sway compositor. On top runs a small daemon written only with Python’s standard library; web apps run in WPE WebKit.</p></details><details><summary><span data-i18n="osFaq3Q">Can I install it yet?</span></summary><p data-i18n="osFaq3A">Not yet. The MVP runs in a virtual machine and is tested automatically there. An image for real devices is the next big step – the code is already public on GitHub.</p></details><details><summary><span data-i18n="osFaq4Q">What does it cost?</span></summary><p data-i18n="osFaq4A">Nothing. One Humanity OS is open source under GPL-3.0 – no account, no subscription, no cloud.</p></details></div>
     </section>
+</main>
 
-  </main>
+<footer>
+  <div gem="grid" style="--min:200px">
+    <div><h3>One Planet, One Humanity</h3><p data-de="Robotik, Prototypen, Werkzeuge und 3D-Design aus Aachen.">Robotics, prototypes, tools and 3D design from Aachen.</p><p>© <span data-year>2026</span> OneHumanity Labs · MorphicMoons, Aachen</p><p><span data-de="Gebaut mit">Built with</span> <a href="https://designstraub.github.io/gem-css/">GEM CSS</a></p></div>
+    <nav aria-label="Projects" data-de-aria-label="Projekte"><h4 data-de="Projekte">Projects</h4><p><a href="yusu.html">Yusu</a><br><a href="os.html">One Humanity OS</a><br><a href="tools.html" data-de="Alle Projekte">All projects</a><br><a href="nachrichten.html" lang="de">Nachrichten ohne Alarm</a><br><a href="tools.html#archiv" data-de="Archiv &amp; Historie">Archive &amp; history</a><br><a href="galerie.html" data-de="3D-Galerie">3D gallery</a></p></nav>
+    <nav aria-label="Open" data-de-aria-label="Offen"><h4 data-de="Offen">Open</h4><p><a href="https://www.youtube.com/@OneHumanityLab">YouTube</a><br><a href="https://github.com/DesignStraub">GitHub</a><br><a href="https://makerworld.com/@MarcelloStr">MakerWorld</a><br><a href="https://onehumanity.itch.io">itch.io</a></p></nav>
+    <nav aria-label="Legal" data-de-aria-label="Rechtliches"><h4 data-de="Rechtliches">Legal</h4><p><a href="impressum.html" data-de="Impressum">Legal notice</a><br><a href="datenschutz.html" data-de="Datenschutz">Privacy</a></p></nav>
+  </div>
+</footer>
+<button gem="top"></button>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <svg width="26" height="26" class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>
-        <strong class="manifest">One Planet, One Humanity</strong>
-        <span class="small" data-i18n="footerTagline">Robotics, prototypes, tools and 3D design from Aachen.</span>
-        <span class="small">© <span data-year>2026</span> OneHumanity Labs · MorphicMoons, Aachen</span>
-      </div>
-      <div class="footer-cols">
-        <div class="footer-col">
-          <h2 data-i18n="footerProjects">Projects</h2>
-          <ul class="footer-nav">
-            <li><a href="os.html">One Humanity OS</a></li>
-            <li><a href="yusu.html">Robotics · Yusu</a></li>
-            <li><a href="index.html#tools">Tools</a></li>
-            <li><a href="index.html#design" data-i18n="navDesign">3D design</a></li>
-            <li><a href="tools.html#archiv" data-i18n="footerArchive">Archive &amp; history</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h2 data-i18n="footerOpen">Open</h2>
-          <ul class="footer-nav">
-            <li><a href="https://www.youtube.com/@OneHumanityLab" target="_blank" rel="noopener">YouTube · One Humanity Lab</a></li>
-            <li><a href="https://github.com/DesignStraub" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a href="https://makerworld.com/@MarcelloStr" target="_blank" rel="noopener">MakerWorld</a></li>
-            <li><a href="https://onehumanity.itch.io" target="_blank" rel="noopener">itch.io</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h2 data-i18n="footerLegal">Legal</h2>
-          <ul class="footer-nav">
-            <li><a href="impressum.html" data-i18n="navLegal">Legal notice</a></li>
-            <li><a href="datenschutz.html" data-i18n="navPrivacy">Privacy</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script>
+<script>
     window.OH_I18N = {
       de: {
         skip: 'Zum Inhalt springen',
@@ -551,22 +419,9 @@
       },
       en: {}
     };
-    /* English lives in the HTML itself: copy it once so switching back from German works */
-    (function () {
-      var en = window.OH_I18N.en;
-      document.querySelectorAll('[data-i18n]').forEach(function (el) {
-        var k = el.getAttribute('data-i18n');
-        if (!(k in en) && k in window.OH_I18N.de) en[k] = el.innerHTML;
-      });
-      document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
-        el.getAttribute('data-i18n-attr').split(',').forEach(function (pair) {
-          var p = pair.split(':'), a = p[0].trim(), k = (p[1] || '').trim();
-          if (k && !(k in en) && k in window.OH_I18N.de && el.hasAttribute(a)) en[k] = el.getAttribute(a);
-        });
-      });
-    })();
-  </script>
-  <script src="assets/site.js?v=20261228a"></script>
-  <script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</script>
+<script src="assets/projects.data.js?v=20261228g"></script>
+<script src="assets/page.js?v=20261228g"></script>
+<script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

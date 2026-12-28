@@ -1,350 +1,260 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <title>LifeBar — OneHumanity Labs</title>
-  <meta name="description" content="LifeBar: gamification for real life on dedicated hardware. An ESP32-S3 bar display on your desk that turns invested minutes into EXP, levels and earned titles. No cloud, no account.">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#faf6ef" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d1219" media="(prefers-color-scheme: dark)">
-  <script>try{var t=localStorage.getItem('onehumanity-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-  <link rel="stylesheet" href="assets/site.css?v=20261220a">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/vendor/gem.js?v=0.9.0"></script>
+<script>try{var t=localStorage.getItem('onehumanity-theme');if(t)GEM.theme(t==='dark'?'yin':'yang')}catch(e){}</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>LifeBar — OneHumanity Labs</title>
+<meta name="description" content="LifeBar: gamification for real life on dedicated hardware. An ESP32-S3 bar display on your desk that turns invested minutes into EXP, levels and earned titles. No cloud, no account.">
+<link rel="stylesheet" href="assets/page.css?v=20261228g">
 </head>
-
-<body class="page">
-
-  <a class="visually-hidden" href="#main">Skip to content</a>
-
-  <nav class="nav" id="nav">
-    <a href="index.html" class="brand" aria-label="OneHumanity Labs — home">
-      <svg width="26" height="26" class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>
-      <span class="title">OneHumanity <span class="suffix">Labs</span></span>
-    </a>
-
-    <div class="nav-actions">
-      <a class="nav-gallery-short" href="galerie.html" data-i18n="navGallery">3D gallery</a>
-      <div class="lang-menu" data-lang-menu>
-        <button type="button" class="lang-current" aria-haspopup="true" aria-expanded="false" aria-label="Language">
-          <span class="flag flag-en" aria-hidden="true"></span><span class="lang-code">EN</span>
-          <svg class="lang-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="lang-list" role="menu" hidden>
-          <button type="button" role="menuitemradio" data-lang="en"><span class="flag flag-en" aria-hidden="true"></span>English</button>
-          <button type="button" role="menuitemradio" data-lang="de"><span class="flag flag-de" aria-hidden="true"></span>Deutsch</button>
-        </div>
-      </div>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"
-              aria-label="Toggle light/dark" data-i18n-attr="aria-label:navTheme">
-        <svg width="20" height="20" class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="currentColor"/></svg>
-        <svg width="20" height="20" class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
-      </button>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"
-              aria-label="Menu" data-i18n-attr="aria-label:navMenu">
-        <span></span>
-      </button>
-    </div>
-
-    <div class="nav-links" id="nav-links">
-      <a class="nav-link" href="index.html#projekte" data-i18n="navProjects">Projects</a>
-      <a class="nav-link" href="tools.html" data-i18n="navAllProjects">All projects</a>
-      <a class="nav-link" href="index.html#mitmachen" data-i18n="navJoin">Take part</a>
-      <a class="nav-link" href="tools.html#archiv" data-i18n="navArchive">Archive</a>
-      <a class="nav-link nav-link-gallery" href="galerie.html" data-i18n="navGallery">3D gallery</a>
-    </div>
+<body>
+<header gem="bar">
+  <a href="index.html"><svg class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>OneHumanity Labs</a>
+  <nav>
+    <a href="yusu.html">Robotics</a>
+    <a href="tools.html" data-de="Prototypen">Prototypes</a>
+    <a href="nachrichten.html" hreflang="de" data-de="Nachrichten">News (DE)</a>
+    <a href="galerie.html" data-de="3D-Galerie">3D gallery</a>
   </nav>
+  <button gem="quiet" icon="search" commandfor="find" command="show-modal" aria-label="Search" data-de-aria-label="Suchen" tip="⌘K"></button>
+  <button gem="quiet" popovertarget="language" aria-label="Language" data-de-aria-label="Sprache"><span data-de="DE">EN</span></button>
+  <button gem="theme"></button>
+</header>
+<div popover gem="menu" id="language">
+  <button icon="flag-gb" data-lang="en">English</button>
+  <button icon="flag-de" data-lang="de">Deutsch</button>
+</div>
+<dialog gem="palette" id="find"></dialog>
 
-  <main id="main">
-
-    <!-- ================= HERO ================= -->
-    <header class="hero" id="top">
-      <span class="orb a" aria-hidden="true"></span>
-      <span class="orb b" aria-hidden="true"></span>
-
-      <div class="hero-inner">
-        <div data-lang-content="en" class="active reveal">
-          <p class="kicker">Gamification device · Open source</p>
-          <h1 class="h-hero">LifeBar</h1>
+<main id="main">
+<section id="top" gem="hero">
+        <div data-lang-content="en">
+          <p class="kick">Gamification device · Open source</p>
+          <h1>LifeBar</h1>
           <p class="lead">Gamification for real life, on its own hardware. A narrow bar display on the desk that shows where your time actually went — no app to swipe away, no cloud, no account.</p>
         </div>
-        <div data-lang-content="de" class="reveal">
-          <p class="kicker">Gamification-Gerät · Open Source</p>
-          <h1 class="h-hero">LifeBar</h1>
+        <div data-lang-content="de" hidden>
+          <p class="kick">Gamification-Gerät · Open Source</p>
+          <h1>LifeBar</h1>
           <p class="lead">Gamification fürs echte Leben, auf eigener Hardware. Ein schmales Balkendisplay auf dem Schreibtisch, das zeigt, wofür deine Zeit wirklich draufgeht — keine App, die man wegwischt, keine Cloud, kein Account.</p>
         </div>
-
-        <div class="btn-row reveal" style="justify-content:center;margin-top:var(--sp-4)">
-          <a class="btn primary" href="https://github.com/DesignStraub/lifebar" target="_blank" rel="noopener" data-i18n="lbCtaBuild">Build it yourself</a>
-          <a class="btn" href="#build" data-i18n="lbCtaHow">What you need</a>
+        <div gem="row">
+          <a href="https://github.com/DesignStraub/lifebar" target="_blank" rel="noopener" data-i18n="lbCtaBuild" gem="button">Build it yourself</a>
+          <a href="#build" data-i18n="lbCtaHow" gem="ghost">What you need</a>
         </div>
-
-        <figure class="media reveal" style="margin-top:var(--sp-6);width:min(100%,880px)">
-          <img src="img/lifebar-screen-skills.jpg" width="2000" height="800" loading="eager"
-               alt="The LifeBar skills screen: Gym 23.5 h, Reading 2.5 h, Code 5.0 h, Painting 12.5 h, Cleaning 1.5 h, with the level bar at 356 of 530 EXP">
+        <figure gem="media" style="--ratio:2000/800">
+          <img src="img/lifebar-screen-skills.jpg" width="2000" height="800" loading="eager" alt="The LifeBar skills screen: Gym 23.5 h, Reading 2.5 h, Code 5.0 h, Painting 12.5 h, Cleaning 1.5 h, with the level bar at 356 of 530 EXP">
           <figcaption data-i18n="lbHeroCaption">The skills screen on the running prototype.</figcaption>
         </figure>
-
-        <a href="#story" class="arrow-down reveal" aria-label="Scroll down"></a>
-      </div>
-    </header>
-
-    <!-- ================= STORY ================= -->
-    <section id="story">
-      <div class="wrap">
-        <div data-lang-content="en" class="active reveal">
-          <p class="kicker">How it started</p>
-          <h2 class="section-title">Not a product idea. My own need.</h2>
-          <div class="lead">
+    </section>
+<section id="story">
+        <div data-lang-content="en">
+          <p class="kick">How it started</p>
+          <h2>Not a product idea. My own need.</h2>
+          <div>
             <p>I wanted to see what I actually spend my time on — but not in yet another app you swipe away. The model was the resource bar from strategy games: one narrow readout, always visible, telling you at a glance where you stand.</p>
             <p>There are hundreds of habit trackers as software. The difference is the object. It sits on the desk and can’t be ignored.</p>
           </div>
-          <p class="quote">Software you can close. A thing on your desk keeps looking at you.</p>
+          <blockquote>Software you can close. A thing on your desk keeps looking at you.</blockquote>
         </div>
-
-        <div data-lang-content="de" class="reveal">
-          <p class="kicker">Wie es entstand</p>
-          <h2 class="section-title">Keine Produktidee. Eigenbedarf.</h2>
-          <div class="lead">
+        <div data-lang-content="de" hidden>
+          <p class="kick">Wie es entstand</p>
+          <h2>Keine Produktidee. Eigenbedarf.</h2>
+          <div>
             <p>Ich wollte sehen, wofür ich meine Zeit tatsächlich verwende — aber nicht in noch einer App, die man wegwischt. Vorbild waren die Ressourcenleisten aus Strategiespielen: eine schmale Anzeige, die immer sichtbar ist und auf einen Blick zeigt, wie man steht.</p>
             <p>Habit-Tracker als Software gibt es hunderte. Der Unterschied liegt im Objekt, das auf dem Schreibtisch steht und nicht ignoriert werden kann.</p>
           </div>
-          <p class="quote">Software kann man schließen. Ein Ding auf dem Tisch schaut zurück.</p>
+          <blockquote>Software kann man schließen. Ein Ding auf dem Tisch schaut zurück.</blockquote>
         </div>
-      </div>
     </section>
-
-    <!-- ================= WHAT IT IS ================= -->
-    <section id="what">
-      <div class="wrap">
-        <div class="split">
+<section id="what">
+        <div gem="split">
           <div>
-            <div data-lang-content="en" class="active reveal">
-              <p class="kicker">The device</p>
-              <h2 class="section-title">What it is</h2>
-              <div class="lead">
+            <div data-lang-content="en">
+              <p class="kick">The device</p>
+              <h2>What it is</h2>
+              <div>
                 <p>A standalone device — not an accessory for a phone. Everything runs on the hardware itself, and everything stays there.</p>
               </div>
-              <dl class="rows">
-                <div class="row"><dt>Board</dt><dd>Waveshare ESP32-S3</dd></div>
-                <div class="row"><dt>Display</dt><dd>3.49″ bar display, 172 × 640, capacitive touch</dd></div>
-                <div class="row"><dt>Power</dt><dd>USB-C, no battery</dd></div>
-                <div class="row"><dt>Firmware</dt><dd>C++ with LVGL</dd></div>
-                <div class="row"><dt>Data</dt><dd>Stays on the device. No cloud, no account.</dd></div>
+              <dl class="data">
+                <div><dt>Board</dt><dd>Waveshare ESP32-S3</dd></div>
+                <div><dt>Display</dt><dd>3.49″ bar display, 172 × 640, capacitive touch</dd></div>
+                <div><dt>Power</dt><dd>USB-C, no battery</dd></div>
+                <div><dt>Firmware</dt><dd>C++ with LVGL</dd></div>
+                <div><dt>Data</dt><dd>Stays on the device. No cloud, no account.</dd></div>
               </dl>
             </div>
-
-            <div data-lang-content="de" class="reveal">
-              <p class="kicker">Das Gerät</p>
-              <h2 class="section-title">Was es ist</h2>
-              <div class="lead">
+            <div data-lang-content="de" hidden>
+              <p class="kick">Das Gerät</p>
+              <h2>Was es ist</h2>
+              <div>
                 <p>Ein eigenständiges Gerät — kein Zubehör für ein Handy. Alles läuft auf der Hardware selbst, und alles bleibt dort.</p>
               </div>
-              <dl class="rows">
-                <div class="row"><dt>Board</dt><dd>Waveshare ESP32-S3</dd></div>
-                <div class="row"><dt>Display</dt><dd>3,49″ Balkendisplay, 172 × 640, kapazitiver Touch</dd></div>
-                <div class="row"><dt>Strom</dt><dd>USB-C, ohne Akku</dd></div>
-                <div class="row"><dt>Firmware</dt><dd>C++ mit LVGL</dd></div>
-                <div class="row"><dt>Daten</dt><dd>Bleiben auf dem Gerät. Keine Cloud, kein Account.</dd></div>
+              <dl class="data">
+                <div><dt>Board</dt><dd>Waveshare ESP32-S3</dd></div>
+                <div><dt>Display</dt><dd>3,49″ Balkendisplay, 172 × 640, kapazitiver Touch</dd></div>
+                <div><dt>Strom</dt><dd>USB-C, ohne Akku</dd></div>
+                <div><dt>Firmware</dt><dd>C++ mit LVGL</dd></div>
+                <div><dt>Daten</dt><dd>Bleiben auf dem Gerät. Keine Cloud, kein Account.</dd></div>
               </dl>
             </div>
           </div>
-
-          <div class="reveal">
-            <figure class="media">
-              <img src="img/lifebar-device.jpg" width="2000" height="1198" loading="lazy"
-                   alt="The LifeBar on a desk: a blue printed case with a narrow bar display showing the time, the date and the current level">
+          <div>
+            <figure gem="media" style="--ratio:2000/1198">
+              <img src="img/lifebar-device.jpg" width="2000" height="1198" loading="lazy" alt="The LifeBar on a desk: a blue printed case with a narrow bar display showing the time, the date and the current level">
               <figcaption data-i18n="devCaption">The current prototype — printed case, lock screen showing time, level and EXP.</figcaption>
             </figure>
           </div>
         </div>
-      </div>
     </section>
-
-
-    <!-- ================= SCREENS ================= -->
-    <section id="screens">
-      <div class="wrap">
-        <div data-lang-content="en" class="active reveal">
-          <p class="kicker">The screens</p>
-          <h2 class="section-title">Four views, one swipe apart</h2>
+<section id="screens">
+        <div data-lang-content="en">
+          <p class="kick">The screens</p>
+          <h2>Four views, one swipe apart</h2>
           <p class="lead">Amber on black, readable from across the room, and never more than one screen deep. Photographs of the running prototype, straightened and cropped — nothing redrawn.</p>
-
-          <ul class="screens">
-            <li class="screen">
-              <img src="img/lifebar-screen-lock.jpg" width="2000" height="800" loading="lazy"
-                   alt="Lock screen: 16:29, Monday 14.09.2026, on the right LVL 14 COLOR BERSERKER and 356 / 530 EXP">
+          <div gem="grid" style="--min:400px"><figure gem="media" style="--ratio:2000/800">
+              <img src="img/lifebar-screen-lock.jpg" width="2000" height="800" loading="lazy" alt="Lock screen: 16:29, Monday 14.09.2026, on the right LVL 14 COLOR BERSERKER and 356 / 530 EXP">
               <figcaption>
-                <p class="screen-name">Lock screen</p>
-                <p class="screen-text">What it shows when nobody touches it: time, date, level, rank and how far into the level you are.</p>
+                <strong>Lock screen</strong>
+                <span>What it shows when nobody touches it: time, date, level, rank and how far into the level you are.</span>
               </figcaption>
-            </li>
-            <li class="screen">
-              <img src="img/lifebar-screen-skills.jpg" width="2000" height="800" loading="lazy"
-                   alt="Skills view: Gym 23.5 h, Reading 2.5 h, Code 5.0 h, Painting 12.5 h, Cleaning 1.5 h, with the level bar at 356 of 530 EXP">
+            </figure><figure gem="media" style="--ratio:2000/800">
+              <img src="img/lifebar-screen-skills.jpg" width="2000" height="800" loading="lazy" alt="Skills view: Gym 23.5 h, Reading 2.5 h, Code 5.0 h, Painting 12.5 h, Cleaning 1.5 h, with the level bar at 356 of 530 EXP">
               <figcaption>
-                <p class="screen-name">Skills</p>
-                <p class="screen-text">Today’s booked hours per skill, with the EXP bar underneath. Tap a tile, then book — half an hour at a time.</p>
+                <strong>Skills</strong>
+                <span>Today’s booked hours per skill, with the EXP bar underneath. Tap a tile, then book — half an hour at a time.</span>
               </figcaption>
-            </li>
-            <li class="screen">
-              <img src="img/lifebar-screen-vices.jpg" width="2000" height="800" loading="lazy"
-                   alt="Vices view: Social 19x, Streaming 23x, Gaming 24x, Sugar 0x, Ruminating 19x">
+            </figure><figure gem="media" style="--ratio:2000/800">
+              <img src="img/lifebar-screen-vices.jpg" width="2000" height="800" loading="lazy" alt="Vices view: Social 19x, Streaming 23x, Gaming 24x, Sugar 0x, Ruminating 19x">
               <figcaption>
-                <p class="screen-name">Vices</p>
-                <p class="screen-text">The same grid one swipe over, counted as occurrences instead of hours. They cost no EXP — that’s what keeps them honest.</p>
+                <strong>Vices</strong>
+                <span>The same grid one swipe over, counted as occurrences instead of hours. They cost no EXP — that’s what keeps them honest.</span>
               </figcaption>
-            </li>
-            <li class="screen">
-              <img src="img/lifebar-screen-week.jpg" width="1400" height="332" loading="lazy"
-                   alt="Week view: this week 5.5 h against last week 3.5 h, per-skill differences and vice counts with their change">
+            </figure><figure gem="media" style="--ratio:1400/332">
+              <img src="img/lifebar-screen-week.jpg" width="1400" height="332" loading="lazy" alt="Week view: this week 5.5 h against last week 3.5 h, per-skill differences and vice counts with their change">
               <figcaption>
-                <p class="screen-name">The week</p>
-                <p class="screen-text">This week against the last one, the difference per skill in green, and every vice with its change. The whole review on one screen.</p>
+                <strong>The week</strong>
+                <span>This week against the last one, the difference per skill in green, and every vice with its change. The whole review on one screen.</span>
               </figcaption>
-            </li>
-          </ul>
+            </figure></div>
         </div>
-
-        <div data-lang-content="de" class="reveal">
-          <p class="kicker">Die Screens</p>
-          <h2 class="section-title">Vier Ansichten, eine Wischbewegung auseinander</h2>
+        <div data-lang-content="de" hidden>
+          <p class="kick">Die Screens</p>
+          <h2>Vier Ansichten, eine Wischbewegung auseinander</h2>
           <p class="lead">Bernstein auf Schwarz, quer durchs Zimmer lesbar, nie mehr als einen Screen tief. Fotos vom laufenden Prototyp, gerade gezogen und freigestellt — nichts nachgebaut.</p>
-
-          <ul class="screens">
-            <li class="screen">
-              <img src="img/lifebar-screen-lock.jpg" width="2000" height="800" loading="lazy"
-                   alt="Lockscreen: 16:29, Montag 14.09.2026, rechts LVL 14 COLOR BERSERKER und 356 / 530 EXP">
+          <div gem="grid" style="--min:400px"><figure gem="media" style="--ratio:2000/800">
+              <img src="img/lifebar-screen-lock.jpg" width="2000" height="800" loading="lazy" alt="Lockscreen: 16:29, Montag 14.09.2026, rechts LVL 14 COLOR BERSERKER und 356 / 530 EXP">
               <figcaption>
-                <p class="screen-name">Lockscreen</p>
-                <p class="screen-text">Was zu sehen ist, wenn niemand das Gerät anfasst: Uhrzeit, Datum, Level, Rang und wie weit du im Level bist.</p>
+                <strong>Lockscreen</strong>
+                <span>Was zu sehen ist, wenn niemand das Gerät anfasst: Uhrzeit, Datum, Level, Rang und wie weit du im Level bist.</span>
               </figcaption>
-            </li>
-            <li class="screen">
-              <img src="img/lifebar-screen-skills.jpg" width="2000" height="800" loading="lazy"
-                   alt="Skills-Ansicht: Gym 23,5 h, Reading 2,5 h, Code 5,0 h, Painting 12,5 h, Cleaning 1,5 h, darunter der Levelbalken bei 356 von 530 EXP">
+            </figure><figure gem="media" style="--ratio:2000/800">
+              <img src="img/lifebar-screen-skills.jpg" width="2000" height="800" loading="lazy" alt="Skills-Ansicht: Gym 23,5 h, Reading 2,5 h, Code 5,0 h, Painting 12,5 h, Cleaning 1,5 h, darunter der Levelbalken bei 356 von 530 EXP">
               <figcaption>
-                <p class="screen-name">Skills</p>
-                <p class="screen-text">Die heute gebuchten Stunden pro Skill, darunter der EXP-Balken. Kachel antippen, dann buchen — eine halbe Stunde auf einmal.</p>
+                <strong>Skills</strong>
+                <span>Die heute gebuchten Stunden pro Skill, darunter der EXP-Balken. Kachel antippen, dann buchen — eine halbe Stunde auf einmal.</span>
               </figcaption>
-            </li>
-            <li class="screen">
-              <img src="img/lifebar-screen-vices.jpg" width="2000" height="800" loading="lazy"
-                   alt="Laster-Ansicht: Social 19x, Streaming 23x, Gaming 24x, Sugar 0x, Ruminating 19x">
+            </figure><figure gem="media" style="--ratio:2000/800">
+              <img src="img/lifebar-screen-vices.jpg" width="2000" height="800" loading="lazy" alt="Laster-Ansicht: Social 19x, Streaming 23x, Gaming 24x, Sugar 0x, Ruminating 19x">
               <figcaption>
-                <p class="screen-name">Laster</p>
-                <p class="screen-text">Dasselbe Raster eine Wischbewegung weiter, gezählt als Vorkommnisse statt Stunden. Sie kosten keine EXP — genau das hält sie ehrlich.</p>
+                <strong>Laster</strong>
+                <span>Dasselbe Raster eine Wischbewegung weiter, gezählt als Vorkommnisse statt Stunden. Sie kosten keine EXP — genau das hält sie ehrlich.</span>
               </figcaption>
-            </li>
-            <li class="screen">
-              <img src="img/lifebar-screen-week.jpg" width="1400" height="332" loading="lazy"
-                   alt="Wochenansicht: diese Woche 5,5 h gegen letzte 3,5 h, Differenz pro Skill und alle Laster mit Veränderung">
+            </figure><figure gem="media" style="--ratio:1400/332">
+              <img src="img/lifebar-screen-week.jpg" width="1400" height="332" loading="lazy" alt="Wochenansicht: diese Woche 5,5 h gegen letzte 3,5 h, Differenz pro Skill und alle Laster mit Veränderung">
               <figcaption>
-                <p class="screen-name">Die Woche</p>
-                <p class="screen-text">Diese Woche gegen die letzte, die Differenz pro Skill in Grün und jedes Laster mit seiner Veränderung. Der ganze Rückblick auf einem Screen.</p>
+                <strong>Die Woche</strong>
+                <span>Diese Woche gegen die letzte, die Differenz pro Skill in Grün und jedes Laster mit seiner Veränderung. Der ganze Rückblick auf einem Screen.</span>
               </figcaption>
-            </li>
-          </ul>
+            </figure></div>
         </div>
-      </div>
     </section>
-
-    <!-- ================= HOW IT RUNS ================= -->
-    <section id="how" class="on-deep">
-      <div class="wrap">
-        <div data-lang-content="en" class="active reveal">
-          <p class="kicker">In everyday use</p>
-          <h2 class="section-title">How a week with it runs</h2>
+<section id="how" tone="yin">
+        <div data-lang-content="en">
+          <p class="kick">In everyday use</p>
+          <h2>How a week with it runs</h2>
           <p class="lead">Set up once, then it’s a few taps a day. Entering things in the evening is the normal case, not the exception.</p>
-
-          <ol class="steps">
-            <li class="step">
-              <h3 class="h3">Set up skills and vices</h3>
+          <ol gem="steps">
+            <li>
+              <h3>Set up skills and vices</h3>
               <p>Up to 6 skills from 18 templates, up to 6 vices from 12 detox categories. That’s your board — narrow on purpose, so it stays readable.</p>
             </li>
-            <li class="step">
-              <h3 class="h3">Book time, count occurrences</h3>
+            <li>
+              <h3>Book time, count occurrences</h3>
               <p>Skills are booked in half-hour steps, vices are counted as occurrences. Select first, then book — a mis-tap costs one tap instead of a wrong entry.</p>
             </li>
-            <li class="step">
-              <h3 class="h3">EXP are simply the minutes</h3>
+            <li>
+              <h3>EXP are simply the minutes</h3>
               <p>Invested minutes are the EXP, so the system calibrates itself — nothing to weight, nothing to talk yourself into. The level curve gets steeper with every rank.</p>
             </li>
-            <li class="step">
-              <h3 class="h3">Monday, 4 a.m.: the week turns</h3>
+            <li>
+              <h3>Monday, 4 a.m.: the week turns</h3>
               <p>Review of the week behind you, a goal for the one ahead, seals for goals you hit, and bonus EXP for overtime. Your title words are redetermined here too.</p>
             </li>
-            <li class="step">
-              <h3 class="h3">Read it back on the device</h3>
+            <li>
+              <h3>Read it back on the device</h3>
               <p>Calendar heatmap, distribution across the hours of the day, split by skills and vices, and the trend over time — all rendered on the device itself.</p>
             </li>
           </ol>
         </div>
-
-        <div data-lang-content="de" class="reveal">
-          <p class="kicker">Im Alltag</p>
-          <h2 class="section-title">Wie eine Woche damit abläuft</h2>
+        <div data-lang-content="de" hidden>
+          <p class="kick">Im Alltag</p>
+          <h2>Wie eine Woche damit abläuft</h2>
           <p class="lead">Einmal einrichten, danach sind es ein paar Taps am Tag. Abends alles eintragen ist der Normalfall, nicht die Ausnahme.</p>
-
-          <ol class="steps">
-            <li class="step">
-              <h3 class="h3">Skills und Laster einrichten</h3>
+          <ol gem="steps">
+            <li>
+              <h3>Skills und Laster einrichten</h3>
               <p>Bis zu 6 Skills aus 18 Vorlagen, bis zu 6 Laster aus 12 Detox-Kategorien. Das ist dein Board — absichtlich schmal, damit es lesbar bleibt.</p>
             </li>
-            <li class="step">
-              <h3 class="h3">Zeit buchen, Vorkommnisse zählen</h3>
+            <li>
+              <h3>Zeit buchen, Vorkommnisse zählen</h3>
               <p>Skills werden in Halbstundenschritten gebucht, Laster als Vorkommnisse gezählt. Erst auswählen, dann buchen — ein Fehltreffer kostet einen Tap statt einer falschen Buchung.</p>
             </li>
-            <li class="step">
-              <h3 class="h3">EXP sind einfach die Minuten</h3>
+            <li>
+              <h3>EXP sind einfach die Minuten</h3>
               <p>Investierte Minuten sind die EXP, dadurch kalibriert sich das System selbst — nichts zu gewichten, nichts, wovon man sich überzeugen muss. Die Levelkurve wird mit jedem Rang steiler.</p>
             </li>
-            <li class="step">
-              <h3 class="h3">Montag, 4 Uhr: die Woche kippt</h3>
+            <li>
+              <h3>Montag, 4 Uhr: die Woche kippt</h3>
               <p>Rückblick auf die vergangene Woche, ein Ziel für die kommende, Siegel für erreichte Ziele und Bonus-EXP für Überstunden. Hier werden auch die Titelwörter neu bestimmt.</p>
             </li>
-            <li class="step">
-              <h3 class="h3">Auf dem Gerät nachlesen</h3>
+            <li>
+              <h3>Auf dem Gerät nachlesen</h3>
               <p>Kalender-Heatmap, Verteilung über die Tageszeit, Aufteilung nach Skills und Lastern und der Verlauf über die Zeit — alles direkt auf dem Gerät gezeichnet.</p>
             </li>
           </ol>
         </div>
-
-      </div>
     </section>
-
-    <!-- ================= FEATURES ================= -->
-    <section id="features">
-      <div class="wrap">
-        <div data-lang-content="en" class="active reveal">
-          <p class="kicker">Features</p>
-          <h2 class="section-title">What the firmware does</h2>
-
-          <div class="grid cols-2" style="margin-top:var(--sp-6)">
-            <article class="card">
-              <h3 class="h3">Skills &amp; vices</h3>
-              <p class="card-sub">The board</p>
+<section id="features">
+        <div data-lang-content="en">
+          <p class="kick">Features</p>
+          <h2>What the firmware does</h2>
+          <div gem="grid" style="--min:320px">
+            <div gem="card">
+              <h3>Skills &amp; vices</h3>
+              <p class="kick">The board</p>
               <ul>
                 <li>Up to 6 skills from 18 templates, booked in half-hour steps</li>
                 <li>Up to 6 vices from 12 detox categories, counted as occurrences</li>
                 <li>No cap on entering things later</li>
               </ul>
-            </article>
-
-            <article class="card">
-              <h3 class="h3">EXP &amp; levels</h3>
-              <p class="card-sub">The currency</p>
+            </div>
+            <div gem="card">
+              <h3>EXP &amp; levels</h3>
+              <p class="kick">The currency</p>
               <ul>
                 <li>EXP equal invested minutes — self-calibrating by design</li>
                 <li>A level curve that gets steeper with every rank</li>
                 <li>The level never drops</li>
               </ul>
-            </article>
-
-            <article class="card">
-              <h3 class="h3">Earned titles</h3>
-              <p class="card-sub">Unlocked, then rebuilt weekly</p>
+            </div>
+            <div gem="card">
+              <h3>Earned titles</h3>
+              <p class="kick">Unlocked, then rebuilt weekly</p>
               <ul>
                 <li>From level 10: a noun from your strongest skill</li>
                 <li>From 18: a qualifier from the second strongest</li>
@@ -352,71 +262,64 @@
                 <li>The words are redetermined weekly — the level only unlocks the building blocks</li>
                 <li>Title history across 26 weeks</li>
               </ul>
-            </article>
-
-            <article class="card">
-              <h3 class="h3">The week</h3>
-              <p class="card-sub">Monday, 4 a.m.</p>
+            </div>
+            <div gem="card">
+              <h3>The week</h3>
+              <p class="kick">Monday, 4 a.m.</p>
               <ul>
                 <li>Review of the week just finished</li>
                 <li>A goal for the week ahead</li>
                 <li>Seals for goals you reached</li>
                 <li>Bonus EXP for overtime</li>
               </ul>
-            </article>
-
-            <article class="card">
-              <h3 class="h3">Display &amp; handling</h3>
-              <p class="card-sub">On the desk, day and night</p>
+            </div>
+            <div gem="card">
+              <h3>Display &amp; handling</h3>
+              <p class="kick">On the desk, day and night</p>
               <ul>
                 <li>Lock screen with time, level and title</li>
                 <li>Night mode with warmer colours, four brightness steps</li>
                 <li>German and English, 12- and 24-hour format</li>
                 <li>Select first, then book</li>
               </ul>
-            </article>
-
-            <article class="card">
-              <h3 class="h3">Network &amp; data</h3>
-              <p class="card-sub">Yours, and staying here</p>
+            </div>
+            <div gem="card">
+              <h3>Network &amp; data</h3>
+              <p class="kick">Yours, and staying here</p>
               <ul>
                 <li>Wi-Fi setup through its own captive portal on your phone</li>
                 <li>Time via NTP, reachable at <code>lifebar.local</code></li>
                 <li>Event log with timestamps, exportable as CSV</li>
                 <li>Analytics page served by the device: calendar heatmap, time-of-day distribution, split by skills and vices, trend</li>
               </ul>
-            </article>
+            </div>
           </div>
         </div>
-
-        <div data-lang-content="de" class="reveal">
-          <p class="kicker">Funktionen</p>
-          <h2 class="section-title">Was die Firmware kann</h2>
-
-          <div class="grid cols-2" style="margin-top:var(--sp-6)">
-            <article class="card">
-              <h3 class="h3">Skills &amp; Laster</h3>
-              <p class="card-sub">Das Board</p>
+        <div data-lang-content="de" hidden>
+          <p class="kick">Funktionen</p>
+          <h2>Was die Firmware kann</h2>
+          <div gem="grid" style="--min:320px">
+            <div gem="card">
+              <h3>Skills &amp; Laster</h3>
+              <p class="kick">Das Board</p>
               <ul>
                 <li>Bis zu 6 Skills aus 18 Vorlagen, gebucht in Halbstundenschritten</li>
                 <li>Bis zu 6 Laster aus 12 Detox-Kategorien, gezählt als Vorkommnisse</li>
                 <li>Keine Obergrenzen beim Nachtragen</li>
               </ul>
-            </article>
-
-            <article class="card">
-              <h3 class="h3">EXP &amp; Level</h3>
-              <p class="card-sub">Die Währung</p>
+            </div>
+            <div gem="card">
+              <h3>EXP &amp; Level</h3>
+              <p class="kick">Die Währung</p>
               <ul>
                 <li>EXP entsprechen investierten Minuten — dadurch selbstkalibrierend</li>
                 <li>Levelkurve, die mit jedem Rang steiler wird</li>
                 <li>Das Level sinkt nie</li>
               </ul>
-            </article>
-
-            <article class="card">
-              <h3 class="h3">Verdiente Titel</h3>
-              <p class="card-sub">Freigeschaltet, wöchentlich neu gebaut</p>
+            </div>
+            <div gem="card">
+              <h3>Verdiente Titel</h3>
+              <p class="kick">Freigeschaltet, wöchentlich neu gebaut</p>
               <ul>
                 <li>Ab Level 10: ein Nomen aus dem stärksten Skill</li>
                 <li>Ab 18: ein Bestimmungswort aus dem zweitstärksten</li>
@@ -424,203 +327,159 @@
                 <li>Die Wörter werden wöchentlich neu bestimmt — das Level schaltet nur die Bausteine frei</li>
                 <li>Titelchronik über 26 Wochen</li>
               </ul>
-            </article>
-
-            <article class="card">
-              <h3 class="h3">Die Woche</h3>
-              <p class="card-sub">Montag, 4 Uhr</p>
+            </div>
+            <div gem="card">
+              <h3>Die Woche</h3>
+              <p class="kick">Montag, 4 Uhr</p>
               <ul>
                 <li>Rückblick auf die vergangene Woche</li>
                 <li>Ziel für die kommende</li>
                 <li>Siegel für erreichte Ziele</li>
                 <li>Bonus-EXP für Überstunden</li>
               </ul>
-            </article>
-
-            <article class="card">
-              <h3 class="h3">Anzeige &amp; Bedienung</h3>
-              <p class="card-sub">Auf dem Tisch, Tag und Nacht</p>
+            </div>
+            <div gem="card">
+              <h3>Anzeige &amp; Bedienung</h3>
+              <p class="kick">Auf dem Tisch, Tag und Nacht</p>
               <ul>
                 <li>Lockscreen mit Uhrzeit, Level und Titel</li>
                 <li>Nachtmodus mit wärmeren Farben, vierstufige Helligkeit</li>
                 <li>Deutsch und Englisch, 12- und 24-Stunden-Format</li>
                 <li>Erst auswählen, dann buchen</li>
               </ul>
-            </article>
-
-            <article class="card">
-              <h3 class="h3">Netzwerk &amp; Daten</h3>
-              <p class="card-sub">Deine, und sie bleiben hier</p>
+            </div>
+            <div gem="card">
+              <h3>Netzwerk &amp; Daten</h3>
+              <p class="kick">Deine, und sie bleiben hier</p>
               <ul>
                 <li>WLAN-Einrichtung über ein eigenes Captive Portal am Handy</li>
                 <li>Zeit per NTP, erreichbar unter <code>lifebar.local</code></li>
                 <li>Ereignisprotokoll mit Zeitstempel, als CSV abrufbar</li>
                 <li>Auswertungsseite direkt vom Gerät: Kalender-Heatmap, Tageszeit-Verteilung, Verteilung nach Skills und Lastern, Verlauf</li>
               </ul>
-            </article>
+            </div>
           </div>
         </div>
-      </div>
     </section>
-
-    <!-- ================= PRINCIPLES ================= -->
-    <section id="principles">
-      <div class="wrap">
-        <div data-lang-content="en" class="active reveal">
-          <p class="kicker">Design principles</p>
-          <h2 class="section-title">Five decisions the whole thing rests on</h2>
-          <dl class="rows">
-            <div class="row">
+<section id="principles">
+        <div data-lang-content="en">
+          <p class="kick">Design principles</p>
+          <h2>Five decisions the whole thing rests on</h2>
+          <dl class="data">
+            <div>
               <dt>Time is the only currency</dt>
               <dd>Nothing else is counted. If you scatter yourself, you see it immediately.</dd>
             </div>
-            <div class="row">
+            <div>
               <dt>Vices cost no EXP</dt>
               <dd>Honesty has to stay cheap. Otherwise you don’t enter it — and then the data is worthless.</dd>
             </div>
-            <div class="row">
+            <div>
               <dt>The level never drops</dt>
               <dd>Stopping tracking must not delete progress.</dd>
             </div>
-            <div class="row">
+            <div>
               <dt>No cap on entering things later</dt>
               <dd>Filling in the evening is the normal case, not the exception.</dd>
             </div>
-            <div class="row">
+            <div>
               <dt>Select first, then book</dt>
               <dd>A mis-tap costs one tap instead of a wrong entry.</dd>
             </div>
           </dl>
         </div>
-
-        <div data-lang-content="de" class="reveal">
-          <p class="kicker">Gestaltungsprinzipien</p>
-          <h2 class="section-title">Fünf Entscheidungen, auf denen alles steht</h2>
-          <dl class="rows">
-            <div class="row">
+        <div data-lang-content="de" hidden>
+          <p class="kick">Gestaltungsprinzipien</p>
+          <h2>Fünf Entscheidungen, auf denen alles steht</h2>
+          <dl class="data">
+            <div>
               <dt>Zeit ist die einzige Währung</dt>
               <dd>Es wird nichts anderes gezählt. Wer sich verzettelt, sieht es sofort.</dd>
             </div>
-            <div class="row">
+            <div>
               <dt>Laster kosten keine EXP</dt>
               <dd>Ehrlichkeit muss billig bleiben, sonst trägt man sie nicht ein — und dann sind die Daten wertlos.</dd>
             </div>
-            <div class="row">
+            <div>
               <dt>Das Level sinkt nie</dt>
               <dd>Aufhören zu tracken darf keinen Fortschritt löschen.</dd>
             </div>
-            <div class="row">
+            <div>
               <dt>Keine Obergrenzen beim Nachtragen</dt>
               <dd>Abends alles eintragen ist der Normalfall, nicht die Ausnahme.</dd>
             </div>
-            <div class="row">
+            <div>
               <dt>Erst auswählen, dann buchen</dt>
               <dd>Ein Fehltreffer kostet einen Tap statt einer falschen Buchung.</dd>
             </div>
           </dl>
         </div>
-      </div>
     </section>
-
-    <!-- ================= STATUS ================= -->
-    <section id="build" class="on-deep">
-      <div class="wrap">
-        <div class="split">
+<section id="build" tone="yin">
+        <div gem="split">
           <div>
-            <div data-lang-content="en" class="active reveal">
-              <p class="kicker">Status · Build it yourself</p>
-              <h2 class="section-title">In daily use – and open to rebuild</h2>
-              <div class="lead">
+            <div data-lang-content="en">
+              <p class="kick">Status · Build it yourself</p>
+              <h2>In daily use – and open to rebuild</h2>
+              <div>
                 <p>The LifeBar runs on my desk every day. Firmware, case files and documentation are public on GitHub, so you can build your own today.</p>
                 <p>Up next: sounds, proper backlight control, and analytics on the computer as well as on the device. A ready-built version is not available yet.</p>
               </div>
-              <ul class="pill-list">
-                <li class="pill status is-live">In daily use</li>
-                <li class="pill">Open source</li>
-                <li class="pill">Case designed in Fusion 360</li>
-              </ul>
+              <div gem="row">
+                <span gem="chip">In daily use</span>
+                <span gem="chip">Open source</span>
+                <span gem="chip">Case designed in Fusion 360</span>
+              </div>
             </div>
-            <div data-lang-content="de" class="reveal">
-              <p class="kicker">Stand · Selbst bauen</p>
-              <h2 class="section-title">Täglich im Einsatz – und offen zum Nachbauen</h2>
-              <div class="lead">
+            <div data-lang-content="de" hidden>
+              <p class="kick">Stand · Selbst bauen</p>
+              <h2>Täglich im Einsatz – und offen zum Nachbauen</h2>
+              <div>
                 <p>Die LifeBar läuft jeden Tag auf meinem Schreibtisch. Firmware, Gehäusedateien und Doku sind öffentlich auf GitHub – du kannst dir heute deine eigene bauen.</p>
                 <p>Als Nächstes: Töne, echte Backlight-Steuerung und die Auswertung auch auf dem Rechner statt nur auf dem Gerät. Eine fertig gebaute Version gibt es noch nicht.</p>
               </div>
-              <ul class="pill-list">
-                <li class="pill status is-live">Täglich im Einsatz</li>
-                <li class="pill">Open Source</li>
-                <li class="pill">Gehäuse aus Fusion 360</li>
-              </ul>
+              <div gem="row">
+                <span gem="chip">Täglich im Einsatz</span>
+                <span gem="chip">Open Source</span>
+                <span gem="chip">Gehäuse aus Fusion 360</span>
+              </div>
             </div>
-
-            <div class="btn-row">
-              <a class="btn primary" href="https://github.com/DesignStraub/lifebar" target="_blank" rel="noopener" data-i18n="lbCtaRepo">Repository on GitHub</a>
-              <a class="btn" href="tools.html" data-i18n="lbCtaTools">Roadmap</a>
+            <div gem="row" class="after">
+              <a href="https://github.com/DesignStraub/lifebar" target="_blank" rel="noopener" data-i18n="lbCtaRepo" gem="button">Repository on GitHub</a>
+              <a href="tools.html" data-i18n="lbCtaTools" gem="ghost">Roadmap</a>
             </div>
           </div>
-
-          <div class="reveal">
-            <ol class="steps" style="margin-top:0">
-              <li class="step">
-                <h3 class="h3" data-i18n="bStep1Title">The board</h3>
+          <div>
+            <ol gem="steps">
+              <li>
+                <h3 data-i18n="bStep1Title">The board</h3>
                 <p data-i18n="bStep1Text">Waveshare ESP32-S3 with the 3.49″ bar display (172 × 640, touch).</p>
               </li>
-              <li class="step">
-                <h3 class="h3" data-i18n="bStep2Title">The case</h3>
+              <li>
+                <h3 data-i18n="bStep2Title">The case</h3>
                 <p data-i18n="bStep2Text">Print it from the files in the repository – designed in Fusion 360.</p>
               </li>
-              <li class="step">
-                <h3 class="h3" data-i18n="bStep3Title">The firmware</h3>
+              <li>
+                <h3 data-i18n="bStep3Title">The firmware</h3>
                 <p data-i18n="bStep3Text">Flash it over USB-C, connect Wi-Fi through the device’s own portal – done. No account.</p>
               </li>
             </ol>
           </div>
         </div>
-      </div>
     </section>
+</main>
 
-  </main>
+<footer>
+  <div gem="grid" style="--min:200px">
+    <div><h3>One Planet, One Humanity</h3><p data-de="Robotik, Prototypen, Werkzeuge und 3D-Design aus Aachen.">Robotics, prototypes, tools and 3D design from Aachen.</p><p>© <span data-year>2026</span> OneHumanity Labs · MorphicMoons, Aachen</p><p><span data-de="Gebaut mit">Built with</span> <a href="https://designstraub.github.io/gem-css/">GEM CSS</a></p></div>
+    <nav aria-label="Projects" data-de-aria-label="Projekte"><h4 data-de="Projekte">Projects</h4><p><a href="yusu.html">Yusu</a><br><a href="os.html">One Humanity OS</a><br><a href="tools.html" data-de="Alle Projekte">All projects</a><br><a href="nachrichten.html" lang="de">Nachrichten ohne Alarm</a><br><a href="tools.html#archiv" data-de="Archiv &amp; Historie">Archive &amp; history</a><br><a href="galerie.html" data-de="3D-Galerie">3D gallery</a></p></nav>
+    <nav aria-label="Open" data-de-aria-label="Offen"><h4 data-de="Offen">Open</h4><p><a href="https://www.youtube.com/@OneHumanityLab">YouTube</a><br><a href="https://github.com/DesignStraub">GitHub</a><br><a href="https://makerworld.com/@MarcelloStr">MakerWorld</a><br><a href="https://onehumanity.itch.io">itch.io</a></p></nav>
+    <nav aria-label="Legal" data-de-aria-label="Rechtliches"><h4 data-de="Rechtliches">Legal</h4><p><a href="impressum.html" data-de="Impressum">Legal notice</a><br><a href="datenschutz.html" data-de="Datenschutz">Privacy</a></p></nav>
+  </div>
+</footer>
+<button gem="top"></button>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <svg width="26" height="26" class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>
-        <strong class="manifest">One Planet, One Humanity</strong>
-        <span class="small" data-i18n="footerTagline">Robotics, prototypes, tools and 3D design from Aachen.</span>
-        <span class="small">© <span data-year>2026</span> OneHumanity Labs · MorphicMoons, Aachen</span>
-      </div>
-      <div class="footer-cols">
-        <div class="footer-col">
-          <h2 data-i18n="footerProjects">Projects</h2>
-          <ul class="footer-nav">
-            <li><a href="yusu.html">Robotics · Yusu</a></li>
-            <li><a href="index.html#tools">Tools</a></li>
-            <li><a href="index.html#design" data-i18n="navDesign">3D design</a></li>
-            <li><a href="tools.html#archiv" data-i18n="footerArchive">Archive &amp; history</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h2 data-i18n="footerOpen">Open</h2>
-          <ul class="footer-nav">
-            <li><a href="https://www.youtube.com/@OneHumanityLab" target="_blank" rel="noopener">YouTube · One Humanity Lab</a></li>
-            <li><a href="https://github.com/DesignStraub" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a href="https://makerworld.com/@MarcelloStr" target="_blank" rel="noopener">MakerWorld</a></li>
-            <li><a href="https://onehumanity.itch.io" target="_blank" rel="noopener">itch.io</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h2 data-i18n="footerLegal">Legal</h2>
-          <ul class="footer-nav">
-            <li><a href="impressum.html" data-i18n="navLegal">Legal notice</a></li>
-            <li><a href="datenschutz.html" data-i18n="navPrivacy">Privacy</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script>
+<script>
     window.OH_I18N = {
       de: {
         lbHeroCaption: 'Der Skills-Screen auf dem laufenden Prototyp.',
@@ -651,8 +510,9 @@
         bStep3Text: 'Flash it over USB-C, connect Wi-Fi through the device’s own portal – done. No account.'
       }
     };
-  </script>
-  <script src="assets/site.js?v=20261228a"></script>
-  <script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</script>
+<script src="assets/projects.data.js?v=20261228g"></script>
+<script src="assets/page.js?v=20261228g"></script>
+<script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

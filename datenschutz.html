@@ -1,74 +1,45 @@
 <!doctype html>
 <html lang="de" data-lang-fixed>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <title>Datenschutzerklärung — OneHumanity Labs / MorphicMoons</title>
-  <meta name="robots" content="index,follow">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#faf6ef" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d1219" media="(prefers-color-scheme: dark)">
-  <script>try{var t=localStorage.getItem('onehumanity-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-  <link rel="stylesheet" href="assets/site.css?v=20261220a">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/vendor/gem.js?v=0.9.0"></script>
+<script>try{var t=localStorage.getItem('onehumanity-theme');if(t)GEM.theme(t==='dark'?'yin':'yang')}catch(e){}</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Datenschutzerklärung — OneHumanity Labs / MorphicMoons</title>
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="assets/page.css?v=20261228g">
 </head>
-
-<body class="page">
-
-  <a class="visually-hidden" href="#main">Zum Inhalt</a>
-
-  <nav class="nav" id="nav">
-    <a href="index.html" class="brand" aria-label="OneHumanity Labs — home">
-      <svg width="26" height="26" class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>
-      <span class="title">OneHumanity <span class="suffix">Labs</span></span>
-    </a>
-
-    <div class="nav-actions">
-      <a class="nav-gallery-short" href="galerie.html" data-i18n="navGallery">3D gallery</a>
-      <div class="lang-menu" data-lang-menu>
-        <button type="button" class="lang-current" aria-haspopup="true" aria-expanded="false" aria-label="Language">
-          <span class="flag flag-en" aria-hidden="true"></span><span class="lang-code">EN</span>
-          <svg class="lang-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="lang-list" role="menu" hidden>
-          <button type="button" role="menuitemradio" data-lang="en"><span class="flag flag-en" aria-hidden="true"></span>English</button>
-          <button type="button" role="menuitemradio" data-lang="de"><span class="flag flag-de" aria-hidden="true"></span>Deutsch</button>
-        </div>
-      </div>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"
-              aria-label="Toggle light/dark" data-i18n-attr="aria-label:navTheme">
-        <svg width="20" height="20" class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="currentColor"/></svg>
-        <svg width="20" height="20" class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
-      </button>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"
-              aria-label="Menu" data-i18n-attr="aria-label:navMenu">
-        <span></span>
-      </button>
-    </div>
-
-    <div class="nav-links" id="nav-links">
-      <a class="nav-link" href="index.html#projekte" data-i18n="navProjects">Projects</a>
-      <a class="nav-link" href="tools.html" data-i18n="navAllProjects">All projects</a>
-      <a class="nav-link" href="index.html#mitmachen" data-i18n="navJoin">Take part</a>
-      <a class="nav-link" href="tools.html#archiv" data-i18n="navArchive">Archive</a>
-      <a class="nav-link nav-link-gallery" href="galerie.html" data-i18n="navGallery">3D gallery</a>
-    </div>
+<body>
+<header gem="bar">
+  <a href="index.html"><svg class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>OneHumanity Labs</a>
+  <nav>
+    <a href="yusu.html">Robotics</a>
+    <a href="tools.html" data-de="Prototypen">Prototypes</a>
+    <a href="nachrichten.html" hreflang="de" data-de="Nachrichten">News (DE)</a>
+    <a href="galerie.html" data-de="3D-Galerie">3D gallery</a>
   </nav>
+  <button gem="quiet" icon="search" commandfor="find" command="show-modal" aria-label="Search" data-de-aria-label="Suchen" tip="⌘K"></button>
+  <button gem="quiet" popovertarget="language" aria-label="Language" data-de-aria-label="Sprache"><span data-de="DE">EN</span></button>
+  <button gem="theme"></button>
+</header>
+<div popover gem="menu" id="language">
+  <button icon="flag-gb" data-lang="en">English</button>
+  <button icon="flag-de" data-lang="de">Deutsch</button>
+</div>
+<dialog gem="palette" id="find"></dialog>
 
-  <main id="main">
-    <section style="padding-top:calc(var(--nav-h) + var(--sp-7))">
-      <div class="wrap narrow">
-        <p class="kicker">Rechtliches</p>
-        <h1 class="h1" style="margin-bottom:var(--sp-3)">Datenschutzerklärung</h1>
-        <p class="small muted" style="margin-bottom:var(--sp-5)">Stand: 15.11.2026</p>
-
-        <div class="glass legal-doc">
+<main id="main">
+<section>
+      <div class="legal">
+        <p class="kick">Rechtliches</p>
+        <h1>Datenschutzerklärung</h1>
+        <p>Stand: 15.11.2026</p>
           <h2>1. Verantwortlicher</h2>
           <p><strong>Morphic Moons – Marcello Straub</strong><br>
             Augustastraße 2, 52070 Aachen, Deutschland<br>
             E-Mail: <a href="mailto:morphicmoons@protonmail.com">morphicmoons@protonmail.com</a></p>
-
           <h2>2. Hosting &amp; technische Protokolle</h2>
           <p>Die Website wird über <strong>GitHub Pages</strong> bereitgestellt (GitHub, Inc., USA). Optional wird ein
             CDN/Reverse-Proxy von <strong>Cloudflare</strong> (Cloudflare, Inc., USA) genutzt. Beim Aufruf der Seiten
@@ -76,7 +47,6 @@
             User-Agent).<br>
             <em>Rechtsgrundlage:</em> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse: stabile und sichere
             Bereitstellung).</p>
-
           <h2>3. Reichweitenmessung (GoatCounter)</h2>
           <p>Zur Zählung der Seitenaufrufe nutzen wir <strong>GoatCounter</strong> (goatcounter.com), einen
             Open-Source-Zähler. Erfasst werden nur die Seitenaufrufe (aufgerufene Seite, Datum, grobe Angaben wie
@@ -85,75 +55,42 @@
             Einwilligung nötig ist.</p>
           <p><em>Rechtsgrundlage:</em> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse: Kenntnis, wie oft die Seiten
             aufgerufen werden). Die Auswertung erfolgt nur als Gesamtzahl; einzelne Besucher sind nicht erkennbar.</p>
-
           <h2>4. Links zu anderen Plattformen</h2>
           <p>Bei Klick auf einen Link zu einer anderen Plattform (z. B. YouTube, GitHub, MakerWorld, itch.io) verlässt du
             unsere Seite. Für die dortige Datenverarbeitung sind die jeweiligen Anbieter verantwortlich (bitte die
             jeweiligen Datenschutzhinweise beachten).</p>
-
           <h2>5. Cookies / lokale Speicherung</h2>
           <p>Wir setzen keine Marketing-Cookies ein. Für die Sprachauswahl (DE/EN) wird ein technisch notwendiger
             Eintrag im <strong>localStorage</strong> deines Browsers gespeichert; er enthält ausschließlich die gewählte
             Sprache und keine personenbezogenen Daten. GitHub Pages bzw. Cloudflare können technisch notwendige
             Cookies/Identifier einsetzen (z. B. zur Auslieferung, Caching, Sicherheit).
             <br><em>Rechtsgrundlage:</em> Art. 6 Abs. 1 lit. f DSGVO.</p>
-
           <h2>6. Sicherheit</h2>
           <p>Die Seite ist ausschließlich über <strong>HTTPS</strong> erreichbar. Zur Missbrauchsabwehr können
             (zeitlich begrenzt) IP-basierte Schutzmechanismen eingesetzt werden.</p>
-
           <h2>7. Deine Rechte</h2>
           <p>Du hast die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit sowie
             Widerspruch (Art. 15–21 DSGVO). Außerdem besteht ein Beschwerderecht bei einer Aufsichtsbehörde, z. B. der
             <a href="https://www.ldi.nrw.de/" target="_blank" rel="noopener">LDI NRW</a>.</p>
-
           <h2>8. Empfänger / Übermittlungen</h2>
           <p>Im Rahmen der oben genannten Dienste kann es zu Übermittlungen in Drittländer (insb. USA/UK) kommen. Die
             Anbieter verwenden hierfür u. a. die EU-Standardvertragsklauseln (SCC).</p>
-        </div>
       </div>
     </section>
-  </main>
+</main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <svg width="26" height="26" class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>
-        <strong class="manifest">One Planet, One Humanity</strong>
-        <span class="small" data-i18n="footerTagline">Robotics, prototypes, tools and 3D design from Aachen.</span>
-        <span class="small">© <span data-year>2026</span> OneHumanity Labs · MorphicMoons, Aachen</span>
-      </div>
-      <div class="footer-cols">
-        <div class="footer-col">
-          <h2 data-i18n="footerProjects">Projects</h2>
-          <ul class="footer-nav">
-            <li><a href="yusu.html">Robotics · Yusu</a></li>
-            <li><a href="index.html#tools">Tools</a></li>
-            <li><a href="index.html#design" data-i18n="navDesign">3D design</a></li>
-            <li><a href="tools.html#archiv" data-i18n="footerArchive">Archive &amp; history</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h2 data-i18n="footerOpen">Open</h2>
-          <ul class="footer-nav">
-            <li><a href="https://www.youtube.com/@OneHumanityLab" target="_blank" rel="noopener">YouTube · One Humanity Lab</a></li>
-            <li><a href="https://github.com/DesignStraub" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a href="https://makerworld.com/@MarcelloStr" target="_blank" rel="noopener">MakerWorld</a></li>
-            <li><a href="https://onehumanity.itch.io" target="_blank" rel="noopener">itch.io</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h2 data-i18n="footerLegal">Legal</h2>
-          <ul class="footer-nav">
-            <li><a href="impressum.html" data-i18n="navLegal">Legal notice</a></li>
-            <li><a href="datenschutz.html" data-i18n="navPrivacy">Privacy</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </footer>
+<footer>
+  <div gem="grid" style="--min:200px">
+    <div><h3>One Planet, One Humanity</h3><p data-de="Robotik, Prototypen, Werkzeuge und 3D-Design aus Aachen.">Robotics, prototypes, tools and 3D design from Aachen.</p><p>© <span data-year>2026</span> OneHumanity Labs · MorphicMoons, Aachen</p><p><span data-de="Gebaut mit">Built with</span> <a href="https://designstraub.github.io/gem-css/">GEM CSS</a></p></div>
+    <nav aria-label="Projects" data-de-aria-label="Projekte"><h4 data-de="Projekte">Projects</h4><p><a href="yusu.html">Yusu</a><br><a href="os.html">One Humanity OS</a><br><a href="tools.html" data-de="Alle Projekte">All projects</a><br><a href="nachrichten.html" lang="de">Nachrichten ohne Alarm</a><br><a href="tools.html#archiv" data-de="Archiv &amp; Historie">Archive &amp; history</a><br><a href="galerie.html" data-de="3D-Galerie">3D gallery</a></p></nav>
+    <nav aria-label="Open" data-de-aria-label="Offen"><h4 data-de="Offen">Open</h4><p><a href="https://www.youtube.com/@OneHumanityLab">YouTube</a><br><a href="https://github.com/DesignStraub">GitHub</a><br><a href="https://makerworld.com/@MarcelloStr">MakerWorld</a><br><a href="https://onehumanity.itch.io">itch.io</a></p></nav>
+    <nav aria-label="Legal" data-de-aria-label="Rechtliches"><h4 data-de="Rechtliches">Legal</h4><p><a href="impressum.html" data-de="Impressum">Legal notice</a><br><a href="datenschutz.html" data-de="Datenschutz">Privacy</a></p></nav>
+  </div>
+</footer>
+<button gem="top"></button>
 
-  <script src="assets/site.js?v=20261228a"></script>
-  <script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="assets/projects.data.js?v=20261228g"></script>
+<script src="assets/page.js?v=20261228g"></script>
+<script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

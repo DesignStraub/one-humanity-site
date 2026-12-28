@@ -1,299 +1,240 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <title>Mode System Guide — OneHumanity Labs</title>
-  <meta name="description" content="A quiet guide for using the Mode System with more presence, less drift and one clear state at a time.">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#faf6ef" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d1219" media="(prefers-color-scheme: dark)">
-  <script>try{var t=localStorage.getItem('onehumanity-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-  <link rel="stylesheet" href="assets/site.css?v=20261220a">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/vendor/gem.js?v=0.9.0"></script>
+<script>try{var t=localStorage.getItem('onehumanity-theme');if(t)GEM.theme(t==='dark'?'yin':'yang')}catch(e){}</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Mode System Guide — OneHumanity Labs</title>
+<meta name="description" content="A quiet guide for using the Mode System with more presence, less drift and one clear state at a time.">
+<link rel="stylesheet" href="assets/page.css?v=20261228g">
 </head>
-
-<body class="page">
-
-  <a class="visually-hidden" href="#main">Skip to content</a>
-
-  <nav class="nav" id="nav">
-    <a href="index.html" class="brand" aria-label="OneHumanity Labs — home">
-      <svg width="26" height="26" class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>
-      <span class="title">OneHumanity <span class="suffix">Labs</span></span>
-    </a>
-
-    <div class="nav-actions">
-      <a class="nav-gallery-short" href="galerie.html" data-i18n="navGallery">3D gallery</a>
-      <div class="lang-menu" data-lang-menu>
-        <button type="button" class="lang-current" aria-haspopup="true" aria-expanded="false" aria-label="Language">
-          <span class="flag flag-en" aria-hidden="true"></span><span class="lang-code">EN</span>
-          <svg class="lang-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="lang-list" role="menu" hidden>
-          <button type="button" role="menuitemradio" data-lang="en"><span class="flag flag-en" aria-hidden="true"></span>English</button>
-          <button type="button" role="menuitemradio" data-lang="de"><span class="flag flag-de" aria-hidden="true"></span>Deutsch</button>
-        </div>
-      </div>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"
-              aria-label="Toggle light/dark" data-i18n-attr="aria-label:navTheme">
-        <svg width="20" height="20" class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="currentColor"/></svg>
-        <svg width="20" height="20" class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
-      </button>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"
-              aria-label="Menu" data-i18n-attr="aria-label:navMenu">
-        <span></span>
-      </button>
-    </div>
-
-    <div class="nav-links" id="nav-links">
-      <a class="nav-link" href="index.html#projekte" data-i18n="navProjects">Projects</a>
-      <a class="nav-link" href="tools.html" data-i18n="navAllProjects">All projects</a>
-      <a class="nav-link" href="index.html#mitmachen" data-i18n="navJoin">Take part</a>
-      <a class="nav-link" href="tools.html#archiv" data-i18n="navArchive">Archive</a>
-      <a class="nav-link nav-link-gallery" href="galerie.html" data-i18n="navGallery">3D gallery</a>
-    </div>
+<body>
+<header gem="bar">
+  <a href="index.html"><svg class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>OneHumanity Labs</a>
+  <nav>
+    <a href="yusu.html">Robotics</a>
+    <a href="tools.html" data-de="Prototypen">Prototypes</a>
+    <a href="nachrichten.html" hreflang="de" data-de="Nachrichten">News (DE)</a>
+    <a href="galerie.html" data-de="3D-Galerie">3D gallery</a>
   </nav>
+  <button gem="quiet" icon="search" commandfor="find" command="show-modal" aria-label="Search" data-de-aria-label="Suchen" tip="⌘K"></button>
+  <button gem="quiet" popovertarget="language" aria-label="Language" data-de-aria-label="Sprache"><span data-de="DE">EN</span></button>
+  <button gem="theme"></button>
+</header>
+<div popover gem="menu" id="language">
+  <button icon="flag-gb" data-lang="en">English</button>
+  <button icon="flag-de" data-lang="de">Deutsch</button>
+</div>
+<dialog gem="palette" id="find"></dialog>
 
-  <main id="main">
-
-    <header class="hero" id="top">
-      <span class="orb a" aria-hidden="true"></span>
-      <span class="orb b" aria-hidden="true"></span>
-
-      <div class="hero-inner">
-        <svg class="symbol reveal" viewBox="0 0 200 200" role="img" aria-label="Heart">
-          <path d="M62 96c0-18 14.3-33 31.9-33 9.2 0 17.5 4.7 23.1 12.1C122.6 67.7 131 63 140.1 63c17.6 0 31.9 15 31.9 33 0 39.3-55.8 64.6-55.8 64.6S62 135.3 62 96z" fill="currentColor"/>
+<main id="main">
+<section id="top" gem="hero">
+        <svg class="symbol reveal" viewbox="0 0 200 200" role="img" aria-label="Heart">
+          <path d="M62 96c0-18 14.3-33 31.9-33 9.2 0 17.5 4.7 23.1 12.1C122.6 67.7 131 63 140.1 63c17.6 0 31.9 15 31.9 33 0 39.3-55.8 64.6-55.8 64.6S62 135.3 62 96z" fill="currentColor">
         </svg>
-
-        <div data-lang-content="en" class="active reveal">
-          <p class="kicker">Mode System Guide</p>
-          <h1 class="h1">Choose one state. Stay in it consciously.</h1>
+        <div data-lang-content="en">
+          <p class="kick">Mode System Guide</p>
+          <h1>Choose one state. Stay in it consciously.</h1>
           <p class="lead">A quiet guide for more presence, less drift and one clear mode at a time.</p>
-          <p class="small muted" style="margin-top:var(--sp-3)">Not everything at once.</p>
+          <p>Not everything at once.</p>
         </div>
-        <div data-lang-content="de" class="reveal">
-          <p class="kicker">Mode System Guide</p>
-          <h1 class="h1">Wähle einen Zustand. Bleib bewusst darin.</h1>
+        <div data-lang-content="de" hidden>
+          <p class="kick">Mode System Guide</p>
+          <h1>Wähle einen Zustand. Bleib bewusst darin.</h1>
           <p class="lead">Ein ruhiger Guide für mehr Präsenz, weniger Drift und einen klaren Modus zur Zeit.</p>
-          <p class="small muted" style="margin-top:var(--sp-3)">Nicht alles gleichzeitig.</p>
+          <p>Nicht alles gleichzeitig.</p>
         </div>
-
-        <a href="#what-it-is" class="arrow-down reveal" aria-label="Scroll down"></a>
-      </div>
-    </header>
-
-    <!-- ================= WHAT IT IS ================= -->
-    <section id="what-it-is">
-      <div class="wrap">
-        <div data-lang-content="en" class="active reveal">
-          <p class="kicker">Start</p>
-          <h2 class="section-title">What this is</h2>
-          <div class="lead">
+    </section>
+<section id="what-it-is">
+        <div data-lang-content="en">
+          <p class="kick">Start</p>
+          <h2>What this is</h2>
+          <div>
             <p>The Mode System separates different kinds of energy into clearly chosen states. Instead of doing everything at once, you decide what state you are in and stay with it.</p>
             <p>One of the main problems today is constant switching. Messages, tabs, short videos, quick dopamine, unfinished thoughts. Multitasking feels normal, but it often leaves people fragmented, restless and mentally scattered.</p>
             <p>This system is a simple way to interrupt that pattern. It gives your attention a direction again. Less unconscious switching. Less inner friction. Less drift.</p>
           </div>
         </div>
-
-        <div data-lang-content="de" class="reveal">
-          <p class="kicker">Start</p>
-          <h2 class="section-title">Was das ist</h2>
-          <div class="lead">
+        <div data-lang-content="de" hidden>
+          <p class="kick">Start</p>
+          <h2>Was das ist</h2>
+          <div>
             <p>Das Mode System trennt verschiedene Arten von Energie in klar gewählte Zustände. Statt alles gleichzeitig zu tun, entscheidest du bewusst, in welchem Modus du gerade bist, und bleibst darin.</p>
             <p>Eines der größten Probleme heute ist ständiges Wechseln. Nachrichten, Tabs, kurze Videos, schneller Dopamin-Konsum, unfertige Gedanken. Multitasking wirkt normal, hinterlässt viele Menschen aber innerlich zersplittert, unruhig und mental verstreut.</p>
             <p>Dieses System ist ein einfacher Weg, genau dieses Muster zu unterbrechen. Es gibt deiner Aufmerksamkeit wieder eine Richtung. Weniger unbewusstes Wechseln. Weniger innere Reibung. Weniger Drift.</p>
           </div>
         </div>
-
-        <nav class="pill-list reveal" aria-label="Contents" style="margin-top:var(--sp-6)">
-          <a class="pill" href="#how-to-use" data-i18n="tocUse">How to use it</a>
-          <a class="pill" href="#modes" data-i18n="tocModes">The five modes</a>
-          <a class="pill" href="#why-it-works" data-i18n="tocWhy">Why it works</a>
-          <a class="pill" href="#tips" data-i18n="tocStart">Getting started</a>
-          <a class="pill" href="lifebar.html" data-i18n="tocLifebar">Combine with the LifeBar</a>
+        <nav aria-label="Contents" gem="row">
+          <a href="#how-to-use" data-i18n="tocUse" gem="ghost">How to use it</a>
+          <a href="#modes" data-i18n="tocModes" gem="ghost">The five modes</a>
+          <a href="#why-it-works" data-i18n="tocWhy" gem="ghost">Why it works</a>
+          <a href="#tips" data-i18n="tocStart" gem="ghost">Getting started</a>
+          <a href="lifebar.html" data-i18n="tocLifebar" gem="ghost">Combine with the LifeBar</a>
         </nav>
-      </div>
     </section>
-
-    <!-- ================= HOW TO USE ================= -->
-    <section id="how-to-use">
-      <div class="wrap">
-        <div data-lang-content="en" class="active reveal">
-          <p class="kicker">Use</p>
-          <h2 class="section-title">How to use it</h2>
-          <div class="lead">
+<section id="how-to-use">
+        <div data-lang-content="en">
+          <p class="kick">Use</p>
+          <h2>How to use it</h2>
+          <div>
             <p>Pick the card that matches your current intention. Place it into the Active Mode card. Let that become your state for now.</p>
             <p>When you feel yourself drifting, check the card. Are you still in that mode? If yes, stay. If not, switch consciously.</p>
           </div>
-          <p class="quote">You are allowed to do anything. Just not everything at once.</p>
+          <blockquote>You are allowed to do anything. Just not everything at once.</blockquote>
         </div>
-
-        <div data-lang-content="de" class="reveal">
-          <p class="kicker">Nutzung</p>
-          <h2 class="section-title">Wie du es nutzt</h2>
-          <div class="lead">
+        <div data-lang-content="de" hidden>
+          <p class="kick">Nutzung</p>
+          <h2>Wie du es nutzt</h2>
+          <div>
             <p>Nimm die Karte, die zu deiner aktuellen Absicht passt. Lege sie in die Active Mode Card. Lass genau das für den Moment dein Zustand sein.</p>
             <p>Wenn du merkst, dass du driftest, schau auf die Karte. Bist du noch in diesem Modus? Wenn ja, bleib. Wenn nicht, wechsle bewusst.</p>
           </div>
-          <p class="quote">Du darfst alles tun. Nur nicht alles gleichzeitig.</p>
+          <blockquote>Du darfst alles tun. Nur nicht alles gleichzeitig.</blockquote>
         </div>
-      </div>
     </section>
-
-    <!-- ================= MODES ================= -->
-    <section id="modes" class="on-deep">
-      <div class="wrap">
-        <div data-lang-content="en" class="active reveal">
-          <p class="kicker">Modes</p>
-          <h2 class="section-title">The five modes</h2>
-          <div class="grid cols-2" style="margin-top:var(--sp-6)">
-            <article class="card">
-              <h3 class="h3">Creator Mode</h3>
-              <p class="card-sub">Create. Express. Flow.</p>
+<section id="modes" tone="yin">
+        <div data-lang-content="en">
+          <p class="kick">Modes</p>
+          <h2>The five modes</h2>
+          <div gem="grid" style="--min:320px">
+            <div gem="card">
+              <h3>Creator Mode</h3>
+              <p class="kick">Create. Express. Flow.</p>
               <ul>
                 <li>Create content and ideas.</li>
                 <li>Social media is allowed when it supports creation.</li>
                 <li>Do not get stuck in overthinking.</li>
               </ul>
               <p>This mode is for expression, ideation and creative flow. It is not about consuming without direction. Social media can be part of this mode, but only when it helps you create, research, post or gather inspiration with intention.</p>
-            </article>
-            <article class="card">
-              <h3 class="h3">Builder Mode</h3>
-              <p class="card-sub">Structure. Execute. Finish.</p>
+            </div>
+            <div gem="card">
+              <h3>Builder Mode</h3>
+              <p class="kick">Structure. Execute. Finish.</p>
               <ul>
                 <li>Build and complete tasks.</li>
                 <li>No social media.</li>
                 <li>No new ideas while building.</li>
               </ul>
               <p>This mode is for execution. You are not here to explore endlessly. You are here to build, finish and move things forward. If a new idea appears, note it and return to the task instead of switching away.</p>
-            </article>
-            <article class="card">
-              <h3 class="h3">Human Mode</h3>
-              <p class="card-sub">Be present. Connect. Live.</p>
+            </div>
+            <div gem="card">
+              <h3>Human Mode</h3>
+              <p class="kick">Be present. Connect. Live.</p>
               <ul>
                 <li>Be with people. Talk. Listen. Eat consciously.</li>
                 <li>Let real life be enough for a moment.</li>
                 <li>No mindless scrolling.</li>
               </ul>
               <p>This mode brings you back into real life. Conversations, meals, walking, listening, being present with another person or with yourself. It is the opposite of drifting into your device while life is happening in front of you.</p>
-            </article>
-            <article class="card">
-              <h3 class="h3">Play Mode</h3>
-              <p class="card-sub">Enjoy. Relax. Immerse.</p>
+            </div>
+            <div gem="card">
+              <h3>Play Mode</h3>
+              <p class="kick">Enjoy. Relax. Immerse.</p>
               <ul>
                 <li>Stay with one activity.</li>
                 <li>No switching between apps, tabs, or distractions.</li>
                 <li>Stay immersed in what you chose for fun.</li>
               </ul>
               <p>This mode is for conscious enjoyment. Gaming, watching a film, a series, or simply relaxing with one chosen activity. The point is not stimulation at all costs. The point is staying with what you chose instead of splitting your attention across five things.</p>
-            </article>
-            <article class="card">
-              <h3 class="h3">Release Mode</h3>
-              <p class="card-sub">Feel. Release. Let go.</p>
+            </div>
+            <div gem="card">
+              <h3>Release Mode</h3>
+              <p class="kick">Feel. Release. Let go.</p>
               <ul>
                 <li>Consume consciously.</li>
                 <li>No judgment.</li>
                 <li>Chosen, not automatic.</li>
               </ul>
               <p>This mode is for stronger impulses and more intense forms of release. The goal is not to pretend those impulses do not exist. The goal is to make them conscious. What matters is that you choose it instead of sliding into it without noticing.</p>
-            </article>
+            </div>
           </div>
         </div>
-
-        <div data-lang-content="de" class="reveal">
-          <p class="kicker">Modi</p>
-          <h2 class="section-title">Die fünf Modi</h2>
-          <div class="grid cols-2" style="margin-top:var(--sp-6)">
-            <article class="card">
-              <h3 class="h3">Creator Mode</h3>
-              <p class="card-sub">Create. Express. Flow.</p>
+        <div data-lang-content="de" hidden>
+          <p class="kick">Modi</p>
+          <h2>Die fünf Modi</h2>
+          <div gem="grid" style="--min:320px">
+            <div gem="card">
+              <h3>Creator Mode</h3>
+              <p class="kick">Create. Express. Flow.</p>
               <ul>
                 <li>Erstelle Inhalte und Ideen.</li>
                 <li>Social Media ist erlaubt, wenn es dem Erschaffen dient.</li>
                 <li>Bleib nicht im Overthinking hängen.</li>
               </ul>
               <p>Dieser Modus ist für Ausdruck, Ideen und kreativen Flow gedacht. Es geht nicht darum, ziellos zu konsumieren. Social Media darf Teil dieses Modus sein, aber nur dann, wenn es dir beim Erschaffen, Recherchieren, Posten oder beim bewussten Sammeln von Inspiration hilft.</p>
-            </article>
-            <article class="card">
-              <h3 class="h3">Builder Mode</h3>
-              <p class="card-sub">Structure. Execute. Finish.</p>
+            </div>
+            <div gem="card">
+              <h3>Builder Mode</h3>
+              <p class="kick">Structure. Execute. Finish.</p>
               <ul>
                 <li>Baue und vollende Aufgaben.</li>
                 <li>Kein Social Media.</li>
                 <li>Keine neuen Ideen während du etwas fertigstellst.</li>
               </ul>
               <p>Dieser Modus ist für Umsetzung da. Du bist hier nicht, um endlos weiter zu erkunden. Du bist hier, um zu bauen, abzuschließen und Dinge voranzubringen. Wenn eine neue Idee auftaucht, notiere sie und geh zurück in die Aufgabe, statt direkt zu wechseln.</p>
-            </article>
-            <article class="card">
-              <h3 class="h3">Human Mode</h3>
-              <p class="card-sub">Be present. Connect. Live.</p>
+            </div>
+            <div gem="card">
+              <h3>Human Mode</h3>
+              <p class="kick">Be present. Connect. Live.</p>
               <ul>
                 <li>Sei präsent.</li>
                 <li>Verbinde dich mit Menschen.</li>
                 <li>Kein gedankenloses Scrollen.</li>
               </ul>
               <p>Dieser Modus bringt dich zurück ins echte Leben. Gespräche, Essen, Spazieren, Zuhören, Präsenz mit einem anderen Menschen oder mit dir selbst. Er ist das Gegenteil davon, in dein Gerät abzudriften, während das Leben direkt vor dir stattfindet.</p>
-            </article>
-            <article class="card">
-              <h3 class="h3">Play Mode</h3>
-              <p class="card-sub">Enjoy. Relax. Immerse.</p>
+            </div>
+            <div gem="card">
+              <h3>Play Mode</h3>
+              <p class="kick">Enjoy. Relax. Immerse.</p>
               <ul>
                 <li>Bleib bei einer Aktivität.</li>
                 <li>Kein Wechseln.</li>
                 <li>Bleib darin eingetaucht.</li>
               </ul>
               <p>Dieser Modus ist für bewussten Genuss da. Gaming, ein Film, eine Serie oder einfach eine gewählte Form von Entspannung. Es geht nicht um möglichst viel Reiz. Es geht darum, bei dem zu bleiben, was du gewählt hast, statt deine Aufmerksamkeit auf fünf Dinge gleichzeitig zu verteilen.</p>
-            </article>
-            <article class="card">
-              <h3 class="h3">Release Mode</h3>
-              <p class="card-sub">Feel. Release. Let go.</p>
+            </div>
+            <div gem="card">
+              <h3>Release Mode</h3>
+              <p class="kick">Feel. Release. Let go.</p>
               <ul>
                 <li>Konsumiere bewusst.</li>
                 <li>Ohne Verurteilung.</li>
                 <li>Gewählt, nicht automatisch.</li>
               </ul>
               <p>Dieser Modus ist für stärkere Impulse und intensivere Formen von Release gedacht. Es geht nicht darum, diese Impulse wegzudrücken. Es geht darum, sie bewusst zu machen. Entscheidend ist, dass du es wählst, statt unbemerkt hineinzurutschen.</p>
-            </article>
+            </div>
           </div>
         </div>
-      </div>
     </section>
-
-    <!-- ================= WHY ================= -->
-    <section id="why-it-works">
-      <div class="wrap">
-        <div data-lang-content="en" class="active reveal">
-          <p class="kicker">Why</p>
-          <h2 class="section-title">Why it works</h2>
-          <div class="lead">
+<section id="why-it-works">
+        <div data-lang-content="en">
+          <p class="kick">Why</p>
+          <h2>Why it works</h2>
+          <div>
             <p>Many people do not lack motivation. They leak attention. They start one thing, open another, drift away, and return with less energy than before.</p>
             <p>The Mode System gives each state a place. Creation has a place. Work has a place. Real life has a place. Play has a place. Release has a place too.</p>
             <p>When everything has a place, inner conflict gets quieter.</p>
           </div>
         </div>
-
-        <div data-lang-content="de" class="reveal">
-          <p class="kicker">Warum</p>
-          <h2 class="section-title">Warum es wirkt</h2>
-          <div class="lead">
+        <div data-lang-content="de" hidden>
+          <p class="kick">Warum</p>
+          <h2>Warum es wirkt</h2>
+          <div>
             <p>Viele Menschen haben nicht zu wenig Motivation. Sie verlieren Aufmerksamkeit. Sie fangen etwas an, öffnen etwas anderes, driften weg und kehren mit weniger Energie zurück.</p>
             <p>Das Mode System gibt jedem Zustand einen Platz. Erschaffen hat einen Platz. Arbeit hat einen Platz. Echtes Leben hat einen Platz. Spiel hat einen Platz. Auch Release hat einen Platz.</p>
             <p>Wenn alles einen Platz hat, wird der innere Konflikt leiser.</p>
           </div>
         </div>
-      </div>
     </section>
-
-    <!-- ================= TIPS ================= -->
-    <section id="tips">
-      <div class="wrap">
-        <div data-lang-content="en" class="active reveal">
-          <p class="kicker">Start</p>
-          <h2 class="section-title">Getting started</h2>
-          <div class="card">
-            <ul style="margin:0">
+<section id="tips">
+        <div data-lang-content="en">
+          <p class="kick">Start</p>
+          <h2>Getting started</h2>
+          <div gem="card">
+            <ul>
               <li>Do not try to be perfect on day one.</li>
               <li>Choose a mode and stay with it for a real block of time.</li>
               <li>If you drift, do not judge yourself. Just notice it.</li>
@@ -302,12 +243,11 @@
             </ul>
           </div>
         </div>
-
-        <div data-lang-content="de" class="reveal">
-          <p class="kicker">Start</p>
-          <h2 class="section-title">Einstieg</h2>
-          <div class="card">
-            <ul style="margin:0">
+        <div data-lang-content="de" hidden>
+          <p class="kick">Start</p>
+          <h2>Einstieg</h2>
+          <div gem="card">
+            <ul>
               <li>Versuche nicht, am ersten Tag perfekt zu sein.</li>
               <li>Wähle einen Modus und bleib für einen echten Block darin.</li>
               <li>Wenn du driftest, verurteile dich nicht. Nimm es einfach wahr.</li>
@@ -316,55 +256,24 @@
             </ul>
           </div>
         </div>
-
-        <div class="btn-row reveal">
-          <a class="btn primary" href="lifebar.html" data-i18n="guideLifebar">Combine with the LifeBar</a>
-          <a class="btn" href="tools.html" data-i18n="guideTools">All projects</a>
+        <div gem="row" class="after">
+          <a href="lifebar.html" data-i18n="guideLifebar" gem="button">Combine with the LifeBar</a>
+          <a href="tools.html" data-i18n="guideTools" gem="ghost">All projects</a>
         </div>
-      </div>
     </section>
+</main>
 
-  </main>
+<footer>
+  <div gem="grid" style="--min:200px">
+    <div><h3>One Planet, One Humanity</h3><p data-de="Robotik, Prototypen, Werkzeuge und 3D-Design aus Aachen.">Robotics, prototypes, tools and 3D design from Aachen.</p><p>© <span data-year>2026</span> OneHumanity Labs · MorphicMoons, Aachen</p><p><span data-de="Gebaut mit">Built with</span> <a href="https://designstraub.github.io/gem-css/">GEM CSS</a></p></div>
+    <nav aria-label="Projects" data-de-aria-label="Projekte"><h4 data-de="Projekte">Projects</h4><p><a href="yusu.html">Yusu</a><br><a href="os.html">One Humanity OS</a><br><a href="tools.html" data-de="Alle Projekte">All projects</a><br><a href="nachrichten.html" lang="de">Nachrichten ohne Alarm</a><br><a href="tools.html#archiv" data-de="Archiv &amp; Historie">Archive &amp; history</a><br><a href="galerie.html" data-de="3D-Galerie">3D gallery</a></p></nav>
+    <nav aria-label="Open" data-de-aria-label="Offen"><h4 data-de="Offen">Open</h4><p><a href="https://www.youtube.com/@OneHumanityLab">YouTube</a><br><a href="https://github.com/DesignStraub">GitHub</a><br><a href="https://makerworld.com/@MarcelloStr">MakerWorld</a><br><a href="https://onehumanity.itch.io">itch.io</a></p></nav>
+    <nav aria-label="Legal" data-de-aria-label="Rechtliches"><h4 data-de="Rechtliches">Legal</h4><p><a href="impressum.html" data-de="Impressum">Legal notice</a><br><a href="datenschutz.html" data-de="Datenschutz">Privacy</a></p></nav>
+  </div>
+</footer>
+<button gem="top"></button>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <svg width="26" height="26" class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>
-        <strong class="manifest">One Planet, One Humanity</strong>
-        <span class="small" data-i18n="footerTagline">Robotics, prototypes, tools and 3D design from Aachen.</span>
-        <span class="small">© <span data-year>2026</span> OneHumanity Labs · MorphicMoons, Aachen</span>
-      </div>
-      <div class="footer-cols">
-        <div class="footer-col">
-          <h2 data-i18n="footerProjects">Projects</h2>
-          <ul class="footer-nav">
-            <li><a href="yusu.html">Robotics · Yusu</a></li>
-            <li><a href="index.html#tools">Tools</a></li>
-            <li><a href="index.html#design" data-i18n="navDesign">3D design</a></li>
-            <li><a href="tools.html#archiv" data-i18n="footerArchive">Archive &amp; history</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h2 data-i18n="footerOpen">Open</h2>
-          <ul class="footer-nav">
-            <li><a href="https://www.youtube.com/@OneHumanityLab" target="_blank" rel="noopener">YouTube · One Humanity Lab</a></li>
-            <li><a href="https://github.com/DesignStraub" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a href="https://makerworld.com/@MarcelloStr" target="_blank" rel="noopener">MakerWorld</a></li>
-            <li><a href="https://onehumanity.itch.io" target="_blank" rel="noopener">itch.io</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h2 data-i18n="footerLegal">Legal</h2>
-          <ul class="footer-nav">
-            <li><a href="impressum.html" data-i18n="navLegal">Legal notice</a></li>
-            <li><a href="datenschutz.html" data-i18n="navPrivacy">Privacy</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script>
+<script>
     window.OH_I18N = {
       de: {
         tocUse: 'Wie du es nutzt',
@@ -385,8 +294,9 @@
         guideTools: 'All projects'
       }
     };
-  </script>
-  <script src="assets/site.js?v=20261228a"></script>
-  <script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</script>
+<script src="assets/projects.data.js?v=20261228g"></script>
+<script src="assets/page.js?v=20261228g"></script>
+<script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
