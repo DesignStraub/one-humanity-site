@@ -1,169 +1,94 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <title>Alle Projekte — OneHumanity Labs</title>
-  <meta name="description" content="Alle Projekte von OneHumanity Labs mit ihrem aktuellen Stand: Robotik, Prototypen, Werkzeuge, 3D-Design – und das Archiv.">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#faf6ef" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d1219" media="(prefers-color-scheme: dark)">
-  <script>try{var t=localStorage.getItem('onehumanity-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-  <link rel="stylesheet" href="assets/site.css?v=20261220a">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/vendor/gem.js?v=0.9.0"></script>
+<script>try{var t=localStorage.getItem('onehumanity-theme');if(t)GEM.theme(t==='dark'?'yin':'yang')}catch(e){}</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Alle Projekte — OneHumanity Labs</title>
+<meta name="description" content="Alle Projekte von OneHumanity Labs mit ihrem aktuellen Stand: Robotik, Prototypen, Werkzeuge, 3D-Design – und das Archiv.">
+<link rel="stylesheet" href="assets/page.css?v=20261228g">
 </head>
-
-<body class="page">
-
-  <a class="visually-hidden" href="#main">Skip to content</a>
-
-  <nav class="nav" id="nav">
-    <a href="index.html" class="brand" aria-label="OneHumanity Labs — home">
-      <svg width="26" height="26" class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>
-      <span class="title">OneHumanity <span class="suffix">Labs</span></span>
-    </a>
-
-    <div class="nav-actions">
-      <a class="nav-gallery-short" href="galerie.html" data-i18n="navGallery">3D gallery</a>
-      <div class="lang-menu" data-lang-menu>
-        <button type="button" class="lang-current" aria-haspopup="true" aria-expanded="false" aria-label="Language">
-          <span class="flag flag-en" aria-hidden="true"></span><span class="lang-code">EN</span>
-          <svg class="lang-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="lang-list" role="menu" hidden>
-          <button type="button" role="menuitemradio" data-lang="en"><span class="flag flag-en" aria-hidden="true"></span>English</button>
-          <button type="button" role="menuitemradio" data-lang="de"><span class="flag flag-de" aria-hidden="true"></span>Deutsch</button>
-        </div>
-      </div>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"
-              aria-label="Toggle light/dark" data-i18n-attr="aria-label:navTheme">
-        <svg width="20" height="20" class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="currentColor"/></svg>
-        <svg width="20" height="20" class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
-      </button>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"
-              aria-label="Menu" data-i18n-attr="aria-label:navMenu">
-        <span></span>
-      </button>
-    </div>
-
-    <div class="nav-links" id="nav-links">
-      <a class="nav-link" href="index.html#projekte" data-i18n="navProjects">Projects</a>
-      <a class="nav-link" href="tools.html" data-i18n="navAllProjects">All projects</a>
-      <a class="nav-link" href="index.html#mitmachen" data-i18n="navJoin">Take part</a>
-      <a class="nav-link" href="tools.html#archiv" data-i18n="navArchive">Archive</a>
-      <a class="nav-link nav-link-gallery" href="galerie.html" data-i18n="navGallery">3D gallery</a>
-    </div>
+<body>
+<header gem="bar">
+  <a href="index.html"><svg class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>OneHumanity Labs</a>
+  <nav>
+    <a href="yusu.html">Robotics</a>
+    <a href="tools.html" aria-current="page" data-de="Prototypen">Prototypes</a>
+    <a href="nachrichten.html" hreflang="de" data-de="Nachrichten">News (DE)</a>
+    <a href="galerie.html" data-de="3D-Galerie">3D gallery</a>
   </nav>
+  <button gem="quiet" icon="search" commandfor="find" command="show-modal" aria-label="Search" data-de-aria-label="Suchen" tip="⌘K"></button>
+  <button gem="quiet" popovertarget="language" aria-label="Language" data-de-aria-label="Sprache"><span data-de="DE">EN</span></button>
+  <button gem="theme"></button>
+</header>
+<div popover gem="menu" id="language">
+  <button icon="flag-gb" data-lang="en">English</button>
+  <button icon="flag-de" data-lang="de">Deutsch</button>
+</div>
+<dialog gem="palette" id="find"></dialog>
 
-  <main id="main">
-
-    <header class="hero" id="top">
-      <span class="orb b" aria-hidden="true"></span>
-      <div class="hero-inner">
-        <div data-lang-content="en" class="active reveal">
-          <p class="kicker">All projects</p>
-          <h1 class="h1">Every project, every stage.</h1>
+<main id="main">
+<section id="top" gem="hero">
+        <div data-lang-content="en">
+          <p class="kick">All projects</p>
+          <h1>Every project, every stage.</h1>
           <p class="lead">Robotics, prototypes, tools and 3D design: what is in use today, what is in development, and what comes next.</p>
         </div>
-        <div data-lang-content="de" class="reveal">
-          <p class="kicker">Alle Projekte</p>
-          <h1 class="h1">Jedes Projekt, jede Etappe.</h1>
+        <div data-lang-content="de" hidden>
+          <p class="kick">Alle Projekte</p>
+          <h1>Jedes Projekt, jede Etappe.</h1>
           <p class="lead">Robotik, Prototypen, Werkzeuge und 3D-Design: was heute im Einsatz ist, was gerade entsteht und was als Nächstes kommt.</p>
         </div>
-      </div>
-    </header>
-
-    <nav class="wrap chips jump" aria-label="Areas" data-i18n-attr="aria-label:jumpLabel">
-      <a class="chip" href="#robotics">Robotics</a>
-      <a class="chip" href="#tools">Tools</a>
-      <a class="chip" href="#design" data-i18n="navDesign">3D design</a>
-      <a class="chip" href="#games">Games</a>
-      <a class="chip" href="#archiv" data-i18n="navArchive">Archive</a>
+    </section>
+<nav class="jump" aria-label="Areas" data-de-aria-label="Bereiche">
+      <a href="#robotics">Robotics</a>
+      <a href="#tools">Tools</a>
+      <a href="#design" data-de="3D-Design">3D design</a>
+      <a href="#games">Games</a>
+      <a href="#archiv" data-de="Archiv">Archive</a>
     </nav>
-
-    <section id="robotics" aria-labelledby="robotics-title">
-      <div class="wrap">
-        <p class="kicker reveal">Robotics</p>
-        <h2 class="section-title reveal" id="robotics-title" data-i18n="tRob">Robots and machines.</h2>
-        <ol class="roadmap" data-projects="area:robotics" data-timeline></ol>
-      </div>
+<section id="robotics">
+        <p class="kick">Robotics</p>
+        <h2 data-i18n="tRob">Robots and machines.</h2>
+        <div data-projects="area:robotics"></div>
     </section>
-
-    <section id="tools" aria-labelledby="tools-title">
-      <div class="wrap">
-        <p class="kicker reveal">Tools</p>
-        <h2 class="section-title reveal" id="tools-title" data-i18n="tTools">Tools.</h2>
-        <ol class="roadmap" data-projects="area:tools" data-timeline></ol>
-      </div>
+<section id="tools">
+        <p class="kick">Tools</p>
+        <h2 data-i18n="tTools">Tools.</h2>
+        <div data-projects="area:tools"></div>
     </section>
-
-    <section id="design" aria-labelledby="design-title">
-      <div class="wrap">
-        <p class="kicker reveal">3D design</p>
-        <h2 class="section-title reveal" id="design-title" data-i18n="tDesign">Designs for the 3D printer.</h2>
-        <div class="grid cols-3" data-projects="cards:design" style="margin-top:var(--sp-5)"></div>
-      </div>
+<section id="design">
+        <p class="kick" data-de="3D-Design">3D design</p>
+        <h2 data-i18n="tDesign">Designs for the 3D printer.</h2>
+        <div data-projects="cards:design" gem="grid" style="--min:300px"></div>
     </section>
-
-    <section id="games" aria-labelledby="games-title">
-      <div class="wrap">
-        <p class="kicker reveal">Games</p>
-        <h2 class="section-title reveal" id="games-title" data-i18n="tGames">Games.</h2>
-        <ol class="roadmap" data-projects="area:games" data-timeline></ol>
-      </div>
+<section id="games">
+        <p class="kick">Games</p>
+        <h2 data-i18n="tGames">Games.</h2>
+        <div data-projects="area:games"></div>
     </section>
-
-    <section id="archiv" aria-labelledby="more-title">
-      <div class="wrap">
-        <p class="kicker reveal" data-i18n="moreKicker">Archive &amp; project history</p>
-        <h2 class="section-title reveal" id="more-title" data-i18n="moreTitle">Where it all started.</h2>
-        <p class="lead reveal" data-i18n="moreIntro">Earlier projects from the studio. Their pages stay online – including the Mode System guide that the QR code on the cards points to.</p>
-        <ol class="index-list reveal" data-projects="index:archive"></ol>
-      </div>
+<section id="archiv">
+        <p data-i18n="moreKicker" class="kick">Archive &amp; project history</p>
+        <h2 data-i18n="moreTitle">Where it all started.</h2>
+        <p data-i18n="moreIntro" class="lead">Earlier projects from the studio. Their pages stay online – including the Mode System guide that the QR code on the cards points to.</p>
+        <div data-projects="area:archive"></div>
     </section>
+</main>
 
-  </main>
+<footer>
+  <div gem="grid" style="--min:200px">
+    <div><h3>One Planet, One Humanity</h3><p data-de="Robotik, Prototypen, Werkzeuge und 3D-Design aus Aachen.">Robotics, prototypes, tools and 3D design from Aachen.</p><p>© <span data-year>2026</span> OneHumanity Labs · MorphicMoons, Aachen</p><p><span data-de="Gebaut mit">Built with</span> <a href="https://designstraub.github.io/gem-css/">GEM CSS</a></p></div>
+    <nav aria-label="Projects" data-de-aria-label="Projekte"><h4 data-de="Projekte">Projects</h4><p><a href="yusu.html">Yusu</a><br><a href="os.html">One Humanity OS</a><br><a href="tools.html" data-de="Alle Projekte">All projects</a><br><a href="nachrichten.html" lang="de">Nachrichten ohne Alarm</a><br><a href="tools.html#archiv" data-de="Archiv &amp; Historie">Archive &amp; history</a><br><a href="galerie.html" data-de="3D-Galerie">3D gallery</a></p></nav>
+    <nav aria-label="Open" data-de-aria-label="Offen"><h4 data-de="Offen">Open</h4><p><a href="https://www.youtube.com/@OneHumanityLab">YouTube</a><br><a href="https://github.com/DesignStraub">GitHub</a><br><a href="https://makerworld.com/@MarcelloStr">MakerWorld</a><br><a href="https://onehumanity.itch.io">itch.io</a></p></nav>
+    <nav aria-label="Legal" data-de-aria-label="Rechtliches"><h4 data-de="Rechtliches">Legal</h4><p><a href="impressum.html" data-de="Impressum">Legal notice</a><br><a href="datenschutz.html" data-de="Datenschutz">Privacy</a></p></nav>
+  </div>
+</footer>
+<button gem="top"></button>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <svg width="26" height="26" class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>
-        <strong class="manifest">One Planet, One Humanity</strong>
-        <span class="small" data-i18n="footerTagline">Robotics, prototypes, tools and 3D design from Aachen.</span>
-        <span class="small">© <span data-year>2026</span> OneHumanity Labs · MorphicMoons, Aachen</span>
-      </div>
-      <div class="footer-cols">
-        <div class="footer-col">
-          <h2 data-i18n="footerProjects">Projects</h2>
-          <ul class="footer-nav">
-            <li><a href="yusu.html">Robotics · Yusu</a></li>
-            <li><a href="index.html#tools">Tools</a></li>
-            <li><a href="index.html#design" data-i18n="navDesign">3D design</a></li>
-            <li><a href="tools.html#archiv" data-i18n="footerArchive">Archive &amp; history</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h2 data-i18n="footerOpen">Open</h2>
-          <ul class="footer-nav">
-            <li><a href="https://www.youtube.com/@OneHumanityLab" target="_blank" rel="noopener">YouTube · One Humanity Lab</a></li>
-            <li><a href="https://github.com/DesignStraub" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a href="https://makerworld.com/@MarcelloStr" target="_blank" rel="noopener">MakerWorld</a></li>
-            <li><a href="https://onehumanity.itch.io" target="_blank" rel="noopener">itch.io</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h2 data-i18n="footerLegal">Legal</h2>
-          <ul class="footer-nav">
-            <li><a href="impressum.html" data-i18n="navLegal">Legal notice</a></li>
-            <li><a href="datenschutz.html" data-i18n="navPrivacy">Privacy</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script>
+<script>
     window.OH_I18N = {
       de: {
         tRob: 'Roboter und Maschinen.',
@@ -184,10 +109,10 @@
         moreIntro: 'Earlier projects from the studio. Their pages stay online – including the Mode System guide that the QR code on the cards points to.'
       }
     };
-  </script>
-  <script src="assets/projects.data.js?v=20261225a"></script>
-  <script src="assets/projects.render.js?v=20261206a"></script>
-  <script src="assets/site.js?v=20261228a"></script>
-  <script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</script>
+<script src="assets/projects.data.js?v=20261228g"></script>
+<script src="assets/page.js?v=20261228g"></script>
+<script src="assets/tools.js?v=20261228g"></script>
+<script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

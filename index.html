@@ -1,398 +1,182 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <title>OneHumanity Labs — One Planet, One Humanity</title>
-  <meta name="description" content="OneHumanity Labs is a workshop for robotics and prototyping in Aachen. It builds Yusu, a companion robot that runs without the cloud, plus prototypes, tools and 3D designs. Open, local and made for people.">
-  <link rel="canonical" href="https://oneplanetonehumanity.com/">
-
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="OneHumanity Labs — One Planet, One Humanity">
-  <meta property="og:description" content="Yusu, a companion robot from Aachen – plus prototypes, tools and 3D designs. Robotics and prototyping, open, local and made for people.">
-  <meta property="og:image" content="https://oneplanetonehumanity.com/img/yusu-body-full.jpg">
-
-  <!-- links from the time the 3D gallery was the start page (/#kunst, /#project-yusu …) still lead into it -->
-  <script>(function(){var h=location.hash.slice(1);if(h==='os')return location.replace('os.html');if(/^(project-|kunst$|art$|apps$|online$|werkstatt$|workshop$|foyer$|start$|home$)/.test(h))location.replace('galerie.html#'+h);})();</script>
-
-  <link rel="stylesheet" href="assets/site.css?v=20261220a">
-  <link rel="stylesheet" href="assets/home.css?v=20261220b">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-  <script>try{var t=localStorage.getItem('onehumanity-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/vendor/gem.js?v=0.9.0"></script>
+<script>
+/* links from the time the 3D gallery was the start page (/#kunst, /#project-yusu …) still lead into it */
+(function(){var h=location.hash.slice(1);if(h==='os')return location.replace('os.html');if(/^(project-|kunst$|art$|apps$|online$|werkstatt$|workshop$|foyer$|start$|home$)/.test(h))location.replace('galerie.html#'+h)})();
+/* light and dark: same choice as on the other pages */
+try{var t=localStorage.getItem('onehumanity-theme');if(t)GEM.theme(t==='dark'?'yin':'yang')}catch(e){}
+</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>OneHumanity Labs — One Planet, One Humanity</title>
+<meta name="description" content="OneHumanity Labs is a workshop for robotics and prototyping in Aachen. It builds Yusu, a companion robot that runs without the cloud, plus prototypes, tools and 3D designs. Open, local and made for people.">
+<link rel="canonical" href="https://oneplanetonehumanity.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OneHumanity Labs — One Planet, One Humanity">
+<meta property="og:description" content="Yusu, a companion robot from Aachen – plus prototypes, tools and 3D designs. Robotics and prototyping, open, local and made for people.">
+<meta property="og:image" content="https://oneplanetonehumanity.com/img/yusu-body-full.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"OneHumanity Labs","url":"https://oneplanetonehumanity.com/","logo":"https://oneplanetonehumanity.com/apple-touch-icon.png","description":"Workshop for robotics and prototyping in Aachen, Germany.","founder":{"@type":"Person","name":"Marcello"},"address":{"@type":"PostalAddress","addressLocality":"Aachen","addressCountry":"DE"},"sameAs":["https://github.com/DesignStraub","https://www.youtube.com/@OneHumanityLab","https://makerworld.com/@MarcelloStr","https://onehumanity.itch.io"]}
+</script>
+<link rel="stylesheet" href="assets/page.css?v=20261228g">
+<style>
+/* Yusu's head as a turning cloud of dots behind the headline (assets/hero-dots.js) */
+#top { position: relative; isolation: isolate; overflow: clip; min-height: min(86svh, 860px); }
+#top h1 { max-width: 14ch; font-size: clamp(44px, 8vw, 104px); line-height: .98; letter-spacing: -.045em; }
+.hero-dots { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.6s; } .hero-dots.is-on { opacity: 1; } @media (max-width: 719px) { .hero-dots.is-on { opacity: .5; } }
+.facts h3 { margin-bottom: 4px; } .facts p { color: var(--ink-2); }
+.body { display: block; width: min(100%, 480px); height: auto; aspect-ratio: 3/5; object-fit: cover; margin-inline: auto; border-radius: 0; mix-blend-mode: lighten; }
+.real { display: grid; gap: 10px; }
+.real [gem=gallery] { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: none; margin: 0; }
+.real [gem=gallery] > * { width: 100%; max-width: none; } .real [gem=gallery] img { width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; }
+.real [gem=media] { width: 100%; max-width: none; margin: 0; }
+@media (min-width: 720px) { .real { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; } }
+#projekte [gem=card] h3 { margin-bottom: 6px; } #projekte [gem=card] [gem=chip] { margin-top: 14px; }
+#projekte [gem=card] > img { height: auto; aspect-ratio: 4/3; object-fit: cover; }
+.why .say { font-size: clamp(22px, 2.9vw, 36px); line-height: 1.32; font-weight: 600; letter-spacing: -.018em; max-width: 34em; text-wrap: wrap; }
+.sign { color: var(--ink-2); } #numbers { margin-top: 56px; }
+.walk { text-align: center; } .walk p { margin-inline: auto; }
+</style>
 </head>
-
-<body class="page home">
-
-  <a class="visually-hidden" href="#main">Skip to content</a>
-
-  <nav class="nav" id="nav">
-    <a href="#top" class="brand" aria-label="OneHumanity Labs — home">
-      <svg width="22" height="22" class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>
-      <span class="title">OneHumanity <span class="suffix">Labs</span></span>
-    </a>
-
-    <div class="nav-actions">
-      <a class="nav-gallery-short" href="galerie.html" data-i18n="navGallery">3D gallery</a>
-      <div class="lang-menu" data-lang-menu>
-        <button type="button" class="lang-current" aria-haspopup="true" aria-expanded="false" aria-label="Language">
-          <span class="flag flag-en" aria-hidden="true"></span><span class="lang-code">EN</span>
-          <svg class="lang-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="lang-list" role="menu" hidden>
-          <button type="button" role="menuitemradio" data-lang="en"><span class="flag flag-en" aria-hidden="true"></span>English</button>
-          <button type="button" role="menuitemradio" data-lang="de"><span class="flag flag-de" aria-hidden="true"></span>Deutsch</button>
-        </div>
-      </div>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"
-              aria-label="Toggle light/dark" data-i18n-attr="aria-label:navTheme">
-        <svg width="20" height="20" class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="currentColor"/></svg>
-        <svg width="20" height="20" class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
-      </button>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"
-              aria-label="Menu" data-i18n-attr="aria-label:navMenu">
-        <span></span>
-      </button>
-    </div>
-
-    <div class="nav-links" id="nav-links">
-      <a class="nav-link" href="#robotics">Robotics</a>
-      <a class="nav-link" href="#projekte" data-i18n="navMore">Prototypes</a>
-      <a class="nav-link" href="#ueber" data-i18n="navAbout">About</a>
-      <a class="nav-link" href="#mitmachen" data-i18n="navJoin">Take part</a>
-      <a class="nav-link" href="nachrichten.html" hreflang="de" data-i18n="navNews">News (DE)</a>
-      <a class="nav-link nav-link-gallery" href="galerie.html" data-i18n="navGallery">3D gallery</a>
-    </div>
+<body>
+<header gem="bar">
+  <a href="index.html"><svg class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>OneHumanity Labs</a>
+  <nav>
+    <a href="yusu.html">Robotics</a>
+    <a href="tools.html" data-de="Prototypen">Prototypes</a>
+    <a href="nachrichten.html" hreflang="de" data-de="Nachrichten">News (DE)</a>
+    <a href="galerie.html" data-de="3D-Galerie">3D gallery</a>
   </nav>
+  <button gem="quiet" icon="search" commandfor="find" command="show-modal" aria-label="Search" data-de-aria-label="Suchen" tip="⌘K"></button>
+  <button gem="quiet" popovertarget="language" aria-label="Language" data-de-aria-label="Sprache"><span data-de="DE">EN</span></button>
+  <button gem="theme"></button>
+</header>
+<div popover gem="menu" id="language">
+  <button icon="flag-gb" data-lang="en">English</button>
+  <button icon="flag-de" data-lang="de">Deutsch</button>
+</div>
+<dialog gem="palette" id="find"></dialog>
 
-  <main id="main">
+<main>
+  <section gem="hero" id="top" data-hero-dots="1.3">
+    <h1 data-de="Technik, die Menschen gehört.">Technology that belongs to people.</h1>
+    <p data-de="OneHumanity Labs ist eine Werkstatt für Robotik und Prototypen in Aachen. Wir bauen Technik, die ohne Cloud auskommt und den Menschen gehört, die sie benutzen – angefangen mit einem Roboter für zu Hause.">OneHumanity Labs is a workshop for robotics and prototyping in Aachen. We build technology that runs without the cloud and belongs to the people who use it – starting with a robot for the home.</p>
+    <div gem="row"><a gem="button" href="#robotics" data-de="Unseren Roboter kennenlernen">Meet our robot</a><a gem="ghost" href="galerie.html" icon="cube"><span data-de="3D-Galerie">3D gallery</span></a></div>
+  </section>
 
-    <!-- ================= HERO ================= -->
-    <header class="h-hero-wrap" id="top" data-hero-dots>
-      <div class="wrap">
-        <h1 class="home-title" data-i18n="heroTitle">Technology that belongs to people.</h1>
-        <p class="home-lead" data-i18n="heroLead">OneHumanity Labs is a workshop for robotics and prototyping in Aachen. We build technology that runs without the cloud and belongs to the people who use it – starting with a robot for the home.</p>
-        <a class="hero-down" href="#robotics" aria-label="Meet our robot" data-i18n-attr="aria-label:heroCtaRobot">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
+  <section id="robotics" tone="yin">
+    <span id="yusu"></span>
+    <div gem="split">
+      <div>
+        <p><span gem="chip" icon="robot">Robotics · <span data-de="In Entwicklung">In development</span></span></p>
+        <h2>Yusu</h2>
+        <p class="lead" data-de="Ein Begleiter, kein Diener.">A companion, not a servant.</p>
+        <div gem="grid" class="facts" style="--min:200px">
+          <div><h3 icon="wifi"><span data-de="Offline">Offline</span></h3><p data-de="Keine Cloud, kein Funk. Alles läuft auf dem Roboter.">No cloud, no radio. Everything runs on the robot.</p></div>
+          <div><h3 icon="eye"><span data-de="Sieht und hört">Sees and hears</span></h3><p data-de="Gesichter, Licht und Sprache – erkannt auf dem Gerät.">Faces, light and speech – recognised on the device.</p></div>
+          <div><h3 icon="smile"><span data-de="Hat eine Stimmung">Has a mood</span></h3><p data-de="Bildet eine eigene Stimmung und zeigt sie mit leuchtenden Augen.">Forms its own mood and shows it with glowing eyes.</p></div>
+          <div><h3 icon="layers"><span data-de="Modular">Modular</span></h3><p data-de="Etwa 1,1 m groß, gebaut in Modulen – zuerst der Kopf.">About 1.1 m tall, built in modules – the head comes first.</p></div>
+        </div>
+        <div gem="row" style="margin-top:32px"><a gem="button" href="yusu.html" icon="arrow-right"><span data-de="Alles über Yusu">Everything about Yusu</span></a><a gem="ghost" href="galerie.html#robotics" icon="cube"><span data-de="Yusu in 3D treffen">Meet Yusu in 3D</span></a></div>
       </div>
-    </header>
+      <img class="body" width="1200" height="1800" src="img/yusu-lines.png?v=3" alt="Yusu at full size as white contour lines on black: a slim low-poly robot with jointed arms and legs, round eyes behind the visor and sneakers" data-de-alt="Yusu in voller Größe als weiße Konturlinien auf Schwarz: schlanker Low-Poly-Roboter mit Gelenken an Armen und Beinen, runden Augen hinter dem Visier und Turnschuhen">
+    </div>
+  </section>
 
-    <!-- ================= ROBOTICS ================= -->
-    <section id="robotics" class="robo" aria-labelledby="robo-title">
-      <span class="anchor" id="yusu"></span>
-      <div class="wrap">
-        <div class="robo-head">
-          <p class="robo-kicker">Robotics · <span data-i18n="yusuStatus">In development</span></p>
-          <h2 class="robo-title" id="robo-title">Yusu</h2>
-          <p class="robo-sub" data-i18n="roboSub">A companion, not a servant.</p>
-        </div>
+  <section tone="yin">
+    <p class="lead" data-de="Konturen aus dem Render des Gesamtkonzepts. Der Kopf ist schon gebaut – so sieht er heute aus:">Contours from the render of the whole concept. The head is already built – this is how it looks today:</p>
+    <div class="real">
+      <div gem="gallery"><img src="img/yusu-head-desk.jpg" loading="lazy" alt="Yusu’s real head on the workbench, blue eyes on its display" data-de-alt="Yusus echter Kopf auf der Werkbank, blaue Augen auf dem Display"><img src="img/yusu-now-0819.jpg" loading="lazy" alt="The real head opened up: display, boards and wires inside" data-de-alt="Der echte Kopf aufgeklappt: Display, Platinen und Kabel"></div>
+      <figure gem="media" style="--ratio:3/4"><video controls muted loop playsinline preload="none" poster="img/yusu-video-face.jpg" aria-label="Video: the real head changes its expression, the LED mouth lights up" data-de-aria-label="Video: Der echte Kopf wechselt den Ausdruck, der LED-Mund leuchtet auf"><source src="img/yusu-video-face.mp4" type="video/mp4"></video></figure>
+    </div>
+  </section>
 
-        <div class="robo-stage" data-robo>
-          <ul class="robo-facts robo-facts-left">
-            <li><strong data-i18n="roboF1T">Offline</strong><span data-i18n="roboF1">No cloud, no radio. Everything runs on the robot.</span></li>
-            <li><strong data-i18n="roboF2T">Sees and hears</strong><span data-i18n="roboF2">Faces, light and speech – recognised on the device.</span></li>
-          </ul>
-          <figure class="robo-figure">
-            <img src="img/yusu-lines.png?v=3" width="1200" height="1800" loading="lazy"
-                 alt="Yusu at full size as white contour lines on black: a slim low-poly robot with jointed arms and legs, round eyes behind the visor and sneakers"
-                 data-i18n-attr="alt:roboAlt">
-          </figure>
-          <ul class="robo-facts robo-facts-right">
-            <li><strong data-i18n="roboF3T">Has a mood</strong><span data-i18n="roboF3">Forms its own mood and shows it with glowing eyes.</span></li>
-            <li><strong data-i18n="roboF4T">Modular</strong><span data-i18n="roboF4">About 1.1 m tall, built in modules – the head comes first.</span></li>
-          </ul>
-        </div>
+  <section id="stand" tone="yin">
+    <div gem="split" style="align-items:start">
+      <div><h2 data-de="Wo Yusu steht">Where Yusu stands</h2><p><span gem="chip" icon="wrench"><span data-de="In Entwicklung">In development</span></span></p></div>
+      <div id="yusu-steps"></div>
+    </div>
+  </section>
 
-        <p class="robo-note" data-i18n="roboNote">Contours from the render of the whole concept. The head is already built – this is how it looks today:</p>
-        <div class="robo-real">
-          <img src="img/yusu-head-desk.jpg" width="1200" height="1600" loading="lazy" decoding="async"
-               alt="Yusu’s real head on the workbench, blue eyes on its display" data-i18n-attr="alt:roboRealAlt1">
-          <video autoplay muted loop playsinline preload="none" width="540" height="960" poster="img/yusu-video-face.jpg" data-yu-motion
-                 aria-label="Video: the real head changes its expression, the LED mouth lights up" data-i18n-attr="aria-label:roboRealAlt2">
-            <source src="img/yusu-video-face.mp4" type="video/mp4">
-          </video>
-          <img src="img/yusu-now-0819.jpg" width="1050" height="1400" loading="lazy" decoding="async"
-               alt="The real head opened up: display, boards and wires inside" data-i18n-attr="alt:roboRealAlt3">
-        </div>
-        <div class="home-cta">
-          <a class="btn primary" href="yusu.html" data-i18n="yusuCtaMore">Everything about Yusu</a>
-          <a class="btn" href="galerie.html#robotics" data-i18n="yusuCtaGallery">Meet Yusu in 3D</a>
-        </div>
-      </div>
-    </section>
+  <section id="projekte">
+    <span id="games"></span><span id="tools"></span><span id="design"></span>
+    <p><span gem="chip" icon="wrench"><span data-de="Prototypen">Prototypes</span></span></p>
+    <h2 data-de="Mehr aus der Werkstatt.">More from the workshop.</h2>
+    <p data-de="Jedes Projekt beginnt als Prototyp auf der Werkbank. Vieles läuft lokal, ist offen oder lässt sich zu Hause drucken.">Every project starts as a prototype on the bench. Many run locally, are open or can be printed at home.</p>
+    <div id="projects"></div>
+    <div gem="row" style="margin-top:32px"><a gem="ghost" href="tools.html" icon="arrow-right"><span data-de="Zur Projektübersicht">Project overview</span></a><button gem="quiet" icon="search" commandfor="find" command="show-modal" tip="⌘K"><span data-de="Projekt suchen">Find a project</span></button></div>
+  </section>
 
-    <!-- ================= PROJECTS ================= -->
-    <section id="projekte" class="projects tinted" data-rail aria-labelledby="projekte-title">
-      <span class="anchor" id="games"></span><span class="anchor" id="tools"></span><span class="anchor" id="design"></span>
-      <div class="wrap">
-        <div class="rail-head">
-          <div>
-            <p class="kicker" data-i18n="projKicker">Prototypes</p>
-            <h2 class="section-title" id="projekte-title" data-i18n="projTitle">More from the workshop.</h2>
-            <p class="rail-lead" data-i18n="projLead">Every project starts as a prototype on the bench. Many run locally, are open or can be printed at home.</p>
-          </div>
-          <div class="chips" role="group" aria-label="Filter" data-i18n-attr="aria-label:railFilter">
-            <button type="button" class="chip" data-rail-filter="all" aria-pressed="true" data-i18n="chipAll">All</button>
-            <button type="button" class="chip" data-rail-filter="robotics" aria-pressed="false">Robotics</button>
-            <button type="button" class="chip" data-rail-filter="tools" aria-pressed="false">Tools</button>
-            <button type="button" class="chip" data-rail-filter="design" aria-pressed="false" data-i18n="navDesign">3D design</button>
-            <button type="button" class="chip" data-rail-filter="games" aria-pressed="false">Games</button>
-          </div>
-        </div>
-        <ol class="proj-grid" data-projects="rail" data-exclude="yusu" data-order="robotics,tools,design,games"></ol>
-        <div class="proj-more">
-          <button type="button" class="btn" data-rail-more aria-expanded="false" hidden></button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= ABOUT ================= -->
-    <section id="ueber" class="about-home tinted" aria-labelledby="ueber-title">
-      <div class="wrap">
-        <div class="feature-grid">
-          <figure class="feature-media">
-            <img class="photo" src="img/marcello.jpg" width="1500" height="1000" loading="lazy"
-                 alt="Marcello at his desk in the Aachen studio, working on a design on a large monitor" data-i18n-attr="alt:aboutAlt">
-          </figure>
-          <div class="feature-text">
-            <p class="kicker" data-i18n="aboutKicker">Who is behind it</p>
-            <h2 class="section-title" id="ueber-title" data-i18n="aboutTitle">An independent lab from Aachen.</h2>
-            <p class="lead" data-i18n="aboutText">Founded by Marcello in Aachen. Code, CAD, electronics and 3D printing all happen in one workshop. For now the lab is one person; more people are meant to build here soon.</p>
-            <blockquote class="quote why-quote">
-              <p data-i18n="whyText">OneHumanity Labs builds technology you can understand, repair and truly own: a home robot that works without the cloud, tools for focused work, and prototypes built on the bench. The lab combines experience in software development with a craftsman's trade, so both the code and the finished part are made here. Every project is shown at its real stage and, where possible, with open files.</p>
-              <footer class="why-sign" data-i18n="whySign">– Marcello</footer>
-            </blockquote>
-          </div>
-        </div>
-        <div class="values-home" id="haltung">
-          <h3 class="kicker" data-i18n="valuesKicker">What we stand for</h3>
-          <ul class="principle-list">
-            <li><strong data-i18n="v1Title">Open.</strong> <span data-i18n="v1Text">Code, files and guides are published wherever possible.</span></li>
-            <li><strong data-i18n="v2Title">Local.</strong> <span data-i18n="v2Text">No account, no cloud – our devices and tools work on their own.</span></li>
-            <li><strong data-i18n="v3Title">Human.</strong> <span data-i18n="v3Text">Made for people, not for metrics.</span></li>
-          </ul>
-        </div>
-        <div class="workshop-strip">
-          <img class="photo ws-main" src="img/workshop-evening.jpg" width="1600" height="1200" loading="lazy"
-               alt="The tidied workbench in Aachen in the evening: pegboard with tools under a light bar, a cutting mat and the 3D printer next to it" data-i18n-attr="alt:wsAlt1">
-          <img src="img/art-ws-printer.svg" width="1200" height="900" loading="lazy"
-               alt="Drawing of the 3D printer: a large enclosed printer with a printed part and a filament spool" data-i18n-attr="alt:wsAlt2">
-          <img src="img/art-ws-electronics.svg" width="1200" height="900" loading="lazy"
-               alt="Drawing of the electronics corner: soldering station, circuit board and multimeter" data-i18n-attr="alt:wsAlt3">
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= TAKE PART ================= -->
-    <section id="mitmachen" class="join" aria-labelledby="mitmachen-title">
-      <div class="wrap">
-        <p class="kicker" data-i18n="takePartKicker">Take part</p>
-        <h2 class="section-title" id="mitmachen-title" data-i18n="takePartTitle">Follow Yusu’s build.</h2>
-        <p class="lead join-lead" data-i18n="takePartLead">Every step on Yusu and the prototypes around it appears first on YouTube – real progress from the workshop, including what didn’t work.</p>
-        <div class="home-cta left">
-          <a class="btn primary" href="https://www.youtube.com/@OneHumanityLab" target="_blank" rel="noopener" data-i18n="takePartCta">Follow on YouTube</a>
-          <a class="btn" href="yusu.html" data-i18n="takePartCta2">Where Yusu stands</a>
-        </div>
-        <ul class="join-list">
-          <li><a href="https://github.com/DesignStraub" target="_blank" rel="noopener"><strong>GitHub</strong><span data-i18n="hintFiles">Code, firmware, CAD and circuit boards</span></a></li>
-          <li><a href="https://makerworld.com/@MarcelloStr" target="_blank" rel="noopener"><strong>MakerWorld</strong><span data-i18n="hintPrint">Print files for the 3D designs</span></a></li>
-        </ul>
-        <a class="gallery-banner" href="galerie.html">
-          <span>
-            <strong data-i18n="galTitle">Walk through the lab in 3D.</strong>
-            <span data-i18n="galText">A gallery under the stars: Yusu as a hologram, a workshop full of prototypes and a forest of apps.</span>
-          </span>
-          <span class="btn primary" data-i18n="heroCtaGallery">Enter the 3D gallery</span>
-        </a>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <svg width="26" height="26" class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>
-        <strong class="manifest">One Planet, One Humanity</strong>
-        <span class="small" data-i18n="footerTagline">Robotics, prototypes, tools and 3D design from Aachen.</span>
-        <span class="small">© <span data-year>2026</span> OneHumanity Labs · MorphicMoons, Aachen</span>
-      </div>
-      <div class="footer-cols">
-        <div class="footer-col">
-          <h2 data-i18n="footerProjects">Projects</h2>
-          <ul class="footer-nav">
-            <li><a href="os.html">One Humanity OS</a></li>
-            <li><a href="yusu.html">Robotics · Yusu</a></li>
-            <li><a href="#tools">Tools</a></li>
-            <li><a href="#design" data-i18n="navDesign">3D design</a></li>
-            <li><a href="nachrichten.html" lang="de">Nachrichten ohne Alarm</a></li>
-            <li><a href="tools.html#archiv" data-i18n="footerArchive">Archive &amp; history</a></li>
-            <li><a href="galerie.html" data-i18n="navGallery">3D gallery</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h2 data-i18n="footerOpen">Open</h2>
-          <ul class="footer-nav">
-            <li><a href="https://www.youtube.com/@OneHumanityLab" target="_blank" rel="noopener">YouTube · One Humanity Lab</a></li>
-            <li><a href="https://github.com/DesignStraub" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a href="https://makerworld.com/@MarcelloStr" target="_blank" rel="noopener">MakerWorld</a></li>
-            <li><a href="https://onehumanity.itch.io" target="_blank" rel="noopener">itch.io</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h2 data-i18n="footerLegal">Legal</h2>
-          <ul class="footer-nav">
-            <li><a href="impressum.html" data-i18n="navLegal">Legal notice</a></li>
-            <li><a href="datenschutz.html" data-i18n="navPrivacy">Privacy</a></li>
-          </ul>
-        </div>
+  <section id="ueber">
+    <div gem="split">
+      <figure gem="media" style="--ratio:3/2"><img src="img/marcello.jpg" loading="lazy" alt="Marcello at his desk in the Aachen studio, working on a design on a large monitor" data-de-alt="Marcello an seinem Schreibtisch im Aachener Studio, arbeitet an einem Entwurf auf einem großen Monitor"></figure>
+      <div>
+        <p><span gem="chip" icon="user"><span data-de="Wer dahinter steckt">Who is behind it</span></span></p>
+        <h2 data-de="Ein unabhängiges Lab aus Aachen.">An independent lab from Aachen.</h2>
+        <p data-de="Gegründet von Marcello in Aachen. Code, CAD, Elektronik und 3D-Druck entstehen in einer Werkstatt. Bisher ist das Lab eine Person; bald sollen hier weitere Menschen mitbauen.">Founded by Marcello in Aachen. Code, CAD, electronics and 3D printing all happen in one workshop. For now the lab is one person; more people are meant to build here soon.</p>
       </div>
     </div>
-  </footer>
+  </section>
 
-  <script>
-    window.OH_I18N = {
-      de: {
-        navAbout: 'Über uns',
-        annTag: 'Neu',
-        heroTitle: 'Technik, die Menschen gehört.',
-        heroLead: 'OneHumanity Labs ist eine Werkstatt für Robotik und Prototypen in Aachen. Wir bauen Technik, die ohne Cloud auskommt und den Menschen gehört, die sie benutzen – angefangen mit einem Roboter für zu Hause.',
-        heroCtaGallery: '3D-Galerie betreten',
-        yusuStatus: 'In Entwicklung',
-        yusuCtaGallery: 'Yusu in 3D treffen',
-        yusuCtaMore: 'Alles über Yusu',
-        roboRealAlt1: 'Yusus echter Kopf auf der Werkbank, blaue Augen auf dem Display',
-        roboRealAlt2: 'Video: Der echte Kopf wechselt den Ausdruck, der LED-Mund leuchtet auf',
-        roboRealAlt3: 'Der echte Kopf aufgeklappt: Display, Platinen und Kabel',
-        navMore: 'Prototypen',
-        heroCtaRobot: 'Unseren Roboter kennenlernen',
-        roboSub: 'Ein Begleiter, kein Diener.',
-        roboAlt: 'Yusu in voller Größe als weiße Konturlinien auf Schwarz: schlanker Low-Poly-Roboter mit Gelenken an Armen und Beinen, runden Augen hinter dem Visier und Turnschuhen',
-        roboF1T: 'Offline',
-        roboF1: 'Keine Cloud, kein Funk. Alles läuft auf dem Roboter.',
-        roboF2T: 'Sieht und hört',
-        roboF2: 'Gesichter, Licht und Sprache – erkannt auf dem Gerät.',
-        roboF3T: 'Hat eine Stimmung',
-        roboF3: 'Bildet eine eigene Stimmung und zeigt sie mit leuchtenden Augen.',
-        roboF4T: 'Modular',
-        roboF4: 'Etwa 1,1 m groß, gebaut in Modulen – zuerst der Kopf.',
-        roboNote: 'Konturen aus dem Render des Gesamtkonzepts. Der Kopf ist schon gebaut – so sieht er heute aus:',
-        projKicker: 'Prototypen',
-        projTitle: 'Mehr aus der Werkstatt.',
-        projLead: 'Jedes Projekt beginnt als Prototyp auf der Werkbank. Vieles läuft lokal, ist offen oder lässt sich zu Hause drucken.',
-        chipAll: 'Alle',
-        railFilter: 'Nach Bereich filtern',
-        railMore: 'Alle {n} Projekte zeigen',
-        railLess: 'Weniger zeigen',
-        rmAll: 'Zur Projektübersicht',
-        valuesKicker: 'Wofür wir stehen',
-        v1Title: 'Offen.',
-        v1Text: 'Code, Dateien und Anleitungen werden veröffentlicht, wo immer es geht.',
-        v2Title: 'Lokal.',
-        v2Text: 'Kein Account, keine Cloud – unsere Geräte und Werkzeuge funktionieren für sich.',
-        v3Title: 'Menschlich.',
-        v3Text: 'Für Menschen gemacht, nicht für Kennzahlen.',
-        aboutKicker: 'Wer dahinter steckt',
-        aboutTitle: 'Ein unabhängiges Lab aus Aachen.',
-        aboutText: 'Gegründet von Marcello in Aachen. Code, CAD, Elektronik und 3D-Druck entstehen in einer Werkstatt. Bisher ist das Lab eine Person; bald sollen hier weitere Menschen mitbauen.',
-        whyText: 'OneHumanity Labs entwickelt Technik, die man versteht, reparieren kann und wirklich besitzt: einen Roboter für zu Hause, der ohne Cloud auskommt, Werkzeuge für konzentriertes Arbeiten und Prototypen von der Werkbank. Hinter dem Lab stehen Erfahrung aus der Software-Entwicklung und ein Handwerksberuf. Deshalb entsteht hier beides, Code und das fertige Teil. Jedes Projekt zeigen wir mit seinem echten Stand und, wo möglich, mit offenen Dateien.',
-        whySign: '– Marcello',
-        aboutAlt: 'Marcello an seinem Schreibtisch im Aachener Studio, arbeitet an einem Entwurf auf einem großen Monitor',
-        wsAlt1: 'Die aufgeräumte Werkbank in Aachen am Abend: Lochwand mit Werkzeug unter einer Lichtleiste, eine Schneidematte und daneben der 3D-Drucker',
-        wsAlt2: 'Zeichnung des 3D-Druckers: großer geschlossener Drucker mit gedrucktem Teil und Filamentrolle',
-        wsAlt3: 'Zeichnung der Elektronik-Ecke: Lötstation, Platine und Multimeter',
-        takePartKicker: 'Mitmachen',
-        takePartTitle: 'Yusus Bau verfolgen.',
-        takePartLead: 'Jeder Schritt an Yusu und den Prototypen drumherum erscheint zuerst auf YouTube – echte Fortschritte aus der Werkstatt, auch das, was nicht geklappt hat.',
-        takePartCta: 'Auf YouTube folgen',
-        takePartCta2: 'Wo Yusu steht',
-        hintFiles: 'Code, Firmware, CAD und Platinen',
-        hintPrint: 'Druckdateien zu den 3D-Designs',
-        galTitle: 'Das Lab in 3D begehen.',
-        galText: 'Eine Galerie unter dem Sternenhimmel: Yusu als Hologramm, eine Werkstatt voller Prototypen und ein Wald voller Apps.',
-        footerTagline: 'Robotik, Prototypen, Werkzeuge und 3D-Design aus Aachen.'
-      },
-      en: {
-        navAbout: 'About',
-        annTag: 'New',
-        heroTitle: 'Technology that belongs to people.',
-        heroLead: 'OneHumanity Labs is a workshop for robotics and prototyping in Aachen. We build technology that runs without the cloud and belongs to the people who use it – starting with a robot for the home.',
-        heroCtaGallery: 'Enter the 3D gallery',
-        yusuStatus: 'In development',
-        yusuCtaGallery: 'Meet Yusu in 3D',
-        yusuCtaMore: 'Everything about Yusu',
-        navMore: 'Prototypes',
-        heroCtaRobot: 'Meet our robot',
-        roboSub: 'A companion, not a servant.',
-        roboAlt: 'Yusu at full size as white contour lines on black: a slim low-poly robot with jointed arms and legs, round eyes behind the visor and sneakers',
-        roboF1T: 'Offline',
-        roboF1: 'No cloud, no radio. Everything runs on the robot.',
-        roboF2T: 'Sees and hears',
-        roboF2: 'Faces, light and speech – recognised on the device.',
-        roboF3T: 'Has a mood',
-        roboF3: 'Forms its own mood and shows it with glowing eyes.',
-        roboF4T: 'Modular',
-        roboF4: 'About 1.1 m tall, built in modules – the head comes first.',
-        roboNote: 'Contours from the render of the whole concept. The head is already built – this is how it looks today:',
-        projKicker: 'Prototypes',
-        projTitle: 'More from the workshop.',
-        chipAll: 'All',
-        railFilter: 'Filter by area',
-        railMore: 'Show all {n} projects',
-        railLess: 'Show fewer',
-        rmAll: 'Project overview',
-        valuesKicker: 'What we stand for',
-        v1Title: 'Open.',
-        v1Text: 'Code, files and guides are published wherever possible.',
-        v2Title: 'Local.',
-        v2Text: 'No account, no cloud – our devices and tools work on their own.',
-        v3Title: 'Human.',
-        v3Text: 'Made for people, not for metrics.',
-        aboutKicker: 'Who is behind it',
-        aboutTitle: 'An independent lab from Aachen.',
-        aboutText: 'Founded by Marcello in Aachen. Code, CAD, electronics and 3D printing all happen in one workshop. For now the lab is one person; more people are meant to build here soon.',
-        whyText: "OneHumanity Labs builds technology you can understand, repair and truly own: a home robot that works without the cloud, tools for focused work, and prototypes built on the bench. The lab combines experience in software development with a craftsman's trade, so both the code and the finished part are made here. Every project is shown at its real stage and, where possible, with open files.",
-        whySign: '– Marcello',
-        aboutAlt: 'Marcello at his desk in the Aachen studio, working on a design on a large monitor',
-        wsAlt1: 'The tidied workbench in Aachen in the evening: pegboard with tools under a light bar, a cutting mat and the 3D printer next to it',
-        wsAlt2: 'Drawing of the 3D printer: a large enclosed printer with a printed part and a filament spool',
-        wsAlt3: 'Drawing of the electronics corner: soldering station, circuit board and multimeter',
-        takePartKicker: 'Take part',
-        takePartTitle: 'Follow Yusu’s build.',
-        hintFiles: 'Code, firmware, CAD and circuit boards',
-        hintPrint: 'Print files for the 3D designs',
-        galTitle: 'Walk through the lab in 3D.',
-        galText: 'A gallery under the stars: Yusu as a hologram, a workshop full of prototypes and a forest of apps.',
-        footerTagline: 'Robotics, prototypes, tools and 3D design from Aachen.'
-      }
-    };
-  </script>
-  <script src="assets/projects.data.js?v=20261225a"></script>
-  <script src="assets/projects.render.js?v=20261206a"></script>
-  <script>
-    /* Yusu rises into place once it scrolls into view */
-    (function () {
-      var stage = document.querySelector('[data-robo]');
-      if (!stage || !('IntersectionObserver' in window)) return;
-      stage.classList.add('robo-anim');
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { stage.classList.add('is-in'); io.disconnect(); }
-        });
-      }, { threshold: 0.25 });
-      io.observe(stage);
-    })();
-  </script>
-  <script>
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)
-      document.querySelectorAll('[data-yu-motion]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
-  </script>
-  <script src="assets/site.js?v=20261228a"></script>
-  <script src="assets/hero-dots.js?v=20261206b" defer></script>
-  <script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <section class="why">
+    <p class="say" data-de="OneHumanity Labs entwickelt Technik, die man versteht, reparieren kann und wirklich besitzt: einen Roboter für zu Hause, der ohne Cloud auskommt, Werkzeuge für konzentriertes Arbeiten und Prototypen von der Werkbank. Hinter dem Lab stehen Erfahrung aus der Software-Entwicklung und ein Handwerksberuf. Deshalb entsteht hier beides, Code und das fertige Teil. Jedes Projekt zeigen wir mit seinem echten Stand und, wo möglich, mit offenen Dateien.">OneHumanity Labs builds technology you can understand, repair and truly own: a home robot that works without the cloud, tools for focused work, and prototypes built on the bench. The lab combines experience in software development with a craftsman's trade, so both the code and the finished part are made here. Every project is shown at its real stage and, where possible, with open files.</p>
+    <p class="sign" data-de="– Marcello">– Marcello</p>
+    <div gem="grid" id="numbers" style="--min:160px"></div>
+  </section>
+
+  <section id="haltung">
+    <h2 data-de="Wofür wir stehen">What we stand for</h2>
+    <div gem="grid" style="--min:260px">
+      <div gem="card" icon="folder"><h3 data-de="Offen.">Open.</h3><p data-de="Code, Dateien und Anleitungen werden veröffentlicht, wo immer es geht.">Code, files and guides are published wherever possible.</p></div>
+      <div gem="card" icon="home"><h3 data-de="Lokal.">Local.</h3><p data-de="Kein Account, keine Cloud – unsere Geräte und Werkzeuge funktionieren für sich.">No account, no cloud – our devices and tools work on their own.</p></div>
+      <div gem="card" icon="heart"><h3 data-de="Menschlich.">Human.</h3><p data-de="Für Menschen gemacht, nicht für Kennzahlen.">Made for people, not for metrics.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div gem="gallery" style="--min:300px"><img src="img/workshop-evening.jpg" loading="lazy" alt="The tidied workbench in Aachen in the evening: pegboard with tools under a light bar, a cutting mat and the 3D printer next to it" data-de-alt="Die aufgeräumte Werkbank in Aachen am Abend: Lochwand mit Werkzeug unter einer Lichtleiste, eine Schneidematte und daneben der 3D-Drucker"><img src="img/art-ws-printer.svg" loading="lazy" alt="Drawing of the 3D printer: a large enclosed printer with a printed part and a filament spool" data-de-alt="Zeichnung des 3D-Druckers: großer geschlossener Drucker mit gedrucktem Teil und Filamentrolle"><img src="img/art-ws-electronics.svg" loading="lazy" alt="Drawing of the electronics corner: soldering station, circuit board and multimeter" data-de-alt="Zeichnung der Elektronik-Ecke: Lötstation, Platine und Multimeter"></div>
+  </section>
+
+  <section id="mitmachen" tone="yin">
+    <div gem="split">
+      <div>
+        <p><span gem="chip" icon="video"><span data-de="Mitmachen">Take part</span></span></p>
+        <h2 data-de="Yusus Bau verfolgen.">Follow Yusu’s build.</h2>
+        <p data-de="Jeder Schritt an Yusu und den Prototypen drumherum erscheint zuerst auf YouTube – echte Fortschritte aus der Werkstatt, auch das, was nicht geklappt hat.">Every step on Yusu and the prototypes around it appears first on YouTube – real progress from the workshop, including what didn’t work.</p>
+        <div gem="row"><a gem="button" href="https://www.youtube.com/@OneHumanityLab" target="_blank" rel="noopener" icon="play"><span data-de="Auf YouTube folgen">Follow on YouTube</span></a><a gem="ghost" href="yusu.html" icon="arrow-right"><span data-de="Wo Yusu steht">Where Yusu stands</span></a></div>
+      </div>
+      <div gem="stack">
+        <a gem="card" icon="code" href="https://github.com/DesignStraub" target="_blank" rel="noopener"><h3>GitHub</h3><p data-de="Code, Firmware, CAD und Platinen">Code, firmware, CAD and circuit boards</p></a>
+        <a gem="card" icon="printer" href="https://makerworld.com/@MarcelloStr" target="_blank" rel="noopener"><h3>MakerWorld</h3><p data-de="Druckdateien zu den 3D-Designs">Print files for the 3D designs</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="walk">
+    <h2 data-de="Das Lab in 3D begehen.">Walk through the lab in 3D.</h2>
+    <p data-de="Eine Galerie unter dem Sternenhimmel: Yusu als Hologramm, eine Werkstatt voller Prototypen und ein Wald voller Apps.">A gallery under the stars: Yusu as a hologram, a workshop full of prototypes and a forest of apps.</p>
+    <a gem="button" href="galerie.html" icon="cube"><span data-de="3D-Galerie betreten">Enter the 3D gallery</span></a>
+  </section>
+</main>
+
+<footer>
+  <div gem="grid" style="--min:200px">
+    <div><h3>One Planet, One Humanity</h3><p data-de="Robotik, Prototypen, Werkzeuge und 3D-Design aus Aachen.">Robotics, prototypes, tools and 3D design from Aachen.</p><p>© <span data-year>2026</span> OneHumanity Labs · MorphicMoons, Aachen</p><p><span data-de="Gebaut mit">Built with</span> <a href="https://designstraub.github.io/gem-css/">GEM CSS</a></p></div>
+    <nav aria-label="Projects" data-de-aria-label="Projekte"><h4 data-de="Projekte">Projects</h4><p><a href="yusu.html">Yusu</a><br><a href="os.html">One Humanity OS</a><br><a href="tools.html" data-de="Alle Projekte">All projects</a><br><a href="nachrichten.html" lang="de">Nachrichten ohne Alarm</a><br><a href="tools.html#archiv" data-de="Archiv &amp; Historie">Archive &amp; history</a><br><a href="galerie.html" data-de="3D-Galerie">3D gallery</a></p></nav>
+    <nav aria-label="Open" data-de-aria-label="Offen"><h4 data-de="Offen">Open</h4><p><a href="https://www.youtube.com/@OneHumanityLab">YouTube</a><br><a href="https://github.com/DesignStraub">GitHub</a><br><a href="https://makerworld.com/@MarcelloStr">MakerWorld</a><br><a href="https://onehumanity.itch.io">itch.io</a></p></nav>
+    <nav aria-label="Legal" data-de-aria-label="Rechtliches"><h4 data-de="Rechtliches">Legal</h4><p><a href="impressum.html" data-de="Impressum">Legal notice</a><br><a href="datenschutz.html" data-de="Datenschutz">Privacy</a></p></nav>
+  </div>
+</footer>
+<button gem="top"></button>
+
+<script src="assets/projects.data.js?v=20261228g"></script>
+<script src="assets/page.js?v=20261228g"></script>
+<script src="assets/home.js?v=20261228g"></script>
+<script src="assets/hero-dots.js?v=20261228g"></script>
+<script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -681,8 +681,8 @@ window.OH_PROJECTS = [
       src: 'img/art-gem-css.svg',
       w: 1200, h: 900,
       alt: {
-        de: 'Zeichnung von GEM CSS: eine Webseite mit großem Yin-Yang-Zeichen, darunter ein Button, über den eine Münze rollt, und vier Linien-Icons',
-        en: 'Drawing of GEM CSS: a web page with a large yin-yang sign, below it a button with a coin rolling across it, and four line icons'
+        de: 'Zeichnung von GEM CSS: eine Webseite mit großer Raute, halb schwarz, halb weiß, darunter ein Button, über den eine Welle läuft, und vier Linien-Icons',
+        en: 'Drawing of GEM CSS: a web page with a large diamond, half black, half white, below it a button with a wave crossing it, and four line icons'
       }
     },
     demo: {
@@ -696,25 +696,25 @@ window.OH_PROJECTS = [
     de: {
       title: 'GEM CSS',
       tagline: 'Ein Web-Framework in Schwarz und Weiß, mit einem gemeinsamen Rhythmus.',
-      text: 'Ein Skript einbinden, normales HTML schreiben, fertig. Icons kommen über ein Attribut und bewegen sich von selbst: Die Glocke schwingt, das Auge blinzelt. Über den Signatur-Button rollt eine Yin-Yang-Münze und kehrt die Farben hinter sich um. Alle Bewegungen folgen einem Atemzug, und nach kurzer Zeit wird es still. Für KIs gibt es eine kurze Anleitung in einer Datei und eine eingebaute Prüfung, die sagt, was zu ändern ist.',
-      facts: ['Eine Datei, ≈ 17 KB', '66 bewegte Icons', 'Anleitung für KIs', 'Open Source · MIT'],
+      text: 'Ein Skript einbinden, normales HTML schreiben, fertig. Icons kommen über ein Attribut und bewegen sich von selbst: Die Glocke schwingt, das Auge blinzelt. Über den Signatur-Button läuft eine Welle und kehrt die Farben um. Alle Bewegungen folgen einem Atemzug, und nach kurzer Zeit wird es still. Für KIs gibt es eine kurze Anleitung in einer Datei und eine eingebaute Prüfung, die sagt, was zu ändern ist.',
+      facts: ['Eine Datei, ≈ 38 KB', '167 bewegte Icons', 'Anleitung für KIs', 'Open Source · MIT'],
       timeline: [
         { state: 'done', text: 'Bausteine für ganze Seiten: Buttons, Formulare, Navigation, Dialoge, Karten' },
-        { state: 'done', text: '66 Icons, zehn Bewegungen, Hell und Dunkel' },
-        { state: 'now',  text: 'Version 0.1 mit Doku, bisher nur in Chromium geprüft' },
-        { state: 'next', text: 'Als Nächstes: Safari und Firefox prüfen, danach diese Website umstellen' }
+        { state: 'done', text: '167 Icons, 23 Bewegungen, Hell und Dunkel' },
+        { state: 'now',  text: 'Version 0.9 mit Doku, geprüft in Chromium, Firefox und WebKit' },
+        { state: 'next', text: 'Als Nächstes: diese Website umstellen' }
       ]
     },
     en: {
       title: 'GEM CSS',
       tagline: 'A web framework in black and white, with one shared rhythm.',
-      text: 'Add one script, write plain HTML, done. Icons come from an attribute and move on their own: the bell swings, the eye blinks. A yin-yang coin rolls across the signature button and inverts the colours behind it. All movement follows one breath, and after a short while it rests. For AIs there is a short guide in a single file and a built-in check that says what to change.',
-      facts: ['One file, ≈ 17 KB', '66 moving icons', 'A guide for AIs', 'Open source · MIT'],
+      text: 'Add one script, write plain HTML, done. Icons come from an attribute and move on their own: the bell swings, the eye blinks. A wave crosses the signature button and inverts its colours. All movement follows one breath, and after a short while it rests. For AIs there is a short guide in a single file and a built-in check that says what to change.',
+      facts: ['One file, ≈ 38 KB', '167 moving icons', 'A guide for AIs', 'Open source · MIT'],
       timeline: [
         { state: 'done', text: 'Building blocks for whole pages: buttons, forms, navigation, dialogs, cards' },
-        { state: 'done', text: '66 icons, ten motions, light and dark' },
-        { state: 'now',  text: 'Version 0.1 with docs, so far checked in Chromium only' },
-        { state: 'next', text: 'Next: check Safari and Firefox, then move this website over' }
+        { state: 'done', text: '167 icons, 23 motions, light and dark' },
+        { state: 'now',  text: 'Version 0.9 with docs, checked in Chromium, Firefox and WebKit' },
+        { state: 'next', text: 'Next: move this website over' }
       ]
     }
   },
