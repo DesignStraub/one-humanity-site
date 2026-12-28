@@ -1,283 +1,224 @@
 {
  "datum": "2026-12-28",
- "stand": "Meldungen bis 27. Dezember, spätabends",
- "kurz": "Heute musst du höchstens eines tun: bis zum 30. Dezember tanken, falls du ein Auto mit Verbrenner fährst. Alles andere darfst du in Ruhe wissen.",
+ "stand": "Meldungen bis 7 Uhr",
+ "kurz": "Zum 1. Januar ändern sich Mindestlohn, Stromsteuer, Deutschlandticket und Zuzahlungen, das meiste davon ganz ohne dein Zutun. Praktisch wichtig sind höchstens zwei Dinge: Der Tankrabatt endet an Silvester, und manche ältere Führerscheine müssen bis zum 19. Januar umgetauscht werden.",
  "meldungen": [
   {
-   "id": "tanken",
+   "id": "januar",
    "thema": "Alltag",
-   "titel": "Der Tankrabatt endet, der Preisdeckel kommt erst am 6. Januar",
-   "sachlich": "Zum Jahresende fallen der Tankrabatt von rund 17 Cent pro Liter und die 12-Uhr-Regel weg. Der neue Höchstpreis für Super E5, Super E10 und Diesel gilt erst ab dem 6. Januar, 12 Uhr. Dazwischen greift keine der Regeln. Der Deckel läuft zunächst bis Ende April.",
-   "sarkastisch": "Die Regierung schafft den Rabatt ab und führt den Deckel ein, nur eben nicht am selben Tag. Dazwischen liegen fünf Tage, in denen der freie Markt mal zeigen darf, was er kann. Der Deckel orientiert sich dann an den teureren Großhandelsregionen. Man will ja niemanden überfordern.",
-   "kindlich": "Benzin war eine Weile etwas billiger, weil der Staat geholfen hat. Diese Hilfe hört an Silvester auf. Am 6. Januar kommt eine neue Regel: Teurer als eine bestimmte Zahl darf Benzin dann nicht sein. In den Tagen dazwischen passt gerade keiner auf.",
-   "dich": "Bei 50 Litern geht es um etwa 8,50 Euro, falls der Wegfall voll durchschlägt. Der ADAC rät, bis zum 30. Dezember zu tanken, am besten am späten Vormittag.",
+   "titel": "Das ändert sich am 1. Januar bei Lohn, Strom, Ticket und Apotheke",
+   "sachlich": "Der Mindestlohn steigt von 13,90 auf 14,60 Euro pro Stunde, die Minijob-Grenze auf 633 Euro im Monat. Die Stromsteuer sinkt für Haushalte von 2,05 auf 0,1 Cent je Kilowattstunde, zunächst für ein Jahr. Das Deutschlandticket kostet 66,80 statt 63 Euro. Die Zuzahlung für Medikamente auf Rezept liegt künftig zwischen 7,50 und 15 Euro, bisher waren es 5 bis 10 Euro. Das höhere Kindergeld ist noch nicht beschlossen.",
+   "sarkastisch": "Der Staat gibt beim Strom, nimmt in der Apotheke und nennt beides Stabilisierung. Die Stromsteuer sinkt gleich für ein ganzes Jahr, man will es mit der Verlässlichkeit ja nicht übertreiben. Das Kindergeld soll auch steigen, rückwirkend, sobald die Koalition sich einig ist. Bis dahin gilt es als sehr fest geplant.",
+   "kindlich": "Am 1. Januar gibt es ein paar neue Regeln. Wer wenig verdient, bekommt pro Stunde etwas mehr Geld. Strom kann ein bisschen billiger werden, das Ticket für Bus und Bahn wird ein bisschen teurer. Auch für Medizin aus der Apotheke zahlen viele Erwachsene etwas mehr.",
+   "dich": "Das meiste passiert automatisch. Führerscheine, die 2002 bis 2004 ausgestellt wurden, müssen in der Regel bis zum 19. Januar umgetauscht werden. Wer tankt: Der Rabatt von rund 17 Cent pro Liter endet an Silvester, der ADAC rät zum Tanken bis zum 30. Dezember.",
    "urteil": "Belegt",
    "check": [
-    "Termine und Rabatthöhe stimmen bei ADAC und tagesschau überein.",
-    "Wie hoch der Deckel wird, weiß noch niemand. Der erste Wert soll am 5. Januar veröffentlicht werden."
+    "Mindestlohn, Ticketpreis und Führerscheinfrist stehen so bei der Bundesregierung, die neuen Zuzahlungen bei der Techniker Krankenkasse.",
+    "Die Ersparnis beim Strom, rund 70 Euro im Jahr bei 3.000 Kilowattstunden, kommt nur an, wenn der Versorger die Senkung weitergibt.",
+    "267 statt 259 Euro Kindergeld sind bisher ein Plan. Der Bundestag will im Januar abstimmen, danach muss der Bundesrat zustimmen."
    ],
-   "frage": "Senkt der Deckel die Preise überhaupt? Das Forschungsinstitut RWI erwartet nur eine geringe Entlastung. Er bremst eher Ausschläge nach oben.",
+   "frage": "Bleibt unter dem Strich mehr übrig? Das hängt vom Haushalt ab. Die Übersicht der Regierung stellt Entlastungen nach vorn, die höheren Zuzahlungen nennt sie dort nicht mit Beträgen. Die Obergrenze bleibt: höchstens zwei Prozent des Bruttoeinkommens im Jahr, bei schwer chronisch Kranken ein Prozent.",
    "quellen": [
-    [
-     "ADAC",
-     "https://www.adac.de/verkehr/tanken-kraftstoff-antrieb/benzin-und-diesel/spritpreisdeckel/",
-     "Verband"
-    ],
-    [
-     "tagesschau",
-     "https://www.tagesschau.de/inland/innenpolitik/tanken-jahreswechsel-100.html",
-     "Medium"
-    ]
-   ],
-   "sichtweisen": [
     [
      "Bundesregierung",
-     "Der Deckel soll Autofahrer vorübergehend entlasten."
+     "https://www.bundesregierung.de/breg-de/aktuelles/gesetzliche-neuregelungen-2027-2467604"
     ],
     [
-     "Anke Rehlinger, SPD",
-     "Sie erwartet nur eine minimale Wirkung."
+     "DATEV zum Bundesratsbeschluss",
+     "https://www.datev.de/web/de/berufsgruppenuebergreifend/nachrichten/ndsr/steuern/Stromsteuer-sinkt-Zuckergetraenkesteuer-kommt-Bundesrat-Haushaltsbegleitgesetz-2027"
     ],
     [
-     "Manuela Schwesig, SPD",
-     "Er kann Preissprünge abfedern, reicht aber allein nicht."
+     "Techniker Krankenkasse",
+     "https://www.tk.de/techniker/versicherung/tk-leistungen/gesundheitsreform-2026-2027-zusammenfassung-2221204"
+    ],
+    [
+     "Finanz.de",
+     "https://www.finanz.de/news/neue-steuerregeln-2027-aenderungen-11003/"
+    ],
+    [
+     "ADAC",
+     "https://www.adac.de/verkehr/tanken-kraftstoff-antrieb/benzin-und-diesel/spritpreisdeckel/"
+    ],
+    [
+     "tagesschau zum Tanken",
+     "https://www.tagesschau.de/inland/innenpolitik/tanken-jahreswechsel-100.html"
     ]
    ]
   },
   {
-   "id": "industrie",
+   "id": "verbaende",
    "thema": "Wirtschaft",
-   "titel": "28 Prozent der Industriebetriebe planen Stellenabbau, etwas weniger als im Sommer",
-   "sachlich": "In der Herbstumfrage der DIHK wollen 28 Prozent der Industriebetriebe in den nächsten zwölf Monaten Personal abbauen. 12 Prozent wollen einstellen, 60 Prozent planen keine Änderung. Im Frühsommer lag der Anteil mit Abbauplänen noch bei 31 Prozent. In der Autoindustrie sind es 46 Prozent.",
-   "sarkastisch": "Eilmeldung aus dem November: Eine sieben Wochen alte Umfrage wurde zwischen den Jahren neu entdeckt. Dass der Wert seit dem Sommer besser geworden ist, muss beim Auspacken unter den Tisch gefallen sein. Der Verband wünscht sich übrigens weniger Bürokratie. Wer hätte das gedacht.",
-   "kindlich": "Viele Fabriken wurden gefragt: Braucht ihr nächstes Jahr mehr oder weniger Leute? Von zehn Fabriken sagten sechs: Es bleibt, wie es ist. Etwa drei sagten: weniger. Eine sagte: mehr. Im Sommer war die Antwort noch ein bisschen trauriger.",
-   "dich": "Die Umfrage zeigt Pläne, keine Kündigungen. Aufmerksam sein lohnt sich vor allem, wenn du in der Autoindustrie arbeitest.",
+   "titel": "Fast die Hälfte der Wirtschaftsverbände erwartet mehr Produktion, aber nur fünf mehr Stellen",
+   "sachlich": "Das Institut der deutschen Wirtschaft (IW) hat 50 Branchenverbände nach ihren Erwartungen für 2027 gefragt. 24 rechnen mit mehr Produktion, neun mit weniger. 28 erwarten einen Abbau von Stellen, im Vorjahr waren es 22. Nur fünf rechnen mit zusätzlichen Jobs, darunter die Bauindustrie und die Energiewirtschaft.",
+   "sarkastisch": "Die Wirtschaft ist zuversichtlich, nur nicht für die Belegschaft. Das Institut spricht von einem kleinen Wunder und erklärt gleich danach, dass oft Geld vom Staat dahintersteckt. Eine Nachrichtenredaktion schrieb die Umfrage dann noch dem falschen Institut zu. IW, DIW, Hauptsache Wirtschaft.",
+   "kindlich": "50 Gruppen von Firmen wurden gefragt: Wie wird das nächste Jahr? Fast die Hälfte sagte: Wir werden mehr herstellen. Aber mehr als die Hälfte sagte auch: Wir brauchen dafür weniger Leute. Ob es wirklich so kommt, weiß noch niemand.",
+   "dich": "Du musst nichts tun. Die Umfrage zeigt Erwartungen von Verbänden, keine Entscheidungen einzelner Betriebe.",
    "urteil": "Schief dargestellt",
    "schlagzeile": [
-    "Jeder vierte Industriebetrieb streicht Stellen",
-    "tagesschau, 27. Dezember"
+    "DIW: Unternehmen erwarten höhere Produktion in 2027",
+    "Deutschlandfunk, 28. Dezember"
    ],
    "check": [
-    "Die Zahl stimmt, sie steht im Originalbericht der DIHK.",
-    "Neu ist sie nicht: Die Umfrage erschien Anfang November.",
-    "Aus „plant“ wurde in der Überschrift „streicht“, und die leichte Verbesserung fehlt im Artikel."
+    "Die Umfrage stammt vom arbeitgebernahen IW in Köln, nicht vom DIW in Berlin. Im Text des Deutschlandfunks steht es richtig.",
+    "Befragt wurden Verbände, keine Unternehmen. 24 von 50 sind zudem knapp weniger als die Hälfte.",
+    "Die Zahlen stimmen bei tagesschau und ZDF überein, beide stützen sich aber auf dieselbe Umfrage. Den Originalbericht des IW haben wir nicht gefunden."
    ],
-   "frage": "Wer spricht hier? Die DIHK vertritt Unternehmen und wirbt für niedrigere Kosten und weniger Vorschriften. Der langfristige Rückgang ist trotzdem real: Sie nennt über 600.000 verlorene Industriestellen seit 2019.",
-   "quellen": [
-    [
-     "DIHK-Originalbericht (PDF)",
-     "https://www.dihk.de/resource/blob/192434/adcc51ce5734c6fef773cc6d91287449/dihk-konjunkturumfrage-herbst-2026-data.pdf",
-     "Originalquelle"
-    ],
-    [
-     "tagesschau",
-     "https://www.tagesschau.de/wirtschaft/unternehmen/dihk-stellenabbau-2027-100.html",
-     "Medium"
-    ]
-   ]
-  },
-  {
-   "id": "facharzt",
-   "thema": "Gesundheit",
-   "titel": "Streit um schnellere Facharzttermine, getestet wird frühestens Ende 2027",
-   "sachlich": "Gesundheitsminister Linnemann will dringende Facharzttermine binnen sieben Werktagen garantieren, wenn die Hausarztpraxis die Dringlichkeit feststellt. Den Krankenkassen reicht das nicht. Sie fordern Fristen, die sich nach dem medizinischen Bedarf richten. Der Test soll Ende 2027 in zwei bis drei Bundesländern beginnen.",
-   "sarkastisch": "Es gibt bald eine Garantie auf schnelle Termine. Bald heißt: in rund einem Jahr, in zwei bis drei Bundesländern, zur Probe, wenn es dringend ist. Auf den Termin für die Termingarantie wartet man also deutlich länger als auf den Facharzt.",
-   "kindlich": "Wenn dir etwas sehr wehtut, sollst du schneller zu einem Spezialarzt dürfen. Das möchte der Gesundheitsminister. Die Krankenkassen sagen: Gute Idee, aber was ist mit allen anderen? Jetzt reden sie darüber, und ausprobiert wird es erst in einem Jahr.",
-   "dich": "Für dich ändert sich vorerst nichts.",
-   "urteil": "Belegt",
-   "check": [
-    "Pläne und Zeitrahmen stimmen in mehreren Berichten überein.",
-    "Dass 95 Prozent der Fälle nicht erfasst wären, ist eine Schätzung der Krankenkassen und keine unabhängige Zahl."
-   ],
-   "frage": "Schafft eine Garantie mehr Termine oder verteilt sie nur die vorhandenen um? Laut einer Kassenumfrage warten gesetzlich Versicherte im Schnitt zwei Wochen.",
+   "frage": "Wer spricht hier? Das IW steht den Arbeitgebern nahe und nennt den Standort zu teuer. Die eigene Umfrage zeigt auch: Nur sieben von 48 Verbänden erwarten höhere Investitionen. Kleine und große Branchen zählen dabei gleich viel, ein Bild der ganzen Wirtschaft ist das also nicht.",
    "quellen": [
     [
      "tagesschau",
-     "https://www.tagesschau.de/inland/innenpolitik/facharzt-termin-debatte-100.html",
-     "Medium"
+     "https://www.tagesschau.de/wirtschaft/iw-konjunktur-zuversicht-100.html"
     ],
     [
-     "medconweb",
-     "https://www.medconweb.de/blog/finanzierung/gkv-spitzenverband-kritisiert-sieben-tage-garantie/",
-     "Fachportal"
-    ]
-   ],
-   "sichtweisen": [
-    [
-     "Gesundheitsminister Linnemann, CDU",
-     "Zu viele dringende Fälle warten zu lange, deshalb eine feste Frist."
-    ],
-    [
-     "Krankenkassen",
-     "Eine pauschale Frist passt nicht. Die Wartezeit soll sich nach dem Bedarf richten."
-    ]
-   ]
-  },
-  {
-   "id": "serbien",
-   "thema": "Europa",
-   "titel": "Serbien: Kandidat der Studentenbewegung gewinnt laut Prognose die Präsidentenwahl",
-   "sachlich": "Der Chemieprofessor Radomir Saičić kommt laut der Wahlforschungsgruppe CRTA auf 83,7 Prozent. Die Studentenliste hatte schon im Oktober die Parlamentswahl gewonnen. Damit verliert das Lager des langjährigen Machthabers Vučić auch das höchste Amt. Das amtliche Ergebnis steht noch aus.",
-   "sarkastisch": "Vučićs Partei hat die Wahl boykottiert und sie, man glaubt es kaum, nicht gewonnen. Das neue Staatsoberhaupt ist Chemieprofessor und kennt sich immerhin mit instabilen Verbindungen aus. In der Politik dürfte das helfen.",
-   "kindlich": "In Serbien haben viele Studentinnen und Studenten lange protestiert, weil sie faire Regeln wollten. Jetzt hat ein Professor, der ihnen geholfen hat, die Wahl zum Präsidenten gewonnen. Die Stimmen werden noch fertig gezählt.",
-   "dich": "Kein direkter Einfluss auf deinen Alltag. Für Europa ist es wichtig, weil Saičić Reformen für einen EU-Beitritt will, Sanktionen gegen Russland aber ablehnt.",
-   "urteil": "Teilweise offen",
-   "check": [
-    "Alle Berichte stützen sich auf dieselbe Prognose. Viele Medien sind hier also nicht viele Belege.",
-    "Die Wahlbeteiligung lag laut CRTA bei nur 33,2 Prozent."
-   ],
-   "frage": "Was bedeuten 83,7 Prozent? Bezogen auf alle Wahlberechtigten ist das gut ein Viertel. Das Lager Vučićs blieb der Wahl fern, und das Amt ist vor allem repräsentativ.",
-   "quellen": [
-    [
-     "tagesschau",
-     "https://www.tagesschau.de/ausland/europa/serbien-praesident-wahl-100.html",
-     "Medium"
-    ],
-    [
-     "BBC",
-     "https://www.bbc.co.uk/news/articles/cw2447qzr0vro",
-     "Medium"
-    ]
-   ]
-  },
-  {
-   "id": "kuba",
-   "thema": "Welt",
-   "titel": "USA verstärken ihr Militär nahe Kuba, entschieden ist nichts",
-   "sachlich": "Die USA halten Übungen nahe Kuba ab und haben mindestens 22 Tankflugzeuge nach Florida verlegt. Präsident Trump will in den nächsten Wochen über einen Einsatz entscheiden. Kubas Regierung sagt, sie sei vorbereitet. Im US-Kongress warnen Stimmen aus beiden Parteien vor einem Angriff.",
-   "sarkastisch": "Zweiundzwanzig Tankflugzeuge treffen sich zufällig in Florida, und das Militär möchte dazu lieber nichts sagen. Trump entscheidet „in den nächsten Wochen“, der bewährten Maßeinheit für alles zwischen morgen und nie.",
-   "kindlich": "Die USA und Kuba streiten schon sehr lange. Jetzt haben die USA Flugzeuge und Schiffe in die Nähe gebracht, um stark auszusehen. Ob mehr passiert, ist nicht entschieden. Viele Leute in den USA sagen: Lasst das lieber.",
-   "dich": "Du musst nichts tun. Neu bewerten lohnt sich erst, wenn eine Entscheidung fällt.",
-   "urteil": "Teilweise offen",
-   "check": [
-    "Übungen und Flugzeugverlegung sind durch US-Militärkreise und Flugdaten belegt.",
-    "Die Absicht dahinter ist Spekulation. Laut CBS ist der Aufmarsch kleiner als der vor dem Venezuela-Einsatz im Januar."
-   ],
-   "frage": "Vorbereitung oder Drohkulisse? Beides sähe von außen gleich aus. Wer schon einen Zeitpunkt nennt, weiß mehr, als öffentlich belegt ist.",
-   "quellen": [
-    [
-     "DW",
-     "https://www.dw.com/de/kuba-sieht-sich-für-möglichen-us-militäreinsatz-gewappnet/a-80299737",
-     "Medium"
-    ],
-    [
-     "CBS News",
-     "https://www.cbsnews.com/news/united-states-cuba-military-activity-havana/",
-     "Medium"
-    ],
-    [
-     "tagesschau",
-     "https://www.tagesschau.de/ausland/amerika/faq-usa-kuba-drohungen-100.html",
-     "Medium"
-    ]
-   ],
-   "sichtweisen": [
-    [
-     "US-Regierung",
-     "Sie will einen Machtwechsel in Havanna und hält einen Einsatz offen."
-    ],
-    [
-     "Kubas Regierung",
-     "Sie spricht von einem psychologischen Krieg und schließt eine Kapitulation aus."
-    ],
-    [
-     "Stimmen im US-Kongress",
-     "Abgeordnete beider Parteien warnen vor einem Einsatz."
-    ]
-   ]
-  },
-  {
-   "id": "ukraine",
-   "thema": "Europa",
-   "titel": "Ukraine: Angriffe nach der Weihnachtspause, Finnland klärt Raketenfund auf",
-   "sachlich": "Nach dem Ende der zweitägigen Waffenruhe wurden bei russischen Angriffen in der Ukraine mindestens zwölf Menschen getötet. Zwei weitere Feuerpausen sind geplant: am 31. Dezember und 1. Januar sowie am 6. und 7. Januar. Finnland bestätigte, dass das am 23. Dezember abgeschossene Objekt ein russischer Marschflugkörper war.",
-   "kindlich": "In der Ukraine ist leider immer noch Krieg, und Menschen sind gestorben. Über Weihnachten gab es eine kurze Pause. An Neujahr soll es wieder eine geben. In Finnland ist eine Rakete in die falsche Richtung geflogen und wurde gestoppt. Viele Erwachsene arbeiten daran, dass es sicher bleibt.",
-   "dich": "Kein Handlungsbedarf. Finnlands Präsident sieht derzeit keinen Grund anzunehmen, dass Russland Finnland absichtlich angegriffen hat.",
-   "urteil": "Teilweise offen",
-   "check": [
-    "Der Raketentyp Ch-101 ist durch die finnische Polizei bestätigt. Ziel und Sprengstoffmenge werden noch untersucht.",
-    "Opferzahlen stammen von ukrainischen Behörden. Angaben beider Kriegsparteien lassen sich kaum unabhängig prüfen."
-   ],
-   "frage": "Ist das ein Angriff auf die NATO? Dafür gibt es bisher keinen Beleg. Ernst ist der Vorfall trotzdem, Finnland hat den russischen Botschafter einbestellt.",
-   "quellen": [
-    [
-     "tagesschau",
-     "https://www.tagesschau.de/ausland/europa/ukraine-angriffe-224.html",
-     "Medium"
+     "ZDFheute",
+     "https://www.zdfheute.de/wirtschaft/umfrage-wirtschaft-verband-iw-arbeitsmarkt-100.html"
     ],
     [
      "Deutschlandfunk",
-     "https://www.deutschlandfunk.de/abgeschossenes-flugobjekt-war-russischer-marschflugkoerper-vom-typ-kh-102.html",
-     "Medium"
-    ],
-    [
-     "Kyiv Independent",
-     "https://kyivindependent.com/finland-confirms-russian-kh-101-cruise-missile-violated-national-airspace/",
-     "Medium"
+     "https://www.deutschlandfunk.de/diw-unternehmen-erwarten-hoehere-produktion-in-100.html"
     ]
-   ],
-   "schwer": true
+   ]
   },
   {
-   "id": "ebola",
-   "thema": "Gesundheit",
-   "titel": "Ebola im Kongo bleibt schwer, das Risiko in Europa sehr gering",
-   "sachlich": "In der Demokratischen Republik Kongo sind seit Mai 13.759 Ebola-Fälle bestätigt, 6.917 Menschen starben (Stand 21. Dezember). Zuletzt kamen in sechs Tagen 367 Fälle hinzu. 3.885 Erkrankte sind genesen. Die EU-Gesundheitsbehörde ECDC schätzt das Ansteckungsrisiko für Menschen in Europa als sehr gering ein.",
-   "kindlich": "In einem Land in Afrika, dem Kongo, sind viele Menschen sehr krank geworden, und viele sind gestorben. Das ist traurig. Ärztinnen und Helfer arbeiten jeden Tag dagegen an, und Tausende sind schon wieder gesund. Bei uns ist es sehr, sehr unwahrscheinlich, sich anzustecken.",
-   "dich": "In Europa musst du nichts tun. Bei einer Reise in die betroffene Region vorher ärztlich beraten lassen.",
+   "id": "bildungszeit",
+   "thema": "Alltag",
+   "titel": "Sachsen führt drei bezahlte Tage im Jahr für Weiterbildung ein",
+   "sachlich": "Ab dem 1. Januar haben Beschäftigte in Sachsen Anspruch auf drei bezahlte freie Tage im Jahr für anerkannte Kurse. Das gilt für berufliche und politische Bildung und für Schulungen im Ehrenamt. Man muss länger als sechs Monate im Betrieb sein und den Kurs spätestens zwölf Wochen vorher anmelden. Die Kursgebühr zahlt man selbst.",
+   "sarkastisch": "Gefordert waren fünf Tage, beschlossen wurden drei, und das heißt in der Politik Kompromiss. Lernen darf man künftig spontan, sofern man es zwölf Wochen vorher anmeldet. Bayern bleibt als einziges Land ohne solches Gesetz und hat offenbar schon ausgelernt.",
+   "kindlich": "Auch Erwachsene lernen noch Neues. In Sachsen bekommen sie dafür bald drei Tage im Jahr frei und trotzdem ihr Geld. Sie können zum Beispiel lernen, wie man bei der Feuerwehr hilft. Sie müssen aber früh Bescheid sagen.",
+   "dich": "Nur wichtig, wenn dein Arbeitsplatz in Sachsen liegt. Wer sich Anfang Januar anmeldet, kann wegen der Frist ab etwa Ende März einen Kurs besuchen.",
    "urteil": "Belegt",
    "check": [
-    "Zahlen und Risikoeinschätzung kommen direkt von der ECDC.",
-    "Kongos Behörden melden inzwischen rund 14.000 Fälle. Die Daten werden laufend korrigiert."
+    "Umfang, Fristen und Voraussetzungen stehen im Gesetz vom 4. Februar 2026.",
+    "Neu ist also nicht der Beschluss, sondern der Start am 1. Januar.",
+    "Ob die Regeln für die Erstattung an kleine Betriebe schon fertig sind, konnten wir nicht klären."
    ],
-   "frage": "Warum hört man so wenig davon? Der Ausbruch ist sehr groß, aber weit weg. Geringes Risiko für uns heißt nicht geringe Bedeutung.",
+   "frage": "Kann der Betrieb Nein sagen? Ja, aus dringenden betrieblichen Gründen, etwa wenn schon mehr als ein Viertel der Belegschaft im selben Jahr frei hatte. Er muss das innerhalb von vier Wochen schriftlich begründen, sonst gilt die Freistellung als erteilt.",
    "quellen": [
     [
-     "ECDC",
-     "https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026/2026-12-23",
-     "Behörde"
+     "Gesetzestext (REVOSax)",
+     "https://www.revosax.sachsen.de/vorschrift/21486"
     ],
     [
-     "ABC News",
-     "https://www.abc.net.au/news/2026-12-26/conflict-in-congo-disrupts-ebola-treament-as-death-toll-rises/107538296",
-     "Medium"
+     "Medienservice Sachsen",
+     "https://medienservice.sachsen.de/medien/news/1099323"
+    ],
+    [
+     "Leipziger Zeitung",
+     "https://www.l-iz.de/bildung/2026/09/bildungsurlaub-sachsen-was-bringt-uns-beschaeftigten-das-neue-qualifizierungszeitgesetz-ab-2027-670792"
     ]
+   ]
+  },
+  {
+   "id": "serbien-ergebnis",
+   "thema": "Europa",
+   "titel": "Serbien: Die Wahlkommission bestätigt den Sieg des Studenten-Kandidaten",
+   "sachlich": "Gestern Abend gab es nur eine Prognose, jetzt gibt es amtliche Zahlen. Nach Auszählung von 98,5 Prozent der Wahllokale kommt der Chemieprofessor Radomir Saičić auf 84,75 Prozent. Sein nächster Mitbewerber, der scheidende Innenminister Dačić, liegt bei 8,5 Prozent. Ein endgültiges Ergebnis steht noch aus, ebenso die Bildung der neuen Regierung.",
+   "sarkastisch": "Die Partei des früheren Präsidenten Vučić trat gar nicht erst an, und er macht sich nun Gedanken über die niedrige Beteiligung. Fernbleiben und danach die leeren Plätze zählen: Das ist auch eine Form der Wahlbeobachtung. Der neue Präsident will sein Amt so ausüben, wie es in der Verfassung steht. Nach den letzten Jahren gilt das dort als Neuerung.",
+   "kindlich": "In Serbien haben die Menschen einen neuen Präsidenten gewählt. Es ist ein Professor, den viele Studentinnen und Studenten gut finden. Fast alle Stimmen sind jetzt gezählt, und er liegt sehr weit vorn. Viele Leute sind aber nicht zur Wahl gegangen.",
+   "dich": "Für deinen Alltag ändert sich nichts. Für Europa zählt, dass Saičić den Beitritt zur EU beschleunigen will.",
+   "urteil": "Belegt",
+   "check": [
+    "Die Zahlen der Wahlkommission und die unabhängige Stichprobe der Gruppe CRTA (83,7 Prozent) liegen nah beieinander.",
+    "Die Wahlbeteiligung von 33,2 Prozent stammt von CRTA. Bei der Parlamentswahl im Oktober waren es fast 70 Prozent."
    ],
-   "schwer": true
+   "frage": "Schwächt die geringe Beteiligung das Ergebnis? Rechtlich nicht, das räumt auch Vučić ein. CRTA nennt mehrere Gründe: die Feiertage, den Boykott, wenige Bewerber und einen klaren Favoriten. Das Amt ist vor allem repräsentativ, regieren wird der Ministerpräsident.",
+   "quellen": [
+    [
+     "Euronews",
+     "https://euronews.com/2026/12/28/student-movement-backed-radomir-saicic-wins-serbian-presidency-vows-to-be-president-for-al"
+    ],
+    [
+     "tagesschau",
+     "https://www.tagesschau.de/ausland/europa/serbien-praesidentschaftswahl-saicic-100.html"
+    ],
+    [
+     "BBC",
+     "https://www.bbc.co.uk/news/articles/cw2447qzr0vro"
+    ],
+    [
+     "RTÉ",
+     "https://www.rte.ie/news/world/2026/1228/1604147-serbian-presidential-election/"
+    ]
+   ]
+  },
+  {
+   "id": "chips",
+   "thema": "Welt",
+   "titel": "US-Gesetz zu Chip-Exporten kommt wohl auch ohne Trumps Unterschrift",
+   "sachlich": "Der US-Kongress hat strengere Regeln für den Export von KI-Chips und Maschinen zur Chip-Herstellung beschlossen, vor allem gegenüber China. Präsident Trump will das Gesetz nicht unterschreiben, aber auch nicht stoppen. Dann tritt es zehn Tage nach der Zustellung von selbst in Kraft. China kündigt Gegenmaßnahmen an, auch EU und Japan kritisieren das Gesetz.",
+   "sarkastisch": "Der Präsident hält das Gesetz für gefährlich und lässt es deshalb in Kraft treten. An Heiligabend wollte er noch unterschreiben, am Sonntag nicht mehr. Der Kongress war sich ausnahmsweise völlig einig, was in Washington vermutlich auch meldepflichtig ist. Europa prüft derweil alle Optionen, seine liebste Option.",
+   "kindlich": "Computer-Chips sind kleine Bauteile, die Computer schlau machen. Die USA wollen, dass die besten davon nicht nach China verkauft werden. Der Präsident mag die Regel nicht, hält sie aber auch nicht auf. China ist damit nicht einverstanden. Was daraus wird, weiß noch niemand.",
+   "dich": "Du musst nichts tun. Ob Geräte dadurch teurer oder knapper werden, lässt sich heute nicht sagen.",
+   "urteil": "Teilweise offen",
+   "check": [
+    "Trumps Ankündigung und die Zehn-Tage-Regel sind durch mehrere Berichte belegt. In Kraft ist das Gesetz noch nicht.",
+    "Das Repräsentantenhaus stimmte mit 331 zu 0 zu, der Senat einstimmig. Ein Veto hätte der Kongress also wahrscheinlich überstimmen können.",
+    "Wie stark Lieferketten betroffen wären, sind bisher Einschätzungen von Beteiligten."
+   ],
+   "frage": "Wer warnt hier vor Folgen? Unter anderem ASML, ein niederländischer Hersteller von Chip-Maschinen, der selbst betroffen wäre. Das macht die Warnung nicht falsch, aber interessengeleitet. Auch der EU-Ratspräsident sieht einen Eingriff in eigene europäische Entscheidungen.",
+   "quellen": [
+    [
+     "BBC",
+     "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo"
+    ],
+    [
+     "CNBC",
+     "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html"
+    ],
+    [
+     "tagesschau",
+     "https://www.tagesschau.de/ausland/amerika/trump-ki-chips-china-100.html"
+    ]
+   ]
+  },
+  {
+   "id": "scheinstudien",
+   "thema": "Wissen",
+   "titel": "Erfundene Studie landet in der KI-Suche, ein Test zeigt die Lücke",
+   "sachlich": "Zwei Journalisten haben für eine NDR-Recherche eine Unsinnsstudie samt erfundenem Professor an 110 fragwürdige Fachzeitschriften geschickt. 32 sagten zu, insgesamt sollten dafür knapp 3.700 Dollar fließen. Wenige Wochen später tauchte der erfundene Inhalt in Googles KI-Suche auf. ChatGPT war vorsichtiger, fand die Arbeit aber auch.",
+   "sarkastisch": "Ein Professor, den es nicht gibt, hat jetzt eine bessere Publikationsliste als mancher, den es gibt. Die angebliche Prüfung durch Fachleute dauerte im schnellsten Fall 18 Stunden. Google verweist auf seine Qualitätssysteme. Diese Seite schreibt übrigens auch eine KI, also lies ruhig die Quellen nach.",
+   "kindlich": "Zwei Reporter haben sich eine Quatsch-Studie ausgedacht, um etwas zu testen. Einige Zeitschriften haben sie trotzdem gedruckt, weil sie dafür Geld wollten. Danach hat ein Computerprogramm den Quatsch weitererzählt. Deshalb ist es klug zu fragen: Woher weißt du das?",
+   "dich": "Bei wichtigen Fragen lohnt ein Klick auf die Quelle, die eine KI nennt. Steht dort eine bekannte Einrichtung, und gibt es sie wirklich?",
+   "urteil": "Teilweise offen",
+   "check": [
+    "Eine unabhängige Wiederholung des Tests haben wir nicht gefunden. Die Autoren stellen ihn heute Abend beim Kongress des Chaos Computer Clubs vor.",
+    "Kleine Abweichung: Der NDR nennt 18 Stunden bis zur ersten Zusage, die Ankündigung des Vortrags knapp 20.",
+    "Ein ähnlicher Test aus Schweden mit einer erfundenen Augenkrankheit kam 2024 zu einem vergleichbaren Ergebnis."
+   ],
+   "frage": "Ist Forschung damit unglaubwürdig? Nein. Angeschrieben wurden gezielt fragwürdige Zeitschriften, und selbst dort nahmen rund sieben von zehn die Arbeit nicht an. Der Test zeigt eine Schwäche bei Themen, zu denen es kaum verlässliche Quellen gibt. Wie oft das im Alltag vorkommt, misst er nicht.",
+   "quellen": [
+    [
+     "tagesschau/NDR",
+     "https://www.tagesschau.de/investigativ/ndr/fake-science-ki-chatbots-100.html"
+    ],
+    [
+     "Vortragsankündigung beim 40C3",
+     "https://events.ccc.de/congress/2026/hub/event/40c3-3459-ups-we-did-it-again-fake-science-factory-2-0-unterwegs-in-der-schattenwelt-der-wissenschaft/"
+    ],
+    [
+     "Futurism zum Test aus Schweden",
+     "https://futurism.com/future-society/fake-disease-trick-ai"
+    ]
+   ]
   }
  ],
  "weggelassen": [
   [
-   "Einzelne Gewalttaten und Unglücke",
-   "Schlimm für die Betroffenen, aber ohne Nutzen für deine Entscheidungen."
+   "Unglücke und Gewalttaten",
+   "Schwer für die Betroffenen. Vieles ist am Morgen noch ungeklärt, und es hilft dir bei keiner Entscheidung."
   ],
   [
-   "Politiker kritisiert Politiker",
-   "Reine Wortgefechte ohne Beschluss."
+   "Kuba, Ukraine, Libanon",
+   "Ernste, laufende Lagen. Die neuen Berichte von heute früh konnten wir noch nicht unabhängig prüfen."
   ],
   [
-   "Böllerverbot",
-   "Für dieses Silvester ist bundesweit nichts entschieden."
+   "Streit um Parteien und Personal",
+   "Ankündigungen und Vorwürfe, bisher ohne Beschluss."
   ],
   [
    "Sport und Prominente",
-   "Kein Trigger, nur nicht Aufgabe dieser Seite."
+   "Schön für die Pause, nur nicht Aufgabe dieser Seite."
   ]
- ],
- "lichtblick": {
-  "titel": "Skispringerinnen starten erstmals bei der Vierschanzentournee",
-  "text": "Nach 74 Ausgaben nur für Männer springen ab heute auch die Frauen auf allen vier Schanzen: Oberstdorf, Garmisch-Partenkirchen, Innsbruck und Bischofshofen. Sie haben jahrelang dafür gekämpft. Ganz gleichgestellt sind sie noch nicht.",
-  "quellen": [
-   [
-    "Sportschau",
-    "https://www.sportschau.de/wintersport/skispringen/endlich-vierschanzentournee-skispringerinnen-schreiben-geschichte,vierschanzentournee-vorschau-frauen-100.html",
-    "Medium"
-   ],
-   [
-    "news.de",
-    "https://www.news.de/sport/859936813/skispringen-weltcup-damen-saison-2026-27-termine-stationen-der-vierschanzentournee-oberstdorf-nordische-ski-wm/1/",
-    "Medium"
-   ]
-  ]
- }
+ ]
 }
