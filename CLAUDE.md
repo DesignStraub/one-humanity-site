@@ -91,6 +91,7 @@ Tägliche Nachrichtenübersicht (seit 28.12.2026), nur Deutsch, mit GEM CSS. **E
 - **Alle Seiten sind fertiges HTML** (für Suchmaschinen), gebaut vom Skript der geplanten Claude-Aufgabe `nachrichten-ohne-alarm` (täglich 7 Uhr, schreibt über die GitHub-API direkt auf `main`; vor lokaler Arbeit `git pull`): `nachrichten.html` (neueste Ausgabe), `nachrichten/JJJJ-MM-TT.html` (fester Link je Tag), `nachrichten/ausgabe.json`, `archiv/`, `bilder/`, `feed.xml`, `sitemap.xml`. Diese Dateien nie von Hand ändern.
 - Gestaltung nur in **`nachrichten/vorlage.html`** und `assets/nachrichten.js` ändern, danach alle Tage neu bauen: `python3 ~/.claude/scheduled-tasks/nachrichten-ohne-alarm/veroeffentlichen.py --neu .`. Pfade in der Vorlage beginnen mit `/`.
 - **Bilder:** je Meldung eine flache Schwarz-Weiß-Zeichnung im Stil der Projektbilder mit dem **Spatz** als fester Figur (fünf Stimmungen, im Skript). Keine echten Personen, keine Logos. Vorschaubild zum Teilen: `img/nachrichten-og.png`.
+- **Startseite:** großer Block `#nachrichten` nach dem Yusu-Teil (Marcello, 29.12.2026). `home.js` holt Bild und bis zu drei Überschriften aus `nachrichten/ausgabe.json`, Meldungen mit `schwer` bleiben dort weg. Alles darin führt auf `nachrichten.html`.
 - Alte Adressen `?tag=JJJJ-MM-TT` leiten auf die Tagesseite. Einstellungen (`?leicht=1`) stehen nur in der Adresse, gespeichert wird nichts. Der KI-Hinweis unten bleibt stehen. Bewusst **nicht**: Links-rechts-Einstufung von Medien und Wichtigkeits-Punkte.
 
 ## Links

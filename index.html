@@ -37,6 +37,9 @@ try{var t=localStorage.getItem('onehumanity-theme');if(t)GEM.theme(t==='dark'?'y
 @media (min-width: 720px) { .real { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; } }
 #projekte [gem=card] h3 { margin-bottom: 6px; } #projekte [gem=card] [gem=chip] { margin-top: 14px; }
 #projekte [gem=card] > img { height: auto; aspect-ratio: 4/3; object-fit: cover; }
+.news { position: relative; } .news [gem=media] { width: 100%; max-width: none; margin: 0; } .news h2 a { color: inherit; text-decoration: none; }
+.news h2 { font-size: clamp(40px, 6vw, 80px); line-height: 1; letter-spacing: -.04em; } .news h2 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+#headlines { list-style: none; margin: 24px 0 0; padding: 0; } #headlines li { margin: 0; padding: 14px 0; border-top: 1px solid var(--line); font-weight: 600; } #headlines:empty { display: none; }
 .why .say { font-size: clamp(22px, 2.9vw, 36px); line-height: 1.32; font-weight: 600; letter-spacing: -.018em; max-width: 34em; text-wrap: wrap; }
 .sign { color: var(--ink-2); } #numbers { margin-top: 56px; }
 .walk { text-align: center; } .walk p { margin-inline: auto; }
@@ -99,6 +102,19 @@ try{var t=localStorage.getItem('onehumanity-theme');if(t)GEM.theme(t==='dark'?'y
     <div gem="split" style="align-items:start">
       <div><h2 data-de="Wo Yusu steht">Where Yusu stands</h2><p><span gem="chip" icon="wrench"><span data-de="In Entwicklung">In development</span></span></p></div>
       <div id="yusu-steps"></div>
+    </div>
+  </section>
+
+  <section id="nachrichten">
+    <div gem="split" class="news">
+      <figure gem="media" style="--ratio:4/3"><img id="news-picture" src="nachrichten/bilder/2026-12-28-chips.svg" loading="lazy" alt=""></figure>
+      <div>
+        <p><span gem="chip" icon="bell"><span data-de="Jeden Morgen neu">New every morning, in German</span></span></p>
+        <h2><a href="nachrichten.html" hreflang="de" data-de="Nachrichten ohne Alarm.">News without alarm.</a></h2>
+        <p class="lead" data-de="Das Wichtigste vom Tag, geprüft und so erklärt, dass es auch ein Kind versteht. Nur etwas frecher.">What matters today, fact-checked and explained so a child would get it. Just a bit cheekier.</p>
+        <ul id="headlines" lang="de"></ul>
+        <div gem="row" style="margin-top:28px"><a gem="button" href="nachrichten.html" hreflang="de" icon="arrow-right"><span data-de="Nachrichten lesen">Read the news</span></a></div>
+      </div>
     </div>
   </section>
 
@@ -175,7 +191,7 @@ try{var t=localStorage.getItem('onehumanity-theme');if(t)GEM.theme(t==='dark'?'y
 
 <script src="assets/projects.data.js?v=20261228g"></script>
 <script src="assets/page.js?v=20261228g"></script>
-<script src="assets/home.js?v=20261228g"></script>
+<script src="assets/home.js?v=20261229a"></script>
 <script src="assets/hero-dots.js?v=20261228g"></script>
 <script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
