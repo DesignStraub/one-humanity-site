@@ -43,3 +43,6 @@ figcaption strong { display: block; color: var(--ink); font-size: 16px; }
 .symbol { width: 96px; height: 96px; }
 .two { display: flex; } .two > * { flex: 1; }
 #funktionen > [gem=split] + [gem=split] { margin-top: clamp(48px, 7vw, 96px); } #stand > [gem=split] { align-items: start; }
+
+/* very narrow phones: keep the bar inside the screen */
+@media (max-width: 359px) { header[gem=bar] { gap: 0; padding-inline: 14px 4px; } header[gem=bar] > a { font-size: 14px; } header[gem=bar] .logo { display: none; } header[gem=bar] > button { min-width: 36px; padding-inline: 6px; } }

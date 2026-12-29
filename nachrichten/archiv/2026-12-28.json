@@ -236,5 +236,138 @@
    "Sport und Promis",
    "Schön für die große Pause, aber dafür gibt es andere Seiten."
   ]
- ]
+ ],
+ "en": {
+  "stand": "News up to 7 a.m.",
+  "kurz": "A lot changes on 1 January, and almost all of it happens without you. The grown-ups have two bits of homework at most: fill up the car before New Year’s Eve and check whether the old driving licence has to be swapped.",
+  "meldungen": {
+   "januar": {
+    "titel": "New in Germany from 1 January: minimum wage up, electricity tax down, pharmacy dearer",
+    "text": "On 1 January the German state rearranges its price tags. Anyone on the minimum wage earns 14.60 euros an hour instead of 13.90. The tax on electricity shrinks to almost nothing, but only for one year for now, because nobody should get spoiled. In return the Deutschlandticket, the monthly pass for local buses and trains, costs 66.80 euros instead of 63, and at the pharmacy you pay 7.50 to 15 euros towards prescription medicine. Left pocket, right pocket: grown-ups are really good at that. There is supposed to be more child benefit too, as soon as everyone has said yes. So not yet.",
+    "bild": "The sparrow sits sceptically on a calendar page with a big number one; on the left a sign with a lightning bolt falls, on the right a medicine bottle rises",
+    "dich": "Most of it happens by itself. German driving licences issued from 2002 to 2004 mostly have to be swapped by 19 January. And the fuel discount of about 17 cents a litre ends on New Year’s Eve; the motoring club ADAC advises filling up by 30 December.",
+    "check": [
+     "The minimum wage, the ticket price and the licence deadline are stated by the German government, the new pharmacy charges by the health insurer Techniker Krankenkasse.",
+     "The saving on electricity, about 70 euros a year for 3,000 kilowatt hours, only arrives if the supplier passes the tax cut on.",
+     "Child benefit of 267 instead of 259 euros is only a plan so far. The Bundestag wants to vote in January, then the Bundesrat has to agree."
+    ],
+    "frage": "Is there more left in the end? That depends on the household. The government’s overview puts the relief first and does not give the amounts of the higher pharmacy charges there. The cap stays: at most two per cent of gross income a year, one per cent for people with serious chronic illnesses.",
+    "quellen": [
+     "German Federal Government",
+     "DATEV on the Bundesrat decision",
+     "Techniker Krankenkasse",
+     "Finanz.de",
+     "ADAC",
+     "tagesschau on fuel prices"
+    ]
+   },
+   "verbaende": {
+    "titel": "German companies want to make more in 2027, but many with fewer people",
+    "text": "An institute asked 50 associations, which are clubs for companies: what will next year be like? 24 said: great, we’ll make more! 28 said: but we’ll need fewer people for it. Only five want more people. That is like a cake sale with more cake and fewer bakers. Then one newsroom even put the wrong institute in its headline. IW, DIW, who is supposed to remember that? Well, the newsroom.",
+    "bild": "In a factory many parcels move along a conveyor belt; the only worker next to it is the sparrow in a hard hat",
+    "dich": "You don’t have to do anything. These are guesses by associations, not decisions by individual companies.",
+    "schlagzeile": [
+     "DIW: companies expect higher production in 2027",
+     "Deutschlandfunk, 28 December"
+    ],
+    "check": [
+     "The survey comes from the IW in Cologne, which is close to employers, not from the DIW in Berlin. The text of the Deutschlandfunk report gets it right.",
+     "Associations were asked, not companies. And 24 out of 50 is just under half.",
+     "The figures match at tagesschau and ZDF, but both rely on the same survey. We did not find the IW’s original report."
+    ],
+    "frage": "Who is talking here? The IW is close to employers and calls Germany too expensive as a place to do business. Its own survey also shows: only seven of 48 associations expect higher investment. Small and large industries count the same, so this is not a picture of the whole economy.",
+    "quellen": [
+     "tagesschau",
+     "ZDFheute",
+     "Deutschlandfunk"
+    ]
+   },
+   "bildungszeit": {
+    "titel": "Saxony: grown-ups get three days off to learn something",
+    "text": "Children get time off so they don’t have to learn. Grown-ups in Saxony, a state in eastern Germany, get time off from 1 January so that they do: three days a year, and they still get paid. They can learn something for their job, for example, or for volunteering. You may be curious quite spontaneously, as long as you announce it twelve weeks ahead. You have to pay for the course yourself. Bavaria is the only state without such a law. Apparently they already know everything there.",
+    "bild": "The sparrow sits happily in a graduation cap on a pile of books, next to it hangs a calendar with three days marked in black",
+    "dich": "Only matters if you work in Saxony and have been with the same employer for more than six months. If you sign up in early January, you can start around the end of March.",
+    "check": [
+     "The number of days, the deadlines and the conditions are in the law of 4 February 2026.",
+     "So it is not the decision that is new, but the start on 1 January.",
+     "We could not find out whether the rules for paying small businesses back are ready."
+    ],
+    "frage": "Can the employer say no? Yes, for urgent business reasons, for example if more than a quarter of the staff already had this time off in the same year. It has to give its reasons in writing within four weeks, otherwise the leave counts as granted.",
+    "quellen": [
+     "Text of the law (REVOSax)",
+     "Saxony state media service",
+     "Leipziger Zeitung"
+    ]
+   },
+   "serbien-ergebnis": {
+    "titel": "Serbia has voted: a professor wins by miles, many stayed at home",
+    "text": "In Serbia all grown-ups could vote for a new president. The winner is Radomir Saičić, a chemistry professor whom many students like. He has almost 85 out of 100 votes, the runner-up only 8 or 9. That is like a football match where one team never shows up. Which is actually true: the party of the former president Vučić did not take part. Now he is surprised that so few people went to vote. The new man wants to stick to the rules in the constitution. Crazy idea.",
+    "bild": "The sparrow puts an envelope into a large ballot box, behind it stands a row of empty chairs",
+    "dich": "Nothing changes in your daily life. It matters for Europe, because Saičić wants to join the EU faster.",
+    "check": [
+     "The election commission’s figures and the independent sample by the group CRTA (83.7 per cent) are close together.",
+     "The turnout of 33.2 per cent comes from CRTA. In the parliamentary election in October it was almost 70 per cent."
+    ],
+    "frage": "Does the low turnout weaken the result? Not legally, even Vučić admits that. CRTA names several reasons: the holidays, the boycott, few candidates and a clear favourite. The office is mostly ceremonial; the prime minister does the governing.",
+    "quellen": [
+     "Euronews",
+     "tagesschau",
+     "BBC",
+     "RTÉ"
+    ]
+   },
+   "chips": {
+    "titel": "AI chips: Trump calls the law dangerous and lets it take effect anyway",
+    "text": "Computer chips are tiny parts that make computers clever. The USA doesn’t want the very best ones to be sold to China. Congress made a law for that, and it hardly ever agrees this much. President Trump thinks the law is dangerous. He won’t sign it, but he won’t forbid it either. Then after ten days it simply becomes law by itself. That is governing with your arms folded. China is cross, and Japan and the EU are grumbling too. The EU is now examining all its options, which is its favourite hobby.",
+    "bild": "A large computer chip hangs from a padlock, in front of it lies a sheet without a signature, and the sparrow looks sceptically at the unused pen",
+    "dich": "You don’t have to do anything. Nobody knows yet whether computers or phones will get dearer because of this.",
+    "check": [
+     "Trump’s announcement and the ten-day rule are confirmed by several reports. The law is not in force yet.",
+     "The House of Representatives voted 331 to 0 in favour, the Senate unanimously. So Congress could probably have overridden a veto.",
+     "How badly supply chains would be hit is so far only an estimate by those involved."
+    ],
+    "frage": "Who is warning about the consequences? Among others ASML, a Dutch maker of chip machines that would be affected itself. That doesn’t make the warning wrong, but it does come with an interest. The President of the European Council also sees it as interference in Europe’s own decisions.",
+    "quellen": [
+     "BBC",
+     "CNBC",
+     "tagesschau"
+    ]
+   },
+   "scheinstudien": {
+    "titel": "Nonsense study gets printed, and AI search parrots it",
+    "text": "Two reporters made up a nonsense study, with a professor who doesn’t exist. They sent it to 110 journals that you had better not trust. 32 shouted: great, we’ll print it! It’ll cost you, though. One needed a whole 18 hours to check it, and that surely included sleeping. A few weeks later Google’s AI search passed the nonsense on as if it were true. By the way, this page is written by an AI too. So do keep asking: how do you know that?",
+    "bild": "An invisible professor, only hat, glasses and bow tie can be seen, holds a study with a seal, and the sparrow is amazed",
+    "dich": "If an AI tells you something important, click on the source. Does it really exist? Does anyone know it?",
+    "check": [
+     "We found no independent repeat of the test. The authors present it this evening at the congress of the Chaos Computer Club.",
+     "A small difference: the broadcaster NDR says 18 hours until the first acceptance, the announcement of the talk says just under 20.",
+     "A similar test from Sweden with a made-up eye disease came to a comparable result in 2024."
+    ],
+    "frage": "Does that make research untrustworthy? No. They wrote to dubious journals on purpose, and even there about seven out of ten did not accept the paper. The test shows a weakness with topics that have hardly any reliable sources. It does not measure how often that happens in daily life.",
+    "quellen": [
+     "tagesschau/NDR",
+     "Announcement of the talk at 40C3",
+     "Futurism on the test from Sweden"
+    ]
+   }
+  },
+  "weggelassen": [
+   [
+    "Accidents and violence",
+    "That is terrible for the people it happens to. In the morning it is often not clear yet what happened, and it doesn’t help you with anything."
+   ],
+   [
+    "Cuba, Ukraine, Lebanon",
+    "Serious things that are still going on. We could not check this morning’s new reports properly yet."
+   ],
+   [
+    "Politicians arguing",
+    "He said that she said. Nothing was decided."
+   ],
+   [
+    "Sport and celebrities",
+    "Nice for the break, but there are other pages for that."
+   ]
+  ]
+ }
 }

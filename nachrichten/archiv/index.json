@@ -4,23 +4,28 @@
   "meldungen": [
    [
     "feuerwerk",
-    "Feuerwerk gibt es ab heute zu kaufen, aber nicht überall darf es knallen"
+    "Feuerwerk gibt es ab heute zu kaufen, aber nicht überall darf es knallen",
+    "Fireworks go on sale in Germany today, but not every place may go bang"
    ],
    [
     "arzttermine",
-    "Ab Januar gilt das Sparpaket: Ärzte erwarten an manchen Stellen weniger Termine"
+    "Ab Januar gilt das Sparpaket: Ärzte erwarten an manchen Stellen weniger Termine",
+    "Germany’s savings plan starts in January: doctors expect fewer appointments in places"
    ],
    [
     "bahn",
-    "Die Bahn baut 2027 weiter: mindestens 28.000 Baustellen"
+    "Die Bahn baut 2027 weiter: mindestens 28.000 Baustellen",
+    "Deutsche Bahn keeps building in 2027: at least 28,000 construction sites"
    ],
    [
     "finnland",
-    "Russland gibt zu: Der Flugkörper über Finnland war russisch"
+    "Russland gibt zu: Der Flugkörper über Finnland war russisch",
+    "Russia admits it: the missile over Finland was Russian"
    ],
    [
     "kuba",
-    "Die USA haben Kuba angegriffen, heute berät der UN-Sicherheitsrat"
+    "Die USA haben Kuba angegriffen, heute berät der UN-Sicherheitsrat",
+    "The USA has attacked Cuba, today the UN Security Council meets"
    ]
   ]
  },
@@ -29,27 +34,33 @@
   "meldungen": [
    [
     "januar",
-    "Neu ab 1. Januar: Mindestlohn rauf, Stromsteuer runter, Apotheke teurer"
+    "Neu ab 1. Januar: Mindestlohn rauf, Stromsteuer runter, Apotheke teurer",
+    "New in Germany from 1 January: minimum wage up, electricity tax down, pharmacy dearer"
    ],
    [
     "verbaende",
-    "Firmen wollen 2027 mehr herstellen, aber viele mit weniger Leuten"
+    "Firmen wollen 2027 mehr herstellen, aber viele mit weniger Leuten",
+    "German companies want to make more in 2027, but many with fewer people"
    ],
    [
     "bildungszeit",
-    "Sachsen: Erwachsene bekommen drei Tage frei, um etwas zu lernen"
+    "Sachsen: Erwachsene bekommen drei Tage frei, um etwas zu lernen",
+    "Saxony: grown-ups get three days off to learn something"
    ],
    [
     "serbien-ergebnis",
-    "Serbien hat gewählt: Ein Professor gewinnt haushoch, viele blieben zu Hause"
+    "Serbien hat gewählt: Ein Professor gewinnt haushoch, viele blieben zu Hause",
+    "Serbia has voted: a professor wins by miles, many stayed at home"
    ],
    [
     "chips",
-    "KI-Chips: Trump hält das Gesetz für gefährlich und lässt es trotzdem gelten"
+    "KI-Chips: Trump hält das Gesetz für gefährlich und lässt es trotzdem gelten",
+    "AI chips: Trump calls the law dangerous and lets it take effect anyway"
    ],
    [
     "scheinstudien",
-    "Quatsch-Studie gedruckt, und die KI-Suche plappert sie nach"
+    "Quatsch-Studie gedruckt, und die KI-Suche plappert sie nach",
+    "Nonsense study gets printed, and AI search parrots it"
    ]
   ]
  }
