@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="de" data-lang-fixed>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{titel}}</title>
+  <meta name="description" content="{{beschreibung}}">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="{{adresse}}">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="OneHumanity Labs">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="{{titel}}">
+  <meta property="og:description" content="{{beschreibung}}">
+  <meta property="og:url" content="{{adresse}}">
+  <meta property="og:image" content="https://oneplanetonehumanity.com/img/nachrichten-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ein skeptischer Spatz liest Zeitung">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/rss+xml" title="Nachrichten ohne Alarm" href="/nachrichten/feed.xml">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script type="application/ld+json">{{jsonld}}</script>
+  <script>{ // alte Adressen: ?tag=JJJJ-MM-TT führt zur Seite des Tages
+    const t = new URLSearchParams(location.search).get('tag')
+    if (/^\d{4}-\d\d-\d\d$/.test(t)) location.replace('/nachrichten/' + t + '.html' + location.hash)
+  }</script>
+  <!-- GEM CSS, lokal statt CDN. Anleitung: https://designstraub.github.io/gem-css/llms.txt -->
+  <script src="/assets/vendor/gem.js?v=0.9.0"></script>
+  <script>try{var t=localStorage.getItem('onehumanity-theme');if(t)GEM.theme(t==='dark'?'yin':'yang')}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/page.css?v=20261228g">
+  <style>
+    article{display:grid;gap:clamp(20px,4vw,56px);padding-block:clamp(32px,6vw,72px);scroll-margin-top:64px}
+    article+article{border-top:1px solid var(--line)}
+    article>*{min-width:0}
+    article>img{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:24px}
+    article h2{font-size:clamp(27px,3.6vw,44px);text-wrap:balance;overflow-wrap:break-word;hyphens:manual}
+    article h2+p{font-size:clamp(18px,1.5vw,20px);line-height:1.55}
+    article details{margin-top:18px}
+    article details h3{margin-top:20px;font-size:18px}
+    article [gem=row] a{padding-block:8px}
+    article [gem=row] small{color:var(--ink-2)}
+    article dl{margin:0}article dt{font-weight:600}article dd{margin:0 0 .6em}
+    [gem=note]+h2{margin-top:32px}
+    #ueberblick a{display:inline-block;padding-block:4px}
+    #archiv small{white-space:nowrap}
+    [hidden]{display:none!important}
+    @media(min-width:860px){article{grid-template-columns:1fr 1fr;align-items:start}article>img{position:sticky;top:96px}article:nth-of-type(even)>img{order:2}}
+  </style>
+</head>
+<body>
+<header gem="bar">
+  <a href="/index.html"><svg class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="/img/logo.svg#mark"/></svg>OneHumanity Labs</a>
+  <nav>
+    <a href="/yusu.html">Robotics</a>
+    <a href="/tools.html">Prototypen</a>
+    <a href="/nachrichten.html" aria-current="page">Nachrichten</a>
+    <a href="/galerie.html">3D-Galerie</a>
+  </nav>
+  <button gem="theme"></button>
+</header>
+
+<main id="main" data-datum="{{datum}}">
+  <section gem="hero">
+    <p class="kick"><time datetime="{{datum}}">{{datum_lang}}</time> · {{stand}}</p>
+    <h1>{{h1}}</h1>
+    <p class="lead" id="kurz">{{kurz}}</p>
+  </section>
+
+  <section>
+    {{hinweis}}
+    <h2>Auf einen Blick</h2>
+    <p><small id="dauer">{{dauer}}</small></p>
+    <ol id="ueberblick">{{ueberblick}}</ol>
+    <div gem="row">
+      <button gem="ghost" icon="headphones" id="vorlesen" type="button" hidden><span id="vorlesentext">Vorlesen</span></button>
+      <button gem="ghost" icon="search" commandfor="archiv" command="show-modal" type="button" id="zumarchiv" hidden>Archiv</button>
+      <a href="/nachrichten/feed.xml" icon="bell">RSS-Feed</a>
+      <label><input type="checkbox" gem="switch" id="leicht"> Schweres ausblenden</label>
+    </div>
+    <p id="ausgeblendet" aria-live="polite" hidden><small></small></p>
+  </section>
+
+  <section id="meldungen">
+    {{meldungen}}
+  </section>
+
+  {{lichtblick}}
+  {{korrekturen}}
+
+  <section tone="yin">
+    <h2>Heute nicht dabei</h2>
+    <div gem="grid" style="--min:220px">{{weggelassen}}</div>
+  </section>
+
+  <section>
+    <h2>Das war’s. Du darfst jetzt spielen gehen.</h2>
+    <nav gem="row" aria-label="Andere Tage">{{tage}}</nav>
+  </section>
+
+  <section>
+    <h2>Wer schreibt das hier?</h2>
+    <p>Eine KI. Sie liest jeden Morgen öffentliche Nachrichtenquellen, sucht das Wichtige heraus und prüft die wichtigsten Angaben an weiteren Quellen. Dann erzählt sie alles so, dass es auch ein Kind versteht, und kann sich den Spott über die Großen nicht verkneifen. Auch die Bilder mit dem Spatz zeichnet sie. Wo Menschen gestorben sind, macht sie keine Witze.</p>
+    <p>Kein Mensch liest vor dem Erscheinen gegen, und die KI kann sich irren. Deshalb steht unter jeder Meldung, woher sie kommt. Fehler gefunden? Schreib an <a href="mailto:morphicmoons@protonmail.com">morphicmoons@protonmail.com</a>. Korrekturen stehen sichtbar in der nächsten Ausgabe und bei der alten Meldung.</p>
+  </section>
+</main>
+
+<footer>
+  <div gem="grid" style="--min:200px">
+    <div><h3>One Planet, One Humanity</h3><p>Robotik, Prototypen, Werkzeuge und 3D-Design aus Aachen.</p><p>© <span data-year>2026</span> OneHumanity Labs · MorphicMoons, Aachen</p></div>
+    <nav aria-label="Seiten"><h4>Seiten</h4><p><a href="/index.html">Startseite</a><br><a href="/yusu.html">Yusu</a><br><a href="/tools.html">Alle Projekte</a><br><a href="/galerie.html">3D-Galerie</a></p></nav>
+    <nav aria-label="Rechtliches"><h4>Rechtliches</h4><p><a href="/impressum.html">Impressum</a><br><a href="/datenschutz.html">Datenschutz</a></p></nav>
+  </div>
+</footer>
+<button gem="top"></button>
+
+<script src="/assets/page.js?v=20261228g"></script>
+<script src="/assets/nachrichten.js?v=20261229a"></script>
+<script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
