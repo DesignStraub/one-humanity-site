@@ -1,245 +1,302 @@
 {
- "datum": "2026-12-29",
- "stand": "Meldungen bis 10 Uhr",
- "kurz": "Die USA haben Kuba angegriffen, heute redet der UN-Sicherheitsrat darüber. Bei uns beginnt der Feuerwerksverkauf: Wer etwas zünden will, schaut vorher nach, was in der eigenen Stadt erlaubt ist.",
+ "datum": "2026-12-30",
+ "stand": "Meldungen bis 7 Uhr",
+ "kurz": "Morgen ist Silvester, und danach wird Tanken wohl teurer: Der Rabatt geht am 1. Januar, der Preisdeckel kommt erst am 6. Januar. Wer sowieso tanken muss, macht das wohl besser vorher.",
  "meldungen": [
   {
-   "id": "feuerwerk",
+   "id": "spritpreis",
    "thema": "Alltag",
-   "titel": "Feuerwerk gibt es ab heute zu kaufen, aber nicht überall darf es knallen",
-   "text": "Ab heute darf man in Deutschland Raketen und Böller kaufen, genau drei Tage lang. Zünden dürfen Erwachsene sie nur am 31. Dezember und am 1. Januar. Neben Krankenhäusern, Kirchen, Kinderheimen und Altersheimen ist Knallen immer verboten. Alles andere regelt jede Stadt selbst, und manche ändert die Regeln jedes Jahr, damit es spannend bleibt. Wunderkerzen und Knallerbsen sind schon ab zwölf erlaubt, sogar im Juli. In der Schweiz haben die Leute im November für ein Böllerverbot gestimmt. Bei uns wird darüber noch geredet, darin haben wir viel Übung.",
-   "bild": "Der Spatz schaut skeptisch auf eine große Rakete, daneben steht ein Kalenderblatt mit der Zahl 31",
-   "dich": "Wer etwas zünden will: vorher auf der Seite der eigenen Stadt nach Verbotszonen schauen. Geprüftes Feuerwerk hat ein CE-Zeichen und eine Registriernummer. Reste vom letzten Jahr soll man nicht mehr anzünden, sondern beim Wertstoffhof abgeben.",
-   "urteil": "Belegt",
+   "titel": "Tanken wird wohl teurer: Der Rabatt endet, der Spritpreisdeckel kommt später",
+   "text": "Bis Silvester nimmt der Staat weniger Steuern auf Benzin und Diesel, knapp 17 Cent pro Liter. Am 1. Januar ist damit Schluss. Dafür kommt der Spritpreisdeckel, das ist ein Höchstpreis, den keine Tankstelle überschreiten darf. Er gilt aber erst ab dem 6. Januar, mittags um zwölf. Dazwischen liegen gut fünf Tage ohne Rabatt und ohne Deckel. Das ist, als würde man den Topf aufs Feuer stellen und den Deckel erst nächste Woche holen. Der Tankstellenverband erwartet 20 bis 30 Cent mehr pro Liter. Und die Wirtschaftsministerin sagt schon vorher, dass der Deckel die Preise gar nicht senken soll.",
+   "bild": "Ein großer Kochtopf mit einem Benzintropfen darauf blubbert über, daneben steht der Spatz skeptisch mit dem Topfdeckel auf dem Kopf, an der Wand hängt ein Kalenderblatt mit einer Sechs",
+   "dich": "Nur wichtig, wenn du ein Auto hast. Der ADAC rät, spätestens heute zu tanken, am besten am späten Vormittag. Bis Silvester dürfen die Preise nur einmal am Tag steigen, um zwölf Uhr. Der erste Höchstpreis steht ab dem 5. Januar auf www.markttransparenzstelle.de.",
+   "urteil": "Teilweise offen",
    "check": [
-    "Verkaufstage, Zündtage und die geschützten Orte stehen in der Ersten Verordnung zum Sprengstoffgesetz, Paragrafen 22 und 23.",
-    "Die Regeln der einzelnen Städte haben wir nicht geprüft. Die tagesschau nennt Köln als Beispiel, wo in Teilen der Stadt mehr verboten ist als im Vorjahr."
+    "Das Ende des Rabatts und der Start des Deckels am 6. Januar um zwölf Uhr sind sicher. Den Termin für den Deckel nennt das Bundeskartellamt.",
+    "Wie stark die Preise steigen, ist eine Vorhersage von Verbänden der Branche. Der Tankstellenverband rechnet bei Super E10 mit etwa zwei Euro und bei Diesel mit etwa 2,30 Euro.",
+    "Autobahntankstellen dürfen laut ADAC bis zu 35 Cent über dem normalen Höchstpreis liegen."
    ],
-   "frage": "Wollen alle ein Verbot? Das weiß man aus diesen Zahlen nicht. Die Gewerkschaft der Polizei Berlin meldet 3,4 Millionen Unterschriften dafür, 1,2 Millionen mehr als im Jahr davor. Das zeigt, dass viele es wollen. Eine Unterschriftenliste fragt aber nur die, die dafür sind.",
+   "frage": "Was bringt der Deckel dann? Er soll vor allem starke Sprünge bremsen. Er wird jeden Werktag aus den Großhandelspreisen neu berechnet und kann deshalb auch steigen. Das Institut RWI erwartet laut tagesschau nur eine geringe Entlastung. Er gilt zunächst bis Ende April.",
    "quellen": [
     [
-     "Verordnung, Paragraf 22",
-     "https://www.gesetze-im-internet.de/sprengv_1/__22.html",
-     "Originalquelle"
-    ],
-    [
-     "Verordnung, Paragraf 23",
-     "https://www.gesetze-im-internet.de/sprengv_1/__23.html",
-     "Originalquelle"
-    ],
-    [
-     "Verbraucherzentrale",
-     "https://www.verbraucherzentrale.de/wissen/geld-versicherungen/weitere-versicherungen/silvesterfeuerwerk-was-ist-erlaubt-und-sicher-114630",
-     "Verband"
-    ],
-    [
-     "tagesschau",
-     "https://www.tagesschau.de/inland/innenpolitik/boellern-feuerwerk-silvester-was-ist-erlaubt-100.html",
+     "tagesschau zum Preissprung",
+     "https://www.tagesschau.de/wirtschaft/energie/spritpreise-jahreswechsel-100.html",
      "Medium"
+    ],
+    [
+     "tagesschau zum Jahreswechsel",
+     "https://www.tagesschau.de/inland/innenpolitik/tanken-jahreswechsel-100.html",
+     "Medium"
+    ],
+    [
+     "Dow Jones zur Mitteilung des Bundeskartellamts",
+     "https://www.finanznachrichten.de/nachrichten-2026-12/70476335-bundeskartellamt-erste-kraftstoffhoechstpreise-gelten-ab-dem-6-januar-2027-015.htm",
+     "Medium"
+    ],
+    [
+     "ADAC",
+     "https://www.adac.de/verkehr/tanken-kraftstoff-antrieb/benzin-und-diesel/spritpreisdeckel/",
+     "Verband"
     ]
    ]
   },
   {
-   "id": "arzttermine",
-   "thema": "Gesundheit",
-   "titel": "Ab Januar gilt das Sparpaket: Ärzte erwarten an manchen Stellen weniger Termine",
-   "text": "Den Krankenkassen fehlt Geld, für 2027 fast 19 Milliarden Euro. Deshalb gibt es ein Sparpaket, und ab dem 1. Januar sparen auch die Arztpraxen mit. Der Chef der Kassenärzte sagt: An einigen Stellen wird es weniger Termine geben, aber nicht überall. Das Gesundheitsministerium sagt: Das ist keine Kürzung. Es wächst nur langsamer. So klingt es, wenn das Taschengeld kleiner steigt als versprochen und alle über das Wort dafür streiten. Eine Garantie für dringende Facharzttermine ist auch geplant, für den Herbst. Bitte so lange dringend bleiben.",
-   "bild": "Der Spatz sitzt skeptisch auf einem Stuhl im Wartezimmer, an der Wand hängen eine Uhr und ein Kalender mit nur wenigen freien Feldern",
-   "dich": "Du musst nichts tun. Bestehende Termine ändern sich durch diese Meldung nicht.",
+   "id": "altersarmut",
+   "thema": "Wirtschaft",
+   "titel": "Rente reicht nicht: Fast 776.000 ältere Menschen brauchen Geld vom Sozialamt",
+   "text": "Wer alt ist, bekommt in Deutschland meistens Rente. Reicht sie nicht für Miete und Essen, hilft das Sozialamt. Das heißt Grundsicherung im Alter. Im September bekamen sie 775.740 Menschen, so viele wie noch nie. Das sind ungefähr vier von hundert älteren Leuten. In Dänemark gibt es eine Grundrente vom Staat, egal wie viel man gearbeitet hat. Dafür zählt, wie lange man dort gelebt hat. Bei uns haben Fachleute dem Ministerium Empfehlungen aufgeschrieben, und das Ministerium arbeitet daran. Die Rentenreform ist aufs nächste Jahr verschoben. Mit Hausaufgaben sollte man das mal versuchen.",
+   "bild": "Auf einer Wippe drückt ein großes Haus die eine Seite nach unten, auf der anderen Seite liegt oben ein kleiner Stapel Münzen, der Spatz schaut skeptisch zu",
+   "dich": "Kennst du jemanden, bei dem das Geld im Alter nicht reicht? Grundsicherung kann man beim Sozialamt beantragen. Wer die Bedingungen erfüllt, hat ein Recht darauf.",
+   "urteil": "Belegt",
+   "check": [
+    "Die tagesschau nennt mehr als 773.000 Menschen. Das ist der Stand vom Juni. Das Statistische Bundesamt hat am 17. Dezember neuere Zahlen für September veröffentlicht: 775.740.",
+    "Vier von hundert haben wir selbst ausgerechnet, mit 19,3 Millionen Menschen ab 65 Jahren. Weil die Altersgrenze etwas höher liegt, ist das nur ungefähr.",
+    "In der dänischen Volksrente bekommt laut tagesschau den vollen Betrag, wer 40 Jahre im Land gelebt hat."
+   ],
+   "frage": "Heißt mehr Grundsicherung immer mehr Armut? Nicht nur. Die Rentenversicherung erklärte 2024 einen Teil des Anstiegs mit einem neuen Freibetrag: Seit 2021 haben mehr Menschen überhaupt Anspruch. Auch ältere Geflüchtete aus der Ukraine zählen seit 2022 mit. Umgekehrt stellen laut tagesschau viele aus Scham keinen Antrag. Sie fehlen in der Zahl.",
+   "quellen": [
+    [
+     "Statistisches Bundesamt, Tabelle",
+     "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Soziales/Sozialhilfe/Tabellen/liste-grundsicherung-empfaenger-der-leistungen-alter-geschlecht.html",
+     "Behörde"
+    ],
+    [
+     "Statistisches Bundesamt, Menschen ab 65",
+     "https://www.destatis.de/DE/Themen/Querschnitt/Demografischer-Wandel/Aeltere-Menschen/bevoelkerung-ab-65-j.html",
+     "Behörde"
+    ],
+    [
+     "tagesschau",
+     "https://www.tagesschau.de/wirtschaft/verbraucher/rente-altersarmut-deutschland-100.html",
+     "Medium"
+    ],
+    [
+     "Deutsche Rentenversicherung, 2024",
+     "https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2024/241008-grundsicherung-im-alter",
+     "Behörde"
+    ]
+   ]
+  },
+  {
+   "id": "d-you",
+   "thema": "Alltag",
+   "titel": "Digitale Brieftasche d-you: Ab 2. Januar soll der Ausweis aufs Handy",
+   "text": "Der Staat baut eine App, und sie heißt d-you. Das d steht für digital und für Deutschland, das you für dich. Klingt wie ein Anruf, ist aber eine Brieftasche. In die App sollen der Personalausweis und andere Nachweise passen, zum Beispiel der Führerschein. Man soll damit zeigen können, dass man 18 ist, ohne den Geburtstag zu verraten. Am 2. Januar soll es losgehen. Um die Karte aufs Handy zu holen, braucht man übrigens zuerst: die Karte. Und die bleibt auch danach gültig, falls mal der Akku leer ist.",
+   "bild": "Ein riesiges Handy zeigt einen Ausweis mit dem Bild des Spatzen, der echte Spatz steht stolz daneben",
+   "dich": "Du musst nichts tun. Die App ist freiwillig und kostenlos. Wer den Ausweis darin nutzen will, braucht die Online-Ausweisfunktion, die PIN zur Karte und ein Handy mit NFC, das ist Funk für ganz kurze Strecken.",
    "urteil": "Teilweise offen",
    "check": [
-    "Der Sparanteil der Praxen von rund drei Milliarden Euro und das ausgehandelte Honorarplus von 2,2 Prozent stehen im selben dpa-Bericht.",
-    "Weniger Termine sind bisher eine Erwartung der Kassenärzte. Messen kann man das erst im neuen Jahr.",
-    "Im April klang derselbe Verband deutlicher und kündigte allgemein weniger Termine an. Jetzt sagt sein Chef, pauschal könne man das nicht sagen."
+    "Start, Kosten und Freiwilligkeit stehen auf den Seiten des Digitalministeriums und des Projekts. Der 2. Januar ist dort als Plan beschrieben. Ob er klappt, sieht man am Samstag.",
+    "Digitales Unterschreiben und das Bestätigen von Zahlungen sollen erst später dazukommen. Einen Termin dafür gibt es noch nicht.",
+    "Wie viele Läden und Ämter am Anfang mitmachen, konnten wir nicht prüfen."
    ],
-   "frage": "Wird gekürzt oder nicht? Beides hat einen wahren Kern. Laut Kassenverband steigt das Honorar um 1,1 Milliarden Euro. Zugleich fallen Zuschläge weg und Ausgaben werden begrenzt. Einzelnen Fachgruppen drohen laut Kassenärzten 20 Prozent Verlust oder mehr. Diese Zahl konnten wir nicht unabhängig prüfen.",
+   "frage": "Kann der Staat dann sehen, wo man sich ausweist? Laut Projektseite nein: Die Daten gehen direkt vom Handy an den Dienst. Ein Server erfährt nur, dass irgendeine App gerade etwas vorzeigt. Das sagen die Macher selbst. Der Programmcode ist aber öffentlich, die Fachredaktion von heise hat ihn sich angesehen.",
+   "quellen": [
+    [
+     "Projektseite, Fragen und Antworten",
+     "https://eudi-wallet.gov.de/faq",
+     "Originalquelle"
+    ],
+    [
+     "Digitalministerium",
+     "https://bmds.bund.de/themen/digitaler-staat/digitale-identitaeten/eudi-wallet",
+     "Behörde"
+    ],
+    [
+     "heise online zur Technik (Anfang frei lesbar)",
+     "https://www.heise.de/hintergrund/Digitale-Brieftasche-d-you-Wie-die-deutsche-EUDI-Wallet-funktioniert-11569482.html",
+     "Fachportal"
+    ]
+   ]
+  },
+  {
+   "id": "kanzlerwahl",
+   "thema": "Politik",
+   "titel": "Kanzlerwahl: Die SPD will nicht mehr geheim abstimmen, die Union schon",
+   "text": "Den Bundeskanzler wählt nicht das Volk, sondern der Bundestag, und zwar geheim. Im Mai 2025 fiel Friedrich Merz im ersten Durchgang durch, erst im zweiten klappte es. Wer ihn nicht wählen wollte, ist bis heute unklar. Auf dem Pausenhof käme so etwas spätestens in der zweiten Pause raus. Jetzt sagt ein SPD-Politiker: Die Leute sollen sehen, wie ihr Abgeordneter abstimmt. Aus der CDU heißt es: Nein, geheim ist besser, so war es fast 80 Jahre lang. Beide regieren zusammen. Einig sein üben sie noch.",
+   "bild": "Eine Wahlkabine mit geschlossenem Vorhang und einem großen Fragezeichen, unten schauen zwei Schuhe heraus, davor steht der Spatz und staunt",
+   "dich": "Du musst nichts tun. Deine eigene Wahl bleibt geheim, das steht im Grundgesetz und darum geht es hier nicht.",
+   "urteil": "Belegt",
+   "check": [
+    "Merz bekam im ersten Durchgang 310 von 621 abgegebenen Stimmen.",
+    "Im Grundgesetz steht nichts von einer geheimen Kanzlerwahl. Verdeckte Stimmzettel verlangt Paragraf 4 der Geschäftsordnung, das ist die Hausordnung des Bundestags.",
+    "Beschlossen ist nichts. Einen fertigen Antrag haben wir nicht gefunden, er soll vorbereitet werden."
+   ],
+   "frage": "Warum gerade jetzt? Anfang Dezember wurde in Sachsen-Anhalt ein AfD-Politiker zum Ministerpräsidenten gewählt, mit fünf Stimmen mehr, als seine Partei Sitze hat. Weil die Wahl geheim war, ist unklar, von wem sie kamen. Seitdem wird auch dort über offene Wahlen gestritten.",
    "sichtweisen": [
     [
-     "Kassenärzte",
-     "Mit weniger Geld lässt sich dasselbe Angebot nicht halten, vor allem beim Personal. Die Warnung sei realistisch."
+     "Für die offene Wahl (aus der SPD)",
+     "Bürger sollen nachvollziehen können, wie ihr Abgeordneter bei so wichtigen Entscheidungen abstimmt. Bei Sachfragen gibt es das schon."
     ],
     [
-     "Krankenkassen",
-     "Sie werfen Ärztevertretern vor, mit den Warnungen Angst zu machen, und verweisen auf das Honorarplus."
-    ],
-    [
-     "Gesundheitsministerium",
-     "Es werde nichts gekürzt, nur der Anstieg gebremst. So sollen die Beiträge stabil bleiben."
+     "Für die geheime Wahl (aus der Union)",
+     "Abgeordnete sollen frei entscheiden, ohne Druck der eigenen Partei. Das Verfahren habe sich bewährt."
     ]
    ],
    "quellen": [
     [
-     "dpa im Tagesspiegel",
-     "https://www.tagesspiegel.de/politik/dpa-versorgung-praxistest-fur-das-sparpaket-werden-termine-knapper-16460861.html",
-     "Medium"
+     "Geschäftsordnung des Bundestags, Paragraf 4",
+     "https://www.gesetze-im-internet.de/btgo_2025/__4.html",
+     "Originalquelle"
     ],
     [
-     "Kassenärztliche Bundesvereinigung, April 2026",
-     "https://www.kbv.de/praxis/tools-und-services/praxisnachrichten/2026/04-30/kbv-vorstand-weniger-termine-und-leistungen-fuer-patienten-bundesregierung-beschliesst-spargesetz",
-     "Verband"
-    ]
-   ]
-  },
-  {
-   "id": "bahn",
-   "thema": "Alltag",
-   "titel": "Die Bahn baut 2027 weiter: mindestens 28.000 Baustellen",
-   "text": "Viele Schienen in Deutschland sind alt, also wird repariert. Für 2027 plant die Bahn wieder mindestens 28.000 Baustellen. Der Chef des Schienennetzes bittet um 24 weitere Monate Geduld. An Weihnachten hat die Bahn fast alle Baustellen ruhen lassen, und plötzlich waren 79 von 100 Fernzügen pünktlich. Im November waren es nur 55. Die Bahn fährt also am besten, wenn niemand sie repariert. Leider fährt sie dann irgendwann gar nicht mehr. Zwischen Berlin und Hannover dauert es gerade 80 Minuten länger, dafür sieht man mal Magdeburg.",
-   "bild": "Der Spatz steht mit Bauhelm auf Gleisen, vor ihm liegt eine Absperrung und dahinter wartet ein Zug",
-   "dich": "Vor längeren Fahrten lohnt ein Blick in die aktuelle Verbindung. Die Strecke Berlin–Hannover soll bis Ende 2027 fertig sein.",
-   "urteil": "Belegt",
-   "check": [
-    "Die Zahlen stehen übereinstimmend bei tagesschau und t-online. Sie stammen aber alle von der Bahn selbst.",
-    "Die 79 Prozent gelten nur für den 24. bis 26. Dezember. Drei Feiertage sind kein Maßstab für ein ganzes Jahr.",
-    "Statt 21 sollen bis 2031 nur noch 13 Strecken komplett saniert werden."
-   ],
-   "frage": "Hilft das Bauen denn? Bisher nur teilweise. Hamburg–Berlin wurde für 2,7 Milliarden Euro erneuert. Danach waren zuerst nur rund 26 Prozent der Fernzüge pünktlich, im Oktober gut 52 Prozent. Die Bundesnetzagentur kritisiert außerdem, dass zuletzt nur 17 Prozent der Baustellen im Fernverkehr rechtzeitig angekündigt wurden.",
-   "quellen": [
-    [
-     "tagesschau",
-     "https://www.tagesschau.de/wirtschaft/verbraucher/deutsche-bahn-baustellen-100.html",
-     "Medium"
-    ],
-    [
-     "t-online",
-     "https://www.t-online.de/mobilitaet/aktuelles/id_101594114/deutsche-bahn-warnt-vor-geduldsprobe-2027-mindestens-28000-baustellen.html",
-     "Medium"
-    ],
-    [
-     "tagesschau zu Hamburg–Berlin",
-     "https://www.tagesschau.de/wirtschaft/unternehmen/bahn-puenktlichkeit-hamburg-berlin-100.html",
-     "Medium"
-    ]
-   ]
-  },
-  {
-   "id": "finnland",
-   "thema": "Europa",
-   "schwer": true,
-   "titel": "Russland gibt zu: Der Flugkörper über Finnland war russisch",
-   "text": "Am 23. Dezember flog ein russischer Marschflugkörper nach Finnland. Das ist eine Waffe, die weit fliegen kann. Die finnische Luftwaffe hat ihn verfolgt und über einer Gegend abgeschossen, in der kaum Menschen in Gefahr waren. Gestern rief Russlands Präsident Putin den finnischen Präsidenten Stubb an. Er sagte: Ja, das war unserer, es war ein technischer Fehler. Finnland will jetzt genau wissen, wie das passieren konnte, und untersucht den Fall auch selbst.",
-   "bild": "Der Spatz sitzt still neben einem Telefon mit langem Kabel, im Hintergrund stehen Tannen im Schnee",
-   "dich": "Du musst nichts tun. Finnland berät mit der EU und der NATO, wie es weitergeht.",
-   "urteil": "Teilweise offen",
-   "check": [
-    "Dass Putin anrief und den russischen Ursprung einräumte, steht in der Mitteilung des finnischen Präsidialamts.",
-    "Den technischen Fehler nennt bisher nur Russland. Einen Bericht mit Belegen gibt es noch nicht.",
-    "Putin bestätigte laut tagesschau auch, dass kurz darauf ein russisches Flugzeug drei Minuten lang im finnischen Luftraum war."
-   ],
-   "frage": "Ist die Sache damit erledigt? Nein. Ein Eingeständnis ist noch keine Aufklärung. Beruhigend ist, dass beide Seiten direkt miteinander reden. Finnland hatte seine Partner vor dem Gespräch informiert.",
-   "quellen": [
-    [
-     "Präsidialamt Finnland",
-     "https://www.presidentti.fi/en/president-stubb-in-telephone-conversation-with-president-putin/",
+     "Grundgesetz, Artikel 63",
+     "https://www.gesetze-im-internet.de/gg/art_63.html",
      "Originalquelle"
     ],
     [
      "tagesschau",
-     "https://www.tagesschau.de/ausland/europa/telefonat-stubb-putin-100.html",
+     "https://www.tagesschau.de/inland/innenpolitik/spd-wiese-geheime-kanzlerwahl-100.html",
+     "Medium"
+    ],
+    [
+     "Deutschlandfunk",
+     "https://www.deutschlandfunk.de/widerstand-aus-der-union-gegen-spd-vorstoss-zur-abschaffung-der-geheimen-kanzlerwahl-106.html",
+     "Medium"
+    ]
+   ]
+  },
+  {
+   "id": "austausch",
+   "thema": "Europa",
+   "schwer": true,
+   "titel": "Ukraine und Russland: 1.400 Gefangene sollen bis Neujahr nach Hause",
+   "text": "In der Ukraine ist seit fast fünf Jahren Krieg, weil Russland das Land angegriffen hat. Auch in der letzten Nacht flogen wieder Raketen auf die Hauptstadt Kiew und andere Städte. Mindestens ein Mensch ist gestorben. Es gibt aber auch eine gute Verabredung. Heute und morgen wollen beide Länder gefangene Soldaten freilassen, 700 auf jeder Seite. Sie sollen Neujahr bei ihren Familien sein. An Silvester soll außerdem eine Pause beginnen, in der zwei Tage lang nicht geschossen wird. Die USA haben dabei vermittelt.",
+   "bild": "Eine Haustür steht offen und Licht fällt nach draußen, davor steht ein Koffer, der Spatz sitzt still daneben",
+   "dich": "Du musst nichts tun. Wenn dich der Krieg beschäftigt, sprich mit jemandem darüber, dem du vertraust.",
+   "urteil": "Teilweise offen",
+   "check": [
+    "Den Austausch haben beide Seiten angekündigt. Dass er stattgefunden hat, war bis sieben Uhr nicht bestätigt.",
+    "Es sind 700 Menschen je Seite, zusammen 1.400. In der Einleitung der tagesschau steht 1.400 für jede Seite, im Text darunter stehen 700.",
+    "Die Angaben zur letzten Nacht kommen von ukrainischen Behörden."
+   ],
+   "frage": "Hält so eine Pause? An Weihnachten wurde sie laut tagesschau weitgehend eingehalten. Ein ukrainisches Portal schreibt dagegen, Russland habe sie verletzt. Eine dritte Pause ist für den 6. und 7. Januar geplant, das orthodoxe Weihnachtsfest. Ein Friedensvertrag ist das alles nicht.",
+   "quellen": [
+    [
+     "tagesschau zum Austausch",
+     "https://www.tagesschau.de/ausland/asien/russland-ukraine-gefangenenaustausch-108.html",
+     "Medium"
+    ],
+    [
+     "tagesschau zur letzten Nacht",
+     "https://www.tagesschau.de/ausland/europa/ukraine-angriff-waffenruhe-100.html",
+     "Medium"
+    ],
+    [
+     "ORF",
+     "https://orf.at/stories/3452318",
+     "Medium"
+    ],
+    [
+     "Liga.net, Ukraine",
+     "https://news.liga.net/en/war/news/ukraine-and-russia-to-exchange-prisoners-on-december-30",
+     "Medium"
+    ]
+   ]
+  },
+  {
+   "id": "kuba-uno",
+   "thema": "Welt",
+   "schwer": true,
+   "titel": "UN-Sicherheitsrat zu Kuba: Viel Kritik an den USA, und es gibt Gespräche",
+   "text": "Am Montag haben die USA eine Militäranlage auf der Insel Kuba bombardiert. Gestern hat der Sicherheitsrat der Vereinten Nationen darüber beraten. Das ist eine Runde von Ländern, die auf den Frieden in der Welt achten soll. Der Chef der Vereinten Nationen, António Guterres, sagte: Der Angriff hat gegen die Regeln verstoßen, die für alle Länder gelten. Der Vertreter der USA sagte: Wir mussten uns vor Drohnen und Raketen schützen. Die meisten Länder im Raum hat das nicht überzeugt. Beschlossen wurde nichts, und die USA könnten dort jeden bindenden Beschluss verhindern. Präsident Trump sagt aber, sein Außenminister rede jeden Tag mit Kuba.",
+   "bild": "Eine kleine Insel mit einer Palme im ruhigen Meer, der Spatz sitzt still darauf, davor schwimmt ein Papierboot",
+   "dich": "Zu Hause musst du nichts tun. Wer eine Reise nach Kuba plant, findet Hinweise beim Auswärtigen Amt.",
+   "urteil": "Teilweise offen",
+   "check": [
+    "Den Ablauf der Sitzung beschreiben tagesschau und BBC gleich. Neue Belege für eine Bedrohung hat der Vertreter der USA laut BBC nicht gezeigt.",
+    "Trump sagte danach, die Waffen könnten aus dem Iran stammen. Einen Beleg nannte er nicht.",
+    "Dass die Gespräche gut laufen, sagt bisher nur Trump. Eine Bestätigung von Kubas Regierung haben wir nicht gefunden."
+   ],
+   "frage": "Wer steht wo? Nur Kolumbien und Argentinien rechtfertigten den Angriff im Rat. Russland und China verurteilten ihn scharf, Russland führt allerdings selbst Krieg gegen die Ukraine. Frankreich sprach von einem Bruch des Völkerrechts. Großbritannien sagte vorsichtiger, es habe keine Beweise gesehen und könne den Angriff nicht unterstützen.",
+   "sichtweisen": [
+    [
+     "US-Regierung",
+     "Kuba habe Drohnen und Raketen entwickelt, die Florida und Schiffe gefährden. Man habe das eigene Land geschützt."
+    ],
+    [
+     "Kubas Regierung",
+     "Die Insel sei klein und friedlich und bedrohe niemanden. Der Angriff sei völlig illegal."
+    ]
+   ],
+   "quellen": [
+    [
+     "tagesschau zur Sitzung",
+     "https://www.tagesschau.de/ausland/amerika/un-sicherheitsrat-usa-kuba-100.html",
      "Medium"
     ],
     [
      "BBC",
-     "https://www.bbc.co.uk/news/articles/c9m223jg817po",
+     "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo",
+     "Medium"
+    ],
+    [
+     "tagesschau, Liveblog",
+     "https://www.tagesschau.de/newsticker/liveblog-usa-angriff-kuba-102.html",
      "Medium"
     ]
    ]
   },
   {
-   "id": "kuba",
-   "thema": "Welt",
-   "schwer": true,
-   "titel": "Die USA haben Kuba angegriffen, heute berät der UN-Sicherheitsrat",
-   "text": "In der Nacht zum Montag haben Flugzeuge der USA Bomben auf eine Militäranlage im Hafen von Havanna geworfen. Havanna ist die Hauptstadt der Insel Kuba. Präsident Trump sagt, dort seien gefährliche Drohnen und Raketen gewesen. Kubas Präsident sagt, das stimmt nicht, sein Land bedrohe niemanden. Nach seinen Angaben wurde ein Mensch verletzt. Kuba hat die offiziellen Beziehungen zu den USA abgebrochen. Trump sagt, weitere Angriffe seien erst einmal nicht geplant. Heute Nachmittag treffen sich Länder aus aller Welt bei den Vereinten Nationen und reden darüber.",
-   "bild": "Der Spatz sitzt still an einem runden Tisch mit leeren Stühlen, in der Mitte steht ein gefalteter Vogel aus Papier",
-   "dich": "Zu Hause musst du nichts tun. Wer eine Reise nach Kuba geplant hat, findet die aktuellen Hinweise beim Auswärtigen Amt.",
-   "urteil": "Teilweise offen",
+   "id": "iss-pumpe",
+   "thema": "Wissen",
+   "titel": "Raumstation ISS: Die Kühlung läuft wieder, nach drei Ausflügen ins All",
+   "text": "Die Raumstation ISS fliegt um die Erde, und sieben Menschen wohnen gerade darin. Kurz vor Weihnachten ging eine von zwei Kühlungen kaputt. Ohne Kühlung werden die Geräte an Bord zu heiß. Also zogen zwei Astronauten ihre Raumanzüge an und gingen raus, das erste Mal an Heiligabend. Dreimal mussten sie los, gestern fast sechseinhalb Stunden lang. Dann lief die neue Pumpe. Vom Ausfall bis zur Reparatur vergingen acht Tage, und das ganz ohne Baumarkt in der Nähe.",
+   "bild": "Der Spatz schwebt in einer runden Helmkugel an einer Leine neben der Raumstation, vor ihm ein großer Schraubenschlüssel",
+   "dich": "Du musst nichts tun. Außer vielleicht nachsehen, was bei euch zu Hause seit acht Tagen auf die Reparatur wartet.",
+   "urteil": "Belegt",
    "check": [
-    "Der Angriff selbst ist unstrittig, beide Regierungen bestätigen ihn. Wie groß der Schaden ist, war am Morgen unklar.",
-    "Ob Kuba die USA wirklich bedrohte, ist nicht belegt. Mehrere Fachleute sagten der BBC, die gezeigten Drohnen seien dafür kaum geeignet.",
-    "Die Zahl von einem Verletzten kommt von Kubas Präsident. Unabhängig bestätigt fanden wir sie nicht."
+    "NASA und tagesschau berichten übereinstimmend, dass die neue Pumpe läuft.",
+    "Der letzte Einsatz dauerte laut NASA 6 Stunden und 27 Minuten. In einer Zwischenüberschrift der tagesschau stehen drei Stunden, da war aber erst die Pumpe eingebaut.",
+    "Abgeschaltete Geräte werden erst in den nächsten Tagen wieder eingeschaltet."
    ],
-   "frage": "War das erlaubt? Die Bundesregierung sieht bisher keine ausreichenden Gründe, die den Angriff nach dem Völkerrecht rechtfertigen. Ähnlich äußert sich Großbritannien. 26 der 27 EU-Staaten mahnen, das Völkerrecht zu achten. Im US-Kongress verlangen Demokraten und auch einzelne Republikaner Erklärungen, andere Republikaner loben den Einsatz.",
-   "sichtweisen": [
-    [
-     "US-Regierung",
-     "Kuba habe heimlich Waffen entwickelt, die die USA gefährden. Der Schlag habe diese Gefahr beseitigt."
-    ],
-    [
-     "Kubas Regierung",
-     "Die Vorwürfe seien erfunden, der Angriff verletze das Völkerrecht. Unter Druck werde man nicht verhandeln."
-    ],
-    [
-     "Europäische Union",
-     "Beide Seiten sollen auf weitere Angriffe verzichten und zur Diplomatie zurückkehren. Die Slowakei trug die Erklärung nicht mit."
-    ]
-   ],
+   "frage": "War das gefährlich für die Leute an Bord? Laut NASA nicht, denn die zweite Kühlung lief die ganze Zeit. Diese Einschätzung kommt vom Betreiber selbst. Zwei Kühlungen gibt es genau dafür: Fällt eine aus, bleibt Zeit für die Reparatur.",
    "quellen": [
     [
-     "tagesschau, Liveblog",
-     "https://www.tagesschau.de/newsticker/liveblog-usa-angriff-kuba-100.html",
-     "Medium"
+     "NASA",
+     "https://www.nasa.gov/blogs/spacestation/2026/12/29/astronauts-complete-spacewalk-restore-station-cooling-functionality/",
+     "Originalquelle"
     ],
     [
-     "tagesschau zu den Reaktionen in Deutschland",
-     "https://www.tagesschau.de/ausland/amerika/us-angriff-kuba-reaktionen-100.html",
-     "Medium"
-    ],
-    [
-     "tagesschau, Fragen und Antworten",
-     "https://www.tagesschau.de/ausland/amerika/faq-usa-kuba-angriffe-100.html",
-     "Medium"
-    ],
-    [
-     "BBC zum Ablauf",
-     "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo",
-     "Medium"
-    ],
-    [
-     "BBC zu den Waffen",
-     "https://www.bbc.co.uk/news/articles/c6d99q3lgje4o",
-     "Medium"
-    ],
-    [
-     "BBC zum US-Kongress",
-     "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo",
+     "tagesschau",
+     "https://www.tagesschau.de/ausland/raumfahrt-iss-reparatur-104.html",
      "Medium"
     ]
    ]
   }
  ],
  "lichtblick": {
-  "titel": "Bhutan ist jetzt frei von Malaria",
-  "text": "Malaria ist eine schwere Krankheit, die Mücken übertragen. Im kleinen Land Bhutan gab es 1994 fast 40.000 Fälle, und seit November 2021 wurde dort keine Ansteckung im Land mehr gemeldet. Mitte Dezember hat die Weltgesundheitsorganisation das offiziell bestätigt. Das Land hat sechzig Jahre daran gearbeitet. Geholfen haben zuletzt schnelle Tests, kostenlose Behandlung und die Zusammenarbeit mit dem Nachbarland Indien.",
+  "titel": "So viele Kakapos wie seit Jahrzehnten nicht",
+  "text": "Der Kakapo ist ein dicker, grüner Papagei aus Neuseeland, der nicht fliegen kann. In den 1990er-Jahren gab es nur noch 51 von ihnen, heute sind es 325. Allein in diesem Jahr sind 90 Küken groß geworden, das ist ein Rekord. Gezählt wurde schon im September, und selten bleibt der Vogel trotzdem.",
   "quellen": [
    [
-    "Weltgesundheitsorganisation",
-    "https://www.who.int/news/item/16-12-2026-bhutan-certified-malaria-free-by-who",
-    "Originalquelle"
+    "Naturschutzbehörde Neuseeland",
+    "https://www.doc.govt.nz/our-work/kakapo-recovery/",
+    "Behörde"
    ],
    [
-    "UN News",
-    "https://news.un.org/en/story/2026/12/1169075",
-    "Originalquelle"
+    "Australian Geographic",
+    "https://www.australiangeographic.com.au/nature-wildlife/2026/09/population-soars-for-flightless-kakapo/",
+    "Medium"
    ]
   ]
  },
  "weggelassen": [
   [
    "Unglücke",
-   "In Leverkusen ist ein Wohnhaus eingestürzt, es gibt Tote und Vermisste. Die Suche läuft noch, vieles ist ungeklärt."
+   "Beim eingestürzten Haus in Leverkusen wird noch gesucht und ermittelt. Vermutungen helfen dort niemandem."
   ],
   [
-   "Streit unter Politikern",
-   "Viele Forderungen zum Jahresende, bisher ohne Beschluss."
+   "Urteile, die es noch nicht gibt",
+   "Das Bundesverfassungsgericht entscheidet heute über Asylverfahren am Flughafen. Wir warten, bis es das getan hat."
   ],
   [
-   "Prognosen für 2027",
-   "Zur Wirtschaft hatten wir gestern schon eine Umfrage. Noch mehr Vermutungen machen sie nicht wahrer."
+   "Preise zum Schimpfen",
+   "Ein Umweltverband verleiht der Wirtschaftsministerin einen Dinosaurier. Das ist eine Meinung mit Pokal."
   ],
   [
-   "Sport und Promis",
-   "Schön für die Pause, aber dafür gibt es andere Seiten."
+   "Haustiere",
+   "Der Papst hat jetzt einen Hund. Er heißt Max. Mehr muss man wirklich nicht wissen."
   ]
  ]
 }

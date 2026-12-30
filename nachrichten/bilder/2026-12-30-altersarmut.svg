@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif">
+<title>Auf einer Wippe drückt ein großes Haus die eine Seite nach unten, auf der anderen Seite liegt oben ein kleiner Stapel Münzen, der Spatz schaut skeptisch zu</title>
+<defs>
+<filter id="s" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity=".08"/></filter>
+<filter id="d" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="22" flood-color="#000" flood-opacity=".16"/></filter>
+<g id="spatz"><path d="M-62 -78L-150 -122L-138 -66Z" fill="#1d1d1f"/><path d="M-16 -22V-2M16 -22V-2M-30 0H-4M2 0H30" stroke="#1d1d1f" stroke-width="7" stroke-linecap="round" fill="none"/>
+<ellipse cy="-98" rx="84" ry="82" fill="#1d1d1f"/><ellipse cx="22" cy="-70" rx="50" ry="46" fill="#fff"/><path d="M-66 -108C-30 -124 -4 -92 -14 -50C-46 -48 -70 -72 -66 -108Z" fill="#1d1d1f" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+<path d="M78 -140L120 -122L80 -106Z" fill="#d2d2d7" stroke="#1d1d1f" stroke-width="4" stroke-linejoin="round"/><circle cx="38" cy="-134" r="21" fill="#fff"/><circle cx="45" cy="-132" r="9" fill="#1d1d1f"/></g>
+<g id="spatz-skeptisch"><path d="M-62 -78L-150 -122L-138 -66Z" fill="#1d1d1f"/><path d="M-16 -22V-2M16 -22V-2M-30 0H-4M2 0H30" stroke="#1d1d1f" stroke-width="7" stroke-linecap="round" fill="none"/>
+<ellipse cy="-98" rx="84" ry="82" fill="#1d1d1f"/><ellipse cx="22" cy="-70" rx="50" ry="46" fill="#fff"/><path d="M-66 -108C-30 -124 -4 -92 -14 -50C-46 -48 -70 -72 -66 -108Z" fill="#1d1d1f" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+<path d="M78 -140L120 -122L80 -106Z" fill="#d2d2d7" stroke="#1d1d1f" stroke-width="4" stroke-linejoin="round"/><circle cx="38" cy="-134" r="21" fill="#fff"/><circle cx="45" cy="-132" r="9" fill="#1d1d1f"/><path d="M15 -136A23 23 0 0 1 61 -136Z" fill="#1d1d1f"/><path d="M16 -135H60" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+<g id="spatz-staunt"><path d="M-62 -78L-150 -122L-138 -66Z" fill="#1d1d1f"/><path d="M-16 -22V-2M16 -22V-2M-30 0H-4M2 0H30" stroke="#1d1d1f" stroke-width="7" stroke-linecap="round" fill="none"/>
+<ellipse cy="-98" rx="84" ry="82" fill="#1d1d1f"/><ellipse cx="22" cy="-70" rx="50" ry="46" fill="#fff"/><path d="M-66 -108C-30 -124 -4 -92 -14 -50C-46 -48 -70 -72 -66 -108Z" fill="#1d1d1f" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+<path d="M78 -140L120 -122L80 -106Z" fill="#d2d2d7" stroke="#1d1d1f" stroke-width="4" stroke-linejoin="round"/><circle cx="38" cy="-134" r="27" fill="#fff"/><circle cx="42" cy="-134" r="8" fill="#1d1d1f"/></g>
+<g id="spatz-froh"><path d="M-62 -78L-150 -122L-138 -66Z" fill="#1d1d1f"/><path d="M-16 -22V-2M16 -22V-2M-30 0H-4M2 0H30" stroke="#1d1d1f" stroke-width="7" stroke-linecap="round" fill="none"/>
+<ellipse cy="-98" rx="84" ry="82" fill="#1d1d1f"/><ellipse cx="22" cy="-70" rx="50" ry="46" fill="#fff"/><path d="M-66 -108C-30 -124 -4 -92 -14 -50C-46 -48 -70 -72 -66 -108Z" fill="#1d1d1f" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+<path d="M78 -140L120 -122L80 -106Z" fill="#d2d2d7" stroke="#1d1d1f" stroke-width="4" stroke-linejoin="round"/><path d="M20 -128Q38 -152 56 -128" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+<g id="spatz-still"><path d="M-62 -78L-150 -122L-138 -66Z" fill="#1d1d1f"/><path d="M-16 -22V-2M16 -22V-2M-30 0H-4M2 0H30" stroke="#1d1d1f" stroke-width="7" stroke-linecap="round" fill="none"/>
+<ellipse cy="-98" rx="84" ry="82" fill="#1d1d1f"/><ellipse cx="22" cy="-70" rx="50" ry="46" fill="#fff"/><path d="M-66 -108C-30 -124 -4 -92 -14 -50C-46 -48 -70 -72 -66 -108Z" fill="#1d1d1f" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+<path d="M78 -140L120 -122L80 -106Z" fill="#d2d2d7" stroke="#1d1d1f" stroke-width="4" stroke-linejoin="round"/><path d="M20 -136Q38 -120 56 -136" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+</defs>
+<rect width="1200" height="900" fill="#e8e8ed"/>
+<ellipse cx="600" cy="800" rx="480" ry="14" fill="#1d1d1f" opacity=".08"/>
+<path d="M520 640L430 795H610Z" fill="#1d1d1f"/>
+<g transform="rotate(-14 520 635)"><rect x="110" y="622" width="820" height="26" rx="13" fill="#1d1d1f"/>
+<g filter="url(#d)"><path d="M150 622V400L290 290L430 400V622Z" fill="#fff"/></g><path d="M125 415L290 280L455 415" fill="none" stroke="#1d1d1f" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><rect x="250" y="512" width="80" height="110" rx="8" fill="#1d1d1f"/><rect x="180" y="432" width="60" height="56" rx="8" fill="#1d1d1f"/><rect x="340" y="432" width="60" height="56" rx="8" fill="#1d1d1f"/>
+<g fill="#fff" stroke="#1d1d1f" stroke-width="7"><rect x="770" y="586" width="120" height="34" rx="15"/><rect x="778" y="552" width="120" height="34" rx="15"/><rect x="768" y="518" width="120" height="34" rx="15"/></g></g>
+<use href="#spatz-skeptisch" transform="translate(985 795) scale(-1.15 1.15)"/>
+</svg>
