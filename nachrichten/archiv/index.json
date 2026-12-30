@@ -4,31 +4,38 @@
   "meldungen": [
    [
     "spritpreis",
-    "Tanken wird wohl teurer: Der Rabatt endet, der Spritpreisdeckel kommt später"
+    "Tanken wird wohl teurer: Der Rabatt endet, der Spritpreisdeckel kommt später",
+    "Fuel in Germany likely to get dearer: the discount ends, the price cap comes later"
    ],
    [
     "altersarmut",
-    "Rente reicht nicht: Fast 776.000 ältere Menschen brauchen Geld vom Sozialamt"
+    "Rente reicht nicht: Fast 776.000 ältere Menschen brauchen Geld vom Sozialamt",
+    "Pension not enough: almost 776,000 older people in Germany need help from the state"
    ],
    [
     "d-you",
-    "Digitale Brieftasche d-you: Ab 2. Januar soll der Ausweis aufs Handy"
+    "Digitale Brieftasche d-you: Ab 2. Januar soll der Ausweis aufs Handy",
+    "Digital wallet d-you: from 2 January, German ID cards are to go on phones"
    ],
    [
     "kanzlerwahl",
-    "Kanzlerwahl: Die SPD will nicht mehr geheim abstimmen, die Union schon"
+    "Kanzlerwahl: Die SPD will nicht mehr geheim abstimmen, die Union schon",
+    "Electing Germany’s chancellor: the SPD wants no more secret votes, the CDU/CSU does"
    ],
    [
     "austausch",
-    "Ukraine und Russland: 1.400 Gefangene sollen bis Neujahr nach Hause"
+    "Ukraine und Russland: 1.400 Gefangene sollen bis Neujahr nach Hause",
+    "Ukraine and Russia: 1,400 prisoners are to be home by New Year"
    ],
    [
     "kuba-uno",
-    "UN-Sicherheitsrat zu Kuba: Viel Kritik an den USA, und es gibt Gespräche"
+    "UN-Sicherheitsrat zu Kuba: Viel Kritik an den USA, und es gibt Gespräche",
+    "UN Security Council on Cuba: much criticism of the USA, and there are talks"
    ],
    [
     "iss-pumpe",
-    "Raumstation ISS: Die Kühlung läuft wieder, nach drei Ausflügen ins All"
+    "Raumstation ISS: Die Kühlung läuft wieder, nach drei Ausflügen ins All",
+    "Space station ISS: the cooling works again after three trips outside"
    ]
   ]
  },
@@ -37,23 +44,28 @@
   "meldungen": [
    [
     "feuerwerk",
-    "Feuerwerk gibt es ab heute zu kaufen, aber nicht überall darf es knallen"
+    "Feuerwerk gibt es ab heute zu kaufen, aber nicht überall darf es knallen",
+    "Fireworks go on sale in Germany today, but not every place may go bang"
    ],
    [
     "arzttermine",
-    "Ab Januar gilt das Sparpaket: Ärzte erwarten an manchen Stellen weniger Termine"
+    "Ab Januar gilt das Sparpaket: Ärzte erwarten an manchen Stellen weniger Termine",
+    "Germany’s savings plan starts in January: doctors expect fewer appointments in places"
    ],
    [
     "bahn",
-    "Die Bahn baut 2027 weiter: mindestens 28.000 Baustellen"
+    "Die Bahn baut 2027 weiter: mindestens 28.000 Baustellen",
+    "Deutsche Bahn keeps building in 2027: at least 28,000 construction sites"
    ],
    [
     "finnland",
-    "Russland gibt zu: Der Flugkörper über Finnland war russisch"
+    "Russland gibt zu: Der Flugkörper über Finnland war russisch",
+    "Russia admits it: the missile over Finland was Russian"
    ],
    [
     "kuba",
-    "Die USA haben Kuba angegriffen, heute berät der UN-Sicherheitsrat"
+    "Die USA haben Kuba angegriffen, heute berät der UN-Sicherheitsrat",
+    "The USA has attacked Cuba, today the UN Security Council meets"
    ]
   ]
  },
@@ -62,27 +74,33 @@
   "meldungen": [
    [
     "januar",
-    "Neu ab 1. Januar: Mindestlohn rauf, Stromsteuer runter, Apotheke teurer"
+    "Neu ab 1. Januar: Mindestlohn rauf, Stromsteuer runter, Apotheke teurer",
+    "New in Germany from 1 January: minimum wage up, electricity tax down, pharmacy dearer"
    ],
    [
     "verbaende",
-    "Firmen wollen 2027 mehr herstellen, aber viele mit weniger Leuten"
+    "Firmen wollen 2027 mehr herstellen, aber viele mit weniger Leuten",
+    "German companies want to make more in 2027, but many with fewer people"
    ],
    [
     "bildungszeit",
-    "Sachsen: Erwachsene bekommen drei Tage frei, um etwas zu lernen"
+    "Sachsen: Erwachsene bekommen drei Tage frei, um etwas zu lernen",
+    "Saxony: grown-ups get three days off to learn something"
    ],
    [
     "serbien-ergebnis",
-    "Serbien hat gewählt: Ein Professor gewinnt haushoch, viele blieben zu Hause"
+    "Serbien hat gewählt: Ein Professor gewinnt haushoch, viele blieben zu Hause",
+    "Serbia has voted: a professor wins by miles, many stayed at home"
    ],
    [
     "chips",
-    "KI-Chips: Trump hält das Gesetz für gefährlich und lässt es trotzdem gelten"
+    "KI-Chips: Trump hält das Gesetz für gefährlich und lässt es trotzdem gelten",
+    "AI chips: Trump calls the law dangerous and lets it take effect anyway"
    ],
    [
     "scheinstudien",
-    "Quatsch-Studie gedruckt, und die KI-Suche plappert sie nach"
+    "Quatsch-Studie gedruckt, und die KI-Suche plappert sie nach",
+    "Nonsense study gets printed, and AI search parrots it"
    ]
   ]
  }

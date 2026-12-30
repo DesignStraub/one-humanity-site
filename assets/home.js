@@ -35,14 +35,6 @@
     area()
   })
 
-  // today's news: picture and up to three headlines, without the heavy ones; if it fails, the block works without them
-  fetch('nachrichten/ausgabe.json', { cache: 'no-cache' }).then(r => r.json()).then(({ datum, meldungen }) => {
-    const light = meldungen.filter(m => !m.schwer).slice(0, 3)
-    if (!light.length) return
-    document.querySelector('#news-picture').src = `nachrichten/bilder/${datum}-${light[0].id}.svg`
-    document.querySelector('#headlines').innerHTML = light.map(m => `<li>${esc(m.titel)}</li>`).join('')
-  }).catch(() => {})
-
   // #games, #tools and #design open their tab
   const area = () => { const i = AREAS.findIndex(a => '#' + a[0] === location.hash); if (i >= 0) requestAnimationFrame(() => document.querySelectorAll('#projects [role=tab]')[i]?.click()) }
   addEventListener('hashchange', area)

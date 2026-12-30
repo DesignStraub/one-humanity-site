@@ -298,5 +298,179 @@
    "Haustiere",
    "Der Papst hat jetzt einen Hund. Er heißt Max. Mehr muss man wirklich nicht wissen."
   ]
- ]
+ ],
+ "en": {
+  "stand": "News up to 7 a.m.",
+  "kurz": "Tomorrow is New Year’s Eve, and after that filling up the car in Germany will probably cost more: the discount goes on 1 January, the price cap only comes on 6 January. Anyone who needs fuel anyway is probably better off getting it before then.",
+  "meldungen": {
+   "spritpreis": {
+    "titel": "Fuel in Germany likely to get dearer: the discount ends, the price cap comes later",
+    "text": "Until New Year’s Eve the German state takes less tax on petrol and diesel, just under 17 cents a litre. On 1 January that is over. Instead comes the fuel price cap, a top price that no petrol station may go above. But it only applies from 6 January, at twelve noon. In between lie a good five days with no discount and no cap. That is like putting the pot on the stove and fetching the lid next week. The petrol station association expects 20 to 30 cents more per litre. And the economy minister is already saying that the cap isn’t meant to bring prices down at all.",
+    "bild": "A large cooking pot with a drop of petrol on it is boiling over, next to it stands the sceptical sparrow with the lid on its head, on the wall hangs a calendar page with a six",
+    "dich": "Only matters if you have a car in Germany. The motoring club ADAC advises filling up today at the latest, ideally in the late morning. Until New Year’s Eve prices may only go up once a day, at twelve noon. The first top price will be on www.markttransparenzstelle.de from 5 January.",
+    "check": [
+     "The end of the discount and the start of the cap on 6 January at twelve noon are certain. The date for the cap comes from the Federal Cartel Office, Germany’s competition authority.",
+     "How much prices will rise is a forecast by industry associations. The petrol station association reckons with about two euros for Super E10 petrol and about 2.30 euros for diesel.",
+     "According to the ADAC, motorway petrol stations may charge up to 35 cents more than the normal top price."
+    ],
+    "frage": "So what is the cap good for? It is mainly meant to slow down big jumps. It is recalculated every working day from wholesale prices, so it can also go up. The research institute RWI expects only a little relief, tagesschau reports. The cap applies until the end of April for now.",
+    "quellen": [
+     "tagesschau on the price jump",
+     "tagesschau on the turn of the year",
+     "Dow Jones on the Federal Cartel Office’s statement",
+     "ADAC"
+    ]
+   },
+   "altersarmut": {
+    "titel": "Pension not enough: almost 776,000 older people in Germany need help from the state",
+    "text": "In Germany, people who are old usually get a pension. If it is not enough for rent and food, the social welfare office helps. That is called basic income support in old age. In September 775,740 people received it, more than ever before. That is roughly four in a hundred older people. In Denmark there is a basic pension from the state, no matter how much you worked. What counts there is how long you have lived in the country. In Germany, experts wrote down recommendations for the ministry, and the ministry is working on it. The pension reform has been put off until next year. Try that with your homework.",
+    "bild": "On a seesaw a big house pushes one side down, on the other side a small pile of coins sits up high, and the sparrow looks on sceptically",
+    "dich": "Do you know someone in Germany whose money isn’t enough in old age? They can apply for basic income support at the social welfare office. Anyone who meets the conditions has a right to it.",
+    "check": [
+     "tagesschau says more than 773,000 people. That is the figure for June. On 17 December the Federal Statistical Office published newer figures for September: 775,740.",
+     "We worked out the four in a hundred ourselves, using 19.3 million people aged 65 and over. Because the age limit is a little higher, this is only approximate.",
+     "According to tagesschau, you get the full Danish state pension if you have lived in the country for 40 years."
+    ],
+    "frage": "Does more income support always mean more poverty? Not only. In 2024 the German pension insurance explained part of the rise with a new allowance: since 2021 more people have been entitled in the first place. Older refugees from Ukraine have also been counted since 2022. On the other hand, tagesschau reports that many people don’t apply because they are ashamed. They are missing from the figure.",
+    "quellen": [
+     "Federal Statistical Office, table",
+     "Federal Statistical Office, people aged 65 and over",
+     "tagesschau",
+     "German Pension Insurance, 2024"
+    ]
+   },
+   "d-you": {
+    "titel": "Digital wallet d-you: from 2 January, German ID cards are to go on phones",
+    "text": "The German state is building an app, and it is called d-you. The d stands for digital and for Deutschland, the you is for you. Sounds like a phone call, but it is a wallet. The app is meant to hold your ID card and other documents, the driving licence for example. It should let you show that you are 18 without giving away your birthday. It is due to start on 2 January. By the way, to get the card onto your phone you first need: the card. And that stays valid afterwards too, in case the battery is empty.",
+    "bild": "A giant phone shows an ID card with a picture of the sparrow, the real sparrow stands proudly next to it",
+    "dich": "You don’t have to do anything. The app is voluntary and free. If you want to use your German ID card in it, you need the card’s online ID function, its PIN and a phone with NFC, which is radio for very short distances.",
+    "check": [
+     "The start, the cost and the fact that it is voluntary are on the websites of the digital ministry and the project. There, 2 January is described as a plan. Whether it works out, we will see on Saturday.",
+     "Digital signatures and confirming payments are only to be added later. There is no date for that yet.",
+     "We could not check how many shops and public offices will take part at the start."
+    ],
+    "frage": "Can the state then see where you show your ID? According to the project website, no: the data goes straight from the phone to the service. A server only learns that some app is showing something right now. That is what the makers themselves say. But the program code is public, and the tech newsroom heise has looked at it.",
+    "quellen": [
+     "Project website, questions and answers",
+     "Federal digital ministry",
+     "heise online on the technology (beginning free to read)"
+    ]
+   },
+   "kanzlerwahl": {
+    "titel": "Electing Germany’s chancellor: the SPD wants no more secret votes, the CDU/CSU does",
+    "text": "Germany’s chancellor is not elected by the people but by the parliament, the Bundestag, and in secret. In May 2025 Friedrich Merz failed in the first round, and it only worked in the second. Who didn’t want to vote for him is still unclear today. In the playground, something like that would come out by second break at the latest. Now a politician from the SPD says: people should be able to see how their member of parliament votes. From the CDU comes: no, secret is better, it has been that way for almost 80 years. The two govern together. They are still practising agreeing.",
+    "bild": "A voting booth with a closed curtain and a big question mark, two shoes peep out at the bottom, in front of it stands the amazed sparrow",
+    "dich": "You don’t have to do anything. If you vote in Germany, your own vote stays secret. That is in the constitution, and this is not about that.",
+    "check": [
+     "Merz got 310 of the 621 votes cast in the first round.",
+     "The German constitution says nothing about a secret vote for chancellor. Secret ballot papers are required by section 4 of the rules of procedure, which are the Bundestag’s house rules.",
+     "Nothing has been decided. We did not find a finished motion; it is said to be in preparation."
+    ],
+    "frage": "Why now of all times? At the beginning of December an AfD politician was elected premier of the state of Saxony-Anhalt, with five votes more than his party has seats. Because the vote was secret, it is unclear who they came from. Since then, open votes have been argued about there as well.",
+    "sichtweisen": [
+     [
+      "For the open vote (from the SPD)",
+      "Citizens should be able to follow how their member of parliament votes on such important decisions. For votes on policy issues this already exists."
+     ],
+     [
+      "For the secret vote (from the CDU/CSU)",
+      "Members should decide freely, without pressure from their own party. The procedure has proved itself, they say."
+     ]
+    ],
+    "quellen": [
+     "Rules of procedure of the Bundestag, section 4",
+     "German constitution, article 63",
+     "tagesschau",
+     "Deutschlandfunk"
+    ]
+   },
+   "austausch": {
+    "titel": "Ukraine and Russia: 1,400 prisoners are to be home by New Year",
+    "text": "There has been war in Ukraine for almost five years, because Russia attacked the country. Last night, too, missiles flew at the capital Kyiv and other cities. At least one person died. But there is also a good agreement. Today and tomorrow both countries want to set captured soldiers free, 700 on each side. They are to be with their families for New Year. On New Year’s Eve a pause is also due to begin, with no shooting for two days. The USA helped to arrange it.",
+    "bild": "A front door stands open and light falls outside, in front of it stands a suitcase, the sparrow sits quietly next to it",
+    "dich": "You don’t have to do anything. If the war is on your mind, talk about it with someone you trust.",
+    "check": [
+     "Both sides have announced the exchange. That it has taken place was not confirmed by seven o’clock.",
+     "It is 700 people per side, 1,400 together. The introduction at tagesschau says 1,400 for each side, the text below it says 700.",
+     "The information about last night comes from Ukrainian authorities."
+    ],
+    "frage": "Does a pause like that hold? At Christmas it was largely kept, tagesschau reports. A Ukrainian news site, however, writes that Russia violated it. A third pause is planned for 6 and 7 January, the Orthodox Christmas. None of this is a peace treaty.",
+    "quellen": [
+     "tagesschau on the exchange",
+     "tagesschau on last night",
+     "ORF",
+     "Liga.net, Ukraine"
+    ]
+   },
+   "kuba-uno": {
+    "titel": "UN Security Council on Cuba: much criticism of the USA, and there are talks",
+    "text": "On Monday the USA bombed a military site on the island of Cuba. Yesterday the Security Council of the United Nations discussed it. That is a group of countries that is meant to look after peace in the world. The head of the United Nations, António Guterres, said: the attack broke the rules that apply to all countries. The representative of the USA said: we had to protect ourselves from drones and missiles. Most countries in the room were not convinced. Nothing was decided, and the USA could block any binding decision there. But President Trump says his foreign minister is talking to Cuba every day.",
+    "bild": "A small island with a palm tree in a calm sea, the sparrow sits quietly on it, a paper boat floats in front",
+    "dich": "At home you don’t have to do anything. If you are planning a trip to Cuba, look up the travel advice from your foreign ministry.",
+    "check": [
+     "tagesschau and the BBC describe the meeting in the same way. According to the BBC, the US representative showed no new evidence of a threat.",
+     "Trump said afterwards that the weapons could come from Iran. He gave no evidence.",
+     "So far only Trump says that the talks are going well. We found no confirmation from Cuba’s government."
+    ],
+    "frage": "Who stands where? Only Colombia and Argentina justified the attack in the council. Russia and China condemned it sharply, though Russia itself is waging war against Ukraine. France spoke of a breach of international law. Britain was more cautious, saying it had seen no evidence and could not support the attack.",
+    "sichtweisen": [
+     [
+      "US government",
+      "Cuba developed drones and missiles that endanger Florida and ships, it says. It was protecting its own country."
+     ],
+     [
+      "Cuba’s government",
+      "The island is small and peaceful and threatens nobody, it says. The attack was completely illegal."
+     ]
+    ],
+    "quellen": [
+     "tagesschau on the meeting",
+     "BBC",
+     "tagesschau, live blog"
+    ]
+   },
+   "iss-pumpe": {
+    "titel": "Space station ISS: the cooling works again after three trips outside",
+    "text": "The space station ISS flies around the Earth, and seven people are living in it right now. Shortly before Christmas one of its two cooling systems broke. Without cooling, the equipment on board gets too hot. So two astronauts put on their spacesuits and went outside, the first time on Christmas Eve. They had to go out three times, yesterday for almost six and a half hours. Then the new pump was running. From breakdown to repair took eight days, and all that without a DIY store nearby.",
+    "bild": "The sparrow floats in a round helmet on a line next to the space station, in front of it a big spanner",
+    "dich": "You don’t have to do anything. Except perhaps check what has been waiting eight days for repair in your own home.",
+    "check": [
+     "NASA and tagesschau both report that the new pump is running.",
+     "According to NASA, the last spacewalk took 6 hours and 27 minutes. A subheading at tagesschau says three hours, but by then only the pump had been installed.",
+     "Equipment that was switched off will only be switched on again over the next few days."
+    ],
+    "frage": "Was it dangerous for the people on board? Not according to NASA, because the second cooling system ran the whole time. That assessment comes from the operator itself. There are two cooling systems for exactly this reason: if one fails, there is time to repair it.",
+    "quellen": [
+     "NASA",
+     "tagesschau"
+    ]
+   }
+  },
+  "lichtblick": {
+   "titel": "More kakapos than there have been for decades",
+   "text": "The kakapo is a fat green parrot from New Zealand that cannot fly. In the 1990s there were only 51 of them left, today there are 325. This year alone 90 chicks have grown up, which is a record. They were counted back in September, and the bird is still rare all the same.",
+   "quellen": [
+    "New Zealand Department of Conservation",
+    "Australian Geographic"
+   ]
+  },
+  "weggelassen": [
+   [
+    "Accidents",
+    "At the collapsed building in Leverkusen in Germany, people are still searching and investigating. Guesses help nobody there."
+   ],
+   [
+    "Rulings that don’t exist yet",
+    "Germany’s constitutional court decides today on asylum procedures at airports. We will wait until it has done so."
+   ],
+   [
+    "Prizes for grumbling",
+    "A German environmental group is giving the economy minister a dinosaur. That is an opinion with a trophy."
+   ],
+   [
+    "Pets",
+    "The Pope now has a dog. His name is Max. You really don’t need to know more than that."
+   ]
+  ]
+ }
 }

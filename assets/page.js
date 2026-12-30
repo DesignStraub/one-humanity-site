@@ -20,7 +20,7 @@
     const t = (en, de) => lang === 'de' ? de : en, find = document.createElement('dialog')
     find.id = 'find'; find.setAttribute('gem', 'palette'); find.setAttribute('aria-label', t('Search', 'Suchen'))
     find.innerHTML = window.OH_PROJECTS.map(p => { const a = AREAS.find(a => a[0] === p.group) || ['', 'Archive', 'Archiv', 'folder']; return `<a href="${esc(href(p))}" icon="${a[3]}">${esc((p[lang] || p.en).title)} <small>${t(a[1], a[2])}</small></a>` }).join('') +
-      `<a href="nachrichten.html" icon="bell">${t('News without alarm (German)', 'Nachrichten ohne Alarm')}</a><a href="galerie.html" icon="map">${t('3D gallery', '3D-Galerie')}</a><button icon="moon" onclick="GEM.theme('yin')">${t('Dark mode', 'Dunkel')}</button><button icon="sun" onclick="GEM.theme('yang')">${t('Light mode', 'Hell')}</button>`
+      `<a href="${t('news.html', 'nachrichten.html')}" icon="bell">${t('News without alarm', 'Nachrichten ohne Alarm')}</a><a href="galerie.html" icon="map">${t('3D gallery', '3D-Galerie')}</a><button icon="moon" onclick="GEM.theme('yin')">${t('Dark mode', 'Dunkel')}</button><button icon="sun" onclick="GEM.theme('yang')">${t('Light mode', 'Hell')}</button>`
     old.replaceWith(find)
   }
 
@@ -29,7 +29,7 @@
     const de = lang === 'de', words = window.OH_I18N?.de || {}
     if (!root.hasAttribute('data-lang-fixed')) root.lang = lang // legal texts are German either way
     for (const el of $$('[data-de], [data-i18n]')) { const en = keep(el, '', el.innerHTML); el.innerHTML = de ? el.dataset.de ?? words[el.dataset.i18n] ?? en : en }
-    for (const name of ['alt', 'aria-label']) for (const el of $$(`[data-de-${name}]`)) { const en = keep(el, name, el.getAttribute(name)); el.setAttribute(name, de ? el.getAttribute('data-de-' + name) : en) }
+    for (const name of ['alt', 'aria-label', 'href']) for (const el of $$(`[data-de-${name}]`)) { const en = keep(el, name, el.getAttribute(name)); el.setAttribute(name, de ? el.getAttribute('data-de-' + name) : en) }
     for (const el of $$('[data-i18n-attr]')) for (const pair of el.dataset.i18nAttr.split(',')) { const [name, key] = pair.split(':').map(s => s.trim()), en = keep(el, name, el.getAttribute(name)); el.setAttribute(name, de && words[key] || en) }
     for (const el of $$('[data-lang-content]')) el.hidden = el.dataset.langContent !== lang
     search(lang)

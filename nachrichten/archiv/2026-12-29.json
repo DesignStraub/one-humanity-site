@@ -241,5 +241,152 @@
    "Sport und Promis",
    "Schön für die Pause, aber dafür gibt es andere Seiten."
   ]
- ]
+ ],
+ "en": {
+  "stand": "News up to 10 a.m.",
+  "kurz": "The USA has attacked Cuba, and today the UN Security Council is talking about it. In Germany fireworks go on sale: anyone who wants to light some should first look up what their own town allows.",
+  "meldungen": {
+   "feuerwerk": {
+    "titel": "Fireworks go on sale in Germany today, but not every place may go bang",
+    "text": "From today you can buy rockets and bangers in Germany, for exactly three days. Adults may only set them off on 31 December and 1 January. Next to hospitals, churches, children’s homes and old people’s homes, bangs are always forbidden. Everything else is up to each town, and some change the rules every year to keep things exciting. Sparklers and bang snaps are allowed from the age of twelve, even in July. In Switzerland people voted for a ban on bangers in November. Germany is still talking about it, and has had plenty of practice at that.",
+    "bild": "The sparrow looks sceptically at a big rocket, next to it stands a calendar page with the number 31",
+    "dich": "If you want to set something off: first check your own town’s website for no-fireworks zones. Tested fireworks have a CE mark and a registration number. Don’t light leftovers from last year, take them to the recycling centre.",
+    "check": [
+     "The sale days, the days for lighting and the protected places are in the First Ordinance to the German Explosives Act, sections 22 and 23.",
+     "We did not check the rules of individual towns. tagesschau gives Cologne as an example, where more is forbidden in parts of the city than last year."
+    ],
+    "frage": "Does everyone want a ban? These figures can’t tell you. The police union in Berlin reports 3.4 million signatures for one, 1.2 million more than the year before. That shows that many want it. But a petition only asks those who are in favour.",
+    "quellen": [
+     "Ordinance, section 22",
+     "Ordinance, section 23",
+     "Verbraucherzentrale (consumer advice)",
+     "tagesschau"
+    ]
+   },
+   "arzttermine": {
+    "titel": "Germany’s savings plan starts in January: doctors expect fewer appointments in places",
+    "text": "Germany’s health insurers are short of money, almost 19 billion euros for 2027. So there is a savings plan, and from 1 January doctors’ practices have to save too. The head of the doctors’ association says: there will be fewer appointments in some places, but not everywhere. The health ministry says: this is not a cut. It just grows more slowly. That is what it sounds like when your pocket money goes up less than promised and everyone argues about the word for it. A guarantee for urgent specialist appointments is planned as well, for the autumn. Please stay urgent until then.",
+    "bild": "The sparrow sits sceptically on a chair in the waiting room, on the wall hang a clock and a calendar with only a few free slots",
+    "dich": "You don’t have to do anything. This story does not change appointments you already have.",
+    "check": [
+     "The practices’ share of the savings, about three billion euros, and the negotiated pay rise of 2.2 per cent are in the same report by the news agency dpa.",
+     "Fewer appointments are so far something the doctors’ association expects. It can only be measured in the new year.",
+     "In April the same association sounded clearer and announced fewer appointments in general. Now its head says you can’t say that across the board."
+    ],
+    "frage": "Is it a cut or not? Both have some truth in them. According to the insurers’ association, doctors’ pay rises by 1.1 billion euros. At the same time, bonuses are dropped and spending is capped. The doctors’ association says some specialists face losses of 20 per cent or more. We could not check that figure independently.",
+    "sichtweisen": [
+     [
+      "Doctors’ association",
+      "With less money the same service cannot be kept up, especially when it comes to staff. The warning is realistic, it says."
+     ],
+     [
+      "Health insurers",
+      "They accuse doctors’ representatives of scaring people with these warnings, and point to the pay rise."
+     ],
+     [
+      "Health ministry",
+      "Nothing is being cut, it says, only the increase is slowed. This is meant to keep contributions stable."
+     ]
+    ],
+    "quellen": [
+     "dpa in the Tagesspiegel",
+     "National Association of Statutory Health Insurance Physicians, April 2026"
+    ]
+   },
+   "bahn": {
+    "titel": "Deutsche Bahn keeps building in 2027: at least 28,000 construction sites",
+    "text": "Many railway tracks in Germany are old, so they are being repaired. For 2027 Deutsche Bahn is planning at least 28,000 construction sites again. The head of the rail network asks for another 24 months of patience. Over Christmas the railway let almost all the sites rest, and suddenly 79 out of 100 long-distance trains were on time. In November it was only 55. So the railway runs best when nobody repairs it. Unfortunately, at some point it then stops running at all. Berlin to Hanover currently takes 80 minutes longer, but at least you get to see Magdeburg.",
+    "bild": "The sparrow stands on the tracks in a hard hat, in front of it is a barrier and behind that a train is waiting",
+    "dich": "Before a longer journey it is worth checking the current connection. The Berlin–Hanover line is due to be finished by the end of 2027.",
+    "check": [
+     "tagesschau and t-online give the same figures. But they all come from the railway itself.",
+     "The 79 per cent only covers 24 to 26 December. Three days of holiday are no yardstick for a whole year.",
+     "Instead of 21, only 13 lines are now to be completely renovated by 2031."
+    ],
+    "frage": "Does all the building help? Only partly so far. Hamburg–Berlin was renewed for 2.7 billion euros. Afterwards only about 26 per cent of long-distance trains were on time at first, and a good 52 per cent in October. The network regulator also criticises that only 17 per cent of the construction sites in long-distance traffic were announced in time recently.",
+    "quellen": [
+     "tagesschau",
+     "t-online",
+     "tagesschau on Hamburg–Berlin"
+    ]
+   },
+   "finnland": {
+    "titel": "Russia admits it: the missile over Finland was Russian",
+    "text": "On 23 December a Russian cruise missile flew into Finland. That is a weapon that can fly a long way. The Finnish air force followed it and shot it down over an area where hardly any people were in danger. Yesterday Russia’s president Putin phoned the Finnish president Stubb. He said: yes, it was ours, it was a technical fault. Finland now wants to know exactly how that could happen, and is investigating the case itself as well.",
+    "bild": "The sparrow sits quietly next to a telephone with a long cord, in the background fir trees stand in the snow",
+    "dich": "You don’t have to do anything. Finland is discussing the next steps with the EU and NATO.",
+    "check": [
+     "That Putin called and admitted the missile was Russian is in the statement by the Finnish president’s office.",
+     "So far only Russia speaks of a technical fault. There is no report with evidence yet.",
+     "According to tagesschau, Putin also confirmed that a Russian aircraft was in Finnish airspace for three minutes shortly afterwards."
+    ],
+    "frage": "Is the matter settled now? No. An admission is not yet an explanation. It is reassuring that both sides are talking to each other directly. Finland had informed its partners before the call.",
+    "quellen": [
+     "Office of the President of Finland",
+     "tagesschau",
+     "BBC"
+    ]
+   },
+   "kuba": {
+    "titel": "The USA has attacked Cuba, today the UN Security Council meets",
+    "text": "In the night to Monday, aircraft of the USA dropped bombs on a military site in the port of Havana. Havana is the capital of the island of Cuba. President Trump says there were dangerous drones and missiles there. Cuba’s president says that is not true and that his country threatens nobody. According to him, one person was injured. Cuba has broken off official relations with the USA. Trump says no further attacks are planned for now. This afternoon, European time, countries from all over the world meet at the United Nations to talk about it.",
+    "bild": "The sparrow sits quietly at a round table with empty chairs, in the middle stands a folded paper bird",
+    "dich": "At home you don’t have to do anything. If you have a trip to Cuba planned, look up the current travel advice from your foreign ministry.",
+    "check": [
+     "The attack itself is undisputed, both governments confirm it. How great the damage is was unclear this morning.",
+     "It is not proven that Cuba really threatened the USA. Several experts told the BBC that the drones shown were hardly suited to that.",
+     "The figure of one injured person comes from Cuba’s president. We did not find it confirmed independently."
+    ],
+    "frage": "Was that allowed? The German government so far sees no sufficient reasons that would justify the attack under international law. Britain says something similar. 26 of the 27 EU countries call for international law to be respected. In the US Congress, Democrats and also some Republicans demand explanations, while other Republicans praise the operation.",
+    "sichtweisen": [
+     [
+      "US government",
+      "Cuba secretly developed weapons that endanger the USA, it says. The strike removed this danger."
+     ],
+     [
+      "Cuba’s government",
+      "The accusations are made up and the attack violates international law, it says. It will not negotiate under pressure."
+     ],
+     [
+      "European Union",
+      "Both sides should refrain from further attacks and return to diplomacy. Slovakia did not support the statement."
+     ]
+    ],
+    "quellen": [
+     "tagesschau, live blog",
+     "tagesschau on the reactions in Germany",
+     "tagesschau, questions and answers",
+     "BBC on what happened",
+     "BBC on the weapons",
+     "BBC on the US Congress"
+    ]
+   }
+  },
+  "lichtblick": {
+   "titel": "Bhutan is now free of malaria",
+   "text": "Malaria is a serious illness spread by mosquitoes. In the small country of Bhutan there were almost 40,000 cases in 1994, and since November 2021 no infection inside the country has been reported. In mid-December the World Health Organization officially confirmed it. The country worked on this for sixty years. What helped most recently were quick tests, free treatment and working together with neighbouring India.",
+   "quellen": [
+    "World Health Organization",
+    "UN News"
+   ]
+  },
+  "weggelassen": [
+   [
+    "Accidents",
+    "In Leverkusen in Germany a block of flats has collapsed; there are dead and missing people. The search is still going on and much is unclear."
+   ],
+   [
+    "Politicians arguing",
+    "Many demands at the end of the year, no decisions so far."
+   ],
+   [
+    "Forecasts for 2027",
+    "We already had a survey on the economy yesterday. Even more guesses don’t make them any truer."
+   ],
+   [
+    "Sport and celebrities",
+    "Nice for the break, but there are other pages for that."
+   ]
+  ]
+ }
 }

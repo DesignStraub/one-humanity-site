@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de" data-lang-fixed>
+<html lang="[[de||en]]" data-lang-fixed>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,18 +7,19 @@
   <meta name="description" content="{{beschreibung}}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{{adresse}}">
+  {{sprachlinks}}
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="OneHumanity Labs">
-  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale" content="[[de_DE||en_GB]]">
   <meta property="og:title" content="{{titel}}">
   <meta property="og:description" content="{{beschreibung}}">
   <meta property="og:url" content="{{adresse}}">
-  <meta property="og:image" content="https://oneplanetonehumanity.com/img/nachrichten-og.png">
+  <meta property="og:image" content="https://oneplanetonehumanity.com/img/[[nachrichten||news]]-og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Ein skeptischer Spatz liest Zeitung">
+  <meta property="og:image:alt" content="[[Ein skeptischer Spatz liest Zeitung||A sceptical sparrow reads the newspaper]]">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="alternate" type="application/rss+xml" title="Nachrichten ohne Alarm" href="/nachrichten/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="[[Nachrichten ohne Alarm||News without alarm]]" href="/[[nachrichten||news]]/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script type="application/ld+json">{{jsonld}}</script>
@@ -29,7 +30,7 @@
   <!-- GEM CSS, lokal statt CDN. Anleitung: https://designstraub.github.io/gem-css/llms.txt -->
   <script src="/assets/vendor/gem.js?v=0.9.0"></script>
   <script>try{var t=localStorage.getItem('onehumanity-theme');if(t)GEM.theme(t==='dark'?'yin':'yang')}catch(e){}</script>
-  <link rel="stylesheet" href="/assets/page.css?v=20261228g">
+  <link rel="stylesheet" href="/assets/page.css?v=20261230a">
   <style>
     article{display:grid;gap:clamp(20px,4vw,56px);padding-block:clamp(32px,6vw,72px);scroll-margin-top:64px}
     article+article{border-top:1px solid var(--line)}
@@ -54,12 +55,17 @@
   <a href="/index.html"><svg class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="/img/logo.svg#mark"/></svg>OneHumanity Labs</a>
   <nav>
     <a href="/yusu.html">Robotics</a>
-    <a href="/tools.html">Prototypen</a>
-    <a href="/nachrichten.html" aria-current="page">Nachrichten</a>
-    <a href="/galerie.html">3D-Galerie</a>
+    <a href="/tools.html">[[Prototypen||Prototypes]]</a>
+    <a href="/[[nachrichten||news]].html" aria-current="page">[[Nachrichten||News]]</a>
+    <a href="/galerie.html">[[3D-Galerie||3D gallery]]</a>
   </nav>
+  <button gem="quiet" popovertarget="language" aria-label="[[Sprache||Language]]">[[DE||EN]]</button>
   <button gem="theme"></button>
 </header>
+<div popover gem="menu" id="language">
+  <a icon="flag-gb" data-lang="en" hreflang="en" href="{{englisch}}">English</a>
+  <a icon="flag-de" data-lang="de" hreflang="de" href="{{deutsch}}">Deutsch</a>
+</div>
 
 <main id="main" data-datum="{{datum}}">
   <section gem="hero">
@@ -70,14 +76,14 @@
 
   <section>
     {{hinweis}}
-    <h2>Auf einen Blick</h2>
+    <h2>[[Auf einen Blick||At a glance]]</h2>
     <p><small id="dauer">{{dauer}}</small></p>
     <ol id="ueberblick">{{ueberblick}}</ol>
     <div gem="row">
-      <button gem="ghost" icon="headphones" id="vorlesen" type="button" hidden><span id="vorlesentext">Vorlesen</span></button>
-      <button gem="ghost" icon="search" commandfor="archiv" command="show-modal" type="button" id="zumarchiv" hidden>Archiv</button>
-      <a href="/nachrichten/feed.xml" icon="bell">RSS-Feed</a>
-      <label><input type="checkbox" gem="switch" id="leicht"> Schweres ausblenden</label>
+      <button gem="ghost" icon="headphones" id="vorlesen" type="button" hidden><span id="vorlesentext">[[Vorlesen||Read aloud]]</span></button>
+      <button gem="ghost" icon="search" commandfor="archiv" command="show-modal" type="button" id="zumarchiv" hidden>[[Archiv||Archive]]</button>
+      <a href="/[[nachrichten||news]]/feed.xml" icon="bell">[[RSS-Feed||RSS feed]]</a>
+      <label><input type="checkbox" gem="switch" id="leicht"> [[Schweres ausblenden||Hide heavy stories]]</label>
     </div>
     <p id="ausgeblendet" aria-live="polite" hidden><small></small></p>
   </section>
@@ -90,33 +96,33 @@
   {{korrekturen}}
 
   <section tone="yin">
-    <h2>Heute nicht dabei</h2>
+    <h2>[[Heute nicht dabei||Not in today]]</h2>
     <div gem="grid" style="--min:220px">{{weggelassen}}</div>
   </section>
 
   <section>
-    <h2>Das war’s. Du darfst jetzt spielen gehen.</h2>
-    <nav gem="row" aria-label="Andere Tage">{{tage}}</nav>
+    <h2>[[Das war’s. Du darfst jetzt spielen gehen.||That’s it. You may go and play now.]]</h2>
+    <nav gem="row" aria-label="[[Andere Tage||Other days]]">{{tage}}</nav>
   </section>
 
   <section>
-    <h2>Wer schreibt das hier?</h2>
-    <p>Eine KI. Sie liest jeden Morgen öffentliche Nachrichtenquellen, sucht das Wichtige heraus und prüft die wichtigsten Angaben an weiteren Quellen. Dann erzählt sie alles so, dass es auch ein Kind versteht, und kann sich den Spott über die Großen nicht verkneifen. Auch die Bilder mit dem Spatz zeichnet sie. Wo Menschen gestorben sind, macht sie keine Witze.</p>
-    <p>Kein Mensch liest vor dem Erscheinen gegen, und die KI kann sich irren. Deshalb steht unter jeder Meldung, woher sie kommt. Fehler gefunden? Schreib an <a href="mailto:morphicmoons@protonmail.com">morphicmoons@protonmail.com</a>. Korrekturen stehen sichtbar in der nächsten Ausgabe und bei der alten Meldung.</p>
+    <h2>[[Wer schreibt das hier?||Who writes this?]]</h2>
+    <p>[[Eine KI. Sie liest jeden Morgen öffentliche Nachrichtenquellen, sucht das Wichtige heraus und prüft die wichtigsten Angaben an weiteren Quellen. Dann erzählt sie alles so, dass es auch ein Kind versteht, und kann sich den Spott über die Großen nicht verkneifen. Auch die Bilder mit dem Spatz zeichnet sie. Wo Menschen gestorben sind, macht sie keine Witze.||An AI. Every morning it reads public news sources, picks out what matters and checks the most important facts against further sources. Then it tells everything so that a child can follow, and it can’t help poking fun at the grown-ups. It draws the pictures with the sparrow, too. Where people have died, it makes no jokes.]]</p>
+    <p>[[Kein Mensch liest vor dem Erscheinen gegen, und die KI kann sich irren. Deshalb steht unter jeder Meldung, woher sie kommt. Fehler gefunden? Schreib an <a href="mailto:morphicmoons@protonmail.com">morphicmoons@protonmail.com</a>. Korrekturen stehen sichtbar in der nächsten Ausgabe und bei der alten Meldung.||The AI writes the German edition first and translates it. No human reads it before it goes out, and the AI can be wrong. That is why every story says where it comes from. Found a mistake? Write to <a href="mailto:morphicmoons@protonmail.com">morphicmoons@protonmail.com</a>. Corrections appear in the next edition and next to the old story.]]</p>
   </section>
 </main>
 
 <footer>
   <div gem="grid" style="--min:200px">
-    <div><h3>One Planet, One Humanity</h3><p>Robotik, Prototypen, Werkzeuge und 3D-Design aus Aachen.</p><p>© <span data-year>2026</span> OneHumanity Labs · MorphicMoons, Aachen</p></div>
-    <nav aria-label="Seiten"><h4>Seiten</h4><p><a href="/index.html">Startseite</a><br><a href="/yusu.html">Yusu</a><br><a href="/tools.html">Alle Projekte</a><br><a href="/galerie.html">3D-Galerie</a></p></nav>
-    <nav aria-label="Rechtliches"><h4>Rechtliches</h4><p><a href="/impressum.html">Impressum</a><br><a href="/datenschutz.html">Datenschutz</a></p></nav>
+    <div><h3>One Planet, One Humanity</h3><p>[[Robotik, Prototypen, Werkzeuge und 3D-Design aus Aachen.||Robotics, prototypes, tools and 3D design from Aachen.]]</p><p>© <span data-year>2026</span> OneHumanity Labs · MorphicMoons, Aachen</p></div>
+    <nav aria-label="[[Seiten||Pages]]"><h4>[[Seiten||Pages]]</h4><p><a href="/index.html">[[Startseite||Home]]</a><br><a href="/yusu.html">Yusu</a><br><a href="/tools.html">[[Alle Projekte||All projects]]</a><br><a href="/galerie.html">[[3D-Galerie||3D gallery]]</a></p></nav>
+    <nav aria-label="[[Rechtliches||Legal]]"><h4>[[Rechtliches||Legal]]</h4><p><a href="/impressum.html">[[Impressum||Legal notice]]</a><br><a href="/datenschutz.html">[[Datenschutz||Privacy]]</a></p></nav>
   </div>
 </footer>
 <button gem="top"></button>
 
-<script src="/assets/page.js?v=20261228g"></script>
-<script src="/assets/nachrichten.js?v=20261229a"></script>
+<script src="/assets/page.js?v=20261230a"></script>
+<script src="/assets/nachrichten.js?v=20261230a"></script>
 <script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
