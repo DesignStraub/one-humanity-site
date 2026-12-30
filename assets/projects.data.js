@@ -353,7 +353,7 @@ window.OH_PROJECTS = [
       label: { de: 'CAD & Konzept auf GitHub', en: 'CAD & concept on GitHub' }
     },
     follow: {
-      href: '#TODO-heimlieger-short',
+      href: 'https://www.youtube.com/shorts/qpUEEvzZ7Cw',
       label: { de: 'Video ansehen', en: 'Watch the video' }
     },
     de: {
