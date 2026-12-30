@@ -1,0 +1,302 @@
+{
+ "datum": "2026-12-30",
+ "stand": "Meldungen bis 7 Uhr",
+ "kurz": "Morgen ist Silvester, und danach wird Tanken wohl teurer: Der Rabatt geht am 1. Januar, der Preisdeckel kommt erst am 6. Januar. Wer sowieso tanken muss, macht das wohl besser vorher.",
+ "meldungen": [
+  {
+   "id": "spritpreis",
+   "thema": "Alltag",
+   "titel": "Tanken wird wohl teurer: Der Rabatt endet, der Spritpreisdeckel kommt später",
+   "text": "Bis Silvester nimmt der Staat weniger Steuern auf Benzin und Diesel, knapp 17 Cent pro Liter. Am 1. Januar ist damit Schluss. Dafür kommt der Spritpreisdeckel, das ist ein Höchstpreis, den keine Tankstelle überschreiten darf. Er gilt aber erst ab dem 6. Januar, mittags um zwölf. Dazwischen liegen gut fünf Tage ohne Rabatt und ohne Deckel. Das ist, als würde man den Topf aufs Feuer stellen und den Deckel erst nächste Woche holen. Der Tankstellenverband erwartet 20 bis 30 Cent mehr pro Liter. Und die Wirtschaftsministerin sagt schon vorher, dass der Deckel die Preise gar nicht senken soll.",
+   "bild": "Ein großer Kochtopf mit einem Benzintropfen darauf blubbert über, daneben steht der Spatz skeptisch mit dem Topfdeckel auf dem Kopf, an der Wand hängt ein Kalenderblatt mit einer Sechs",
+   "dich": "Nur wichtig, wenn du ein Auto hast. Der ADAC rät, spätestens heute zu tanken, am besten am späten Vormittag. Bis Silvester dürfen die Preise nur einmal am Tag steigen, um zwölf Uhr. Der erste Höchstpreis steht ab dem 5. Januar auf www.markttransparenzstelle.de.",
+   "urteil": "Teilweise offen",
+   "check": [
+    "Das Ende des Rabatts und der Start des Deckels am 6. Januar um zwölf Uhr sind sicher. Den Termin für den Deckel nennt das Bundeskartellamt.",
+    "Wie stark die Preise steigen, ist eine Vorhersage von Verbänden der Branche. Der Tankstellenverband rechnet bei Super E10 mit etwa zwei Euro und bei Diesel mit etwa 2,30 Euro.",
+    "Autobahntankstellen dürfen laut ADAC bis zu 35 Cent über dem normalen Höchstpreis liegen."
+   ],
+   "frage": "Was bringt der Deckel dann? Er soll vor allem starke Sprünge bremsen. Er wird jeden Werktag aus den Großhandelspreisen neu berechnet und kann deshalb auch steigen. Das Institut RWI erwartet laut tagesschau nur eine geringe Entlastung. Er gilt zunächst bis Ende April.",
+   "quellen": [
+    [
+     "tagesschau zum Preissprung",
+     "https://www.tagesschau.de/wirtschaft/energie/spritpreise-jahreswechsel-100.html",
+     "Medium"
+    ],
+    [
+     "tagesschau zum Jahreswechsel",
+     "https://www.tagesschau.de/inland/innenpolitik/tanken-jahreswechsel-100.html",
+     "Medium"
+    ],
+    [
+     "Dow Jones zur Mitteilung des Bundeskartellamts",
+     "https://www.finanznachrichten.de/nachrichten-2026-12/70476335-bundeskartellamt-erste-kraftstoffhoechstpreise-gelten-ab-dem-6-januar-2027-015.htm",
+     "Medium"
+    ],
+    [
+     "ADAC",
+     "https://www.adac.de/verkehr/tanken-kraftstoff-antrieb/benzin-und-diesel/spritpreisdeckel/",
+     "Verband"
+    ]
+   ]
+  },
+  {
+   "id": "altersarmut",
+   "thema": "Wirtschaft",
+   "titel": "Rente reicht nicht: Fast 776.000 ältere Menschen brauchen Geld vom Sozialamt",
+   "text": "Wer alt ist, bekommt in Deutschland meistens Rente. Reicht sie nicht für Miete und Essen, hilft das Sozialamt. Das heißt Grundsicherung im Alter. Im September bekamen sie 775.740 Menschen, so viele wie noch nie. Das sind ungefähr vier von hundert älteren Leuten. In Dänemark gibt es eine Grundrente vom Staat, egal wie viel man gearbeitet hat. Dafür zählt, wie lange man dort gelebt hat. Bei uns haben Fachleute dem Ministerium Empfehlungen aufgeschrieben, und das Ministerium arbeitet daran. Die Rentenreform ist aufs nächste Jahr verschoben. Mit Hausaufgaben sollte man das mal versuchen.",
+   "bild": "Auf einer Wippe drückt ein großes Haus die eine Seite nach unten, auf der anderen Seite liegt oben ein kleiner Stapel Münzen, der Spatz schaut skeptisch zu",
+   "dich": "Kennst du jemanden, bei dem das Geld im Alter nicht reicht? Grundsicherung kann man beim Sozialamt beantragen. Wer die Bedingungen erfüllt, hat ein Recht darauf.",
+   "urteil": "Belegt",
+   "check": [
+    "Die tagesschau nennt mehr als 773.000 Menschen. Das ist der Stand vom Juni. Das Statistische Bundesamt hat am 17. Dezember neuere Zahlen für September veröffentlicht: 775.740.",
+    "Vier von hundert haben wir selbst ausgerechnet, mit 19,3 Millionen Menschen ab 65 Jahren. Weil die Altersgrenze etwas höher liegt, ist das nur ungefähr.",
+    "In der dänischen Volksrente bekommt laut tagesschau den vollen Betrag, wer 40 Jahre im Land gelebt hat."
+   ],
+   "frage": "Heißt mehr Grundsicherung immer mehr Armut? Nicht nur. Die Rentenversicherung erklärte 2024 einen Teil des Anstiegs mit einem neuen Freibetrag: Seit 2021 haben mehr Menschen überhaupt Anspruch. Auch ältere Geflüchtete aus der Ukraine zählen seit 2022 mit. Umgekehrt stellen laut tagesschau viele aus Scham keinen Antrag. Sie fehlen in der Zahl.",
+   "quellen": [
+    [
+     "Statistisches Bundesamt, Tabelle",
+     "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Soziales/Sozialhilfe/Tabellen/liste-grundsicherung-empfaenger-der-leistungen-alter-geschlecht.html",
+     "Behörde"
+    ],
+    [
+     "Statistisches Bundesamt, Menschen ab 65",
+     "https://www.destatis.de/DE/Themen/Querschnitt/Demografischer-Wandel/Aeltere-Menschen/bevoelkerung-ab-65-j.html",
+     "Behörde"
+    ],
+    [
+     "tagesschau",
+     "https://www.tagesschau.de/wirtschaft/verbraucher/rente-altersarmut-deutschland-100.html",
+     "Medium"
+    ],
+    [
+     "Deutsche Rentenversicherung, 2024",
+     "https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2024/241008-grundsicherung-im-alter",
+     "Behörde"
+    ]
+   ]
+  },
+  {
+   "id": "d-you",
+   "thema": "Alltag",
+   "titel": "Digitale Brieftasche d-you: Ab 2. Januar soll der Ausweis aufs Handy",
+   "text": "Der Staat baut eine App, und sie heißt d-you. Das d steht für digital und für Deutschland, das you für dich. Klingt wie ein Anruf, ist aber eine Brieftasche. In die App sollen der Personalausweis und andere Nachweise passen, zum Beispiel der Führerschein. Man soll damit zeigen können, dass man 18 ist, ohne den Geburtstag zu verraten. Am 2. Januar soll es losgehen. Um die Karte aufs Handy zu holen, braucht man übrigens zuerst: die Karte. Und die bleibt auch danach gültig, falls mal der Akku leer ist.",
+   "bild": "Ein riesiges Handy zeigt einen Ausweis mit dem Bild des Spatzen, der echte Spatz steht stolz daneben",
+   "dich": "Du musst nichts tun. Die App ist freiwillig und kostenlos. Wer den Ausweis darin nutzen will, braucht die Online-Ausweisfunktion, die PIN zur Karte und ein Handy mit NFC, das ist Funk für ganz kurze Strecken.",
+   "urteil": "Teilweise offen",
+   "check": [
+    "Start, Kosten und Freiwilligkeit stehen auf den Seiten des Digitalministeriums und des Projekts. Der 2. Januar ist dort als Plan beschrieben. Ob er klappt, sieht man am Samstag.",
+    "Digitales Unterschreiben und das Bestätigen von Zahlungen sollen erst später dazukommen. Einen Termin dafür gibt es noch nicht.",
+    "Wie viele Läden und Ämter am Anfang mitmachen, konnten wir nicht prüfen."
+   ],
+   "frage": "Kann der Staat dann sehen, wo man sich ausweist? Laut Projektseite nein: Die Daten gehen direkt vom Handy an den Dienst. Ein Server erfährt nur, dass irgendeine App gerade etwas vorzeigt. Das sagen die Macher selbst. Der Programmcode ist aber öffentlich, die Fachredaktion von heise hat ihn sich angesehen.",
+   "quellen": [
+    [
+     "Projektseite, Fragen und Antworten",
+     "https://eudi-wallet.gov.de/faq",
+     "Originalquelle"
+    ],
+    [
+     "Digitalministerium",
+     "https://bmds.bund.de/themen/digitaler-staat/digitale-identitaeten/eudi-wallet",
+     "Behörde"
+    ],
+    [
+     "heise online zur Technik (Anfang frei lesbar)",
+     "https://www.heise.de/hintergrund/Digitale-Brieftasche-d-you-Wie-die-deutsche-EUDI-Wallet-funktioniert-11569482.html",
+     "Fachportal"
+    ]
+   ]
+  },
+  {
+   "id": "kanzlerwahl",
+   "thema": "Politik",
+   "titel": "Kanzlerwahl: Die SPD will nicht mehr geheim abstimmen, die Union schon",
+   "text": "Den Bundeskanzler wählt nicht das Volk, sondern der Bundestag, und zwar geheim. Im Mai 2025 fiel Friedrich Merz im ersten Durchgang durch, erst im zweiten klappte es. Wer ihn nicht wählen wollte, ist bis heute unklar. Auf dem Pausenhof käme so etwas spätestens in der zweiten Pause raus. Jetzt sagt ein SPD-Politiker: Die Leute sollen sehen, wie ihr Abgeordneter abstimmt. Aus der CDU heißt es: Nein, geheim ist besser, so war es fast 80 Jahre lang. Beide regieren zusammen. Einig sein üben sie noch.",
+   "bild": "Eine Wahlkabine mit geschlossenem Vorhang und einem großen Fragezeichen, unten schauen zwei Schuhe heraus, davor steht der Spatz und staunt",
+   "dich": "Du musst nichts tun. Deine eigene Wahl bleibt geheim, das steht im Grundgesetz und darum geht es hier nicht.",
+   "urteil": "Belegt",
+   "check": [
+    "Merz bekam im ersten Durchgang 310 von 621 abgegebenen Stimmen.",
+    "Im Grundgesetz steht nichts von einer geheimen Kanzlerwahl. Verdeckte Stimmzettel verlangt Paragraf 4 der Geschäftsordnung, das ist die Hausordnung des Bundestags.",
+    "Beschlossen ist nichts. Einen fertigen Antrag haben wir nicht gefunden, er soll vorbereitet werden."
+   ],
+   "frage": "Warum gerade jetzt? Anfang Dezember wurde in Sachsen-Anhalt ein AfD-Politiker zum Ministerpräsidenten gewählt, mit fünf Stimmen mehr, als seine Partei Sitze hat. Weil die Wahl geheim war, ist unklar, von wem sie kamen. Seitdem wird auch dort über offene Wahlen gestritten.",
+   "sichtweisen": [
+    [
+     "Für die offene Wahl (aus der SPD)",
+     "Bürger sollen nachvollziehen können, wie ihr Abgeordneter bei so wichtigen Entscheidungen abstimmt. Bei Sachfragen gibt es das schon."
+    ],
+    [
+     "Für die geheime Wahl (aus der Union)",
+     "Abgeordnete sollen frei entscheiden, ohne Druck der eigenen Partei. Das Verfahren habe sich bewährt."
+    ]
+   ],
+   "quellen": [
+    [
+     "Geschäftsordnung des Bundestags, Paragraf 4",
+     "https://www.gesetze-im-internet.de/btgo_2025/__4.html",
+     "Originalquelle"
+    ],
+    [
+     "Grundgesetz, Artikel 63",
+     "https://www.gesetze-im-internet.de/gg/art_63.html",
+     "Originalquelle"
+    ],
+    [
+     "tagesschau",
+     "https://www.tagesschau.de/inland/innenpolitik/spd-wiese-geheime-kanzlerwahl-100.html",
+     "Medium"
+    ],
+    [
+     "Deutschlandfunk",
+     "https://www.deutschlandfunk.de/widerstand-aus-der-union-gegen-spd-vorstoss-zur-abschaffung-der-geheimen-kanzlerwahl-106.html",
+     "Medium"
+    ]
+   ]
+  },
+  {
+   "id": "austausch",
+   "thema": "Europa",
+   "schwer": true,
+   "titel": "Ukraine und Russland: 1.400 Gefangene sollen bis Neujahr nach Hause",
+   "text": "In der Ukraine ist seit fast fünf Jahren Krieg, weil Russland das Land angegriffen hat. Auch in der letzten Nacht flogen wieder Raketen auf die Hauptstadt Kiew und andere Städte. Mindestens ein Mensch ist gestorben. Es gibt aber auch eine gute Verabredung. Heute und morgen wollen beide Länder gefangene Soldaten freilassen, 700 auf jeder Seite. Sie sollen Neujahr bei ihren Familien sein. An Silvester soll außerdem eine Pause beginnen, in der zwei Tage lang nicht geschossen wird. Die USA haben dabei vermittelt.",
+   "bild": "Eine Haustür steht offen und Licht fällt nach draußen, davor steht ein Koffer, der Spatz sitzt still daneben",
+   "dich": "Du musst nichts tun. Wenn dich der Krieg beschäftigt, sprich mit jemandem darüber, dem du vertraust.",
+   "urteil": "Teilweise offen",
+   "check": [
+    "Den Austausch haben beide Seiten angekündigt. Dass er stattgefunden hat, war bis sieben Uhr nicht bestätigt.",
+    "Es sind 700 Menschen je Seite, zusammen 1.400. In der Einleitung der tagesschau steht 1.400 für jede Seite, im Text darunter stehen 700.",
+    "Die Angaben zur letzten Nacht kommen von ukrainischen Behörden."
+   ],
+   "frage": "Hält so eine Pause? An Weihnachten wurde sie laut tagesschau weitgehend eingehalten. Ein ukrainisches Portal schreibt dagegen, Russland habe sie verletzt. Eine dritte Pause ist für den 6. und 7. Januar geplant, das orthodoxe Weihnachtsfest. Ein Friedensvertrag ist das alles nicht.",
+   "quellen": [
+    [
+     "tagesschau zum Austausch",
+     "https://www.tagesschau.de/ausland/asien/russland-ukraine-gefangenenaustausch-108.html",
+     "Medium"
+    ],
+    [
+     "tagesschau zur letzten Nacht",
+     "https://www.tagesschau.de/ausland/europa/ukraine-angriff-waffenruhe-100.html",
+     "Medium"
+    ],
+    [
+     "ORF",
+     "https://orf.at/stories/3452318",
+     "Medium"
+    ],
+    [
+     "Liga.net, Ukraine",
+     "https://news.liga.net/en/war/news/ukraine-and-russia-to-exchange-prisoners-on-december-30",
+     "Medium"
+    ]
+   ]
+  },
+  {
+   "id": "kuba-uno",
+   "thema": "Welt",
+   "schwer": true,
+   "titel": "UN-Sicherheitsrat zu Kuba: Viel Kritik an den USA, und es gibt Gespräche",
+   "text": "Am Montag haben die USA eine Militäranlage auf der Insel Kuba bombardiert. Gestern hat der Sicherheitsrat der Vereinten Nationen darüber beraten. Das ist eine Runde von Ländern, die auf den Frieden in der Welt achten soll. Der Chef der Vereinten Nationen, António Guterres, sagte: Der Angriff hat gegen die Regeln verstoßen, die für alle Länder gelten. Der Vertreter der USA sagte: Wir mussten uns vor Drohnen und Raketen schützen. Die meisten Länder im Raum hat das nicht überzeugt. Beschlossen wurde nichts, und die USA könnten dort jeden bindenden Beschluss verhindern. Präsident Trump sagt aber, sein Außenminister rede jeden Tag mit Kuba.",
+   "bild": "Eine kleine Insel mit einer Palme im ruhigen Meer, der Spatz sitzt still darauf, davor schwimmt ein Papierboot",
+   "dich": "Zu Hause musst du nichts tun. Wer eine Reise nach Kuba plant, findet Hinweise beim Auswärtigen Amt.",
+   "urteil": "Teilweise offen",
+   "check": [
+    "Den Ablauf der Sitzung beschreiben tagesschau und BBC gleich. Neue Belege für eine Bedrohung hat der Vertreter der USA laut BBC nicht gezeigt.",
+    "Trump sagte danach, die Waffen könnten aus dem Iran stammen. Einen Beleg nannte er nicht.",
+    "Dass die Gespräche gut laufen, sagt bisher nur Trump. Eine Bestätigung von Kubas Regierung haben wir nicht gefunden."
+   ],
+   "frage": "Wer steht wo? Nur Kolumbien und Argentinien rechtfertigten den Angriff im Rat. Russland und China verurteilten ihn scharf, Russland führt allerdings selbst Krieg gegen die Ukraine. Frankreich sprach von einem Bruch des Völkerrechts. Großbritannien sagte vorsichtiger, es habe keine Beweise gesehen und könne den Angriff nicht unterstützen.",
+   "sichtweisen": [
+    [
+     "US-Regierung",
+     "Kuba habe Drohnen und Raketen entwickelt, die Florida und Schiffe gefährden. Man habe das eigene Land geschützt."
+    ],
+    [
+     "Kubas Regierung",
+     "Die Insel sei klein und friedlich und bedrohe niemanden. Der Angriff sei völlig illegal."
+    ]
+   ],
+   "quellen": [
+    [
+     "tagesschau zur Sitzung",
+     "https://www.tagesschau.de/ausland/amerika/un-sicherheitsrat-usa-kuba-100.html",
+     "Medium"
+    ],
+    [
+     "BBC",
+     "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo",
+     "Medium"
+    ],
+    [
+     "tagesschau, Liveblog",
+     "https://www.tagesschau.de/newsticker/liveblog-usa-angriff-kuba-102.html",
+     "Medium"
+    ]
+   ]
+  },
+  {
+   "id": "iss-pumpe",
+   "thema": "Wissen",
+   "titel": "Raumstation ISS: Die Kühlung läuft wieder, nach drei Ausflügen ins All",
+   "text": "Die Raumstation ISS fliegt um die Erde, und sieben Menschen wohnen gerade darin. Kurz vor Weihnachten ging eine von zwei Kühlungen kaputt. Ohne Kühlung werden die Geräte an Bord zu heiß. Also zogen zwei Astronauten ihre Raumanzüge an und gingen raus, das erste Mal an Heiligabend. Dreimal mussten sie los, gestern fast sechseinhalb Stunden lang. Dann lief die neue Pumpe. Vom Ausfall bis zur Reparatur vergingen acht Tage, und das ganz ohne Baumarkt in der Nähe.",
+   "bild": "Der Spatz schwebt in einer runden Helmkugel an einer Leine neben der Raumstation, vor ihm ein großer Schraubenschlüssel",
+   "dich": "Du musst nichts tun. Außer vielleicht nachsehen, was bei euch zu Hause seit acht Tagen auf die Reparatur wartet.",
+   "urteil": "Belegt",
+   "check": [
+    "NASA und tagesschau berichten übereinstimmend, dass die neue Pumpe läuft.",
+    "Der letzte Einsatz dauerte laut NASA 6 Stunden und 27 Minuten. In einer Zwischenüberschrift der tagesschau stehen drei Stunden, da war aber erst die Pumpe eingebaut.",
+    "Abgeschaltete Geräte werden erst in den nächsten Tagen wieder eingeschaltet."
+   ],
+   "frage": "War das gefährlich für die Leute an Bord? Laut NASA nicht, denn die zweite Kühlung lief die ganze Zeit. Diese Einschätzung kommt vom Betreiber selbst. Zwei Kühlungen gibt es genau dafür: Fällt eine aus, bleibt Zeit für die Reparatur.",
+   "quellen": [
+    [
+     "NASA",
+     "https://www.nasa.gov/blogs/spacestation/2026/12/29/astronauts-complete-spacewalk-restore-station-cooling-functionality/",
+     "Originalquelle"
+    ],
+    [
+     "tagesschau",
+     "https://www.tagesschau.de/ausland/raumfahrt-iss-reparatur-104.html",
+     "Medium"
+    ]
+   ]
+  }
+ ],
+ "lichtblick": {
+  "titel": "So viele Kakapos wie seit Jahrzehnten nicht",
+  "text": "Der Kakapo ist ein dicker, grüner Papagei aus Neuseeland, der nicht fliegen kann. In den 1990er-Jahren gab es nur noch 51 von ihnen, heute sind es 325. Allein in diesem Jahr sind 90 Küken groß geworden, das ist ein Rekord. Gezählt wurde schon im September, und selten bleibt der Vogel trotzdem.",
+  "quellen": [
+   [
+    "Naturschutzbehörde Neuseeland",
+    "https://www.doc.govt.nz/our-work/kakapo-recovery/",
+    "Behörde"
+   ],
+   [
+    "Australian Geographic",
+    "https://www.australiangeographic.com.au/nature-wildlife/2026/09/population-soars-for-flightless-kakapo/",
+    "Medium"
+   ]
+  ]
+ },
+ "weggelassen": [
+  [
+   "Unglücke",
+   "Beim eingestürzten Haus in Leverkusen wird noch gesucht und ermittelt. Vermutungen helfen dort niemandem."
+  ],
+  [
+   "Urteile, die es noch nicht gibt",
+   "Das Bundesverfassungsgericht entscheidet heute über Asylverfahren am Flughafen. Wir warten, bis es das getan hat."
+  ],
+  [
+   "Preise zum Schimpfen",
+   "Ein Umweltverband verleiht der Wirtschaftsministerin einen Dinosaurier. Das ist eine Meinung mit Pokal."
+  ],
+  [
+   "Haustiere",
+   "Der Papst hat jetzt einen Hund. Er heißt Max. Mehr muss man wirklich nicht wissen."
+  ]
+ ]
+}
