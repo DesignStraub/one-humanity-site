@@ -618,9 +618,39 @@ def gemcss():
     svg('art-gem-css.svg', 'Drawing of GEM CSS: a web page with a large diamond, a button with a wave crossing it, and four line icons', b)
 
 
+# --- PadDisplay: the monitor shape fades, the tablet shape fits ----------
+def paddisplay():
+    b = floor(600, 786, 420)
+    # the old 16:9 screen, only an outline
+    b += (f'<rect x="78" y="196" width="800" height="450" rx="18" fill="none" stroke="{K}" stroke-width="3" stroke-dasharray="4 14" stroke-linecap="round" opacity=".35"/>')
+    # the tablet with a desktop that fills it
+    b += (f'<g filter="url(#d)"><rect x="262" y="178" width="840" height="594" rx="44" fill="{K}"/></g>'
+          '<rect x="286" y="202" width="792" height="546" rx="24" fill="#f5f5f7"/>'
+          '<path d="M286 238v-12a24 24 0 0 1 24-24h744a24 24 0 0 1 24 24v12z" fill="#fff"/>')
+    b += f'<circle cx="314" cy="220" r="6" fill="{K}" opacity=".7"/>' + bar(334, 215, 50, 9, .6) + bar(396, 215, 34, 9, .25) + bar(442, 215, 34, 9, .25)
+    # one window with large, readable lines and a prompt field
+    b += '<g filter="url(#s)"><rect x="318" y="270" width="430" height="446" rx="18" fill="#fff"/></g>'
+    b += '<g fill="#1d1d1f" opacity=".18"><circle cx="344" cy="296" r="7"/><circle cx="366" cy="296" r="7"/><circle cx="388" cy="296" r="7"/></g>'
+    for i, w in enumerate((250, 330, 290, 180)):
+        b += bar(350, 344 + i * 46, w, 20, .8 if i == 0 else .22)
+    b += (f'<rect x="346" y="622" width="374" height="62" rx="31" fill="#f5f5f7"/>' + bar(376, 645, 170, 15, .3) +
+          f'<circle cx="689" cy="653" r="21" fill="{K}"/><path d="M689 663v-19M680 652l9-9 9 9" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>')
+    # menu bar icon and its open menu with three resolutions
+    b += (f'<rect x="944" y="207" width="40" height="26" rx="8" fill="{K}"/>'
+          '<rect x="953" y="213" width="22" height="14" rx="3" fill="none" stroke="#fff" stroke-width="2.4"/>'
+          '<g filter="url(#d)"><rect x="780" y="252" width="270" height="246" rx="18" fill="#fff"/></g>'
+          f'<rect x="792" y="264" width="246" height="66" rx="12" fill="{K}"/>'
+          '<path d="M812 297l8 8 14-16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')
+    b += bar(850, 281, 90, 13, 1, '#fff') + bar(850, 304, 130, 9, .55, '#fff')
+    for y in (342, 414):
+        b += bar(850, y + 17, 104, 13, .75) + bar(850, y + 40, 130, 9, .25)
+    svg('art-paddisplay.svg', 'Drawing of PadDisplay: a tablet filled edge to edge by a Mac desktop with a menu of three resolutions, behind it the dashed outline of a wide monitor', b)
+
+
 studio()
 ws_bench()
 ws_printer()
 ws_electronics()
 kios()
 gemcss()
+paddisplay()

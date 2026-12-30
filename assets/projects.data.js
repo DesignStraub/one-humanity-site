@@ -721,6 +721,58 @@ window.OH_PROJECTS = [
 
   /* ---------------------------------------------------------------- */
   {
+    id: 'paddisplay',
+    status: 'new',
+    featured: true,
+    group: 'tools',
+    art: {
+      src: 'img/art-paddisplay.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung von PadDisplay: ein Tablet, das ein Mac-Schreibtisch ganz ausfüllt, mit einem Menü aus drei Auflösungen, dahinter gestrichelt der Umriss eines breiten Monitors',
+        en: 'Drawing of PadDisplay: a tablet filled edge to edge by a Mac desktop with a menu of three resolutions, behind it the dashed outline of a wide monitor'
+      }
+    },
+    image: {
+      src: 'img/paddisplay-settings.png',
+      w: 1120, h: 1240,
+      alt: {
+        de: 'Einstellungen von PadDisplay: Liste der Auflösungen mit Breite, Höhe und Retina, Auswahl des iPad-Modells und Schalter für das Verhalten',
+        en: 'PadDisplay settings: list of resolutions with width, height and Retina, a picker for the iPad model and switches for the behaviour'
+      }
+    },
+    build: {
+      href: 'https://github.com/DesignStraub/paddisplay',
+      label: { de: 'Code auf GitHub', en: 'Code on GitHub' }
+    },
+    de: {
+      title: 'PadDisplay',
+      tagline: 'Der Mac auf dem iPad, in der passenden Form und mit weniger Daten.',
+      text: 'Entstanden in einer Woche Arbeit vom 11-Zoll-iPad aus: Ohne Monitor zeigt der Mac über Remote Desktop nur ein breites Full-HD-Bild, mit schwarzen Rändern und kleiner Schrift. PadDisplay legt ein virtuelles Display im Format des iPads an und schaltet die Auflösung über die Menüleiste um. Der Modus „Schnell“ überträgt pro Bild weniger als halb so viele Pixel wie Full HD. Das hilft bei schlechtem Internet und soll den Akku schonen. Bleibt das Bild einmal schwarz, geht es von selbst zurück.',
+      facts: ['macOS 14 oder neuer', '53 % weniger Pixel als Full HD', 'Ohne Konto, ohne Netzwerkzugriff', 'Open Source · GPL-3.0'],
+      timeline: [
+        { state: 'done', text: 'Virtuelles Display mit drei Auflösungen, getestet mit Mac mini und iPad Air 11″' },
+        { state: 'done', text: 'Einstellungen: eigene Auflösungen, Vorschläge je iPad-Modell, Start beim Anmelden, Tastenkürzel' },
+        { state: 'now',  text: 'Version 1.0, Code öffentlich auf GitHub' },
+        { state: 'next', text: 'Als Nächstes: Datenmenge und Akkuverbrauch messen' }
+      ]
+    },
+    en: {
+      title: 'PadDisplay',
+      tagline: 'Your Mac on the iPad, in the right shape and with less data.',
+      text: 'It came out of a week of working from an 11-inch iPad: without a monitor, the Mac only shows a wide Full HD picture over remote desktop, with black bars and small text. PadDisplay creates a virtual display in the shape of the iPad and switches the resolution from the menu bar. The “Fast” mode sends less than half the pixels of Full HD per frame. That helps on a slow connection and should be easier on the battery. If the picture ever stays black, it goes back by itself.',
+      facts: ['macOS 14 or later', '53 % fewer pixels than Full HD', 'No account, no network access', 'Open source · GPL-3.0'],
+      timeline: [
+        { state: 'done', text: 'Virtual display with three resolutions, tested with a Mac mini and an iPad Air 11″' },
+        { state: 'done', text: 'Settings: custom resolutions, suggestions per iPad model, start at login, shortcuts' },
+        { state: 'now',  text: 'Version 1.0, code public on GitHub' },
+        { state: 'next', text: 'Next: measure data use and battery life' }
+      ]
+    }
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
     id: 'tubeshield',
     status: 'new',
     featured: true,
