@@ -300,149 +300,176 @@
   ]
  ],
  "en": {
-  "stand": "News up to 10 a.m.",
-  "kurz": "The USA has attacked Cuba, and today the UN Security Council is talking about it. In Germany fireworks go on sale: anyone who wants to light some should first look up what their own town allows.",
+  "stand": "News up to 7 a.m.",
+  "kurz": "Tomorrow is New Year’s Eve, and after that filling up the car in Germany will probably cost more: the discount goes on 1 January, the price cap only comes on 6 January. Anyone who needs fuel anyway is probably better off getting it before then.",
   "meldungen": {
-   "feuerwerk": {
-    "titel": "Fireworks go on sale in Germany today, but not every place may go bang",
-    "text": "From today you can buy rockets and bangers in Germany, for exactly three days. Adults may only set them off on 31 December and 1 January. Next to hospitals, churches, children’s homes and old people’s homes, bangs are always forbidden. Everything else is up to each town, and some change the rules every year to keep things exciting. Sparklers and bang snaps are allowed from the age of twelve, even in July. In Switzerland people voted for a ban on bangers in November. Germany is still talking about it, and has had plenty of practice at that.",
-    "bild": "The sparrow looks sceptically at a big rocket, next to it stands a calendar page with the number 31",
-    "dich": "If you want to set something off: first check your own town’s website for no-fireworks zones. Tested fireworks have a CE mark and a registration number. Don’t light leftovers from last year, take them to the recycling centre.",
+   "spritpreis": {
+    "titel": "Fuel in Germany likely to get dearer: the discount ends, the price cap comes later",
+    "text": "Until New Year’s Eve the German state takes less tax on petrol and diesel, just under 17 cents a litre. On 1 January that is over. Instead comes the fuel price cap, a top price that no petrol station may go above. But it only applies from 6 January, at twelve noon. In between lie a good five days with no discount and no cap. That is like putting the pot on the stove and fetching the lid next week. The petrol station association expects 20 to 30 cents more per litre. And the economy minister is already saying that the cap isn’t meant to bring prices down at all.",
+    "bild": "A large cooking pot with a drop of petrol on it is boiling over, next to it stands the sceptical sparrow with the lid on its head, on the wall hangs a calendar page with a six",
+    "dich": "Only matters if you have a car in Germany. The motoring club ADAC advises filling up today at the latest, ideally in the late morning. Until New Year’s Eve prices may only go up once a day, at twelve noon. The first top price will be on www.markttransparenzstelle.de from 5 January.",
     "check": [
-     "The sale days, the days for lighting and the protected places are in the First Ordinance to the German Explosives Act, sections 22 and 23.",
-     "We did not check the rules of individual towns. tagesschau gives Cologne as an example, where more is forbidden in parts of the city than last year."
+     "The end of the discount and the start of the cap on 6 January at twelve noon are certain. The date for the cap comes from the Federal Cartel Office, Germany’s competition authority.",
+     "How much prices will rise is a forecast by industry associations. The petrol station association reckons with about two euros for Super E10 petrol and about 2.30 euros for diesel.",
+     "According to the ADAC, motorway petrol stations may charge up to 35 cents more than the normal top price."
     ],
-    "frage": "Does everyone want a ban? These figures can’t tell you. The police union in Berlin reports 3.4 million signatures for one, 1.2 million more than the year before. That shows that many want it. But a petition only asks those who are in favour.",
+    "frage": "So what is the cap good for? It is mainly meant to slow down big jumps. It is recalculated every working day from wholesale prices, so it can also go up. The research institute RWI expects only a little relief, tagesschau reports. The cap applies until the end of April for now.",
     "quellen": [
-     "Ordinance, section 22",
-     "Ordinance, section 23",
-     "Verbraucherzentrale (consumer advice)",
-     "tagesschau"
+     "tagesschau on the price jump",
+     "tagesschau on the turn of the year",
+     "Dow Jones on the Federal Cartel Office’s statement",
+     "ADAC"
     ]
    },
-   "arzttermine": {
-    "titel": "Germany’s savings plan starts in January: doctors expect fewer appointments in places",
-    "text": "Germany’s health insurers are short of money, almost 19 billion euros for 2027. So there is a savings plan, and from 1 January doctors’ practices have to save too. The head of the doctors’ association says: there will be fewer appointments in some places, but not everywhere. The health ministry says: this is not a cut. It just grows more slowly. That is what it sounds like when your pocket money goes up less than promised and everyone argues about the word for it. A guarantee for urgent specialist appointments is planned as well, for the autumn. Please stay urgent until then.",
-    "bild": "The sparrow sits sceptically on a chair in the waiting room, on the wall hang a clock and a calendar with only a few free slots",
-    "dich": "You don’t have to do anything. This story does not change appointments you already have.",
+   "altersarmut": {
+    "titel": "Pension not enough: almost 776,000 older people in Germany need help from the state",
+    "text": "In Germany, people who are old usually get a pension. If it is not enough for rent and food, the social welfare office helps. That is called basic income support in old age. In September 775,740 people received it, more than ever before. That is roughly four in a hundred older people. In Denmark there is a basic pension from the state, no matter how much you worked. What counts there is how long you have lived in the country. In Germany, experts wrote down recommendations for the ministry, and the ministry is working on it. The pension reform has been put off until next year. Try that with your homework.",
+    "bild": "On a seesaw a big house pushes one side down, on the other side a small pile of coins sits up high, and the sparrow looks on sceptically",
+    "dich": "Do you know someone in Germany whose money isn’t enough in old age? They can apply for basic income support at the social welfare office. Anyone who meets the conditions has a right to it.",
     "check": [
-     "The practices’ share of the savings, about three billion euros, and the negotiated pay rise of 2.2 per cent are in the same report by the news agency dpa.",
-     "Fewer appointments are so far something the doctors’ association expects. It can only be measured in the new year.",
-     "In April the same association sounded clearer and announced fewer appointments in general. Now its head says you can’t say that across the board."
+     "tagesschau says more than 773,000 people. That is the figure for June. On 17 December the Federal Statistical Office published newer figures for September: 775,740.",
+     "We worked out the four in a hundred ourselves, using 19.3 million people aged 65 and over. Because the age limit is a little higher, this is only approximate.",
+     "According to tagesschau, you get the full Danish state pension if you have lived in the country for 40 years."
     ],
-    "frage": "Is it a cut or not? Both have some truth in them. According to the insurers’ association, doctors’ pay rises by 1.1 billion euros. At the same time, bonuses are dropped and spending is capped. The doctors’ association says some specialists face losses of 20 per cent or more. We could not check that figure independently.",
+    "frage": "Does more income support always mean more poverty? Not only. In 2024 the German pension insurance explained part of the rise with a new allowance: since 2021 more people have been entitled in the first place. Older refugees from Ukraine have also been counted since 2022. On the other hand, tagesschau reports that many people don’t apply because they are ashamed. They are missing from the figure.",
+    "quellen": [
+     "Federal Statistical Office, table",
+     "Federal Statistical Office, people aged 65 and over",
+     "tagesschau",
+     "German Pension Insurance, 2024"
+    ]
+   },
+   "d-you": {
+    "titel": "Digital wallet d-you: from 2 January, German ID cards are to go on phones",
+    "text": "The German state is building an app, and it is called d-you. The d stands for digital and for Deutschland, the you is for you. Sounds like a phone call, but it is a wallet. The app is meant to hold your ID card and other documents, the driving licence for example. It should let you show that you are 18 without giving away your birthday. It is due to start on 2 January. By the way, to get the card onto your phone you first need: the card. And that stays valid afterwards too, in case the battery is empty.",
+    "bild": "A giant phone shows an ID card with a picture of the sparrow, the real sparrow stands proudly next to it",
+    "dich": "You don’t have to do anything. The app is voluntary and free. If you want to use your German ID card in it, you need the card’s online ID function, its PIN and a phone with NFC, which is radio for very short distances.",
+    "check": [
+     "The start, the cost and the fact that it is voluntary are on the websites of the digital ministry and the project. There, 2 January is described as a plan. Whether it works out, we will see on Saturday.",
+     "Digital signatures and confirming payments are only to be added later. There is no date for that yet.",
+     "We could not check how many shops and public offices will take part at the start."
+    ],
+    "frage": "Can the state then see where you show your ID? According to the project website, no: the data goes straight from the phone to the service. A server only learns that some app is showing something right now. That is what the makers themselves say. But the program code is public, and the tech newsroom heise has looked at it.",
+    "quellen": [
+     "Project website, questions and answers",
+     "Federal digital ministry",
+     "heise online on the technology (beginning free to read)"
+    ]
+   },
+   "kanzlerwahl": {
+    "titel": "Electing Germany’s chancellor: the SPD wants no more secret votes, the CDU/CSU does",
+    "text": "Germany’s chancellor is not elected by the people but by the parliament, the Bundestag, and in secret. In May 2025 Friedrich Merz failed in the first round, and it only worked in the second. Who didn’t want to vote for him is still unclear today. In the playground, something like that would come out by second break at the latest. Now a politician from the SPD says: people should be able to see how their member of parliament votes. From the CDU comes: no, secret is better, it has been that way for almost 80 years. The two govern together. They are still practising agreeing.",
+    "bild": "A voting booth with a closed curtain and a big question mark, two shoes peep out at the bottom, in front of it stands the amazed sparrow",
+    "dich": "You don’t have to do anything. If you vote in Germany, your own vote stays secret. That is in the constitution, and this is not about that.",
+    "check": [
+     "Merz got 310 of the 621 votes cast in the first round.",
+     "The German constitution says nothing about a secret vote for chancellor. Secret ballot papers are required by section 4 of the rules of procedure, which are the Bundestag’s house rules.",
+     "Nothing has been decided. We did not find a finished motion; it is said to be in preparation."
+    ],
+    "frage": "Why now of all times? At the beginning of December an AfD politician was elected premier of the state of Saxony-Anhalt, with five votes more than his party has seats. Because the vote was secret, it is unclear who they came from. Since then, open votes have been argued about there as well.",
     "sichtweisen": [
      [
-      "Doctors’ association",
-      "With less money the same service cannot be kept up, especially when it comes to staff. The warning is realistic, it says."
+      "For the open vote (from the SPD)",
+      "Citizens should be able to follow how their member of parliament votes on such important decisions. For votes on policy issues this already exists."
      ],
      [
-      "Health insurers",
-      "They accuse doctors’ representatives of scaring people with these warnings, and point to the pay rise."
-     ],
-     [
-      "Health ministry",
-      "Nothing is being cut, it says, only the increase is slowed. This is meant to keep contributions stable."
+      "For the secret vote (from the CDU/CSU)",
+      "Members should decide freely, without pressure from their own party. The procedure has proved itself, they say."
      ]
     ],
     "quellen": [
-     "dpa in the Tagesspiegel",
-     "National Association of Statutory Health Insurance Physicians, April 2026"
-    ]
-   },
-   "bahn": {
-    "titel": "Deutsche Bahn keeps building in 2027: at least 28,000 construction sites",
-    "text": "Many railway tracks in Germany are old, so they are being repaired. For 2027 Deutsche Bahn is planning at least 28,000 construction sites again. The head of the rail network asks for another 24 months of patience. Over Christmas the railway let almost all the sites rest, and suddenly 79 out of 100 long-distance trains were on time. In November it was only 55. So the railway runs best when nobody repairs it. Unfortunately, at some point it then stops running at all. Berlin to Hanover currently takes 80 minutes longer, but at least you get to see Magdeburg.",
-    "bild": "The sparrow stands on the tracks in a hard hat, in front of it is a barrier and behind that a train is waiting",
-    "dich": "Before a longer journey it is worth checking the current connection. The Berlin–Hanover line is due to be finished by the end of 2027.",
-    "check": [
-     "tagesschau and t-online give the same figures. But they all come from the railway itself.",
-     "The 79 per cent only covers 24 to 26 December. Three days of holiday are no yardstick for a whole year.",
-     "Instead of 21, only 13 lines are now to be completely renovated by 2031."
-    ],
-    "frage": "Does all the building help? Only partly so far. Hamburg–Berlin was renewed for 2.7 billion euros. Afterwards only about 26 per cent of long-distance trains were on time at first, and a good 52 per cent in October. The network regulator also criticises that only 17 per cent of the construction sites in long-distance traffic were announced in time recently.",
-    "quellen": [
+     "Rules of procedure of the Bundestag, section 4",
+     "German constitution, article 63",
      "tagesschau",
-     "t-online",
-     "tagesschau on Hamburg–Berlin"
+     "Deutschlandfunk"
     ]
    },
-   "finnland": {
-    "titel": "Russia admits it: the missile over Finland was Russian",
-    "text": "On 23 December a Russian cruise missile flew into Finland. That is a weapon that can fly a long way. The Finnish air force followed it and shot it down over an area where hardly any people were in danger. Yesterday Russia’s president Putin phoned the Finnish president Stubb. He said: yes, it was ours, it was a technical fault. Finland now wants to know exactly how that could happen, and is investigating the case itself as well.",
-    "bild": "The sparrow sits quietly next to a telephone with a long cord, in the background fir trees stand in the snow",
-    "dich": "You don’t have to do anything. Finland is discussing the next steps with the EU and NATO.",
+   "austausch": {
+    "titel": "Ukraine and Russia: 1,400 prisoners are to be home by New Year",
+    "text": "There has been war in Ukraine for almost five years, because Russia attacked the country. Last night, too, missiles flew at the capital Kyiv and other cities. At least one person died. But there is also a good agreement. Today and tomorrow both countries want to set captured soldiers free, 700 on each side. They are to be with their families for New Year. On New Year’s Eve a pause is also due to begin, with no shooting for two days. The USA helped to arrange it.",
+    "bild": "A front door stands open and light falls outside, in front of it stands a suitcase, the sparrow sits quietly next to it",
+    "dich": "You don’t have to do anything. If the war is on your mind, talk about it with someone you trust.",
     "check": [
-     "That Putin called and admitted the missile was Russian is in the statement by the Finnish president’s office.",
-     "So far only Russia speaks of a technical fault. There is no report with evidence yet.",
-     "According to tagesschau, Putin also confirmed that a Russian aircraft was in Finnish airspace for three minutes shortly afterwards."
+     "Both sides have announced the exchange. That it has taken place was not confirmed by seven o’clock.",
+     "It is 700 people per side, 1,400 together. The introduction at tagesschau says 1,400 for each side, the text below it says 700.",
+     "The information about last night comes from Ukrainian authorities."
     ],
-    "frage": "Is the matter settled now? No. An admission is not yet an explanation. It is reassuring that both sides are talking to each other directly. Finland had informed its partners before the call.",
+    "frage": "Does a pause like that hold? At Christmas it was largely kept, tagesschau reports. A Ukrainian news site, however, writes that Russia violated it. A third pause is planned for 6 and 7 January, the Orthodox Christmas. None of this is a peace treaty.",
     "quellen": [
-     "Office of the President of Finland",
-     "tagesschau",
-     "BBC"
+     "tagesschau on the exchange",
+     "tagesschau on last night",
+     "ORF",
+     "Liga.net, Ukraine"
     ]
    },
-   "kuba": {
-    "titel": "The USA has attacked Cuba, today the UN Security Council meets",
-    "text": "In the night to Monday, aircraft of the USA dropped bombs on a military site in the port of Havana. Havana is the capital of the island of Cuba. President Trump says there were dangerous drones and missiles there. Cuba’s president says that is not true and that his country threatens nobody. According to him, one person was injured. Cuba has broken off official relations with the USA. Trump says no further attacks are planned for now. This afternoon, European time, countries from all over the world meet at the United Nations to talk about it.",
-    "bild": "The sparrow sits quietly at a round table with empty chairs, in the middle stands a folded paper bird",
-    "dich": "At home you don’t have to do anything. If you have a trip to Cuba planned, look up the current travel advice from your foreign ministry.",
+   "kuba-uno": {
+    "titel": "UN Security Council on Cuba: much criticism of the USA, and there are talks",
+    "text": "On Monday the USA bombed a military site on the island of Cuba. Yesterday the Security Council of the United Nations discussed it. That is a group of countries that is meant to look after peace in the world. The head of the United Nations, António Guterres, said: the attack broke the rules that apply to all countries. The representative of the USA said: we had to protect ourselves from drones and missiles. Most countries in the room were not convinced. Nothing was decided, and the USA could block any binding decision there. But President Trump says his foreign minister is talking to Cuba every day.",
+    "bild": "A small island with a palm tree in a calm sea, the sparrow sits quietly on it, a paper boat floats in front",
+    "dich": "At home you don’t have to do anything. If you are planning a trip to Cuba, look up the travel advice from your foreign ministry.",
     "check": [
-     "The attack itself is undisputed, both governments confirm it. How great the damage is was unclear this morning.",
-     "It is not proven that Cuba really threatened the USA. Several experts told the BBC that the drones shown were hardly suited to that.",
-     "The figure of one injured person comes from Cuba’s president. We did not find it confirmed independently."
+     "tagesschau and the BBC describe the meeting in the same way. According to the BBC, the US representative showed no new evidence of a threat.",
+     "Trump said afterwards that the weapons could come from Iran. He gave no evidence.",
+     "So far only Trump says that the talks are going well. We found no confirmation from Cuba’s government."
     ],
-    "frage": "Was that allowed? The German government so far sees no sufficient reasons that would justify the attack under international law. Britain says something similar. 26 of the 27 EU countries call for international law to be respected. In the US Congress, Democrats and also some Republicans demand explanations, while other Republicans praise the operation.",
+    "frage": "Who stands where? Only Colombia and Argentina justified the attack in the council. Russia and China condemned it sharply, though Russia itself is waging war against Ukraine. France spoke of a breach of international law. Britain was more cautious, saying it had seen no evidence and could not support the attack.",
     "sichtweisen": [
      [
       "US government",
-      "Cuba secretly developed weapons that endanger the USA, it says. The strike removed this danger."
+      "Cuba developed drones and missiles that endanger Florida and ships, it says. It was protecting its own country."
      ],
      [
       "Cuba’s government",
-      "The accusations are made up and the attack violates international law, it says. It will not negotiate under pressure."
-     ],
-     [
-      "European Union",
-      "Both sides should refrain from further attacks and return to diplomacy. Slovakia did not support the statement."
+      "The island is small and peaceful and threatens nobody, it says. The attack was completely illegal."
      ]
     ],
     "quellen": [
-     "tagesschau, live blog",
-     "tagesschau on the reactions in Germany",
-     "tagesschau, questions and answers",
-     "BBC on what happened",
-     "BBC on the weapons",
-     "BBC on the US Congress"
+     "tagesschau on the meeting",
+     "BBC",
+     "tagesschau, live blog"
+    ]
+   },
+   "iss-pumpe": {
+    "titel": "Space station ISS: the cooling works again after three trips outside",
+    "text": "The space station ISS flies around the Earth, and seven people are living in it right now. Shortly before Christmas one of its two cooling systems broke. Without cooling, the equipment on board gets too hot. So two astronauts put on their spacesuits and went outside, the first time on Christmas Eve. They had to go out three times, yesterday for almost six and a half hours. Then the new pump was running. From breakdown to repair took eight days, and all that without a DIY store nearby.",
+    "bild": "The sparrow floats in a round helmet on a line next to the space station, in front of it a big spanner",
+    "dich": "You don’t have to do anything. Except perhaps check what has been waiting eight days for repair in your own home.",
+    "check": [
+     "NASA and tagesschau both report that the new pump is running.",
+     "According to NASA, the last spacewalk took 6 hours and 27 minutes. A subheading at tagesschau says three hours, but by then only the pump had been installed.",
+     "Equipment that was switched off will only be switched on again over the next few days."
+    ],
+    "frage": "Was it dangerous for the people on board? Not according to NASA, because the second cooling system ran the whole time. That assessment comes from the operator itself. There are two cooling systems for exactly this reason: if one fails, there is time to repair it.",
+    "quellen": [
+     "NASA",
+     "tagesschau"
     ]
    }
   },
   "lichtblick": {
-   "titel": "Bhutan is now free of malaria",
-   "text": "Malaria is a serious illness spread by mosquitoes. In the small country of Bhutan there were almost 40,000 cases in 1994, and since November 2021 no infection inside the country has been reported. In mid-December the World Health Organization officially confirmed it. The country worked on this for sixty years. What helped most recently were quick tests, free treatment and working together with neighbouring India.",
+   "titel": "More kakapos than there have been for decades",
+   "text": "The kakapo is a fat green parrot from New Zealand that cannot fly. In the 1990s there were only 51 of them left, today there are 325. This year alone 90 chicks have grown up, which is a record. They were counted back in September, and the bird is still rare all the same.",
    "quellen": [
-    "World Health Organization",
-    "UN News"
+    "New Zealand Department of Conservation",
+    "Australian Geographic"
    ]
   },
   "weggelassen": [
    [
     "Accidents",
-    "In Leverkusen in Germany a block of flats has collapsed; there are dead and missing people. The search is still going on and much is unclear."
+    "At the collapsed building in Leverkusen in Germany, people are still searching and investigating. Guesses help nobody there."
    ],
    [
-    "Politicians arguing",
-    "Many demands at the end of the year, no decisions so far."
+    "Rulings that don’t exist yet",
+    "Germany’s constitutional court decides today on asylum procedures at airports. We will wait until it has done so."
    ],
    [
-    "Forecasts for 2027",
-    "We already had a survey on the economy yesterday. Even more guesses don’t make them any truer."
+    "Prizes for grumbling",
+    "A German environmental group is giving the economy minister a dinosaur. That is an opinion with a trophy."
    ],
    [
-    "Sport and celebrities",
-    "Nice for the break, but there are other pages for that."
+    "Pets",
+    "The Pope now has a dog. His name is Max. You really don’t need to know more than that."
    ]
   ]
  }
