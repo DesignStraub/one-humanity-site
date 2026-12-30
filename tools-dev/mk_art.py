@@ -647,6 +647,34 @@ def paddisplay():
     svg('art-paddisplay.svg', 'Drawing of PadDisplay: a tablet filled edge to edge by a Mac desktop with a menu of three resolutions, behind it the dashed outline of a wide monitor', b)
 
 
+def heimlieger():
+    b = floor(600, 792, 440)
+    # side view, traced from the CAD drawing sheet
+    b += '<g transform="translate(102 1.6) scale(.8)">'
+    # raised gullwing door
+    b += ('<g filter="url(#d)"><path d="M322 236C330 150 300 108 262 84c200-26 420 10 604 118-52 34-80 96-86 190C640 300 480 240 322 236z" fill="#fff"/></g>'
+          f'<path d="M372 206c0-44-14-74-36-96 150-10 310 18 440 88-26 26-42 62-50 112C610 250 490 214 372 206z" fill="{K}" opacity=".1"/>')
+    # wheels and battery
+    b += f'<rect x="470" y="790" width="286" height="78" rx="8" fill="{K}"/>'
+    for x in (287, 938):
+        b += (f'<rect x="{x-12}" y="790" width="24" height="60" fill="#d2d2d7"/><circle cx="{x}" cy="897" r="76" fill="{K}"/><circle cx="{x}" cy="897" r="53" fill="#f5f5f7"/>')
+        for i in range(5):
+            a = math.radians(i * 72)
+            b += f'<circle cx="{x+36*math.cos(a):.1f}" cy="{897+36*math.sin(a):.1f}" r="9" fill="{K}" opacity=".75"/>'
+    # cabin
+    b += '<g filter="url(#d)"><path d="M134 806V408c22-62 48-104 78-128 36-26 100-37 163-37 60 0 110 14 165 40 90 42 170 88 255 130 90 50 170 108 240 159l76 47v187z" fill="#fff"/></g>'
+    b += f'<rect x="349" y="205" width="49" height="38" rx="7" fill="{K}"/>'
+    # open side: dark inside, lounger and pillow, cup on the armrest
+    b += (f'<path d="M318 256c20-3 40-4 57-4 60 0 108 13 161 38 84 40 160 82 238 121v245H318z" fill="{K}"/>'
+          '<path d="M318 478l38-26 150 124h268v80H318z" fill="#f5f5f7"/><path d="M318 446c14-16 34-18 50-6l52 42c12 10 12 24 2 34l-18 16-86-70z" fill="#d2d2d7"/>'
+          '<path d="M612 516h52l-6 60h-40z" fill="#fff"/><path d="M609 502c0-14 58-14 58 0v16h-58z" fill="#d2d2d7"/>')
+    # windscreen, light strip, headlight
+    b += (f'<path d="M800 420c84 46 160 101 232 154v56H800z" fill="{K}" opacity=".12"/><path d="M134 660h977" stroke="{K}" stroke-width="7"/>'
+          f'<rect x="1098" y="690" width="22" height="66" rx="9" fill="{K}"/>')
+    b += '</g>'
+    svg('art-heimlieger.svg', 'Drawing of the Heimlieger: a small cabin on four wheels with a raised gullwing door, inside a lounger with a pillow and a drink', b)
+
+
 studio()
 ws_bench()
 ws_printer()
@@ -654,3 +682,4 @@ ws_electronics()
 kios()
 gemcss()
 paddisplay()
+heimlieger()

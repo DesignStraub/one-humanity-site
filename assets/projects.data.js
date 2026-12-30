@@ -316,6 +316,70 @@ window.OH_PROJECTS = [
     }
   },
 
+  /* ---------------------------------------------------------------- */
+  {
+    id: 'heimlieger',
+    status: 'concept',
+    featured: true,
+    group: 'robotics',
+    art: {
+      src: 'img/art-heimlieger.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung des Heimliegers: kleine Kabine auf vier Rädern mit geöffneter Flügeltür, innen eine Liege mit Kissen und Getränk',
+        en: 'Drawing of the Heimlieger: a small cabin on four wheels with a raised gullwing door, inside a lounger with a pillow and a drink'
+      }
+    },
+    image: {
+      src: 'img/heimlieger-hero.jpg',
+      w: 1080, h: 1080,
+      alt: {
+        de: 'Render des Heimliegers: petrolfarbene Kabine mit zwei offenen Flügeltüren, orangefarbener Liege und Getränkehalter vor schwarzem Hintergrund',
+        en: 'Render of the Heimlieger: a teal cabin with both gullwing doors open, an orange lounger and a cup holder on a black background'
+      }
+    },
+    gallery: [
+      {
+        src: 'img/heimlieger-views.jpg', w: 1600, h: 1412,
+        caption: { de: 'Ansichten und Hauptmaße aus dem CAD', en: 'Views and main dimensions from the CAD model' },
+        alt: {
+          de: 'Maßzeichnung mit Seite, Front, Draufsicht und offenen Türen: 2062 mm lang, 870 mm breit, 1605 mm hoch, mit offenen Türen 1784 mm breit',
+          en: 'Dimension sheet with side, front, top and open-door views: 2062 mm long, 870 mm wide, 1605 mm high, 1784 mm wide with open doors'
+        }
+      }
+    ],
+    build: {
+      href: 'https://github.com/DesignStraub/heimlieger',
+      label: { de: 'CAD & Konzept auf GitHub', en: 'CAD & concept on GitHub' }
+    },
+    follow: {
+      href: '#TODO-heimlieger-short',
+      label: { de: 'Video ansehen', en: 'Watch the video' }
+    },
+    de: {
+      title: 'Heimlieger',
+      tagline: 'Eine selbstfahrende Liege, die dich nach Hause bringt.',
+      text: 'Du liegst, sie fährt: eine kleine Kabine mit Dach und Flügeltüren für Radweg und Innenstadt. Jedes der vier Räder hat einen eigenen Motor und lenkt für sich, Lidar, Kameras und Radar sehen die Umgebung. Eine Designstudie mit CAD, Überschlagsrechnung und einem Kurzfilm mit Augenzwinkern. Gebaut ist sie nicht, zugelassen auch nicht.',
+      facts: ['206 × 87 × 161 cm', '4 Räder einzeln gelenkt', '≈ 65 km Reichweite (gerechnet)', 'Getränkehalter'],
+      timeline: [
+        { state: 'done', text: 'Konstruktion in Fusion 360, Masse, Reichweite und Bremsweg gerechnet' },
+        { state: 'done', text: 'Veröffentlicht: Repo und Video auf YouTube' },
+        { state: 'next', text: 'Als Nächstes: ein Lenkmodul bauen und an einer Bordsteinkante testen' }
+      ]
+    },
+    en: {
+      title: 'Heimlieger',
+      tagline: 'A self-driving lounger that takes you home.',
+      text: 'You lie down, it drives: a small cabin with a roof and gullwing doors for bike paths and city streets. Each of the four wheels has its own motor and steers on its own, while lidar, cameras and radar watch the surroundings. A design study with CAD, rough calculations and a short film with a wink. It has not been built and is not road legal.',
+      facts: ['206 × 87 × 161 cm', '4 wheels steered separately', '≈ 65 km range (calculated)', 'Cup holder'],
+      timeline: [
+        { state: 'done', text: 'Designed in Fusion 360, with mass, range and braking distance calculated' },
+        { state: 'done', text: 'Published: repository and video on YouTube' },
+        { state: 'next', text: 'Next: build one steering module and test it on a kerb' }
+      ]
+    }
+  },
+
   /* ---------------- games --------------------------------------- */
   {
     id: 'pfandpanik',
