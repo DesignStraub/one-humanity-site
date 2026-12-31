@@ -675,6 +675,29 @@ def heimlieger():
     svg('art-heimlieger.svg', 'Drawing of the Heimlieger: a small cabin on four wheels with a raised gullwing door, inside a lounger with a pillow and a drink', b)
 
 
+# --- Lichtbalken: a long wooden bar on the ceiling, light falling on a sofa ---
+def lichtbalken():
+    b = '<rect x="0" y="0" width="1200" height="176" fill="#f5f5f7"/>'
+    # the light, one flat shape
+    b += '<path d="M168 282H1032L1160 786H40z" fill="#fff" opacity=".55"/>'
+    b += floor(600, 786, 400)
+    # the bar: oak side with grain, black printed ends, three screws
+    b += ('<g filter="url(#s)"><rect x="130" y="180" width="940" height="96" rx="8" fill="#fff"/></g>'
+          f'<path d="M138 180h32v96h-32a8 8 0 0 1-8-8v-80a8 8 0 0 1 8-8zM1062 180h-32v96h32a8 8 0 0 0 8-8v-80a8 8 0 0 0-8-8z" fill="{K}"/>')
+    b += (f'<g fill="none" stroke="{K}" stroke-width="2.4" stroke-linecap="round" opacity=".16">'
+          '<path d="M190 206c150-10 260 12 420 4s260-10 390 0M210 232c120 8 300-12 450-2s230 10 340 2M190 256c190-8 330 8 500 2s220-4 300 0"/></g>')
+    for x in (258, 582, 942):
+        b += f'<circle cx="{x}" cy="204" r="6" fill="{K}"/>'
+    b += f'<rect x="170" y="276" width="860" height="9" rx="4.5" fill="#fff"/><rect x="170" y="276" width="860" height="2.4" fill="{K}" opacity=".25"/>'
+    # sofa with two cushions
+    b += (f'<g fill="{K}"><rect x="342" y="742" width="14" height="42" rx="5"/><rect x="844" y="742" width="14" height="42" rx="5"/></g>'
+          '<g filter="url(#d)"><rect x="330" y="528" width="540" height="190" rx="34" fill="#fff"/><rect x="290" y="604" width="90" height="146" rx="30" fill="#fff"/>'
+          '<rect x="820" y="604" width="90" height="146" rx="30" fill="#fff"/><rect x="360" y="660" width="480" height="90" rx="18" fill="#fff"/></g>')
+    b += f'<path d="M600 664v82" stroke="{K}" stroke-width="2.4" opacity=".16"/>'
+    b += f'<rect x="396" y="574" width="96" height="92" rx="18" fill="{K}"/><rect x="716" y="580" width="88" height="84" rx="18" fill="#d2d2d7"/>'
+    svg('art-lichtbalken.svg', 'Drawing of the Lichtbalken: a long wooden light bar with black ends on the ceiling, its light falling on a sofa', b)
+
+
 studio()
 ws_bench()
 ws_printer()
@@ -683,3 +706,4 @@ kios()
 gemcss()
 paddisplay()
 heimlieger()
+lichtbalken()

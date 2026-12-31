@@ -1061,6 +1061,76 @@ window.OH_PROJECTS = [
 
   /* ---------------------------------------------------------------- */
   {
+    id: 'lichtbalken',
+    status: 'concept',
+    featured: true,
+    group: 'tools',
+    art: {
+      src: 'img/art-lichtbalken.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung des Lichtbalkens: eine lange Holzleuchte mit schwarzen Enden an der Decke, ihr Licht fällt auf ein Sofa',
+        en: 'Drawing of the Lichtbalken: a long wooden light bar with black ends on the ceiling, its light falling on a sofa'
+      }
+    },
+    image: {
+      src: 'img/lichtbalken-hero.jpg',
+      w: 1600, h: 1066,
+      alt: {
+        de: 'Render eines Wohnzimmers am Abend: Der 3 m lange Lichtbalken aus Eiche hängt flach an der Decke über Sofa und Tisch',
+        en: 'Render of a living room in the evening: the 3 m oak light bar sits flat on the ceiling above a sofa and a table'
+      }
+    },
+    gallery: [
+      {
+        src: 'img/lichtbalken-end.jpg', w: 1050, h: 700,
+        caption: { de: 'Schwarzes gedrucktes Ende mit Schlitzen', en: 'Black printed end with slots' },
+        alt: {
+          de: 'Render des Leuchtenendes: schwarze gerundete Kappe mit sieben senkrechten Schlitzen an einem Eichenkörper mit leuchtender Unterseite',
+          en: 'Render of the end of the light: a black rounded cap with seven vertical slots on an oak body with a glowing underside'
+        }
+      },
+      {
+        src: 'img/lichtbalken-inside.jpg', w: 1530, h: 935,
+        caption: { de: 'Blick von oben: Stahlwinkel, Klemmdose, Netzteil und Platz für den ESP32', en: 'View from above: steel brackets, junction box, power supply and space for the ESP32' },
+        alt: {
+          de: 'CAD-Render von oben in den offenen Holzkörper mit Stahlwinkeln, weißer Klemmdose, schwarzem Netzteil und grüner Platine',
+          en: 'CAD render looking down into the open wooden body with steel brackets, a white junction box, a black power supply and a green board'
+        }
+      }
+    ],
+    build: {
+      href: 'https://github.com/DesignStraub/lichtbalken',
+      label: { de: 'CAD & Konzept auf GitHub', en: 'CAD & concept on GitHub' }
+    },
+    de: {
+      title: 'Lichtbalken',
+      tagline: 'Eine schmale Deckenleuchte aus Eiche, 1 bis 3 Meter lang.',
+      text: 'Außen Eiche mit schwarzen gedruckten Enden, innen eine durchgehende Lichtlinie in Warm- und Kaltweiß. Ein ESP32 soll sie über Matter ins Smarthome bringen. Alle Druckteile passen auf ein Druckbett mit 34 cm, die Länge ergibt sich aus der Zahl der Module. Zur Montage zu zweit hängt die Leuchte erst an zwei Schlaufen, dann wird sie von der Seite verschraubt. Ein durchgerechnetes Konzept, noch nicht gebaut.',
+      facts: ['7 cm breit', '1, 2 oder 3 m', '24 V, 16 W je Meter', 'ESP32, Matter geplant'],
+      timeline: [
+        { state: 'done', text: 'Konstruktion in Fusion 360, Druckteile, Schaltplan und Kosten' },
+        { state: 'done', text: 'Wärme, Durchbiegung und Halterung überschlagen' },
+        { state: 'done', text: 'Veröffentlicht: Repo mit Konzept und CAD' },
+        { state: 'next', text: 'Als Nächstes: Prototyp bauen, Temperatur messen, Firmware schreiben' }
+      ]
+    },
+    en: {
+      title: 'Lichtbalken',
+      tagline: 'A slim oak ceiling light, 1 to 3 metres long.',
+      text: 'Oak on the outside with black printed ends, one continuous line of warm and cool white light inside. An ESP32 is meant to bring it into the smart home over Matter. Every printed part fits a 34 cm print bed, and the number of modules sets the length. Two people can mount it: the light first hangs from two loops, then it is screwed in place from the side. A worked-out concept, not built yet.',
+      facts: ['7 cm wide', '1, 2 or 3 m', '24 V, 16 W per metre', 'ESP32, Matter planned'],
+      timeline: [
+        { state: 'done', text: 'Designed in Fusion 360: printed parts, wiring diagram and costs' },
+        { state: 'done', text: 'Rough calculations for heat, sag and mounting' },
+        { state: 'done', text: 'Published: repository with concept and CAD' },
+        { state: 'next', text: 'Next: build a prototype, measure temperature, write the firmware' }
+      ]
+    }
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
     id: 'badge',
     status: 'new',
     featured: false,
