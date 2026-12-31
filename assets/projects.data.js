@@ -1131,6 +1131,80 @@ window.OH_PROJECTS = [
 
   /* ---------------------------------------------------------------- */
   {
+    id: 'zwei-baeumchen',
+    status: 'concept',
+    featured: true,
+    group: 'tools',
+    art: {
+      src: 'img/art-baeumchen.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung der Lampe Zwei Bäumchen: ein großer und ein kleiner Holzstamm mit leuchtenden Kronen auf einem schwarzen Fuß mit drei Tasten, daneben eine Tasse',
+        en: 'Drawing of the Zwei Bäumchen lamp: one tall and one short wooden trunk with glowing crowns on a black base with three keys, next to a mug'
+      }
+    },
+    image: {
+      src: 'img/baeumchen-hero.jpg',
+      w: 1600, h: 1066,
+      alt: {
+        de: 'Render eines Schreibtischs am Abend: Die Lampe mit zwei Eichenstämmen und warm leuchtenden Kronen steht zwischen Büchern, Notizbuch und Tasse',
+        en: 'Render of a desk in the evening: the lamp with two oak trunks and warm glowing crowns stands between books, a notebook and a mug'
+      }
+    },
+    gallery: [
+      {
+        src: 'img/baeumchen-colours.jpg', w: 1620, h: 960,
+        caption: { de: 'Bernstein, Sonnenuntergang und Wald: Die mittlere Taste wechselt die Farbe', en: 'Amber, sunset and forest: the middle key changes the colour' },
+        alt: {
+          de: 'Drei Render der Lampe nebeneinander: beide Kronen in warmem Bernstein, in Orange und Pink, in Hellgrün und Mint',
+          en: 'Three renders of the lamp side by side: both crowns in warm amber, in orange and pink, in light green and mint'
+        }
+      },
+      {
+        src: 'img/baeumchen-inside.jpg', w: 1600, h: 564,
+        caption: { de: 'Elektronik im Fuß, LEDs auf Alurohr, fertige Lampe', en: 'Electronics in the base, LEDs on aluminium tube, finished lamp' },
+        alt: {
+          de: 'CAD-Bilder: Bodenplatte mit Platine, USB-C-Anschluss und drei Switches, die Eichenstämme mit den LED-Trägern, die fertige Lampe',
+          en: 'CAD images: base plate with circuit board, USB-C port and three switches, the oak trunks with the LED carriers, the finished lamp'
+        }
+      }
+    ],
+    build: {
+      href: 'https://github.com/DesignStraub/zwei-baeumchen',
+      label: { de: 'CAD & Konzept auf GitHub', en: 'CAD & concept on GitHub' }
+    },
+    follow: {
+      href: 'https://www.youtube.com/shorts/bjdrkfkqM4I',
+      label: { de: 'Video ansehen', en: 'Watch the video' }
+    },
+    de: {
+      title: 'Zwei Bäumchen',
+      tagline: 'Eine kleine Schreibtischlampe, die aussieht wie zwei Bäume.',
+      text: 'Zwei Stämme aus Eiche, darauf gedruckte weiße Kronen, die von innen leuchten. Die Lampe soll den Schreibtisch nicht ausleuchten, sondern gemütlicher machen. Drei Tastatur-Switches machen sie dunkler, heller oder wechseln die Farbe, und beide Kronen können verschieden leuchten. Strom kommt über USB-C, ein ESP32 soll sie über Matter ins Smarthome bringen. Die kleine Schwester vom Lichtbalken, durchgerechnet und noch nicht gebaut.',
+      facts: ['27 cm hoch', 'USB-C, 3,5 W', 'Warmweiß und Farbe', 'ESP32, Matter geplant'],
+      timeline: [
+        { state: 'done', text: 'Konstruktion in Fusion 360, Druckteile, Schaltplan und Kosten' },
+        { state: 'done', text: 'Strom, Wärme und Standfestigkeit überschlagen' },
+        { state: 'done', text: 'Veröffentlicht: Repo mit Konzept und CAD, dazu ein Video' },
+        { state: 'next', text: 'Als Nächstes: Prototyp bauen, Temperatur messen, Firmware schreiben' }
+      ]
+    },
+    en: {
+      title: 'Zwei Bäumchen',
+      tagline: 'A small desk lamp that looks like two trees.',
+      text: 'Two oak trunks carry white printed crowns that glow from within. The lamp is meant to make a desk cosier, not to light up the work on it. Three keyboard switches make it dimmer, brighter or change the colour, and each crown can glow in its own colour. Power comes over USB-C, and an ESP32 is meant to bring it into the smart home over Matter. The little sister of the Lichtbalken, worked out on paper and not built yet.',
+      facts: ['27 cm tall', 'USB-C, 3.5 W', 'Warm white and colour', 'ESP32, Matter planned'],
+      timeline: [
+        { state: 'done', text: 'Designed in Fusion 360: printed parts, wiring diagram and costs' },
+        { state: 'done', text: 'Rough calculations for power, heat and stability' },
+        { state: 'done', text: 'Published: repository with concept and CAD, plus a video' },
+        { state: 'next', text: 'Next: build a prototype, measure temperature, write the firmware' }
+      ]
+    }
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
     id: 'badge',
     status: 'new',
     featured: false,

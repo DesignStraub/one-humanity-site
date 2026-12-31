@@ -698,6 +698,30 @@ def lichtbalken():
     svg('art-lichtbalken.svg', 'Drawing of the Lichtbalken: a long wooden light bar with black ends on the ceiling, its light falling on a sofa', b)
 
 
+# --- Zwei Baeumchen: two small tree lamps on one base, on a desk with a mug ---
+def baeumchen():
+    b = floor(600, 760, 400)
+    # soft light around the crowns, flat shapes
+    b += '<circle cx="520" cy="300" r="250" fill="#fff" opacity=".45"/><circle cx="742" cy="446" r="190" fill="#fff" opacity=".45"/>'
+    # trunks with grain
+    for x, y, h in ((476, 380, 300), (698, 520, 160)):
+        b += f'<g filter="url(#s)"><rect x="{x}" y="{y}" width="88" height="{h}" rx="5" fill="#fff"/></g>'
+        b += (f'<g fill="none" stroke="{K}" stroke-width="2.4" stroke-linecap="round" opacity=".16">'
+              + ''.join(f'<path d="M{x+d} {y+16}v{h-32}"/>' for d in (20, 38, 62, 74)) + '</g>')
+    # crowns and black lids with slots
+    for x, y, w, h in ((410, 196, 220, 188), (654, 384, 176, 138)):
+        b += f'<g filter="url(#d)"><path d="M{x+18} {y}h{w-36}l18 18v{h-36}l-18 18h-{w-36}l-18-18v-{h-36}z" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/></g>'
+        b += f'<rect x="{x+16}" y="{y-20}" width="{w-32}" height="18" rx="5" fill="{K}"/>'
+    # base with seven slots and three keys
+    b += f'<g filter="url(#d)"><rect x="392" y="676" width="448" height="80" rx="16" fill="{K}"/></g>'
+    b += '<g fill="#fff" opacity=".32">' + ''.join(f'<rect x="{430+16*k}" y="694" width="6" height="44" rx="3"/>' for k in range(7)) + '</g>'
+    b += '<g filter="url(#s)">' + ''.join(f'<rect x="{664+48*k}" y="656" width="42" height="24" rx="6" fill="#fff"/>' for k in range(3)) + '</g>'
+    # mug
+    b += ('<path d="M1000 672h20a26 26 0 0 1 0 52h-20" fill="none" stroke="#fff" stroke-width="13"/>'
+          '<g filter="url(#s)"><path d="M904 646h100v92a20 20 0 0 1-20 20h-60a20 20 0 0 1-20-20z" fill="#fff"/></g>')
+    svg('art-baeumchen.svg', 'Drawing of Zwei Baeumchen: a desk lamp made of two small trees with wooden trunks, glowing crowns and three keys', b)
+
+
 studio()
 ws_bench()
 ws_printer()
@@ -707,3 +731,4 @@ gemcss()
 paddisplay()
 heimlieger()
 lichtbalken()
+baeumchen()
