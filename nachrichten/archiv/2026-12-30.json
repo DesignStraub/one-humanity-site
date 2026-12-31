@@ -192,7 +192,9 @@
      "https://news.liga.net/en/war/news/ukraine-and-russia-to-exchange-prisoners-on-december-30",
      "Medium"
     ]
-   ]
+   ],
+   "korrektur": "Der Austausch hat begonnen: Am 30. Dezember kamen auf jeder Seite 350 Gefangene frei, die übrigen sollen heute folgen. Die Waffenruhe begann schon am Abend des 30. Dezember und nicht erst an Silvester, wie wir geschrieben hatten.",
+   "korrektur_en": "The exchange has begun: on 30 December 350 prisoners on each side were freed, and the rest are due to follow today. The ceasefire began on the evening of 30 December, not on New Year’s Eve as we had written."
   },
   {
    "id": "kuba-uno",
@@ -235,7 +237,9 @@
      "https://www.tagesschau.de/newsticker/liveblog-usa-angriff-kuba-102.html",
      "Medium"
     ]
-   ]
+   ],
+   "korrektur": "Kubas Regierung hat Trumps Aussage über Gespräche inzwischen widersprochen. Laut Vize-Außenminister Fernández de Cossío gibt es keine Verhandlungen, sondern nur eine Kommunikation wie schon immer, berichtet der Deutschlandfunk.",
+   "korrektur_en": "Cuba’s government has since contradicted Trump’s statement about talks. According to deputy foreign minister Fernández de Cossío there are no negotiations, only communication as there has always been, the German radio station Deutschlandfunk reports."
   },
   {
    "id": "iss-pumpe",
@@ -472,5 +476,6 @@
     "The Pope now has a dog. His name is Max. You really don’t need to know more than that."
    ]
   ]
- }
+ },
+ "geaendert": "2026-12-31T07:17:01+01:00"
 }

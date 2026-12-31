@@ -1,475 +1,445 @@
 {
- "datum": "2026-12-30",
+ "datum": "2026-12-31",
  "stand": "Meldungen bis 7 Uhr",
- "kurz": "Morgen ist Silvester, und danach wird Tanken wohl teurer: Der Rabatt geht am 1. Januar, der Preisdeckel kommt erst am 6. Januar. Wer sowieso tanken muss, macht das wohl besser vorher.",
+ "kurz": "In der Ukraine soll bis morgen Abend nicht geschossen werden, das ist heute das Wichtigste. In Deutschland endet um Mitternacht der Tankrabatt. Das neue Jahr kommt trotzdem, ganz ohne Antrag.",
  "meldungen": [
   {
-   "id": "spritpreis",
-   "thema": "Alltag",
-   "titel": "Tanken wird wohl teurer: Der Rabatt endet, der Spritpreisdeckel kommt später",
-   "text": "Bis Silvester nimmt der Staat weniger Steuern auf Benzin und Diesel, knapp 17 Cent pro Liter. Am 1. Januar ist damit Schluss. Dafür kommt der Spritpreisdeckel, das ist ein Höchstpreis, den keine Tankstelle überschreiten darf. Er gilt aber erst ab dem 6. Januar, mittags um zwölf. Dazwischen liegen gut fünf Tage ohne Rabatt und ohne Deckel. Das ist, als würde man den Topf aufs Feuer stellen und den Deckel erst nächste Woche holen. Der Tankstellenverband erwartet 20 bis 30 Cent mehr pro Liter. Und die Wirtschaftsministerin sagt schon vorher, dass der Deckel die Preise gar nicht senken soll.",
-   "bild": "Ein großer Kochtopf mit einem Benzintropfen darauf blubbert über, daneben steht der Spatz skeptisch mit dem Topfdeckel auf dem Kopf, an der Wand hängt ein Kalenderblatt mit einer Sechs",
-   "dich": "Nur wichtig, wenn du ein Auto hast. Der ADAC rät, spätestens heute zu tanken, am besten am späten Vormittag. Bis Silvester dürfen die Preise nur einmal am Tag steigen, um zwölf Uhr. Der erste Höchstpreis steht ab dem 5. Januar auf www.markttransparenzstelle.de.",
-   "urteil": "Teilweise offen",
-   "check": [
-    "Das Ende des Rabatts und der Start des Deckels am 6. Januar um zwölf Uhr sind sicher. Den Termin für den Deckel nennt das Bundeskartellamt.",
-    "Wie stark die Preise steigen, ist eine Vorhersage von Verbänden der Branche. Der Tankstellenverband rechnet bei Super E10 mit etwa zwei Euro und bei Diesel mit etwa 2,30 Euro.",
-    "Autobahntankstellen dürfen laut ADAC bis zu 35 Cent über dem normalen Höchstpreis liegen."
-   ],
-   "frage": "Was bringt der Deckel dann? Er soll vor allem starke Sprünge bremsen. Er wird jeden Werktag aus den Großhandelspreisen neu berechnet und kann deshalb auch steigen. Das Institut RWI erwartet laut tagesschau nur eine geringe Entlastung. Er gilt zunächst bis Ende April.",
-   "quellen": [
-    [
-     "tagesschau zum Preissprung",
-     "https://www.tagesschau.de/wirtschaft/energie/spritpreise-jahreswechsel-100.html",
-     "Medium"
-    ],
-    [
-     "tagesschau zum Jahreswechsel",
-     "https://www.tagesschau.de/inland/innenpolitik/tanken-jahreswechsel-100.html",
-     "Medium"
-    ],
-    [
-     "Dow Jones zur Mitteilung des Bundeskartellamts",
-     "https://www.finanznachrichten.de/nachrichten-2026-12/70476335-bundeskartellamt-erste-kraftstoffhoechstpreise-gelten-ab-dem-6-januar-2027-015.htm",
-     "Medium"
-    ],
-    [
-     "ADAC",
-     "https://www.adac.de/verkehr/tanken-kraftstoff-antrieb/benzin-und-diesel/spritpreisdeckel/",
-     "Verband"
-    ]
-   ]
-  },
-  {
-   "id": "altersarmut",
-   "thema": "Wirtschaft",
-   "titel": "Rente reicht nicht: Fast 776.000 ältere Menschen brauchen Geld vom Sozialamt",
-   "text": "Wer alt ist, bekommt in Deutschland meistens Rente. Reicht sie nicht für Miete und Essen, hilft das Sozialamt. Das heißt Grundsicherung im Alter. Im September bekamen sie 775.740 Menschen, so viele wie noch nie. Das sind ungefähr vier von hundert älteren Leuten. In Dänemark gibt es eine Grundrente vom Staat, egal wie viel man gearbeitet hat. Dafür zählt, wie lange man dort gelebt hat. Bei uns haben Fachleute dem Ministerium Empfehlungen aufgeschrieben, und das Ministerium arbeitet daran. Die Rentenreform ist aufs nächste Jahr verschoben. Mit Hausaufgaben sollte man das mal versuchen.",
-   "bild": "Auf einer Wippe drückt ein großes Haus die eine Seite nach unten, auf der anderen Seite liegt oben ein kleiner Stapel Münzen, der Spatz schaut skeptisch zu",
-   "dich": "Kennst du jemanden, bei dem das Geld im Alter nicht reicht? Grundsicherung kann man beim Sozialamt beantragen. Wer die Bedingungen erfüllt, hat ein Recht darauf.",
+   "id": "wetter-2026",
+   "thema": "Umwelt",
+   "titel": "Wetter 2026 in Deutschland: Hitzerekord mit 41,8 Grad, wenig Regen, viel Sonne",
+   "text": "Das Wetter hat sein Jahreszeugnis bekommen, geschrieben vom Deutschen Wetterdienst. Im Durchschnitt waren es 10,4 Grad. Das sind 2,2 Grad mehr als früher, also in den Jahren 1961 bis 1990. Am 27. Juni wurden in Möckern-Drewitz in Sachsen-Anhalt 41,8 Grad gemessen, so viel wie noch nie in Deutschland. Für alte und kranke Menschen ist solche Hitze lebensgefährlich. Geregnet hat es rund 14 Prozent zu wenig. Die Sonne dagegen hatte ihr Pensum für das ganze Jahr schon Ende August geschafft und machte einfach weiter. Streberin.",
+   "bild": "Eine große Sonne mit Sonnenbrille scheint auf ein riesiges, fast volles Thermometer, daneben steht der Spatz mit Sonnenhut und staunt",
+   "dich": "Heute musst du nichts tun. Für den nächsten Sommer hilft es, an heiße Tage zu denken: Wer in deiner Familie oder Nachbarschaft könnte dann Hilfe brauchen?",
    "urteil": "Belegt",
    "check": [
-    "Die tagesschau nennt mehr als 773.000 Menschen. Das ist der Stand vom Juni. Das Statistische Bundesamt hat am 17. Dezember neuere Zahlen für September veröffentlicht: 775.740.",
-    "Vier von hundert haben wir selbst ausgerechnet, mit 19,3 Millionen Menschen ab 65 Jahren. Weil die Altersgrenze etwas höher liegt, ist das nur ungefähr.",
-    "In der dänischen Volksrente bekommt laut tagesschau den vollen Betrag, wer 40 Jahre im Land gelebt hat."
+    "Die Zahlen kommen direkt vom Deutschen Wetterdienst und sind noch vorläufig, denn das Jahr ist erst heute Nacht zu Ende.",
+    "2026 gehört zu den zehn wärmsten Jahren seit 1881. Das wärmste war es nicht. In Baden-Württemberg wird es aber wohl ein Rekordjahr.",
+    "Nach einer Schätzung des Robert Koch-Instituts starben zwischen Anfang April und Ende August rund 16.300 Menschen durch Hitze. Diese Zahl nennt die tagesschau, die Schätzung selbst haben wir nicht gelesen."
    ],
-   "frage": "Heißt mehr Grundsicherung immer mehr Armut? Nicht nur. Die Rentenversicherung erklärte 2024 einen Teil des Anstiegs mit einem neuen Freibetrag: Seit 2021 haben mehr Menschen überhaupt Anspruch. Auch ältere Geflüchtete aus der Ukraine zählen seit 2022 mit. Umgekehrt stellen laut tagesschau viele aus Scham keinen Antrag. Sie fehlen in der Zahl.",
+   "frage": "Warum vergleicht man mit 1961 bis 1990 und nicht mit den letzten Jahren? Der Wetterdienst nimmt diese alte Zeit, um den Klimawandel über lange Zeit zu zeigen. Verglichen mit 1991 bis 2020 ist der Abstand kleiner, nämlich 1,1 Grad. Beides stimmt. Man muss nur dazusagen, womit man vergleicht.",
    "quellen": [
     [
-     "Statistisches Bundesamt, Tabelle",
-     "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Soziales/Sozialhilfe/Tabellen/liste-grundsicherung-empfaenger-der-leistungen-alter-geschlecht.html",
-     "Behörde"
-    ],
-    [
-     "Statistisches Bundesamt, Menschen ab 65",
-     "https://www.destatis.de/DE/Themen/Querschnitt/Demografischer-Wandel/Aeltere-Menschen/bevoelkerung-ab-65-j.html",
+     "Deutscher Wetterdienst",
+     "https://www.dwd.de/DE/presse/pressemitteilungen/DE/2026/20261230_deutschlandwetter_jahr2026_news.html",
      "Behörde"
     ],
     [
      "tagesschau",
-     "https://www.tagesschau.de/wirtschaft/verbraucher/rente-altersarmut-deutschland-100.html",
+     "https://www.tagesschau.de/inland/gesellschaft/wetterbilanz-2026-100.html",
      "Medium"
-    ],
-    [
-     "Deutsche Rentenversicherung, 2024",
-     "https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2024/241008-grundsicherung-im-alter",
-     "Behörde"
     ]
    ]
   },
   {
-   "id": "d-you",
+   "id": "snapchat",
    "thema": "Alltag",
-   "titel": "Digitale Brieftasche d-you: Ab 2. Januar soll der Ausweis aufs Handy",
-   "text": "Der Staat baut eine App, und sie heißt d-you. Das d steht für digital und für Deutschland, das you für dich. Klingt wie ein Anruf, ist aber eine Brieftasche. In die App sollen der Personalausweis und andere Nachweise passen, zum Beispiel der Führerschein. Man soll damit zeigen können, dass man 18 ist, ohne den Geburtstag zu verraten. Am 2. Januar soll es losgehen. Um die Karte aufs Handy zu holen, braucht man übrigens zuerst: die Karte. Und die bleibt auch danach gültig, falls mal der Akku leer ist.",
-   "bild": "Ein riesiges Handy zeigt einen Ausweis mit dem Bild des Spatzen, der echte Spatz steht stolz daneben",
-   "dich": "Du musst nichts tun. Die App ist freiwillig und kostenlos. Wer den Ausweis darin nutzen will, braucht die Online-Ausweisfunktion, die PIN zur Karte und ein Handy mit NFC, das ist Funk für ganz kurze Strecken.",
-   "urteil": "Teilweise offen",
-   "check": [
-    "Start, Kosten und Freiwilligkeit stehen auf den Seiten des Digitalministeriums und des Projekts. Der 2. Januar ist dort als Plan beschrieben. Ob er klappt, sieht man am Samstag.",
-    "Digitales Unterschreiben und das Bestätigen von Zahlungen sollen erst später dazukommen. Einen Termin dafür gibt es noch nicht.",
-    "Wie viele Läden und Ämter am Anfang mitmachen, konnten wir nicht prüfen."
-   ],
-   "frage": "Kann der Staat dann sehen, wo man sich ausweist? Laut Projektseite nein: Die Daten gehen direkt vom Handy an den Dienst. Ein Server erfährt nur, dass irgendeine App gerade etwas vorzeigt. Das sagen die Macher selbst. Der Programmcode ist aber öffentlich, die Fachredaktion von heise hat ihn sich angesehen.",
-   "quellen": [
-    [
-     "Projektseite, Fragen und Antworten",
-     "https://eudi-wallet.gov.de/faq",
-     "Originalquelle"
-    ],
-    [
-     "Digitalministerium",
-     "https://bmds.bund.de/themen/digitaler-staat/digitale-identitaeten/eudi-wallet",
-     "Behörde"
-    ],
-    [
-     "heise online zur Technik (Anfang frei lesbar)",
-     "https://www.heise.de/hintergrund/Digitale-Brieftasche-d-you-Wie-die-deutsche-EUDI-Wallet-funktioniert-11569482.html",
-     "Fachportal"
-    ]
-   ]
-  },
-  {
-   "id": "kanzlerwahl",
-   "thema": "Politik",
-   "titel": "Kanzlerwahl: Die SPD will nicht mehr geheim abstimmen, die Union schon",
-   "text": "Den Bundeskanzler wählt nicht das Volk, sondern der Bundestag, und zwar geheim. Im Mai 2025 fiel Friedrich Merz im ersten Durchgang durch, erst im zweiten klappte es. Wer ihn nicht wählen wollte, ist bis heute unklar. Auf dem Pausenhof käme so etwas spätestens in der zweiten Pause raus. Jetzt sagt ein SPD-Politiker: Die Leute sollen sehen, wie ihr Abgeordneter abstimmt. Aus der CDU heißt es: Nein, geheim ist besser, so war es fast 80 Jahre lang. Beide regieren zusammen. Einig sein üben sie noch.",
-   "bild": "Eine Wahlkabine mit geschlossenem Vorhang und einem großen Fragezeichen, unten schauen zwei Schuhe heraus, davor steht der Spatz und staunt",
-   "dich": "Du musst nichts tun. Deine eigene Wahl bleibt geheim, das steht im Grundgesetz und darum geht es hier nicht.",
+   "titel": "Snapchat zahlt in den USA und muss Jugendliche nach 90 Minuten bremsen",
+   "text": "Snapchat ist eine App, mit der man Bilder verschickt, die gleich wieder verschwinden. 38 oberste Staatsanwälte aus den USA fanden: Die App ist so gebaut, dass Jugendliche nicht mehr davon loskommen. Jetzt hat sich die Firma Snap mit ihnen geeinigt. Sie zahlt mindestens 337 Millionen Dollar, vielleicht sogar 500 Millionen. Und sie muss umbauen: Für 13- bis 17-Jährige gibt es dort höchstens 90 Minuten am Tag, und während der Schulzeit brummt nichts mehr. Von Mitternacht bis sechs Uhr bleiben die Videos und Beiträge zu. Eine App, die Kinder ins Bett schickt: Eltern machen das seit Jahren, und ganz ohne Vertrag.",
+   "bild": "Ein großes Handy liegt mit Schlafmütze zugedeckt im Bett und schläft, daneben sitzt der Spatz fröhlich auf dem Nachttisch neben einem Wecker",
+   "dich": "In Deutschland ändert sich dadurch erst einmal nichts. Die Regeln gelten nur in den US-Staaten, die mitmachen. Zeitgrenzen kann man aber auch selbst einstellen, am Handy oder am Küchentisch.",
    "urteil": "Belegt",
    "check": [
-    "Merz bekam im ersten Durchgang 310 von 621 abgegebenen Stimmen.",
-    "Im Grundgesetz steht nichts von einer geheimen Kanzlerwahl. Verdeckte Stimmzettel verlangt Paragraf 4 der Geschäftsordnung, das ist die Hausordnung des Bundestags.",
-    "Beschlossen ist nichts. Einen fertigen Antrag haben wir nicht gefunden, er soll vorbereitet werden."
+    "Die Regeln stehen so in den Mitteilungen der Justizminister von Washington und Connecticut. Snap hat bis zum 1. August 2027 Zeit, und Gerichte müssen noch zustimmen.",
+    "Snap selbst nennt rund 350 Millionen Dollar und 39 Beteiligte, die Justizminister nennen 337 Millionen und 38. Warum die Zahlen abweichen, konnten wir nicht sicher klären.",
+    "Eine Einigung ist kein Urteil. Ein Gericht hat also nicht entschieden, ob die Vorwürfe stimmen."
    ],
-   "frage": "Warum gerade jetzt? Anfang Dezember wurde in Sachsen-Anhalt ein AfD-Politiker zum Ministerpräsidenten gewählt, mit fünf Stimmen mehr, als seine Partei Sitze hat. Weil die Wahl geheim war, ist unklar, von wem sie kamen. Seitdem wird auch dort über offene Wahlen gestritten.",
-   "sichtweisen": [
-    [
-     "Für die offene Wahl (aus der SPD)",
-     "Bürger sollen nachvollziehen können, wie ihr Abgeordneter bei so wichtigen Entscheidungen abstimmt. Bei Sachfragen gibt es das schon."
-    ],
-    [
-     "Für die geheime Wahl (aus der Union)",
-     "Abgeordnete sollen frei entscheiden, ohne Druck der eigenen Partei. Das Verfahren habe sich bewährt."
-    ]
-   ],
+   "frage": "Warum 90 Minuten und nicht 60? Auf 60 sinkt die Grenze erst, wenn auch TikTok und YouTube ähnliche Regeln annehmen. So steht es in der Einigung. Meta, die Firma hinter Instagram, hatte im August zwei Stunden zugesagt und eine Stunde, falls andere mitziehen.",
    "quellen": [
     [
-     "Geschäftsordnung des Bundestags, Paragraf 4",
-     "https://www.gesetze-im-internet.de/btgo_2025/__4.html",
-     "Originalquelle"
+     "Justizminister von Washington",
+     "https://www.atg.wa.gov/news/news-releases/ag-brown-joins-bipartisan-national-settlement-snapchat-over-youth-safety",
+     "Behörde"
     ],
     [
-     "Grundgesetz, Artikel 63",
-     "https://www.gesetze-im-internet.de/gg/art_63.html",
-     "Originalquelle"
+     "Justizminister von Connecticut",
+     "https://portal.ct.gov/ag/press-releases/2026-press-releases/attorney-general-tong-announces-bipartisan-national-settlement-with-snapchat",
+     "Behörde"
+    ],
+    [
+     "BBC",
+     "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo",
+     "Medium"
     ],
     [
      "tagesschau",
-     "https://www.tagesschau.de/inland/innenpolitik/spd-wiese-geheime-kanzlerwahl-100.html",
-     "Medium"
-    ],
-    [
-     "Deutschlandfunk",
-     "https://www.deutschlandfunk.de/widerstand-aus-der-union-gegen-spd-vorstoss-zur-abschaffung-der-geheimen-kanzlerwahl-106.html",
+     "https://www.tagesschau.de/wirtschaft/unternehmen/snap-vergleich-100.html",
      "Medium"
     ]
    ]
   },
   {
-   "id": "austausch",
+   "id": "waffenruhe",
    "thema": "Europa",
    "schwer": true,
-   "titel": "Ukraine und Russland: 1.400 Gefangene sollen bis Neujahr nach Hause",
-   "text": "In der Ukraine ist seit fast fünf Jahren Krieg, weil Russland das Land angegriffen hat. Auch in der letzten Nacht flogen wieder Raketen auf die Hauptstadt Kiew und andere Städte. Mindestens ein Mensch ist gestorben. Es gibt aber auch eine gute Verabredung. Heute und morgen wollen beide Länder gefangene Soldaten freilassen, 700 auf jeder Seite. Sie sollen Neujahr bei ihren Familien sein. An Silvester soll außerdem eine Pause beginnen, in der zwei Tage lang nicht geschossen wird. Die USA haben dabei vermittelt.",
-   "bild": "Eine Haustür steht offen und Licht fällt nach draußen, davor steht ein Koffer, der Spatz sitzt still daneben",
-   "dich": "Du musst nichts tun. Wenn dich der Krieg beschäftigt, sprich mit jemandem darüber, dem du vertraust.",
+   "titel": "Ukraine und Russland: Zwei Tage Waffenruhe, und die ersten Gefangenen sind frei",
+   "text": "In der Ukraine ist seit fast fünf Jahren Krieg, weil Russland das Land angegriffen hat. Seit gestern Abend soll dort zwei Tage lang nicht geschossen werden. Das nennt man Waffenruhe. Sie soll bis morgen Abend dauern. Gestern durften auch gefangene Soldaten nach Hause, 350 auf jeder Seite. Heute sollen noch einmal so viele freikommen. Kurz vor der Pause gab es aber noch schwere Angriffe. In der russischen Stadt Lgow starben dabei nach Angaben der Behörden 18 Menschen, und in der Gegend um Kiew starb mindestens ein Mensch.",
+   "bild": "Ein kleines Haus mit einem hellen Fenster steht nachts unter dem Mond, leise fällt Schnee, der Spatz sitzt still davor",
+   "dich": "Du musst nichts tun. Manche Menschen, die einen Krieg erlebt haben, erschrecken an Silvester bei lautem Knallen besonders. Es ist nett, daran zu denken.",
    "urteil": "Teilweise offen",
    "check": [
-    "Den Austausch haben beide Seiten angekündigt. Dass er stattgefunden hat, war bis sieben Uhr nicht bestätigt.",
-    "Es sind 700 Menschen je Seite, zusammen 1.400. In der Einleitung der tagesschau steht 1.400 für jede Seite, im Text darunter stehen 700.",
-    "Die Angaben zur letzten Nacht kommen von ukrainischen Behörden."
+    "Den Beginn der Waffenruhe und den ersten Teil des Austauschs melden tagesschau, BBC und Al Jazeera übereinstimmend. Ob die Ruhe hält, war bis sieben Uhr nicht bekannt.",
+    "Die Zahlen zu den Toten kommen von den Behörden der jeweils betroffenen Seite. Unabhängig prüfen konnten wir sie nicht.",
+    "Um den 7. Januar sollen noch einmal je 500 Gefangene freikommen. Das sagt die Ukraine, Russland hatte es laut Al Jazeera noch nicht bestätigt."
    ],
-   "frage": "Hält so eine Pause? An Weihnachten wurde sie laut tagesschau weitgehend eingehalten. Ein ukrainisches Portal schreibt dagegen, Russland habe sie verletzt. Eine dritte Pause ist für den 6. und 7. Januar geplant, das orthodoxe Weihnachtsfest. Ein Friedensvertrag ist das alles nicht.",
+   "frage": "Bringt so eine kurze Pause etwas? An Weihnachten gab es weniger Angriffe, vor allem weit weg von der Front, aber auch viele Verstöße. Das berichtet die tagesschau. Die BBC sprach mit Menschen in Kiew, die sich über die Ruhe freuen und trotzdem zweifeln, weil danach wieder angegriffen wurde. Über einen echten Frieden soll im Januar weiter gesprochen werden.",
    "quellen": [
     [
-     "tagesschau zum Austausch",
-     "https://www.tagesschau.de/ausland/asien/russland-ukraine-gefangenenaustausch-108.html",
-     "Medium"
-    ],
-    [
-     "tagesschau zur letzten Nacht",
-     "https://www.tagesschau.de/ausland/europa/ukraine-angriff-waffenruhe-100.html",
-     "Medium"
-    ],
-    [
-     "ORF",
-     "https://orf.at/stories/3452318",
-     "Medium"
-    ],
-    [
-     "Liga.net, Ukraine",
-     "https://news.liga.net/en/war/news/ukraine-and-russia-to-exchange-prisoners-on-december-30",
-     "Medium"
-    ]
-   ]
-  },
-  {
-   "id": "kuba-uno",
-   "thema": "Welt",
-   "schwer": true,
-   "titel": "UN-Sicherheitsrat zu Kuba: Viel Kritik an den USA, und es gibt Gespräche",
-   "text": "Am Montag haben die USA eine Militäranlage auf der Insel Kuba bombardiert. Gestern hat der Sicherheitsrat der Vereinten Nationen darüber beraten. Das ist eine Runde von Ländern, die auf den Frieden in der Welt achten soll. Der Chef der Vereinten Nationen, António Guterres, sagte: Der Angriff hat gegen die Regeln verstoßen, die für alle Länder gelten. Der Vertreter der USA sagte: Wir mussten uns vor Drohnen und Raketen schützen. Die meisten Länder im Raum hat das nicht überzeugt. Beschlossen wurde nichts, und die USA könnten dort jeden bindenden Beschluss verhindern. Präsident Trump sagt aber, sein Außenminister rede jeden Tag mit Kuba.",
-   "bild": "Eine kleine Insel mit einer Palme im ruhigen Meer, der Spatz sitzt still darauf, davor schwimmt ein Papierboot",
-   "dich": "Zu Hause musst du nichts tun. Wer eine Reise nach Kuba plant, findet Hinweise beim Auswärtigen Amt.",
-   "urteil": "Teilweise offen",
-   "check": [
-    "Den Ablauf der Sitzung beschreiben tagesschau und BBC gleich. Neue Belege für eine Bedrohung hat der Vertreter der USA laut BBC nicht gezeigt.",
-    "Trump sagte danach, die Waffen könnten aus dem Iran stammen. Einen Beleg nannte er nicht.",
-    "Dass die Gespräche gut laufen, sagt bisher nur Trump. Eine Bestätigung von Kubas Regierung haben wir nicht gefunden."
-   ],
-   "frage": "Wer steht wo? Nur Kolumbien und Argentinien rechtfertigten den Angriff im Rat. Russland und China verurteilten ihn scharf, Russland führt allerdings selbst Krieg gegen die Ukraine. Frankreich sprach von einem Bruch des Völkerrechts. Großbritannien sagte vorsichtiger, es habe keine Beweise gesehen und könne den Angriff nicht unterstützen.",
-   "sichtweisen": [
-    [
-     "US-Regierung",
-     "Kuba habe Drohnen und Raketen entwickelt, die Florida und Schiffe gefährden. Man habe das eigene Land geschützt."
-    ],
-    [
-     "Kubas Regierung",
-     "Die Insel sei klein und friedlich und bedrohe niemanden. Der Angriff sei völlig illegal."
-    ]
-   ],
-   "quellen": [
-    [
-     "tagesschau zur Sitzung",
-     "https://www.tagesschau.de/ausland/amerika/un-sicherheitsrat-usa-kuba-100.html",
+     "tagesschau",
+     "https://www.tagesschau.de/ausland/europa/ukraine-waffenruhe-156.html",
      "Medium"
     ],
     [
      "BBC",
-     "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo",
+     "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo",
      "Medium"
     ],
     [
-     "tagesschau, Liveblog",
-     "https://www.tagesschau.de/newsticker/liveblog-usa-angriff-kuba-102.html",
+     "Al Jazeera",
+     "https://www.aljazeera.com/news/2026/12/30/russian-attacks-on-ukraine-kill-at-least-one-trap-miners-underground",
+     "Medium"
+    ],
+    [
+     "Deutschlandfunk",
+     "https://www.deutschlandfunk.de/zweitaegige-waffenruhe-in-kraft-getreten-erneut-gefangene-ausgetauscht-100.html",
      "Medium"
     ]
    ]
   },
   {
-   "id": "iss-pumpe",
-   "thema": "Wissen",
-   "titel": "Raumstation ISS: Die Kühlung läuft wieder, nach drei Ausflügen ins All",
-   "text": "Die Raumstation ISS fliegt um die Erde, und sieben Menschen wohnen gerade darin. Kurz vor Weihnachten ging eine von zwei Kühlungen kaputt. Ohne Kühlung werden die Geräte an Bord zu heiß. Also zogen zwei Astronauten ihre Raumanzüge an und gingen raus, das erste Mal an Heiligabend. Dreimal mussten sie los, gestern fast sechseinhalb Stunden lang. Dann lief die neue Pumpe. Vom Ausfall bis zur Reparatur vergingen acht Tage, und das ganz ohne Baumarkt in der Nähe.",
-   "bild": "Der Spatz schwebt in einer runden Helmkugel an einer Leine neben der Raumstation, vor ihm ein großer Schraubenschlüssel",
-   "dich": "Du musst nichts tun. Außer vielleicht nachsehen, was bei euch zu Hause seit acht Tagen auf die Reparatur wartet.",
+   "id": "asyl-flughafen",
+   "thema": "Politik",
+   "titel": "Asyl am Flughafen: Verfassungsgericht rügt Richter, die zu ungenau geprüft haben",
+   "text": "Wer in einem anderen Land Schutz sucht, kann Asyl beantragen. An Flughäfen gibt es dafür seit Juni ein neues Schnellverfahren. Zwei Frauen saßen deshalb monatelang im Frankfurter Flughafen fest. Das Amt lehnte ihre Anträge ab, und ein Gericht in Frankfurt sagte: Passt schon. Das Bundesverfassungsgericht hat jetzt gesagt: Passt nicht. Die Richter hätten viel genauer prüfen und ihre Gründe besser aufschreiben müssen. Jedes Schulkind kennt das: Ergebnis hingeschrieben, Rechenweg fehlt.",
+   "bild": "Ein großes Arbeitsblatt mit einem leeren Kasten und einem Fragezeichen, der Spatz steht mit skeptischem Blick daneben, an ihm lehnt ein riesiger Bleistift",
+   "dich": "Die meisten müssen nichts tun. Wer selbst in so einem Verfahren steckt, kann bei einer Asylberatungsstelle oder einer Anwältin nachfragen, was die Entscheidung bedeutet.",
    "urteil": "Belegt",
    "check": [
-    "NASA und tagesschau berichten übereinstimmend, dass die neue Pumpe läuft.",
-    "Der letzte Einsatz dauerte laut NASA 6 Stunden und 27 Minuten. In einer Zwischenüberschrift der tagesschau stehen drei Stunden, da war aber erst die Pumpe eingebaut.",
-    "Abgeschaltete Geräte werden erst in den nächsten Tagen wieder eingeschaltet."
+    "Verletzt wurde laut Gericht das Grundrecht auf wirksamen Rechtsschutz. Das heißt: Ein Gericht muss wirklich selbst nachprüfen, was ein Amt entschieden hat. Die Entscheidung war einstimmig.",
+    "Ob die Frauen Asyl bekommen, hat das Verfassungsgericht nicht entschieden. Einreisen durften sie schon im November.",
+    "Umstritten ist, woher sie kommen. Sie selbst sagen: aus Somalia. Das Bundesamt geht inzwischen von Äthiopien aus. Beide waren mit gefälschten Pässen gereist."
    ],
-   "frage": "War das gefährlich für die Leute an Bord? Laut NASA nicht, denn die zweite Kühlung lief die ganze Zeit. Diese Einschätzung kommt vom Betreiber selbst. Zwei Kühlungen gibt es genau dafür: Fällt eine aus, bleibt Zeit für die Reparatur.",
+   "frage": "Ist das Schnellverfahren damit verboten? Nein. Das Gericht hat nicht die neuen EU-Regeln gekippt, sondern gesagt, wie genau deutsche Gerichte dabei prüfen müssen. Nach Einschätzung des Fachportals LTO sind es die ersten ausführlich begründeten Beschlüsse des Gerichts dazu.",
+   "sichtweisen": [
+    [
+     "Bundesamt für Migration und Flüchtlinge",
+     "Die Ablehnung sei richtig gewesen. Die Voraussetzungen für das Schnellverfahren hätten vorgelegen, und über die Staatsangehörigkeit sei getäuscht worden."
+    ],
+    [
+     "Organisation Pro Asyl",
+     "Die Entscheidung stärke den Schutz von Menschen, die Asyl suchen. Somalia habe bestätigt, dass die Frauen Somalierinnen sind."
+    ]
+   ],
    "quellen": [
     [
-     "NASA",
-     "https://www.nasa.gov/blogs/spacestation/2026/12/29/astronauts-complete-spacewalk-restore-station-cooling-functionality/",
+     "Bundesverfassungsgericht, Mitteilung",
+     "https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2026/bvg26-085.html",
      "Originalquelle"
     ],
     [
+     "Bundesverfassungsgericht, Beschluss",
+     "https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/2026/12/rk20261221_2bvr178826.html",
+     "Originalquelle"
+    ],
+    [
+     "Legal Tribune Online",
+     "https://www.lto.de/recht/hintergruende/h/bverfg-2bvr173526-frauen-somalia-flughafen-verfahren-ablehnung-asyl-zu-duenn-begruendet",
+     "Fachportal"
+    ],
+    [
      "tagesschau",
-     "https://www.tagesschau.de/ausland/raumfahrt-iss-reparatur-104.html",
+     "https://www.tagesschau.de/inland/bundesverfassungsgericht-asylverfahren-flughafen-100.html",
+     "Medium"
+    ]
+   ]
+  },
+  {
+   "id": "bauamnestie",
+   "thema": "Europa",
+   "titel": "Italien: Schweigt das Rathaus, gilt das schwarz gebaute Haus oft als erlaubt",
+   "text": "In Italien haben viele Menschen Häuser gebaut, ohne vorher zu fragen. Dreimal sagte der Staat hinterher: Stellt einen Antrag, zahlt etwas, dann ist es gut. Das war 1985, 1994 und 2003. Seitdem liegen die Anträge in den Rathäusern, ungefähr 4,2 Millionen sind noch offen. Das neue Gesetz sagt: Wer bis Ende 2027 noch einmal Bescheid gibt und noch einmal zahlt, bekommt in ein bis zwei Jahren Antwort. Kommt keine, heißt das meistens Ja. In Neapel sind sieben Leute für mehr als 42.000 alte Anträge da. Das macht 6.000 für jeden, also viel Spaß beim Neinsagen.",
+   "bild": "Ein schiefer, sehr hoher Stapel Akten mit Spinnweben ragt neben einem kleinen Haus auf, der Spatz steht davor und staunt nach oben",
+   "dich": "Du musst nichts tun. Wer selbst ein Haus in Italien hat oder kaufen will, sollte dort fragen, ob noch ein alter Antrag offen ist.",
+   "urteil": "Belegt",
+   "check": [
+    "Den Gesetzestext gibt das italienische Fachportal BibLus wieder. Der Senat hat am 29. Dezember endgültig zugestimmt, am 1. Januar soll das Gesetz in Kraft treten.",
+    "Die 4,2 Millionen sind eine Schätzung eines privaten Studienzentrums, keine amtliche Zählung.",
+    "Die tagesschau nennt eine neue Gebühr von rund 2.000 Euro. Im Gesetz steht kein fester Betrag, sondern ein Anteil von dem, was man damals zahlen musste."
+   ],
+   "frage": "Werden so auch Häuser erlaubt, die an gefährlichen Stellen stehen? Das stille Ja gilt nicht überall. Ausgenommen sind zum Beispiel Orte mit strengem Bauverbot und bestimmte Schutzgebiete bei Hochwasser- oder Erdrutschgefahr. Offen bleibt, wer das bei so vielen Anträgen prüft. Mehr Personal sieht das Gesetz laut tagesschau nicht vor.",
+   "sichtweisen": [
+    [
+     "Ministerpräsidentin Giorgia Meloni",
+     "Familien warteten seit 40 Jahren auf Antwort. Ohne sie könnten sie ihr Haus nicht verkaufen, nicht ordentlich vererben und keinen Kredit bekommen."
+    ],
+    [
+     "Oppositionsführerin Elly Schlein",
+     "Das Gesetz ermuntere dazu, Bauregeln nicht zu beachten. Es sei unfair gegenüber allen, die sich immer daran gehalten haben."
+    ]
+   ],
+   "quellen": [
+    [
+     "Gesetzestext bei BibLus",
+     "https://biblus.acca.it/condono-edilizio-le-ultime-novita/",
+     "Fachportal"
+    ],
+    [
+     "Ingenio zur Abstimmung im Senat",
+     "https://www.ingenio-web.it/articoli/legge-di-bilancio-2027-si-definitivo-del-senato-cosa-succede-adesso-per-bonus-edilizi-e-condono/",
+     "Fachportal"
+    ],
+    [
+     "tagesschau",
+     "https://www.tagesschau.de/ausland/europa/italien-meloni-bauamnestie-100.html",
+     "Medium"
+    ]
+   ]
+  },
+  {
+   "id": "weltbevoelkerung",
+   "thema": "Wissen",
+   "titel": "Weltbevölkerung: 8,34 Milliarden Menschen, aber die Rechnung geht nicht ganz auf",
+   "text": "Zum Jahreswechsel verrät eine Stiftung aus Hannover, wie viele Menschen es auf der Erde gibt. Diesmal sind es rund 8,34 Milliarden. Vor einem Jahr nannte sie 8,23 Milliarden. Das wären ungefähr 110 Millionen mehr. Im Jahr davor kamen nur 73 Millionen dazu. Trotzdem schreibt die Stiftung: Das Wachstum wird langsamer. In Mathe gäbe es dafür ein freundliches Fragezeichen am Rand. Und mehrere Medien haben die Zahl einfach abgeschrieben, was bekanntlich auch keine Punkte bringt.",
+   "bild": "Eine große Weltkugel sitzt auf einer Küchenwaage, die ein Fragezeichen anzeigt, der Spatz schaut skeptisch zu",
+   "dich": "Du musst nichts tun. Du bist auf jeden Fall mitgezählt, auch wenn niemand bei dir geklingelt hat.",
+   "urteil": "Teilweise offen",
+   "check": [
+    "Beide Zahlen stehen in den Mitteilungen der Stiftung. Den Unterschied von etwa 110 Millionen haben wir selbst ausgerechnet. Eine Erklärung dafür haben wir nicht gefunden.",
+    "Das US-Institut PRB, auf dessen Daten sich die Stiftung teilweise stützt, nennt für 2026 nur 8,24 Milliarden. Es warnt auch davor, seine Tabellen aus verschiedenen Jahren einfach zu vergleichen.",
+    "Vermutlich wurde anders gerechnet als im Vorjahr. Sicher wissen wir das nicht."
+   ],
+   "frage": "Weiß überhaupt jemand die genaue Zahl? Nein. Es sind immer Schätzungen aus Volkszählungen, Geburten und Todesfällen, und in manchen Ländern sind die Daten alt. Das US-Statistikamt kam für Juli 2026 auf 8,2 Milliarden. Die Richtung ist bei allen gleich: Es werden noch viele Jahre lang mehr Menschen.",
+   "quellen": [
+    [
+     "Deutsche Stiftung Weltbevölkerung, 2026",
+     "https://www.dsw.org/press/zum-jahreswechsel-2026-27-leben-834-milliarden-menschen-auf-der-welt/",
+     "Originalquelle"
+    ],
+    [
+     "Deutsche Stiftung Weltbevölkerung, 2025",
+     "https://www.dsw.org/press/823-milliarden-menschenrechte-unter-druck/",
+     "Originalquelle"
+    ],
+    [
+     "Population Reference Bureau",
+     "https://www.prb.org/app/uploads/2026/10/10.20.26_PRB_World-Population-Data-Sheet_Key-Findings-Brief.pdf",
+     "Wissenschaft"
+    ],
+    [
+     "US-Statistikamt",
+     "https://www.census.gov/newsroom/stories/world-population-day.html",
+     "Behörde"
+    ],
+    [
+     "dpa bei web.de",
+     "https://web.de/magazine/wissen/psychologie/weltbevoelkerung-waechst-834-milliarden-menschen-43099444",
      "Medium"
     ]
    ]
   }
  ],
  "lichtblick": {
-  "titel": "So viele Kakapos wie seit Jahrzehnten nicht",
-  "text": "Der Kakapo ist ein dicker, grüner Papagei aus Neuseeland, der nicht fliegen kann. In den 1990er-Jahren gab es nur noch 51 von ihnen, heute sind es 325. Allein in diesem Jahr sind 90 Küken groß geworden, das ist ein Rekord. Gezählt wurde schon im September, und selten bleibt der Vogel trotzdem.",
+  "titel": "Zum ersten Mal mehr als 100 Milliarden Kilowattstunden Solarstrom",
+  "text": "In Deutschland haben Solaranlagen 2026 so viel Strom gemacht wie noch nie: mehr als 100 Milliarden Kilowattstunden. Im Jahr davor waren es 90 Milliarden, vor 20 Jahren gerade einmal 2,2 Milliarden. Gemeldet hat das der Verband der Solarfirmen, der sich darüber natürlich freut, gemessen wird es aber auch von einem Fraunhofer-Institut.",
   "quellen": [
    [
-    "Naturschutzbehörde Neuseeland",
-    "https://www.doc.govt.nz/our-work/kakapo-recovery/",
-    "Behörde"
+    "Deutschlandfunk",
+    "https://www.deutschlandfunk.de/solarbranche-zieht-rekordbilanz-fuer-2026-bei-stromerzeugung-102.html",
+    "Medium"
    ],
    [
-    "Australian Geographic",
-    "https://www.australiangeographic.com.au/nature-wildlife/2026/09/population-soars-for-flightless-kakapo/",
-    "Medium"
+    "ElektroWirtschaft zu den Fraunhofer-Daten",
+    "https://www.elektrowirtschaft.de/historischer-solarstrom-rekord/",
+    "Fachportal"
    ]
   ]
  },
+ "korrekturen": [
+  {
+   "datum": "2026-12-30",
+   "id": "austausch",
+   "text": "Der Austausch hat begonnen: Am 30. Dezember kamen auf jeder Seite 350 Gefangene frei, die übrigen sollen heute folgen. Die Waffenruhe begann schon am Abend des 30. Dezember und nicht erst an Silvester, wie wir geschrieben hatten.",
+   "en": "The exchange has begun: on 30 December 350 prisoners on each side were freed, and the rest are due to follow today. The ceasefire began on the evening of 30 December, not on New Year’s Eve as we had written."
+  },
+  {
+   "datum": "2026-12-30",
+   "id": "kuba-uno",
+   "text": "Kubas Regierung hat Trumps Aussage über Gespräche inzwischen widersprochen. Laut Vize-Außenminister Fernández de Cossío gibt es keine Verhandlungen, sondern nur eine Kommunikation wie schon immer, berichtet der Deutschlandfunk.",
+   "en": "Cuba’s government has since contradicted Trump’s statement about talks. According to deputy foreign minister Fernández de Cossío there are no negotiations, only communication as there has always been, the German radio station Deutschlandfunk reports."
+  }
+ ],
  "weggelassen": [
   [
-   "Unglücke",
-   "Beim eingestürzten Haus in Leverkusen wird noch gesucht und ermittelt. Vermutungen helfen dort niemandem."
+   "Verdacht",
+   "Beim eingestürzten Haus in Leverkusen gibt es acht Tote und einen Verdächtigen. Ob der Verdacht stimmt, klärt ein Gericht und nicht wir."
   ],
   [
-   "Urteile, die es noch nicht gibt",
-   "Das Bundesverfassungsgericht entscheidet heute über Asylverfahren am Flughafen. Wir warten, bis es das getan hat."
+   "Reden, die jedes Jahr kommen",
+   "Der Bundeskanzler wünscht sich zu Neujahr Geduld und Zuversicht. Das darf er. Neu ist es nicht."
   ],
   [
-   "Preise zum Schimpfen",
-   "Ein Umweltverband verleiht der Wirtschaftsministerin einen Dinosaurier. Das ist eine Meinung mit Pokal."
+   "Heimliche Aufnahmen",
+   "Chefs von Gucci und Meta haben schlecht über Menschen geredet, und jemand hat die Aufnahmen verbreitet. Peinlich, aber für dich ändert sich nichts."
   ],
   [
-   "Haustiere",
-   "Der Papst hat jetzt einen Hund. Er heißt Max. Mehr muss man wirklich nicht wissen."
+   "Rätsel mit Computern",
+   "In Frankreich wurde die Internetseite des Parlaments gehackt. Ob Daten weg sind, weiß noch niemand, also raten wir auch nicht."
   ]
  ],
  "en": {
   "stand": "News up to 7 a.m.",
-  "kurz": "Tomorrow is New Year’s Eve, and after that filling up the car in Germany will probably cost more: the discount goes on 1 January, the price cap only comes on 6 January. Anyone who needs fuel anyway is probably better off getting it before then.",
+  "kurz": "In Ukraine there is supposed to be no shooting until tomorrow evening, and that is the most important thing today. In Germany the fuel discount ends at midnight. The new year is coming anyway, no application needed.",
   "meldungen": {
-   "spritpreis": {
-    "titel": "Fuel in Germany likely to get dearer: the discount ends, the price cap comes later",
-    "text": "Until New Year’s Eve the German state takes less tax on petrol and diesel, just under 17 cents a litre. On 1 January that is over. Instead comes the fuel price cap, a top price that no petrol station may go above. But it only applies from 6 January, at twelve noon. In between lie a good five days with no discount and no cap. That is like putting the pot on the stove and fetching the lid next week. The petrol station association expects 20 to 30 cents more per litre. And the economy minister is already saying that the cap isn’t meant to bring prices down at all.",
-    "bild": "A large cooking pot with a drop of petrol on it is boiling over, next to it stands the sceptical sparrow with the lid on its head, on the wall hangs a calendar page with a six",
-    "dich": "Only matters if you have a car in Germany. The motoring club ADAC advises filling up today at the latest, ideally in the late morning. Until New Year’s Eve prices may only go up once a day, at twelve noon. The first top price will be on www.markttransparenzstelle.de from 5 January.",
+   "wetter-2026": {
+    "titel": "Germany’s weather in 2026: record heat of 41.8 degrees, little rain, lots of sun",
+    "text": "The weather in Germany has been given its end-of-year report, written by the German Weather Service. The average was 10.4 degrees Celsius. That is 2.2 degrees more than in the old days, meaning the years 1961 to 1990. On 27 June, 41.8 degrees were measured in Möckern-Drewitz in the state of Saxony-Anhalt, more than ever before in Germany. For old and ill people, heat like that is life-threatening. There was about 14 per cent too little rain. The sun, on the other hand, had finished its work for the whole year by the end of August and simply carried on. Teacher’s pet.",
+    "bild": "A big sun wearing sunglasses shines on a giant, almost full thermometer, next to it stands the amazed sparrow in a sun hat",
+    "dich": "You don’t have to do anything today. For next summer it helps to think about hot days: who in your family or neighbourhood might need help then?",
     "check": [
-     "The end of the discount and the start of the cap on 6 January at twelve noon are certain. The date for the cap comes from the Federal Cartel Office, Germany’s competition authority.",
-     "How much prices will rise is a forecast by industry associations. The petrol station association reckons with about two euros for Super E10 petrol and about 2.30 euros for diesel.",
-     "According to the ADAC, motorway petrol stations may charge up to 35 cents more than the normal top price."
+     "The figures come straight from the German Weather Service and are still provisional, because the year only ends tonight.",
+     "2026 is one of the ten warmest years in Germany since 1881. It was not the warmest. In the state of Baden-Württemberg, though, it will probably be a record year.",
+     "According to an estimate by the Robert Koch Institute, Germany’s public health institute, around 16,300 people died because of heat between early April and late August. That figure is reported by tagesschau; we have not read the estimate itself."
     ],
-    "frage": "So what is the cap good for? It is mainly meant to slow down big jumps. It is recalculated every working day from wholesale prices, so it can also go up. The research institute RWI expects only a little relief, tagesschau reports. The cap applies until the end of April for now.",
+    "frage": "Why compare with 1961 to 1990 and not with recent years? The weather service uses that older period to show climate change over a long time. Compared with 1991 to 2020 the gap is smaller, at 1.1 degrees. Both are correct. You just have to say what you are comparing with.",
     "quellen": [
-     "tagesschau on the price jump",
-     "tagesschau on the turn of the year",
-     "Dow Jones on the Federal Cartel Office’s statement",
-     "ADAC"
+     "German Weather Service",
+     "tagesschau"
     ]
    },
-   "altersarmut": {
-    "titel": "Pension not enough: almost 776,000 older people in Germany need help from the state",
-    "text": "In Germany, people who are old usually get a pension. If it is not enough for rent and food, the social welfare office helps. That is called basic income support in old age. In September 775,740 people received it, more than ever before. That is roughly four in a hundred older people. In Denmark there is a basic pension from the state, no matter how much you worked. What counts there is how long you have lived in the country. In Germany, experts wrote down recommendations for the ministry, and the ministry is working on it. The pension reform has been put off until next year. Try that with your homework.",
-    "bild": "On a seesaw a big house pushes one side down, on the other side a small pile of coins sits up high, and the sparrow looks on sceptically",
-    "dich": "Do you know someone in Germany whose money isn’t enough in old age? They can apply for basic income support at the social welfare office. Anyone who meets the conditions has a right to it.",
+   "snapchat": {
+    "titel": "Snapchat pays up in the USA and must stop teenagers after 90 minutes",
+    "text": "Snapchat is an app for sending pictures that vanish again straight away. 38 attorneys general, the top state lawyers in the USA, said: the app is built so that teenagers can’t get away from it. Now the company Snap has reached a deal with them. It will pay at least 337 million dollars, perhaps even 500 million. And it has to rebuild: 13- to 17-year-olds there get 90 minutes a day at most, and nothing buzzes during school hours any more. From midnight to six in the morning the videos and posts stay shut. An app that sends children to bed: parents have been doing that for years, and without any contract.",
+    "bild": "A big phone in a nightcap lies tucked up asleep in bed, next to it the sparrow sits happily on the bedside table beside an alarm clock",
+    "dich": "Outside the USA nothing changes for now. The rules only apply in the US states that are taking part. But you can set time limits yourself, on the phone or at the kitchen table.",
     "check": [
-     "tagesschau says more than 773,000 people. That is the figure for June. On 17 December the Federal Statistical Office published newer figures for September: 775,740.",
-     "We worked out the four in a hundred ourselves, using 19.3 million people aged 65 and over. Because the age limit is a little higher, this is only approximate.",
-     "According to tagesschau, you get the full Danish state pension if you have lived in the country for 40 years."
+     "The rules are set out like this in the statements by the attorneys general of Washington state and Connecticut. Snap has until 1 August 2027, and courts still have to agree.",
+     "Snap itself speaks of around 350 million dollars and 39 participants, the attorneys general of 337 million and 38. We could not establish for certain why the figures differ.",
+     "A settlement is not a verdict. So no court has decided whether the accusations are true."
     ],
-    "frage": "Does more income support always mean more poverty? Not only. In 2024 the German pension insurance explained part of the rise with a new allowance: since 2021 more people have been entitled in the first place. Older refugees from Ukraine have also been counted since 2022. On the other hand, tagesschau reports that many people don’t apply because they are ashamed. They are missing from the figure.",
+    "frage": "Why 90 minutes and not 60? The limit only drops to 60 if TikTok and YouTube accept similar rules too. That is part of the deal. Meta, the company behind Instagram, agreed to two hours in August, and to one hour if others join in.",
     "quellen": [
-     "Federal Statistical Office, table",
-     "Federal Statistical Office, people aged 65 and over",
+     "Attorney General of Washington state",
+     "Attorney General of Connecticut",
+     "BBC",
+     "tagesschau"
+    ]
+   },
+   "waffenruhe": {
+    "titel": "Ukraine and Russia: a two-day ceasefire, and the first prisoners are free",
+    "text": "There has been war in Ukraine for almost five years, because Russia attacked the country. Since yesterday evening there is supposed to be no shooting there for two days. That is called a ceasefire. It is meant to last until tomorrow evening. Yesterday captured soldiers were also allowed to go home, 350 on each side. Today the same number again are due to be freed. But shortly before the pause there were still heavy attacks. In the Russian town of Lgov 18 people died, according to the authorities there, and in the area around Kyiv at least one person died.",
+    "bild": "A small house with one bright window stands under the moon at night, snow falls softly, the sparrow sits quietly in front of it",
+    "dich": "You don’t have to do anything. Some people who have lived through a war are especially startled by loud bangs on New Year’s Eve. It is kind to keep that in mind.",
+    "check": [
+     "tagesschau, the BBC and Al Jazeera all report the start of the ceasefire and the first part of the exchange. Whether the quiet is holding was not known by seven o’clock.",
+     "The figures for the dead come from the authorities on the side that was hit. We could not check them independently.",
+     "Around 7 January another 500 prisoners from each side are due to be freed. Ukraine says so; according to Al Jazeera, Russia had not yet confirmed it."
+    ],
+    "frage": "Does such a short pause help? At Christmas there were fewer attacks, above all far from the front, but also many violations, tagesschau reports. The BBC spoke to people in Kyiv who are glad of the quiet and still have doubts, because the attacks started again afterwards. Talks about a real peace are due to continue in January.",
+    "quellen": [
      "tagesschau",
-     "German Pension Insurance, 2024"
-    ]
-   },
-   "d-you": {
-    "titel": "Digital wallet d-you: from 2 January, German ID cards are to go on phones",
-    "text": "The German state is building an app, and it is called d-you. The d stands for digital and for Deutschland, the you is for you. Sounds like a phone call, but it is a wallet. The app is meant to hold your ID card and other documents, the driving licence for example. It should let you show that you are 18 without giving away your birthday. It is due to start on 2 January. By the way, to get the card onto your phone you first need: the card. And that stays valid afterwards too, in case the battery is empty.",
-    "bild": "A giant phone shows an ID card with a picture of the sparrow, the real sparrow stands proudly next to it",
-    "dich": "You don’t have to do anything. The app is voluntary and free. If you want to use your German ID card in it, you need the card’s online ID function, its PIN and a phone with NFC, which is radio for very short distances.",
-    "check": [
-     "The start, the cost and the fact that it is voluntary are on the websites of the digital ministry and the project. There, 2 January is described as a plan. Whether it works out, we will see on Saturday.",
-     "Digital signatures and confirming payments are only to be added later. There is no date for that yet.",
-     "We could not check how many shops and public offices will take part at the start."
-    ],
-    "frage": "Can the state then see where you show your ID? According to the project website, no: the data goes straight from the phone to the service. A server only learns that some app is showing something right now. That is what the makers themselves say. But the program code is public, and the tech newsroom heise has looked at it.",
-    "quellen": [
-     "Project website, questions and answers",
-     "Federal digital ministry",
-     "heise online on the technology (beginning free to read)"
-    ]
-   },
-   "kanzlerwahl": {
-    "titel": "Electing Germany’s chancellor: the SPD wants no more secret votes, the CDU/CSU does",
-    "text": "Germany’s chancellor is not elected by the people but by the parliament, the Bundestag, and in secret. In May 2025 Friedrich Merz failed in the first round, and it only worked in the second. Who didn’t want to vote for him is still unclear today. In the playground, something like that would come out by second break at the latest. Now a politician from the SPD says: people should be able to see how their member of parliament votes. From the CDU comes: no, secret is better, it has been that way for almost 80 years. The two govern together. They are still practising agreeing.",
-    "bild": "A voting booth with a closed curtain and a big question mark, two shoes peep out at the bottom, in front of it stands the amazed sparrow",
-    "dich": "You don’t have to do anything. If you vote in Germany, your own vote stays secret. That is in the constitution, and this is not about that.",
-    "check": [
-     "Merz got 310 of the 621 votes cast in the first round.",
-     "The German constitution says nothing about a secret vote for chancellor. Secret ballot papers are required by section 4 of the rules of procedure, which are the Bundestag’s house rules.",
-     "Nothing has been decided. We did not find a finished motion; it is said to be in preparation."
-    ],
-    "frage": "Why now of all times? At the beginning of December an AfD politician was elected premier of the state of Saxony-Anhalt, with five votes more than his party has seats. Because the vote was secret, it is unclear who they came from. Since then, open votes have been argued about there as well.",
-    "sichtweisen": [
-     [
-      "For the open vote (from the SPD)",
-      "Citizens should be able to follow how their member of parliament votes on such important decisions. For votes on policy issues this already exists."
-     ],
-     [
-      "For the secret vote (from the CDU/CSU)",
-      "Members should decide freely, without pressure from their own party. The procedure has proved itself, they say."
-     ]
-    ],
-    "quellen": [
-     "Rules of procedure of the Bundestag, section 4",
-     "German constitution, article 63",
-     "tagesschau",
+     "BBC",
+     "Al Jazeera",
      "Deutschlandfunk"
     ]
    },
-   "austausch": {
-    "titel": "Ukraine and Russia: 1,400 prisoners are to be home by New Year",
-    "text": "There has been war in Ukraine for almost five years, because Russia attacked the country. Last night, too, missiles flew at the capital Kyiv and other cities. At least one person died. But there is also a good agreement. Today and tomorrow both countries want to set captured soldiers free, 700 on each side. They are to be with their families for New Year. On New Year’s Eve a pause is also due to begin, with no shooting for two days. The USA helped to arrange it.",
-    "bild": "A front door stands open and light falls outside, in front of it stands a suitcase, the sparrow sits quietly next to it",
-    "dich": "You don’t have to do anything. If the war is on your mind, talk about it with someone you trust.",
+   "asyl-flughafen": {
+    "titel": "Asylum at a German airport: top court tells off judges who didn’t check properly",
+    "text": "Anyone looking for protection in another country can apply for asylum. At German airports there has been a new fast-track procedure for this since June. Because of it, two women were stuck in Frankfurt airport for months. The authority turned down their applications, and a court in Frankfurt said: looks fine. Now Germany’s constitutional court, the highest in the country, has said: not fine. The judges should have checked much more carefully and written down their reasons better. Every schoolchild knows this one: answer written down, working missing.",
+    "bild": "A big worksheet with an empty box and a question mark, the sparrow stands beside it looking sceptical, with a giant pencil leaning there",
+    "dich": "Most people don’t have to do anything. Anyone who is in a procedure like this in Germany can ask an asylum advice centre or a lawyer what the decision means.",
     "check": [
-     "Both sides have announced the exchange. That it has taken place was not confirmed by seven o’clock.",
-     "It is 700 people per side, 1,400 together. The introduction at tagesschau says 1,400 for each side, the text below it says 700.",
-     "The information about last night comes from Ukrainian authorities."
+     "According to the court, the basic right to effective legal protection was violated. That means a court really has to check for itself what an authority has decided. The decision was unanimous.",
+     "The constitutional court did not decide whether the women will get asylum. They were allowed to enter the country back in November.",
+     "Where they come from is disputed. They themselves say Somalia. The federal asylum office now believes it is Ethiopia. Both had travelled on forged passports."
     ],
-    "frage": "Does a pause like that hold? At Christmas it was largely kept, tagesschau reports. A Ukrainian news site, however, writes that Russia violated it. A third pause is planned for 6 and 7 January, the Orthodox Christmas. None of this is a peace treaty.",
-    "quellen": [
-     "tagesschau on the exchange",
-     "tagesschau on last night",
-     "ORF",
-     "Liga.net, Ukraine"
-    ]
-   },
-   "kuba-uno": {
-    "titel": "UN Security Council on Cuba: much criticism of the USA, and there are talks",
-    "text": "On Monday the USA bombed a military site on the island of Cuba. Yesterday the Security Council of the United Nations discussed it. That is a group of countries that is meant to look after peace in the world. The head of the United Nations, António Guterres, said: the attack broke the rules that apply to all countries. The representative of the USA said: we had to protect ourselves from drones and missiles. Most countries in the room were not convinced. Nothing was decided, and the USA could block any binding decision there. But President Trump says his foreign minister is talking to Cuba every day.",
-    "bild": "A small island with a palm tree in a calm sea, the sparrow sits quietly on it, a paper boat floats in front",
-    "dich": "At home you don’t have to do anything. If you are planning a trip to Cuba, look up the travel advice from your foreign ministry.",
-    "check": [
-     "tagesschau and the BBC describe the meeting in the same way. According to the BBC, the US representative showed no new evidence of a threat.",
-     "Trump said afterwards that the weapons could come from Iran. He gave no evidence.",
-     "So far only Trump says that the talks are going well. We found no confirmation from Cuba’s government."
-    ],
-    "frage": "Who stands where? Only Colombia and Argentina justified the attack in the council. Russia and China condemned it sharply, though Russia itself is waging war against Ukraine. France spoke of a breach of international law. Britain was more cautious, saying it had seen no evidence and could not support the attack.",
+    "frage": "Does this ban the fast-track procedure? No. The court did not strike down the new EU rules; it said how carefully German courts have to check. According to the legal news site LTO, these are the court’s first decisions on the subject with detailed reasons.",
     "sichtweisen": [
      [
-      "US government",
-      "Cuba developed drones and missiles that endanger Florida and ships, it says. It was protecting its own country."
+      "Federal Office for Migration and Refugees",
+      "The rejection was right, it says. The conditions for the fast-track procedure were met, and the women gave false information about their nationality."
      ],
      [
-      "Cuba’s government",
-      "The island is small and peaceful and threatens nobody, it says. The attack was completely illegal."
+      "Refugee organisation Pro Asyl",
+      "The decision strengthens the protection of people seeking asylum, it says. Somalia has confirmed that the women are Somali."
      ]
     ],
     "quellen": [
-     "tagesschau on the meeting",
-     "BBC",
-     "tagesschau, live blog"
+     "German constitutional court, statement",
+     "German constitutional court, decision",
+     "Legal Tribune Online",
+     "tagesschau"
     ]
    },
-   "iss-pumpe": {
-    "titel": "Space station ISS: the cooling works again after three trips outside",
-    "text": "The space station ISS flies around the Earth, and seven people are living in it right now. Shortly before Christmas one of its two cooling systems broke. Without cooling, the equipment on board gets too hot. So two astronauts put on their spacesuits and went outside, the first time on Christmas Eve. They had to go out three times, yesterday for almost six and a half hours. Then the new pump was running. From breakdown to repair took eight days, and all that without a DIY store nearby.",
-    "bild": "The sparrow floats in a round helmet on a line next to the space station, in front of it a big spanner",
-    "dich": "You don’t have to do anything. Except perhaps check what has been waiting eight days for repair in your own home.",
+   "bauamnestie": {
+    "titel": "Italy: if the town hall stays silent, an illegally built house often counts as approved",
+    "text": "In Italy many people have built houses without asking first. Three times the state said afterwards: put in an application, pay something, and all is well. That was in 1985, 1994 and 2003. Since then the applications have been lying in the town halls, and roughly 4.2 million are still open. The new law says: anyone who gets in touch again by the end of 2027 and pays again will get an answer within one to two years. If none comes, that usually means yes. In Naples there are seven people for more than 42,000 old applications. That makes 6,000 each, so have fun saying no.",
+    "bild": "A crooked, very tall pile of files with cobwebs towers next to a small house, the sparrow stands in front of it and looks up in amazement",
+    "dich": "You don’t have to do anything. If you own a house in Italy or want to buy one, ask there whether an old application is still open.",
     "check": [
-     "NASA and tagesschau both report that the new pump is running.",
-     "According to NASA, the last spacewalk took 6 hours and 27 minutes. A subheading at tagesschau says three hours, but by then only the pump had been installed.",
-     "Equipment that was switched off will only be switched on again over the next few days."
+     "The text of the law is reproduced by the Italian specialist site BibLus. The Senate gave its final approval on 29 December, and the law is due to take effect on 1 January.",
+     "The 4.2 million is an estimate by a private research centre, not an official count.",
+     "tagesschau mentions a new fee of around 2,000 euros. The law does not give a fixed amount, but a share of what people had to pay back then."
     ],
-    "frage": "Was it dangerous for the people on board? Not according to NASA, because the second cooling system ran the whole time. That assessment comes from the operator itself. There are two cooling systems for exactly this reason: if one fails, there is time to repair it.",
+    "frage": "Does this also allow houses that stand in dangerous places? The silent yes does not apply everywhere. Exceptions include places with a strict building ban and certain protected areas at risk of floods or landslides. It remains open who will check that with so many applications. According to tagesschau, the law does not provide for more staff.",
+    "sichtweisen": [
+     [
+      "Prime Minister Giorgia Meloni",
+      "Families have been waiting 40 years for an answer, she says. Without it they cannot sell their house, leave it properly to their children or get a loan."
+     ],
+     [
+      "Opposition leader Elly Schlein",
+      "The law encourages people to ignore building rules, she says. It is unfair to everyone who has kept to them."
+     ]
+    ],
     "quellen": [
-     "NASA",
+     "Text of the law at BibLus",
+     "Ingenio on the Senate vote",
      "tagesschau"
+    ]
+   },
+   "weltbevoelkerung": {
+    "titel": "World population: 8.34 billion people, but the sums don’t quite add up",
+    "text": "At the turn of the year a foundation from Hanover in Germany reveals how many people there are on Earth. This time it is around 8.34 billion. A year ago it said 8.23 billion. That would be roughly 110 million more. The year before, only 73 million were added. Even so, the foundation writes: growth is slowing down. In maths that would earn a friendly question mark in the margin. And several media simply copied the number out, which, as we all know, gets you no marks either.",
+    "bild": "A big globe sits on kitchen scales that show a question mark, the sparrow looks on sceptically",
+    "dich": "You don’t have to do anything. You have definitely been counted, even if nobody rang your doorbell.",
+    "check": [
+     "Both figures are in the foundation’s own statements. We worked out the difference of about 110 million ourselves. We found no explanation for it.",
+     "The US institute PRB, whose data the foundation partly relies on, gives only 8.24 billion for 2026. It also warns against simply comparing its tables from different years.",
+     "The sums were probably done differently from last year. We don’t know that for certain."
+    ],
+    "frage": "Does anyone know the exact number? No. These are always estimates based on censuses, births and deaths, and in some countries the data is old. The US Census Bureau arrived at 8.2 billion for July 2026. The direction is the same for all of them: there will be more people for many years to come.",
+    "quellen": [
+     "German foundation for world population (DSW), 2026",
+     "German foundation for world population (DSW), 2025",
+     "Population Reference Bureau",
+     "US Census Bureau",
+     "dpa news agency at web.de"
     ]
    }
   },
   "lichtblick": {
-   "titel": "More kakapos than there have been for decades",
-   "text": "The kakapo is a fat green parrot from New Zealand that cannot fly. In the 1990s there were only 51 of them left, today there are 325. This year alone 90 chicks have grown up, which is a record. They were counted back in September, and the bird is still rare all the same.",
+   "titel": "More than 100 billion kilowatt hours of solar power for the first time",
+   "text": "In 2026 solar panels in Germany made more electricity than ever before: over 100 billion kilowatt hours. The year before it was 90 billion, and 20 years ago just 2.2 billion. The news comes from the association of solar companies, which is naturally pleased about it, but a Fraunhofer research institute measures it too.",
    "quellen": [
-    "New Zealand Department of Conservation",
-    "Australian Geographic"
+    "Deutschlandfunk",
+    "ElektroWirtschaft on the Fraunhofer data"
    ]
   },
   "weggelassen": [
    [
-    "Accidents",
-    "At the collapsed building in Leverkusen in Germany, people are still searching and investigating. Guesses help nobody there."
+    "Suspicion",
+    "At the collapsed building in Leverkusen in Germany there are eight dead and one suspect. Whether the suspicion is right is for a court to settle, not for us."
    ],
    [
-    "Rulings that don’t exist yet",
-    "Germany’s constitutional court decides today on asylum procedures at airports. We will wait until it has done so."
+    "Speeches that come every year",
+    "Germany’s chancellor wishes for patience and confidence in the new year. He is allowed to. It just isn’t new."
    ],
    [
-    "Prizes for grumbling",
-    "A German environmental group is giving the economy minister a dinosaur. That is an opinion with a trophy."
+    "Secret recordings",
+    "Bosses at Gucci and Meta spoke badly about people, and somebody leaked the recordings. Embarrassing, but it changes nothing for you."
    ],
    [
-    "Pets",
-    "The Pope now has a dog. His name is Max. You really don’t need to know more than that."
+    "Computer puzzles",
+    "In France the parliament’s website was hacked. Nobody knows yet whether data is missing, so we won’t guess either."
    ]
   ]
  }

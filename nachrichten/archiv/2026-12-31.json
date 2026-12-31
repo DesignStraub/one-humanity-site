@@ -1,0 +1,446 @@
+{
+ "datum": "2026-12-31",
+ "stand": "Meldungen bis 7 Uhr",
+ "kurz": "In der Ukraine soll bis morgen Abend nicht geschossen werden, das ist heute das Wichtigste. In Deutschland endet um Mitternacht der Tankrabatt. Das neue Jahr kommt trotzdem, ganz ohne Antrag.",
+ "meldungen": [
+  {
+   "id": "wetter-2026",
+   "thema": "Umwelt",
+   "titel": "Wetter 2026 in Deutschland: Hitzerekord mit 41,8 Grad, wenig Regen, viel Sonne",
+   "text": "Das Wetter hat sein Jahreszeugnis bekommen, geschrieben vom Deutschen Wetterdienst. Im Durchschnitt waren es 10,4 Grad. Das sind 2,2 Grad mehr als früher, also in den Jahren 1961 bis 1990. Am 27. Juni wurden in Möckern-Drewitz in Sachsen-Anhalt 41,8 Grad gemessen, so viel wie noch nie in Deutschland. Für alte und kranke Menschen ist solche Hitze lebensgefährlich. Geregnet hat es rund 14 Prozent zu wenig. Die Sonne dagegen hatte ihr Pensum für das ganze Jahr schon Ende August geschafft und machte einfach weiter. Streberin.",
+   "bild": "Eine große Sonne mit Sonnenbrille scheint auf ein riesiges, fast volles Thermometer, daneben steht der Spatz mit Sonnenhut und staunt",
+   "dich": "Heute musst du nichts tun. Für den nächsten Sommer hilft es, an heiße Tage zu denken: Wer in deiner Familie oder Nachbarschaft könnte dann Hilfe brauchen?",
+   "urteil": "Belegt",
+   "check": [
+    "Die Zahlen kommen direkt vom Deutschen Wetterdienst und sind noch vorläufig, denn das Jahr ist erst heute Nacht zu Ende.",
+    "2026 gehört zu den zehn wärmsten Jahren seit 1881. Das wärmste war es nicht. In Baden-Württemberg wird es aber wohl ein Rekordjahr.",
+    "Nach einer Schätzung des Robert Koch-Instituts starben zwischen Anfang April und Ende August rund 16.300 Menschen durch Hitze. Diese Zahl nennt die tagesschau, die Schätzung selbst haben wir nicht gelesen."
+   ],
+   "frage": "Warum vergleicht man mit 1961 bis 1990 und nicht mit den letzten Jahren? Der Wetterdienst nimmt diese alte Zeit, um den Klimawandel über lange Zeit zu zeigen. Verglichen mit 1991 bis 2020 ist der Abstand kleiner, nämlich 1,1 Grad. Beides stimmt. Man muss nur dazusagen, womit man vergleicht.",
+   "quellen": [
+    [
+     "Deutscher Wetterdienst",
+     "https://www.dwd.de/DE/presse/pressemitteilungen/DE/2026/20261230_deutschlandwetter_jahr2026_news.html",
+     "Behörde"
+    ],
+    [
+     "tagesschau",
+     "https://www.tagesschau.de/inland/gesellschaft/wetterbilanz-2026-100.html",
+     "Medium"
+    ]
+   ]
+  },
+  {
+   "id": "snapchat",
+   "thema": "Alltag",
+   "titel": "Snapchat zahlt in den USA und muss Jugendliche nach 90 Minuten bremsen",
+   "text": "Snapchat ist eine App, mit der man Bilder verschickt, die gleich wieder verschwinden. 38 oberste Staatsanwälte aus den USA fanden: Die App ist so gebaut, dass Jugendliche nicht mehr davon loskommen. Jetzt hat sich die Firma Snap mit ihnen geeinigt. Sie zahlt mindestens 337 Millionen Dollar, vielleicht sogar 500 Millionen. Und sie muss umbauen: Für 13- bis 17-Jährige gibt es dort höchstens 90 Minuten am Tag, und während der Schulzeit brummt nichts mehr. Von Mitternacht bis sechs Uhr bleiben die Videos und Beiträge zu. Eine App, die Kinder ins Bett schickt: Eltern machen das seit Jahren, und ganz ohne Vertrag.",
+   "bild": "Ein großes Handy liegt mit Schlafmütze zugedeckt im Bett und schläft, daneben sitzt der Spatz fröhlich auf dem Nachttisch neben einem Wecker",
+   "dich": "In Deutschland ändert sich dadurch erst einmal nichts. Die Regeln gelten nur in den US-Staaten, die mitmachen. Zeitgrenzen kann man aber auch selbst einstellen, am Handy oder am Küchentisch.",
+   "urteil": "Belegt",
+   "check": [
+    "Die Regeln stehen so in den Mitteilungen der Justizminister von Washington und Connecticut. Snap hat bis zum 1. August 2027 Zeit, und Gerichte müssen noch zustimmen.",
+    "Snap selbst nennt rund 350 Millionen Dollar und 39 Beteiligte, die Justizminister nennen 337 Millionen und 38. Warum die Zahlen abweichen, konnten wir nicht sicher klären.",
+    "Eine Einigung ist kein Urteil. Ein Gericht hat also nicht entschieden, ob die Vorwürfe stimmen."
+   ],
+   "frage": "Warum 90 Minuten und nicht 60? Auf 60 sinkt die Grenze erst, wenn auch TikTok und YouTube ähnliche Regeln annehmen. So steht es in der Einigung. Meta, die Firma hinter Instagram, hatte im August zwei Stunden zugesagt und eine Stunde, falls andere mitziehen.",
+   "quellen": [
+    [
+     "Justizminister von Washington",
+     "https://www.atg.wa.gov/news/news-releases/ag-brown-joins-bipartisan-national-settlement-snapchat-over-youth-safety",
+     "Behörde"
+    ],
+    [
+     "Justizminister von Connecticut",
+     "https://portal.ct.gov/ag/press-releases/2026-press-releases/attorney-general-tong-announces-bipartisan-national-settlement-with-snapchat",
+     "Behörde"
+    ],
+    [
+     "BBC",
+     "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo",
+     "Medium"
+    ],
+    [
+     "tagesschau",
+     "https://www.tagesschau.de/wirtschaft/unternehmen/snap-vergleich-100.html",
+     "Medium"
+    ]
+   ]
+  },
+  {
+   "id": "waffenruhe",
+   "thema": "Europa",
+   "schwer": true,
+   "titel": "Ukraine und Russland: Zwei Tage Waffenruhe, und die ersten Gefangenen sind frei",
+   "text": "In der Ukraine ist seit fast fünf Jahren Krieg, weil Russland das Land angegriffen hat. Seit gestern Abend soll dort zwei Tage lang nicht geschossen werden. Das nennt man Waffenruhe. Sie soll bis morgen Abend dauern. Gestern durften auch gefangene Soldaten nach Hause, 350 auf jeder Seite. Heute sollen noch einmal so viele freikommen. Kurz vor der Pause gab es aber noch schwere Angriffe. In der russischen Stadt Lgow starben dabei nach Angaben der Behörden 18 Menschen, und in der Gegend um Kiew starb mindestens ein Mensch.",
+   "bild": "Ein kleines Haus mit einem hellen Fenster steht nachts unter dem Mond, leise fällt Schnee, der Spatz sitzt still davor",
+   "dich": "Du musst nichts tun. Manche Menschen, die einen Krieg erlebt haben, erschrecken an Silvester bei lautem Knallen besonders. Es ist nett, daran zu denken.",
+   "urteil": "Teilweise offen",
+   "check": [
+    "Den Beginn der Waffenruhe und den ersten Teil des Austauschs melden tagesschau, BBC und Al Jazeera übereinstimmend. Ob die Ruhe hält, war bis sieben Uhr nicht bekannt.",
+    "Die Zahlen zu den Toten kommen von den Behörden der jeweils betroffenen Seite. Unabhängig prüfen konnten wir sie nicht.",
+    "Um den 7. Januar sollen noch einmal je 500 Gefangene freikommen. Das sagt die Ukraine, Russland hatte es laut Al Jazeera noch nicht bestätigt."
+   ],
+   "frage": "Bringt so eine kurze Pause etwas? An Weihnachten gab es weniger Angriffe, vor allem weit weg von der Front, aber auch viele Verstöße. Das berichtet die tagesschau. Die BBC sprach mit Menschen in Kiew, die sich über die Ruhe freuen und trotzdem zweifeln, weil danach wieder angegriffen wurde. Über einen echten Frieden soll im Januar weiter gesprochen werden.",
+   "quellen": [
+    [
+     "tagesschau",
+     "https://www.tagesschau.de/ausland/europa/ukraine-waffenruhe-156.html",
+     "Medium"
+    ],
+    [
+     "BBC",
+     "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo",
+     "Medium"
+    ],
+    [
+     "Al Jazeera",
+     "https://www.aljazeera.com/news/2026/12/30/russian-attacks-on-ukraine-kill-at-least-one-trap-miners-underground",
+     "Medium"
+    ],
+    [
+     "Deutschlandfunk",
+     "https://www.deutschlandfunk.de/zweitaegige-waffenruhe-in-kraft-getreten-erneut-gefangene-ausgetauscht-100.html",
+     "Medium"
+    ]
+   ]
+  },
+  {
+   "id": "asyl-flughafen",
+   "thema": "Politik",
+   "titel": "Asyl am Flughafen: Verfassungsgericht rügt Richter, die zu ungenau geprüft haben",
+   "text": "Wer in einem anderen Land Schutz sucht, kann Asyl beantragen. An Flughäfen gibt es dafür seit Juni ein neues Schnellverfahren. Zwei Frauen saßen deshalb monatelang im Frankfurter Flughafen fest. Das Amt lehnte ihre Anträge ab, und ein Gericht in Frankfurt sagte: Passt schon. Das Bundesverfassungsgericht hat jetzt gesagt: Passt nicht. Die Richter hätten viel genauer prüfen und ihre Gründe besser aufschreiben müssen. Jedes Schulkind kennt das: Ergebnis hingeschrieben, Rechenweg fehlt.",
+   "bild": "Ein großes Arbeitsblatt mit einem leeren Kasten und einem Fragezeichen, der Spatz steht mit skeptischem Blick daneben, an ihm lehnt ein riesiger Bleistift",
+   "dich": "Die meisten müssen nichts tun. Wer selbst in so einem Verfahren steckt, kann bei einer Asylberatungsstelle oder einer Anwältin nachfragen, was die Entscheidung bedeutet.",
+   "urteil": "Belegt",
+   "check": [
+    "Verletzt wurde laut Gericht das Grundrecht auf wirksamen Rechtsschutz. Das heißt: Ein Gericht muss wirklich selbst nachprüfen, was ein Amt entschieden hat. Die Entscheidung war einstimmig.",
+    "Ob die Frauen Asyl bekommen, hat das Verfassungsgericht nicht entschieden. Einreisen durften sie schon im November.",
+    "Umstritten ist, woher sie kommen. Sie selbst sagen: aus Somalia. Das Bundesamt geht inzwischen von Äthiopien aus. Beide waren mit gefälschten Pässen gereist."
+   ],
+   "frage": "Ist das Schnellverfahren damit verboten? Nein. Das Gericht hat nicht die neuen EU-Regeln gekippt, sondern gesagt, wie genau deutsche Gerichte dabei prüfen müssen. Nach Einschätzung des Fachportals LTO sind es die ersten ausführlich begründeten Beschlüsse des Gerichts dazu.",
+   "sichtweisen": [
+    [
+     "Bundesamt für Migration und Flüchtlinge",
+     "Die Ablehnung sei richtig gewesen. Die Voraussetzungen für das Schnellverfahren hätten vorgelegen, und über die Staatsangehörigkeit sei getäuscht worden."
+    ],
+    [
+     "Organisation Pro Asyl",
+     "Die Entscheidung stärke den Schutz von Menschen, die Asyl suchen. Somalia habe bestätigt, dass die Frauen Somalierinnen sind."
+    ]
+   ],
+   "quellen": [
+    [
+     "Bundesverfassungsgericht, Mitteilung",
+     "https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2026/bvg26-085.html",
+     "Originalquelle"
+    ],
+    [
+     "Bundesverfassungsgericht, Beschluss",
+     "https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/2026/12/rk20261221_2bvr178826.html",
+     "Originalquelle"
+    ],
+    [
+     "Legal Tribune Online",
+     "https://www.lto.de/recht/hintergruende/h/bverfg-2bvr173526-frauen-somalia-flughafen-verfahren-ablehnung-asyl-zu-duenn-begruendet",
+     "Fachportal"
+    ],
+    [
+     "tagesschau",
+     "https://www.tagesschau.de/inland/bundesverfassungsgericht-asylverfahren-flughafen-100.html",
+     "Medium"
+    ]
+   ]
+  },
+  {
+   "id": "bauamnestie",
+   "thema": "Europa",
+   "titel": "Italien: Schweigt das Rathaus, gilt das schwarz gebaute Haus oft als erlaubt",
+   "text": "In Italien haben viele Menschen Häuser gebaut, ohne vorher zu fragen. Dreimal sagte der Staat hinterher: Stellt einen Antrag, zahlt etwas, dann ist es gut. Das war 1985, 1994 und 2003. Seitdem liegen die Anträge in den Rathäusern, ungefähr 4,2 Millionen sind noch offen. Das neue Gesetz sagt: Wer bis Ende 2027 noch einmal Bescheid gibt und noch einmal zahlt, bekommt in ein bis zwei Jahren Antwort. Kommt keine, heißt das meistens Ja. In Neapel sind sieben Leute für mehr als 42.000 alte Anträge da. Das macht 6.000 für jeden, also viel Spaß beim Neinsagen.",
+   "bild": "Ein schiefer, sehr hoher Stapel Akten mit Spinnweben ragt neben einem kleinen Haus auf, der Spatz steht davor und staunt nach oben",
+   "dich": "Du musst nichts tun. Wer selbst ein Haus in Italien hat oder kaufen will, sollte dort fragen, ob noch ein alter Antrag offen ist.",
+   "urteil": "Belegt",
+   "check": [
+    "Den Gesetzestext gibt das italienische Fachportal BibLus wieder. Der Senat hat am 29. Dezember endgültig zugestimmt, am 1. Januar soll das Gesetz in Kraft treten.",
+    "Die 4,2 Millionen sind eine Schätzung eines privaten Studienzentrums, keine amtliche Zählung.",
+    "Die tagesschau nennt eine neue Gebühr von rund 2.000 Euro. Im Gesetz steht kein fester Betrag, sondern ein Anteil von dem, was man damals zahlen musste."
+   ],
+   "frage": "Werden so auch Häuser erlaubt, die an gefährlichen Stellen stehen? Das stille Ja gilt nicht überall. Ausgenommen sind zum Beispiel Orte mit strengem Bauverbot und bestimmte Schutzgebiete bei Hochwasser- oder Erdrutschgefahr. Offen bleibt, wer das bei so vielen Anträgen prüft. Mehr Personal sieht das Gesetz laut tagesschau nicht vor.",
+   "sichtweisen": [
+    [
+     "Ministerpräsidentin Giorgia Meloni",
+     "Familien warteten seit 40 Jahren auf Antwort. Ohne sie könnten sie ihr Haus nicht verkaufen, nicht ordentlich vererben und keinen Kredit bekommen."
+    ],
+    [
+     "Oppositionsführerin Elly Schlein",
+     "Das Gesetz ermuntere dazu, Bauregeln nicht zu beachten. Es sei unfair gegenüber allen, die sich immer daran gehalten haben."
+    ]
+   ],
+   "quellen": [
+    [
+     "Gesetzestext bei BibLus",
+     "https://biblus.acca.it/condono-edilizio-le-ultime-novita/",
+     "Fachportal"
+    ],
+    [
+     "Ingenio zur Abstimmung im Senat",
+     "https://www.ingenio-web.it/articoli/legge-di-bilancio-2027-si-definitivo-del-senato-cosa-succede-adesso-per-bonus-edilizi-e-condono/",
+     "Fachportal"
+    ],
+    [
+     "tagesschau",
+     "https://www.tagesschau.de/ausland/europa/italien-meloni-bauamnestie-100.html",
+     "Medium"
+    ]
+   ]
+  },
+  {
+   "id": "weltbevoelkerung",
+   "thema": "Wissen",
+   "titel": "Weltbevölkerung: 8,34 Milliarden Menschen, aber die Rechnung geht nicht ganz auf",
+   "text": "Zum Jahreswechsel verrät eine Stiftung aus Hannover, wie viele Menschen es auf der Erde gibt. Diesmal sind es rund 8,34 Milliarden. Vor einem Jahr nannte sie 8,23 Milliarden. Das wären ungefähr 110 Millionen mehr. Im Jahr davor kamen nur 73 Millionen dazu. Trotzdem schreibt die Stiftung: Das Wachstum wird langsamer. In Mathe gäbe es dafür ein freundliches Fragezeichen am Rand. Und mehrere Medien haben die Zahl einfach abgeschrieben, was bekanntlich auch keine Punkte bringt.",
+   "bild": "Eine große Weltkugel sitzt auf einer Küchenwaage, die ein Fragezeichen anzeigt, der Spatz schaut skeptisch zu",
+   "dich": "Du musst nichts tun. Du bist auf jeden Fall mitgezählt, auch wenn niemand bei dir geklingelt hat.",
+   "urteil": "Teilweise offen",
+   "check": [
+    "Beide Zahlen stehen in den Mitteilungen der Stiftung. Den Unterschied von etwa 110 Millionen haben wir selbst ausgerechnet. Eine Erklärung dafür haben wir nicht gefunden.",
+    "Das US-Institut PRB, auf dessen Daten sich die Stiftung teilweise stützt, nennt für 2026 nur 8,24 Milliarden. Es warnt auch davor, seine Tabellen aus verschiedenen Jahren einfach zu vergleichen.",
+    "Vermutlich wurde anders gerechnet als im Vorjahr. Sicher wissen wir das nicht."
+   ],
+   "frage": "Weiß überhaupt jemand die genaue Zahl? Nein. Es sind immer Schätzungen aus Volkszählungen, Geburten und Todesfällen, und in manchen Ländern sind die Daten alt. Das US-Statistikamt kam für Juli 2026 auf 8,2 Milliarden. Die Richtung ist bei allen gleich: Es werden noch viele Jahre lang mehr Menschen.",
+   "quellen": [
+    [
+     "Deutsche Stiftung Weltbevölkerung, 2026",
+     "https://www.dsw.org/press/zum-jahreswechsel-2026-27-leben-834-milliarden-menschen-auf-der-welt/",
+     "Originalquelle"
+    ],
+    [
+     "Deutsche Stiftung Weltbevölkerung, 2025",
+     "https://www.dsw.org/press/823-milliarden-menschenrechte-unter-druck/",
+     "Originalquelle"
+    ],
+    [
+     "Population Reference Bureau",
+     "https://www.prb.org/app/uploads/2026/10/10.20.26_PRB_World-Population-Data-Sheet_Key-Findings-Brief.pdf",
+     "Wissenschaft"
+    ],
+    [
+     "US-Statistikamt",
+     "https://www.census.gov/newsroom/stories/world-population-day.html",
+     "Behörde"
+    ],
+    [
+     "dpa bei web.de",
+     "https://web.de/magazine/wissen/psychologie/weltbevoelkerung-waechst-834-milliarden-menschen-43099444",
+     "Medium"
+    ]
+   ]
+  }
+ ],
+ "lichtblick": {
+  "titel": "Zum ersten Mal mehr als 100 Milliarden Kilowattstunden Solarstrom",
+  "text": "In Deutschland haben Solaranlagen 2026 so viel Strom gemacht wie noch nie: mehr als 100 Milliarden Kilowattstunden. Im Jahr davor waren es 90 Milliarden, vor 20 Jahren gerade einmal 2,2 Milliarden. Gemeldet hat das der Verband der Solarfirmen, der sich darüber natürlich freut, gemessen wird es aber auch von einem Fraunhofer-Institut.",
+  "quellen": [
+   [
+    "Deutschlandfunk",
+    "https://www.deutschlandfunk.de/solarbranche-zieht-rekordbilanz-fuer-2026-bei-stromerzeugung-102.html",
+    "Medium"
+   ],
+   [
+    "ElektroWirtschaft zu den Fraunhofer-Daten",
+    "https://www.elektrowirtschaft.de/historischer-solarstrom-rekord/",
+    "Fachportal"
+   ]
+  ]
+ },
+ "korrekturen": [
+  {
+   "datum": "2026-12-30",
+   "id": "austausch",
+   "text": "Der Austausch hat begonnen: Am 30. Dezember kamen auf jeder Seite 350 Gefangene frei, die übrigen sollen heute folgen. Die Waffenruhe begann schon am Abend des 30. Dezember und nicht erst an Silvester, wie wir geschrieben hatten.",
+   "en": "The exchange has begun: on 30 December 350 prisoners on each side were freed, and the rest are due to follow today. The ceasefire began on the evening of 30 December, not on New Year’s Eve as we had written."
+  },
+  {
+   "datum": "2026-12-30",
+   "id": "kuba-uno",
+   "text": "Kubas Regierung hat Trumps Aussage über Gespräche inzwischen widersprochen. Laut Vize-Außenminister Fernández de Cossío gibt es keine Verhandlungen, sondern nur eine Kommunikation wie schon immer, berichtet der Deutschlandfunk.",
+   "en": "Cuba’s government has since contradicted Trump’s statement about talks. According to deputy foreign minister Fernández de Cossío there are no negotiations, only communication as there has always been, the German radio station Deutschlandfunk reports."
+  }
+ ],
+ "weggelassen": [
+  [
+   "Verdacht",
+   "Beim eingestürzten Haus in Leverkusen gibt es acht Tote und einen Verdächtigen. Ob der Verdacht stimmt, klärt ein Gericht und nicht wir."
+  ],
+  [
+   "Reden, die jedes Jahr kommen",
+   "Der Bundeskanzler wünscht sich zu Neujahr Geduld und Zuversicht. Das darf er. Neu ist es nicht."
+  ],
+  [
+   "Heimliche Aufnahmen",
+   "Chefs von Gucci und Meta haben schlecht über Menschen geredet, und jemand hat die Aufnahmen verbreitet. Peinlich, aber für dich ändert sich nichts."
+  ],
+  [
+   "Rätsel mit Computern",
+   "In Frankreich wurde die Internetseite des Parlaments gehackt. Ob Daten weg sind, weiß noch niemand, also raten wir auch nicht."
+  ]
+ ],
+ "en": {
+  "stand": "News up to 7 a.m.",
+  "kurz": "In Ukraine there is supposed to be no shooting until tomorrow evening, and that is the most important thing today. In Germany the fuel discount ends at midnight. The new year is coming anyway, no application needed.",
+  "meldungen": {
+   "wetter-2026": {
+    "titel": "Germany’s weather in 2026: record heat of 41.8 degrees, little rain, lots of sun",
+    "text": "The weather in Germany has been given its end-of-year report, written by the German Weather Service. The average was 10.4 degrees Celsius. That is 2.2 degrees more than in the old days, meaning the years 1961 to 1990. On 27 June, 41.8 degrees were measured in Möckern-Drewitz in the state of Saxony-Anhalt, more than ever before in Germany. For old and ill people, heat like that is life-threatening. There was about 14 per cent too little rain. The sun, on the other hand, had finished its work for the whole year by the end of August and simply carried on. Teacher’s pet.",
+    "bild": "A big sun wearing sunglasses shines on a giant, almost full thermometer, next to it stands the amazed sparrow in a sun hat",
+    "dich": "You don’t have to do anything today. For next summer it helps to think about hot days: who in your family or neighbourhood might need help then?",
+    "check": [
+     "The figures come straight from the German Weather Service and are still provisional, because the year only ends tonight.",
+     "2026 is one of the ten warmest years in Germany since 1881. It was not the warmest. In the state of Baden-Württemberg, though, it will probably be a record year.",
+     "According to an estimate by the Robert Koch Institute, Germany’s public health institute, around 16,300 people died because of heat between early April and late August. That figure is reported by tagesschau; we have not read the estimate itself."
+    ],
+    "frage": "Why compare with 1961 to 1990 and not with recent years? The weather service uses that older period to show climate change over a long time. Compared with 1991 to 2020 the gap is smaller, at 1.1 degrees. Both are correct. You just have to say what you are comparing with.",
+    "quellen": [
+     "German Weather Service",
+     "tagesschau"
+    ]
+   },
+   "snapchat": {
+    "titel": "Snapchat pays up in the USA and must stop teenagers after 90 minutes",
+    "text": "Snapchat is an app for sending pictures that vanish again straight away. 38 attorneys general, the top state lawyers in the USA, said: the app is built so that teenagers can’t get away from it. Now the company Snap has reached a deal with them. It will pay at least 337 million dollars, perhaps even 500 million. And it has to rebuild: 13- to 17-year-olds there get 90 minutes a day at most, and nothing buzzes during school hours any more. From midnight to six in the morning the videos and posts stay shut. An app that sends children to bed: parents have been doing that for years, and without any contract.",
+    "bild": "A big phone in a nightcap lies tucked up asleep in bed, next to it the sparrow sits happily on the bedside table beside an alarm clock",
+    "dich": "Outside the USA nothing changes for now. The rules only apply in the US states that are taking part. But you can set time limits yourself, on the phone or at the kitchen table.",
+    "check": [
+     "The rules are set out like this in the statements by the attorneys general of Washington state and Connecticut. Snap has until 1 August 2027, and courts still have to agree.",
+     "Snap itself speaks of around 350 million dollars and 39 participants, the attorneys general of 337 million and 38. We could not establish for certain why the figures differ.",
+     "A settlement is not a verdict. So no court has decided whether the accusations are true."
+    ],
+    "frage": "Why 90 minutes and not 60? The limit only drops to 60 if TikTok and YouTube accept similar rules too. That is part of the deal. Meta, the company behind Instagram, agreed to two hours in August, and to one hour if others join in.",
+    "quellen": [
+     "Attorney General of Washington state",
+     "Attorney General of Connecticut",
+     "BBC",
+     "tagesschau"
+    ]
+   },
+   "waffenruhe": {
+    "titel": "Ukraine and Russia: a two-day ceasefire, and the first prisoners are free",
+    "text": "There has been war in Ukraine for almost five years, because Russia attacked the country. Since yesterday evening there is supposed to be no shooting there for two days. That is called a ceasefire. It is meant to last until tomorrow evening. Yesterday captured soldiers were also allowed to go home, 350 on each side. Today the same number again are due to be freed. But shortly before the pause there were still heavy attacks. In the Russian town of Lgov 18 people died, according to the authorities there, and in the area around Kyiv at least one person died.",
+    "bild": "A small house with one bright window stands under the moon at night, snow falls softly, the sparrow sits quietly in front of it",
+    "dich": "You don’t have to do anything. Some people who have lived through a war are especially startled by loud bangs on New Year’s Eve. It is kind to keep that in mind.",
+    "check": [
+     "tagesschau, the BBC and Al Jazeera all report the start of the ceasefire and the first part of the exchange. Whether the quiet is holding was not known by seven o’clock.",
+     "The figures for the dead come from the authorities on the side that was hit. We could not check them independently.",
+     "Around 7 January another 500 prisoners from each side are due to be freed. Ukraine says so; according to Al Jazeera, Russia had not yet confirmed it."
+    ],
+    "frage": "Does such a short pause help? At Christmas there were fewer attacks, above all far from the front, but also many violations, tagesschau reports. The BBC spoke to people in Kyiv who are glad of the quiet and still have doubts, because the attacks started again afterwards. Talks about a real peace are due to continue in January.",
+    "quellen": [
+     "tagesschau",
+     "BBC",
+     "Al Jazeera",
+     "Deutschlandfunk"
+    ]
+   },
+   "asyl-flughafen": {
+    "titel": "Asylum at a German airport: top court tells off judges who didn’t check properly",
+    "text": "Anyone looking for protection in another country can apply for asylum. At German airports there has been a new fast-track procedure for this since June. Because of it, two women were stuck in Frankfurt airport for months. The authority turned down their applications, and a court in Frankfurt said: looks fine. Now Germany’s constitutional court, the highest in the country, has said: not fine. The judges should have checked much more carefully and written down their reasons better. Every schoolchild knows this one: answer written down, working missing.",
+    "bild": "A big worksheet with an empty box and a question mark, the sparrow stands beside it looking sceptical, with a giant pencil leaning there",
+    "dich": "Most people don’t have to do anything. Anyone who is in a procedure like this in Germany can ask an asylum advice centre or a lawyer what the decision means.",
+    "check": [
+     "According to the court, the basic right to effective legal protection was violated. That means a court really has to check for itself what an authority has decided. The decision was unanimous.",
+     "The constitutional court did not decide whether the women will get asylum. They were allowed to enter the country back in November.",
+     "Where they come from is disputed. They themselves say Somalia. The federal asylum office now believes it is Ethiopia. Both had travelled on forged passports."
+    ],
+    "frage": "Does this ban the fast-track procedure? No. The court did not strike down the new EU rules; it said how carefully German courts have to check. According to the legal news site LTO, these are the court’s first decisions on the subject with detailed reasons.",
+    "sichtweisen": [
+     [
+      "Federal Office for Migration and Refugees",
+      "The rejection was right, it says. The conditions for the fast-track procedure were met, and the women gave false information about their nationality."
+     ],
+     [
+      "Refugee organisation Pro Asyl",
+      "The decision strengthens the protection of people seeking asylum, it says. Somalia has confirmed that the women are Somali."
+     ]
+    ],
+    "quellen": [
+     "German constitutional court, statement",
+     "German constitutional court, decision",
+     "Legal Tribune Online",
+     "tagesschau"
+    ]
+   },
+   "bauamnestie": {
+    "titel": "Italy: if the town hall stays silent, an illegally built house often counts as approved",
+    "text": "In Italy many people have built houses without asking first. Three times the state said afterwards: put in an application, pay something, and all is well. That was in 1985, 1994 and 2003. Since then the applications have been lying in the town halls, and roughly 4.2 million are still open. The new law says: anyone who gets in touch again by the end of 2027 and pays again will get an answer within one to two years. If none comes, that usually means yes. In Naples there are seven people for more than 42,000 old applications. That makes 6,000 each, so have fun saying no.",
+    "bild": "A crooked, very tall pile of files with cobwebs towers next to a small house, the sparrow stands in front of it and looks up in amazement",
+    "dich": "You don’t have to do anything. If you own a house in Italy or want to buy one, ask there whether an old application is still open.",
+    "check": [
+     "The text of the law is reproduced by the Italian specialist site BibLus. The Senate gave its final approval on 29 December, and the law is due to take effect on 1 January.",
+     "The 4.2 million is an estimate by a private research centre, not an official count.",
+     "tagesschau mentions a new fee of around 2,000 euros. The law does not give a fixed amount, but a share of what people had to pay back then."
+    ],
+    "frage": "Does this also allow houses that stand in dangerous places? The silent yes does not apply everywhere. Exceptions include places with a strict building ban and certain protected areas at risk of floods or landslides. It remains open who will check that with so many applications. According to tagesschau, the law does not provide for more staff.",
+    "sichtweisen": [
+     [
+      "Prime Minister Giorgia Meloni",
+      "Families have been waiting 40 years for an answer, she says. Without it they cannot sell their house, leave it properly to their children or get a loan."
+     ],
+     [
+      "Opposition leader Elly Schlein",
+      "The law encourages people to ignore building rules, she says. It is unfair to everyone who has kept to them."
+     ]
+    ],
+    "quellen": [
+     "Text of the law at BibLus",
+     "Ingenio on the Senate vote",
+     "tagesschau"
+    ]
+   },
+   "weltbevoelkerung": {
+    "titel": "World population: 8.34 billion people, but the sums don’t quite add up",
+    "text": "At the turn of the year a foundation from Hanover in Germany reveals how many people there are on Earth. This time it is around 8.34 billion. A year ago it said 8.23 billion. That would be roughly 110 million more. The year before, only 73 million were added. Even so, the foundation writes: growth is slowing down. In maths that would earn a friendly question mark in the margin. And several media simply copied the number out, which, as we all know, gets you no marks either.",
+    "bild": "A big globe sits on kitchen scales that show a question mark, the sparrow looks on sceptically",
+    "dich": "You don’t have to do anything. You have definitely been counted, even if nobody rang your doorbell.",
+    "check": [
+     "Both figures are in the foundation’s own statements. We worked out the difference of about 110 million ourselves. We found no explanation for it.",
+     "The US institute PRB, whose data the foundation partly relies on, gives only 8.24 billion for 2026. It also warns against simply comparing its tables from different years.",
+     "The sums were probably done differently from last year. We don’t know that for certain."
+    ],
+    "frage": "Does anyone know the exact number? No. These are always estimates based on censuses, births and deaths, and in some countries the data is old. The US Census Bureau arrived at 8.2 billion for July 2026. The direction is the same for all of them: there will be more people for many years to come.",
+    "quellen": [
+     "German foundation for world population (DSW), 2026",
+     "German foundation for world population (DSW), 2025",
+     "Population Reference Bureau",
+     "US Census Bureau",
+     "dpa news agency at web.de"
+    ]
+   }
+  },
+  "lichtblick": {
+   "titel": "More than 100 billion kilowatt hours of solar power for the first time",
+   "text": "In 2026 solar panels in Germany made more electricity than ever before: over 100 billion kilowatt hours. The year before it was 90 billion, and 20 years ago just 2.2 billion. The news comes from the association of solar companies, which is naturally pleased about it, but a Fraunhofer research institute measures it too.",
+   "quellen": [
+    "Deutschlandfunk",
+    "ElektroWirtschaft on the Fraunhofer data"
+   ]
+  },
+  "weggelassen": [
+   [
+    "Suspicion",
+    "At the collapsed building in Leverkusen in Germany there are eight dead and one suspect. Whether the suspicion is right is for a court to settle, not for us."
+   ],
+   [
+    "Speeches that come every year",
+    "Germany’s chancellor wishes for patience and confidence in the new year. He is allowed to. It just isn’t new."
+   ],
+   [
+    "Secret recordings",
+    "Bosses at Gucci and Meta spoke badly about people, and somebody leaked the recordings. Embarrassing, but it changes nothing for you."
+   ],
+   [
+    "Computer puzzles",
+    "In France the parliament’s website was hacked. Nobody knows yet whether data is missing, so we won’t guess either."
+   ]
+  ]
+ }
+}
