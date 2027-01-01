@@ -1249,6 +1249,14 @@ window.OH_PROJECTS = [
           de: 'Render von oben ohne Glas: links zwei Lüfter und die Grafikkarte, rechts Mainboard mit Kühler und Netzteil, Pfeile zeigen den Luftweg',
           en: 'Top view render without the glass: two fans and the graphics card on the left, mainboard with cooler and power supply on the right, arrows show the airflow'
         }
+      },
+      {
+        src: 'img/pc-gehaeuse-cables.jpg', w: 1600, h: 1200,
+        caption: { de: 'Das Netzkabel läuft innen von der Buchse hinten nach vorn zum Netzteil', en: 'The mains cable runs inside from the socket at the back to the power supply at the front' },
+        alt: {
+          de: 'Render aus der Nähe: schwarzes Netzkabel an der rechten Gehäusewand, weiße Kabel vom Netzteil zum Mainboard und der Kühler mit Lüfter',
+          en: 'Close-up render: black mains cable along the right wall, white cables from the power supply to the mainboard, and the cooler with its fan'
+        }
       }
     ],
     de: {
@@ -1259,6 +1267,7 @@ window.OH_PROJECTS = [
       timeline: [
         { state: 'done', text: 'Konstruktion in Fusion 360, Druckteile auf Kollisionen und Druckbett geprüft' },
         { state: 'done', text: 'Wärme überschlagen und Luftführung verbessert' },
+        { state: 'done', text: 'Kabelwege geplant, auch fürs Netzkabel im Gehäuse' },
         { state: 'next', text: 'Als Nächstes: Stückliste mit Kosten, Probedruck, Temperaturen messen' }
       ]
     },
@@ -1270,6 +1279,7 @@ window.OH_PROJECTS = [
       timeline: [
         { state: 'done', text: 'Designed in Fusion 360, printed parts checked for collisions and bed size' },
         { state: 'done', text: 'Rough heat calculation and improved airflow' },
+        { state: 'done', text: 'Cable routes planned, including the mains cable inside the case' },
         { state: 'next', text: 'Next: parts list with costs, test print, measure temperatures' }
       ]
     }
