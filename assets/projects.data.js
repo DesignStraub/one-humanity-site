@@ -1221,25 +1221,25 @@ window.OH_PROJECTS = [
       src: 'img/pc-gehaeuse-hero.jpg',
       w: 1600, h: 1066,
       alt: {
-        de: 'Render eines aufgeräumten Schreibtischs am Abend: das flache weiße PC-Gehäuse mit leuchtendem Weltherz zwischen der Lampe Zwei Bäumchen und einem Bildschirm',
-        en: 'Render of a tidy desk in the evening: the flat white PC case with its glowing world heart between the Zwei Bäumchen lamp and a monitor'
+        de: 'Render eines aufgeräumten Schreibtischs am Abend: das flache weiße PC-Gehäuse mit leuchtendem Weltherz unter dem Bildschirm, rechts die Lampe Zwei Bäumchen',
+        en: 'Render of a tidy desk in the evening: the flat white PC case with its glowing world heart under the monitor, the Zwei Bäumchen lamp on the right'
       }
     },
     gallery: [
       {
         src: 'img/pc-gehaeuse-desk.jpg', w: 1600, h: 1066,
-        caption: { de: '9 cm hoch: Der PC liegt flach neben dem Bildschirm', en: '9 cm tall: the PC lies flat next to the monitor' },
+        caption: { de: '9 cm hoch: Der PC passt unter einen Bildschirm am Arm', en: '9 cm tall: the PC fits under a monitor on an arm' },
         alt: {
-          de: 'Render bei Tag: heller Eichentisch mit flachem weißem PC-Gehäuse, Lampe, Bildschirm, Tastatur, Maus und Pflanze',
-          en: 'Daytime render: a light oak desk with the flat white PC case, lamp, monitor, keyboard, mouse and a plant'
+          de: 'Render bei Tag: Nussbaumtisch von schräg oben, das flache weiße PC-Gehäuse unter dem Bildschirm, dazu Lautsprecher, Lampe, Tastatur, Maus und Pflanze',
+          en: 'Daytime render: a walnut desk seen from above at an angle, the flat white PC case under the monitor, with speakers, lamp, keyboard, mouse and a plant'
         }
       },
       {
         src: 'img/pc-gehaeuse-close.jpg', w: 1600, h: 1066,
         caption: { de: 'Das Weltherz ist der Einschalter und leuchtet, wenn der PC läuft', en: 'The world heart is the power button and glows while the PC is on' },
         alt: {
-          de: 'Render aus der Nähe: weißes Gehäuse mit Seitengitter, Glasdeckel und leuchtendem Weltherz links auf der Front',
-          en: 'Close-up render: white case with side grille, glass top and the glowing world heart on the left of the front'
+          de: 'Render aus der Nähe: weißes Gehäuse unter dem Bildschirm, durch den Glasdeckel sieht man die Bauteile, links auf der Front leuchtet das Weltherz',
+          en: 'Close-up render: white case under the monitor, the parts visible through the glass top, the world heart glowing on the left of the front'
         }
       },
       {
