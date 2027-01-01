@@ -2,7 +2,7 @@
    gallery.js — the walkable 3D gallery on the start page.
 
    Five rooms around a foyer: Robotics (main hall with the Yusu head),
-   Games, Workshop (tools + 3D design) and Art. The exhibits come from the
+   Prototypes, Workshop (tools + 3D design) and Art. The exhibits come from the
    same data as the rest of the site:
      assets/projects.data.js  → projects, Yusu stages and current state
      assets/artworks.data.js  → pictures in the art room
@@ -27,6 +27,8 @@ const R = window.OH_RENDER;
 
 const projectById = (id) => PROJECTS.find((p) => p.id === id);
 const projectsIn = (group) => PROJECTS.filter((p) => p.group === group);
+/* the latest designs, newest first: their own room, not a second time in the workshop */
+const LATEST = PROJECTS.filter((p) => p.fresh && p.image).sort((a, b) => b.fresh - a.fresh);
 const lang = () => (document.documentElement.lang === 'de' ? 'de' : 'en');
 const pick = (v) => (v && typeof v === 'object' ? v[lang()] || v.en || v.de || '' : v || '');
 const esc = (v) => String(v == null ? '' : v)
@@ -44,27 +46,26 @@ const MAX_TEX = coarse ? 768 : 1280;
 const LINKS = {
   youtube: 'https://www.youtube.com/@OneHumanityLab',
   github: 'https://github.com/DesignStraub',
-  makerworld: 'https://makerworld.com/@MarcelloStr',
-  itch: 'https://onehumanity.itch.io'
+  makerworld: 'https://makerworld.com/@MarcelloStr'
 };
 
 /* Words that appear inside the 3D rooms and in the panels. */
 const TEXT = {
   de: {
-    foyer: 'Start', robotics: 'Robotics', games: 'Games', werkstatt: 'Werkstatt', kunst: 'Kunst', apps: 'Apps',
+    foyer: 'Start', robotics: 'Robotics', prototypes: 'Prototypen', werkstatt: 'Werkstatt', kunst: 'Kunst', apps: 'Apps',
     appsTitle: 'Online ausprobieren', appsNote: 'Läuft im Browser – ohne Konto, ohne Installation.', appOpen: 'Jetzt öffnen ↗',
     werkstattSub: 'Tools & 3D-Design', kunstSub: 'Art', roboticsSub: 'Hauptraum · Yusu',
-    gamesSub: 'Dahinter: Kunst',
+    prototypesSub: 'Dahinter: Kunst',
     appsSub: 'Im Browser ausprobieren',
-    welcomeLead: 'Ein unabhängiges Lab aus Aachen. Wir bauen Roboter, entwickeln Spiele und Werkzeuge, gestalten 3D-Modelle und machen Kunst. Verschiedene Projekte, eine Haltung.',
+    welcomeLead: 'Ein unabhängiges Lab aus Aachen. Wir bauen Roboter, Prototypen und Werkzeuge, gestalten 3D-Modelle und machen Kunst. Verschiedene Projekte, eine Haltung.',
     values: 'Wofür wir stehen',
     v1: 'Offen', v1t: 'Code, Dateien und Anleitungen werden veröffentlicht, wo immer es geht.',
     v2: 'Lokal', v2t: 'Kein Account, keine Cloud – Geräte und Werkzeuge funktionieren für sich.',
     v3: 'Menschlich', v3t: 'Für Menschen gemacht, nicht für Kennzahlen.',
     aboutKicker: 'Wer dahinter steckt', aboutTitle: 'Hi, ich bin Marcello.',
     aboutText: 'Gründer von OneHumanity Labs. Von Beruf Software-Entwickler, gelernter Handwerker, deshalb arbeite ich gern mit Code und mit den Händen. Bisher ist das Lab nur ich; künftig sollen hier auch weitere Menschen mitbauen.',
-    join: 'Mitmachen', joinTitle: 'Zuschauen, spielen, nachbauen.',
-    joinText: 'Videos zu den Projekten, offene Dateien und offener Code, und kostenlose Spiele.',
+    join: 'Mitmachen', joinTitle: 'Zuschauen, ausprobieren, nachbauen.',
+    joinText: 'Videos zu den Projekten sowie offene Dateien und offener Code.',
     map: 'Lageplan', mapHint: 'Raum anklicken zum Hingehen',
     pastTitle: 'So ist Yusu entstanden', nowTitle: 'Aktueller Stand',
     designTitle: '3D-Design', designSub: 'Druckdateien auf MakerWorld',
@@ -73,7 +74,7 @@ const TEXT = {
     workshopText: '3D-Druck, Elektronik, Lötstation, CAD und ein Schreibtisch für Code – alles für die erste Version eines Projekts steht in einem Raum in Aachen.',
     artSoon: 'Artworks folgen', comingSoon: 'Bald hier', artDoorText: 'Hier entsteht ein Raum für Bilder und Skizzen.', artSoonText: 'Hier entsteht ein Raum für Bilder und Skizzen.',
     artWall: 'Bilder, Zeichnungen, Experimente.',
-    itchSign: 'Alle Spiele auf itch.io',
+    latestTitle: 'Zuletzt entstanden',
     allStages: 'Alle Etappen auf der Projektseite →', toProject: '← Zurück zu Yusu',
     onView: 'Mehr ansehen', clickHint: 'Anklicken für mehr',
     renderCaption: 'Der erste Entwurf als Render',
@@ -102,28 +103,27 @@ const TEXT = {
     hintTouch: 'Stick links zum Laufen · wischen zum Umsehen · Knopf rechts zeigt auf das Fadenkreuz · Yusu antippen zum Reden',
     ready: 'Bereit.', loading: 'Galerie wird geladen …',
     noWebgl: 'Dein Browser kann die 3D-Galerie leider nicht anzeigen – die Übersicht funktioniert überall.',
-    ytHint: 'Walkthroughs und Fortschritte zu Robotern, Spielen und allem anderen auf der Werkbank.',
-    ghHint: 'Spiele, Firmware, CAD und Platinen.',
+    ytHint: 'Walkthroughs und Fortschritte zu Robotern, Prototypen und allem anderen auf der Werkbank.',
+    ghHint: 'Code, Firmware, CAD und Platinen.',
     mwHint: 'Druckdateien zu allem aus dem Bereich 3D-Design.',
-    itchHint: 'Kostenlos herunterladen und spielen.',
     ytLabel: 'One Humanity Lab auf YouTube',
-    ghLabel: 'Code & Dateien auf GitHub', mwLabel: '3D-Modelle auf MakerWorld', itchLabel: 'Spiele auf itch.io'
+    ghLabel: 'Code & Dateien auf GitHub', mwLabel: '3D-Modelle auf MakerWorld'
   },
   en: {
-    foyer: 'Home', robotics: 'Robotics', games: 'Games', werkstatt: 'Workshop', kunst: 'Art', apps: 'Apps',
+    foyer: 'Home', robotics: 'Robotics', prototypes: 'Prototypes', werkstatt: 'Workshop', kunst: 'Art', apps: 'Apps',
     appsTitle: 'Try it online', appsNote: 'Runs in the browser – no account, nothing to install.', appOpen: 'Open now ↗',
     werkstattSub: 'Tools & 3D design', kunstSub: 'Art', roboticsSub: 'Main hall · Yusu',
-    gamesSub: 'Behind it: art',
+    prototypesSub: 'Behind it: art',
     appsSub: 'Try in the browser',
-    welcomeLead: 'An independent lab from Aachen. We build robots, make games and tools, design 3D models and make art. Different projects, one attitude.',
+    welcomeLead: 'An independent lab from Aachen. We build robots, prototypes and tools, design 3D models and make art. Different projects, one attitude.',
     values: 'What we stand for',
     v1: 'Open', v1t: 'Code, files and guides are published wherever possible.',
     v2: 'Local', v2t: 'No account, no cloud – devices and tools work on their own.',
     v3: 'Human', v3t: 'Made for people, not for metrics.',
     aboutKicker: 'Who is behind it', aboutTitle: 'Hi, I’m Marcello.',
     aboutText: 'Founder of OneHumanity Labs. Software developer by profession and trained craftsman, so I like working with code and with my hands. For now the lab is just me; in the future more people are meant to build here too.',
-    join: 'Take part', joinTitle: 'Follow along, play, rebuild.',
-    joinText: 'Videos of the projects, open files and code, and free games.',
+    join: 'Take part', joinTitle: 'Follow along, try, rebuild.',
+    joinText: 'Videos of the projects, open files and code.',
     map: 'Floor plan', mapHint: 'Click a room to walk there',
     pastTitle: 'How Yusu came to be', nowTitle: 'Current state',
     designTitle: '3D design', designSub: 'Print files on MakerWorld',
@@ -132,7 +132,7 @@ const TEXT = {
     workshopText: '3D printing, electronics, soldering station, CAD and a desk for code – everything for the first version of a project is in one room in Aachen.',
     artSoon: 'Artworks coming soon', comingSoon: 'Coming soon', artDoorText: 'A room for pictures and sketches is on its way.', artSoonText: 'A room for pictures and sketches is on its way.',
     artWall: 'Pictures, drawings, experiments.',
-    itchSign: 'All games on itch.io',
+    latestTitle: 'Latest from the workshop',
     allStages: 'Every stage on the project page →', toProject: '← Back to Yusu',
     onView: 'View more', clickHint: 'Click for more',
     renderCaption: 'The first design as a render',
@@ -161,12 +161,11 @@ const TEXT = {
     hintTouch: 'Stick on the left to walk · swipe to look around · the button on the right points at the crosshair · tap Yusu to talk',
     ready: 'Ready.', loading: 'Loading the gallery …',
     noWebgl: 'Your browser can’t show the 3D gallery – the overview works everywhere.',
-    ytHint: 'Walkthroughs and progress on robots, games and everything else on the bench.',
-    ghHint: 'Games, firmware, CAD and circuit boards.',
+    ytHint: 'Walkthroughs and progress on robots, prototypes and everything else on the bench.',
+    ghHint: 'Code, firmware, CAD and circuit boards.',
     mwHint: 'Print files for everything from the 3D design section.',
-    itchHint: 'Download and play for free.',
     ytLabel: 'One Humanity Lab on YouTube',
-    ghLabel: 'Code & files on GitHub', mwLabel: '3D models on MakerWorld', itchLabel: 'Games on itch.io'
+    ghLabel: 'Code & files on GitHub', mwLabel: '3D models on MakerWorld'
   }
 };
 const t = (key) => TEXT[lang()][key] ?? TEXT.en[key] ?? key;
@@ -181,46 +180,46 @@ const ROOMS = {
                doors: ['n', 'e', 's', 'w'] },
   robotics:  { x: 0,     z: -(6 + GAP + 11), w: 20, d: 22, h: 6.5, accent: 0x8fd8ff, wall: 0x091022, floor: 0x0f1a36,
                doors: ['s'] },
-  games:     { x: 7 + GAP + 7, z: 0,     w: 14, d: 12, h: 4.6, accent: 0xff6fb0, wall: 0x120c26, floor: 0x1a1334,
+  prototypes:     { x: 7 + GAP + 7, z: 0,     w: 14, d: 12, h: 4.6, accent: 0xff6fb0, wall: 0x120c26, floor: 0x1a1334,
                doors: ['w', 'e'] },
   // west of the foyer: apps you can open right away in the browser
   apps:      { x: -(7 + GAP + 7), z: 0,     w: 14, d: 12, h: 5.2, accent: 0x6dffc4, wall: 0x07141a, floor: 0x0c2128,
                doors: ['e'] },
-  // behind the games: art
+  // behind the prototypes: art
   kunst:     { x: 7 + GAP + 14 + GAP + 7, z: 0, w: 14, d: 12, h: 5.2, accent: 0xbca2ff, wall: 0x0f0c22, floor: 0x171330,
                doors: ['w'] },
   werkstatt: { x: 0,     z: 6 + GAP + 7,  w: 16, d: 14, h: 4.6, accent: 0xffbb73, wall: 0x13111a, floor: 0x1e1820,
                doors: ['n'] }
 };
-const ROOM_ORDER = ['foyer', 'robotics', 'games', 'apps', 'werkstatt', 'kunst'];
+const ROOM_ORDER = ['foyer', 'robotics', 'prototypes', 'apps', 'werkstatt', 'kunst'];
 
 /* Where each side room meets the room before it (the foyer, unless `from`
    says otherwise): a point just inside the room and one just inside the
    room before (`inFoyer`). Paths between rooms run through these. */
 const PASSAGES = {
   robotics:  { side: 'n', inRoom: new THREE.Vector3(0, EYE, -(6 + GAP + 1.4)), inFoyer: new THREE.Vector3(0, EYE, -4.8) },
-  games:     { side: 'e', inRoom: new THREE.Vector3(7 + GAP + 1.4, EYE, 0),   inFoyer: new THREE.Vector3(5.8, EYE, 0) },
+  prototypes:     { side: 'e', inRoom: new THREE.Vector3(7 + GAP + 1.4, EYE, 0),   inFoyer: new THREE.Vector3(5.8, EYE, 0) },
   apps:      { side: 'w', inRoom: new THREE.Vector3(-(7 + GAP + 1.4), EYE, 0), inFoyer: new THREE.Vector3(-5.8, EYE, 0) },
   werkstatt: { side: 's', inRoom: new THREE.Vector3(0, EYE, 6 + GAP + 1.4),   inFoyer: new THREE.Vector3(0, EYE, 4.8) },
-  kunst:     { side: 'e', from: 'games', inRoom: new THREE.Vector3(7 + GAP + 14 + GAP + 1.4, EYE, 0), inFoyer: new THREE.Vector3(7 + GAP + 14 - 1.4, EYE, 0) }
+  kunst:     { side: 'e', from: 'prototypes', inRoom: new THREE.Vector3(7 + GAP + 14 + GAP + 1.4, EYE, 0), inFoyer: new THREE.Vector3(7 + GAP + 14 - 1.4, EYE, 0) }
 };
 const parentOf = (id) => (PASSAGES[id] && PASSAGES[id].from) || 'foyer';
 const chainOf = (id) => { const c = [id]; while (c[c.length - 1] !== 'foyer') c.push(parentOf(c[c.length - 1])); return c; };
 
-/* First view of each room (room bar, links like index.html#games). */
+/* First view of each room (room bar, links like index.html#prototypes). */
 const ENTRY = {
   foyer:     { pos: [0, EYE, 4.2],    look: [0, 1.7, -14] },
   robotics:  { pos: [0, EYE, -(6 + GAP + 4)],   look: [0, 1.7, -(6 + GAP + 12.3)] },
-  games:     { pos: [7 + GAP + 1.6, EYE, 0],    look: [7 + GAP + 14, 1.6, 0] },
+  prototypes:     { pos: [7 + GAP + 1.6, EYE, 0],    look: [7 + GAP + 14, 1.6, 0] },
   werkstatt: { pos: [0, EYE, 6 + GAP + 2.2],    look: [0, 1.6, 6 + GAP + 14] },
   apps:      { pos: [-(7 + GAP + 1.6), EYE, 0], look: [-(7 + GAP + 14), 2.0, 0] },
   kunst:     { pos: [7 + GAP + 14 + GAP + 1.6, EYE, 0], look: [7 + GAP + 14 + GAP + 14, 2.0, 0] }
 };
 
 /* Until there are artworks, the art room stays closed: its door at the
-   back of the games room says "coming soon" instead. */
+   back of the prototypes room says "coming soon" instead. */
 const ART_OPEN = ARTWORKS.length > 0;
-if (!ART_OPEN) ENTRY.kunst = { pos: [ROOMS.games.x + 1.6, EYE, 0], look: [ROOMS.games.x + 7, 2.2, 0] };
+if (!ART_OPEN) ENTRY.kunst = { pos: [ROOMS.prototypes.x + 1.6, EYE, 0], look: [ROOMS.prototypes.x + 7, 2.2, 0] };
 
 /* --------------------------------------------------------------------------
    DOM
@@ -675,14 +674,12 @@ const EMBLEMS = {
     ctx.stroke();
     for (const k of [-1, 1]) { roundRectPath(ctx, k * s * 0.2 - s * 0.07, -s * 0.16, s * 0.14, s * 0.26, s * 0.07); ctx.fill(); }
   },
-  // a game pad
-  games: (ctx, s) => {
-    ctx.lineWidth = s * 0.07;
-    roundRectPath(ctx, -s * 0.55, -s * 0.28, s * 1.1, s * 0.56, s * 0.28);
-    ctx.stroke();
-    ctx.fillRect(-s * 0.36, -s * 0.04, s * 0.22, s * 0.08);
-    ctx.fillRect(-s * 0.29, -s * 0.11, s * 0.08, s * 0.22);
-    for (const [x, y] of [[0.22, -0.06], [0.34, 0.06]]) { ctx.beginPath(); ctx.arc(x * s, y * s, s * 0.05, 0, Math.PI * 2); ctx.fill(); }
+  // a cube, for things that take shape
+  prototypes: (ctx, s) => {
+    ctx.lineWidth = s * 0.07; ctx.lineJoin = 'round';
+    const p = [[0, -0.5], [0.44, -0.25], [0.44, 0.25], [0, 0.5], [-0.44, 0.25], [-0.44, -0.25]];
+    ctx.beginPath(); p.forEach(([x, y]) => ctx.lineTo(x * s, y * s)); ctx.closePath(); ctx.stroke();
+    ctx.beginPath(); for (const k of [1, 3, 5]) { ctx.moveTo(0, 0); ctx.lineTo(p[k][0] * s, p[k][1] * s); } ctx.stroke();
   },
   // a browser window
   apps: (ctx, s) => {
@@ -973,7 +970,7 @@ function buildFoyer() {
 
   // glowing signs above the doors, in the colour of the room behind
   const signs = [
-    ['n', 'robotics', 'roboticsSub'], ['e', 'games', 'gamesSub'], ['s', 'werkstatt', 'werkstattSub'], ['w', 'apps', 'appsSub']
+    ['n', 'robotics', 'roboticsSub'], ['e', 'prototypes', 'prototypesSub'], ['s', 'werkstatt', 'werkstattSub'], ['w', 'apps', 'appsSub']
   ];
   for (const [side, key, sub] of signs) {
     const color = ROOMS[key].accent;
@@ -1027,7 +1024,7 @@ function buildFoyer() {
     wrapText(ctx, t('joinTitle'), w * 0.07, h * 0.22, w * 0.86, h * 0.12, 2);
     ctx.font = `500 ${Math.round(h * 0.05)}px ${FONT}`;
     ctx.fillStyle = 'rgba(255,255,255,.86)';
-    ['YouTube · One Humanity Lab', 'GitHub · MakerWorld · itch.io'].forEach((line, i) => {
+    ['YouTube · One Humanity Lab', 'GitHub · MakerWorld'].forEach((line, i) => {
       ctx.fillText(line, w * 0.07, h * (0.52 + i * 0.09));
     });
     ctx.fillStyle = 'rgba(255,255,255,.6)';
@@ -1125,10 +1122,10 @@ function artDoor() {
     ctx.fillStyle = '#ffffff';
     ctx.font = `700 ${Math.round(w * 0.058)}px ${FONT}`;
   }, { px: 900 });
-  // sits right in the doorway at the back of the games room
-  place(door, wallSpot('games', 'e', 0, DOOR_H / 2, -WALL / 2 + 0.02));
+  // sits right in the doorway at the back of the prototypes room
+  place(door, wallSpot('prototypes', 'e', 0, DOOR_H / 2, -WALL / 2 + 0.02));
   blockers.push(door);
-  addExhibit({ id: 'art-door', root: door, meshes: [door], room: 'games', open: () => openArt(null), viewDist: 3.4 });
+  addExhibit({ id: 'art-door', root: door, meshes: [door], room: 'prototypes', open: () => openArt(null), viewDist: 3.4 });
 }
 
 /* The logo – the world heart – as a solid, `size` metres wide and centred.
@@ -1994,13 +1991,10 @@ function createEyes(L = EYES_FACE) {
 }
 
 /* --------------------------------------------------------------------------
-   Games room effects: a neon grid in the glass floor with light rolling
-   through it, neon tubes along the walls, floating pixel icons from our own
-   games (Pfand bottle, crown, comet, nitro bolt, heart), a light cone over
-   the big machine with sparks, and a CRT look for the cabinet screens.
-   Shaders and sprites only, no lamps.
+   Prototypes room effects: a light grid in the glass floor and light tubes
+   along the walls. Shaders only, no lamps.
    -------------------------------------------------------------------------- */
-function gamesFx(r) {
+function roomFx(r) {
   const uTime = { value: 0 };
   const PINK = new THREE.Color(0xff4fa0);
   const CYAN = new THREE.Color(0x4fd8ff);
@@ -2057,272 +2051,36 @@ function gamesFx(r) {
         const m = tube(color, speed);
         m.uniforms.uLen.value = l;
         const strip = new THREE.Mesh(new THREE.PlaneGeometry(l, hgt), m);
-        place(strip, wallSpot('games', side, along, y, 0.08));
+        place(strip, wallSpot('prototypes', side, along, y, 0.08));
       }
     }
   }
 
-  // 3 · pixel icons floating high up, built from glowing cubes
-  const ICONS = {
-    bottle: { px: ['....kk....', '....kk....', '....gg....', '...gggg...', '..gggggg..', '..gwgggg..', '..gwgggg..', '..gyyyyg..', '..gyyyyg..', '..gggggg..', '..gggggg..', '...gggg...'] },
-    crown: { px: ['y...y...y', 'yy.yyy.yy', 'yyyyyyyyy', 'yrryybbyy', 'yyyyyyyyy'] },
-    comet: { px: ['.......oyy', '......oyyy', '.....ooyyo', '....oo.oo.', '...oo.....', '..o.......', '.o........'] },
-    bolt: { px: ['....ccc', '...ccc.', '..ccc..', '.cccccc', '....cc.', '...cc..', '..cc...', '.c.....'] },
-    heart: { px: ['.pp...pp.', 'ppppppppp', 'ppwpppppp', '.ppppppp.', '..ppppp..', '...ppp...', '....p....'] }
-  };
-  const PAL = { k: 0x3f7a4a, g: 0x5dff8a, w: 0xffffff, y: 0xffd54a, r: 0xff4f6a, b: 0x4fa8ff, o: 0xff8a3c, c: 0x5fe6ff, p: 0xff5fa2 };
-  const cube = new THREE.BoxGeometry(1, 1, 1.5);
-  const icons = [];
-  const spots = [
-    ['bottle', -4.2, 3.5, -2.4], ['crown', 4.0, 3.7, -2.2], ['comet', -3.0, 3.8, 2.6],
-    ['bolt', 3.4, 3.4, 2.4], ['heart', 0.0, 3.9, 1.2]
-  ];
-  const c = new THREE.Color();
-  for (const [name, dx, y, dz] of spots) {
-    const rows = ICONS[name].px;
-    const cells = [];
-    rows.forEach((row, j) => [...row].forEach((ch, i) => { if (PAL[ch]) cells.push([i, j, PAL[ch]]); }));
-    const size = 0.075;
-    const mesh = new THREE.InstancedMesh(cube, new THREE.MeshBasicMaterial({ toneMapped: false, fog: false }), cells.length);
-    const m4 = new THREE.Matrix4();
-    const w = rows[0].length;
-    cells.forEach(([i, j, col], k) => {
-      m4.makeScale(size * 0.92, size * 0.92, size * 0.92);
-      m4.setPosition((i - (w - 1) / 2) * size, ((rows.length - 1) / 2 - j) * size, 0);
-      mesh.setMatrixAt(k, m4);
-      mesh.setColorAt(k, c.setHex(col));
-    });
-    const holder = new THREE.Group();
-    holder.position.set(r.x + dx, y, r.z + dz);
-    holder.add(mesh);
-    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: DOT, color: PAL[rows.join('').replace(/\./g, '')[4]] || 0xff5fa2, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
-    halo.scale.setScalar(Math.max(w, rows.length) * size * 2.6);
-    holder.add(halo);
-    scene.add(holder);
-    icons.push({ holder, mesh, y, phase: dx * 1.3 + dz });
-  }
-
-  // 4 · sparks rising around the big machine (filled in by spotlight())
-  let sparks = null;
-  const sparkData = [];
-
   animated.push((dt, time) => {
-    if (state.room !== 'games' && state.room !== 'foyer' && state.room !== 'kunst') return;
-    uTime.value = time;
-    for (const it of icons) {
-      it.holder.position.y = it.y + Math.sin(time * 0.9 + it.phase) * 0.12;
-      it.mesh.rotation.y = Math.sin(time * 0.5 + it.phase) * 0.9;
-    }
-    if (sparks && sparks.visible) {
-      const pos = sparks.geometry.attributes.position;
-      sparkData.forEach((d, k) => {
-        d.y += dt * d.v;
-        if (d.y > 3.8) { d.y = 0.2; d.a = Math.random() * Math.PI * 2; }
-        pos.setXYZ(k, d.cx + Math.cos(d.a + d.y * 0.6) * d.rad, d.y, d.cz + Math.sin(d.a + d.y * 0.6) * d.rad * 0.6);
-      });
-      pos.needsUpdate = true;
-    }
+    if (state.room === 'prototypes' || state.room === 'foyer' || state.room === 'kunst') uTime.value = time;
   });
-
-  return {
-    // a scanline overlay for a cabinet screen, flashes with static on a slide change
-    crt(w, h) {
-      const flash = { value: 0 };
-      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat(`
-        uniform float uFlash;
-        float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
-        void main(){
-          float scan = 0.5 + 0.5 * sin(vUv.y * 260.0);
-          float roll = pow(fract(vUv.y * 0.6 - uTime * 0.25), 30.0);
-          float n = hash(floor(vUv * vec2(160.0, 90.0)) + floor(uTime * 24.0));
-          float edge = pow(max(abs(vUv.x - 0.5), abs(vUv.y - 0.5)) * 2.0, 6.0);
-          float a = scan * 0.035 + roll * 0.08 + uFlash * n * 0.9 + edge * 0.25;
-          gl_FragColor = vec4(vec3(0.75, 0.9, 1.0), a);
-        }`, { uFlash: flash }, { side: THREE.FrontSide }));
-      return { mesh, flash };
-    },
-    // a cone of light over the big machine, with sparks going up
-    spotlight(spot) {
-      const h = r.h + 0.4;
-      const cx = spot.pos.x, cz = spot.pos.z + 0.3;
-      const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 1.7, h, 48, 1, true), mat(`
-        uniform vec3 uColor;
-        void main(){
-          float fall = smoothstep(0.0, 0.35, vUv.y) * (1.0 - smoothstep(0.85, 1.0, vUv.y));
-          float rays = 0.65 + 0.35 * sin(vUv.x * 6.2831 * 9.0 + uTime * 0.6);
-          gl_FragColor = vec4(uColor, 0.10 * fall * rays);
-        }`, { uColor: { value: new THREE.Color(0xffc93c) } }));
-      cone.position.set(cx, h / 2, cz);
-      scene.add(qfx(1, cone));
-      const n = 40;
-      const g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
-      for (let k = 0; k < n; k++) sparkData.push({ cx, cz, y: Math.random() * 3.6, v: 0.25 + Math.random() * 0.5, a: Math.random() * 6.28, rad: 0.9 + Math.random() * 0.6 });
-      sparks = new THREE.Points(g, new THREE.PointsMaterial({ map: DOT, color: 0xffd76a, size: 0.09, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
-      sparks.frustumCulled = false;
-      scene.add(qfx(1, sparks));
-    }
-  };
 }
 
 /* --------------------------------------------------------------------------
-   Games: arcade cabinets with the covers, screenshots on the wall, itch.io
+   Prototypes: the latest designs (`fresh` in projects.data.js) as large
+   pictures, with one more view of each beside the doors
    -------------------------------------------------------------------------- */
-function buildGames() {
-  const r = ROOMS.games;
-  const games = projectsIn('games');
-  const neon = [0xff5fa2, 0x5fd4ff];
-  // a game with `arcade.spotlight` gets the big machine in the middle of the
-  // north wall, the others stand along the south wall
-  const stars = games.filter((p) => p.arcade && p.arcade.spotlight).slice(0, 1);
-  const rest = games.filter((p) => !stars.includes(p));
-  const spots = [
-    ...stars.map((p) => ({ p, side: 'n', along: 0, big: true })),
-    ...rest.map((p, k) => ({ p, side: stars.length ? 's' : (k % 2 ? 's' : 'n'),
-      along: stars.length ? (k - (rest.length - 1) / 2) * 3.4 : -3.2 + Math.floor(k / 2) * 3.6 }))
-  ];
-  const fx = gamesFx(r);
-  spots.forEach(({ p, side, along, big }, i) => {
-    const cab = arcadeCabinet(p, big ? 0xffc93c : neon[i % 2], big, fx, i);
-    const spot = wallSpot('games', side, along, 0, big ? 0.6 : 0.45);
-    place(cab.group, spot);
-    obstacles.push({ x: spot.pos.x, z: spot.pos.z, r: big ? 1.05 : 0.85 });
-    const ex = addExhibit({ id: 'project-' + p.id, root: cab.group, meshes: cab.meshes, room: 'games', open: () => openProject(p), viewDist: big ? 3.3 : 2.3 });
-    ex.center.set(spot.pos.x, big ? 1.9 : 1.5, spot.pos.z);
-    if (big) fx.spotlight(spot);
-  });
+function buildPrototypes() {
+  const r = ROOMS.prototypes;
+  roomFx(r);
+  wallTitle('prototypes', 'n', 0, r.h - 0.75, () => t('latestTitle'));
+  for (const [side, list] of [['n', LATEST.slice(0, 3)], ['s', LATEST.slice(3, 6)]]) {
+    list.forEach((p, i) => projectFrame(p, 'prototypes', side, (i - (list.length - 1) / 2) * 4.1, { y: 2.15, maxW: 3.2, maxH: 2.0, style: 'screen' }));
+  }
   if (!ART_OPEN) artDoor();
-
-  // screenshots: first one per game, then the second one, around the room
-  const per = games.map((p) => (p.gallery || []).map((g) => ({ ...g, project: p })));
-  const shots = [];
-  for (let k = 0; k < 5; k++) per.forEach((list) => { if (list[k]) shots.push(list[k]); });
-  const sign = board(4.4, 1.0, (ctx, w, h) => {
-    ctx.clearRect(0, 0, w, h);
-    ctx.textAlign = 'center';
-    ctx.shadowColor = '#ff5fa2';
-    ctx.shadowBlur = 24;
-    ctx.fillStyle = '#ffd1e6';
-    ctx.font = `800 ${Math.round(h * 0.5)}px ${FONT}`;
-    ctx.fillText(t('itchSign'), w / 2, h * 0.18, w * 0.96);
-  }, { px: 1400, transparent: true });
-  place(sign, wallSpot('games', 'e', 0, 3.85));
-  addExhibit({ id: 'itch', root: sign, meshes: [sign], room: 'games', open: () => openLinks(['itch']) });
-  // beside the doors, then left and right of the big machine and the row of cabinets
-  const slots = [['e', -3.9, 1.85], ['e', 3.9, 1.85], ['w', -3.9, 1.85], ['w', 3.9, 1.85],
-    ['n', -4.6, 2.0], ['n', 4.6, 2.0], ['s', -4.7, 1.9], ['s', 4.7, 1.9]];
-  shots.slice(0, slots.length).forEach((shot, i) => {
-    const [side, along, y] = slots[i];
-    const f = framed({ src: shot.src, w: shot.w, h: shot.h, maxW: 2.2, maxH: 1.4, style: 'screen' });
-    place(f.group, wallSpot('games', side, along, y));
-    addExhibit({ id: shot.src, root: f.group, meshes: f.meshes, room: 'games', open: () => openMedia(shot, { kicker: (shot.project[lang()] || {}).title, back: shot.project }) });
+  const slots = [['e', -3.9], ['e', 3.9], ['w', -3.9], ['w', 3.9]];
+  LATEST.filter((p) => p.gallery && p.gallery[0]).slice(0, slots.length).forEach((p, i) => {
+    const shot = p.gallery[0];
+    const [side, along] = slots[i];
+    const f = framed({ src: shot.src, w: shot.w, h: shot.h, maxW: 2.2, maxH: 1.5, style: 'screen' });
+    place(f.group, wallSpot('prototypes', side, along, 1.9));
+    addExhibit({ id: shot.src, root: f.group, meshes: f.meshes, room: 'prototypes', open: () => openMedia(shot, { kicker: (p[lang()] || {}).title, back: p }) });
   });
-}
-
-function arcadeCabinet(p, accent, big = false, fx = null, index = 0) {
-  const group = new THREE.Group();
-  const arcade = big ? p.arcade : null;
-  const body = new THREE.MeshStandardMaterial({ color: 0x1b1a33, roughness: 0.6 });
-  const side = new THREE.MeshStandardMaterial({ color: new THREE.Color(accent).multiplyScalar(0.25), roughness: 0.5, emissive: accent, emissiveIntensity: 0.22 });
-  const base = box(1.4, 1.0, 0.85, body);
-  base.position.set(0, 0.5, 0);
-  const top = box(1.4, 1.25, 0.55, body);
-  top.position.set(0, 1.62, -0.15);
-  const deck = box(1.4, 0.08, 0.5, body);
-  deck.position.set(0, 1.04, 0.2);
-  deck.rotation.x = 0.25;
-  for (const s of [-1, 1]) {
-    const edge = box(0.04, 2.3, 0.9, side);
-    edge.position.set(s * 0.72, 1.15, -0.02);
-    group.add(edge);
-  }
-  // attract mode: the screen cycles through the cover and the screenshots
-  // (still pictures, no video), with a short burst of static in between
-  const slides = [p.image, ...(p.gallery || [])].filter((g) => g && g.src);
-  const sw = big ? 1.22 : 1.12;
-  const sh = sw * 9 / 16;
-  const aspect = sw / sh;
-  const texs = slides.map((g) => {
-    const tex = imageTexture(g.src, g.w, g.h).clone();
-    const ia = (g.w || 16) / (g.h || 9);
-    // crop to fill the 16:9 screen
-    if (ia > aspect) { tex.repeat.set(aspect / ia, 1); tex.offset.set((1 - aspect / ia) / 2, 0); }
-    else { tex.repeat.set(1, ia / aspect); tex.offset.set(0, (1 - ia / aspect) / 2); }
-    return tex;
-  });
-  const screenMat = new THREE.MeshBasicMaterial({ map: texs[0] || null, toneMapped: false });
-  const screen = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), screenMat);
-  // in front of the cabinet face (tilted back, its top edge must stay clear)
-  screen.position.set(0, big ? 1.72 : 1.62, 0.18);
-  screen.rotation.x = -0.08;
-  if (fx) {
-    const crt = fx.crt(sw, sh);
-    crt.mesh.position.set(0, 0, 0.004);
-    screen.add(crt.mesh);
-    let slide = 0;
-    let clock = 1.5 + index * 1.3;
-    animated.push((dt) => {
-      if (texs.length < 2 || state.room !== 'games') return;
-      clock -= dt;
-      crt.flash.value = Math.max(0, crt.flash.value - dt * 4);
-      if (clock <= 0) {
-        clock = 4.2;
-        slide = (slide + 1) % texs.length;
-        screenMat.map = texs[slide];
-        crt.flash.value = 1;
-      }
-    });
-    // the side lights breathe, each cabinet a little out of step
-    animated.push((dt, time) => { side.emissiveIntensity = 0.22 + 0.2 * (0.5 + 0.5 * Math.sin(time * 1.7 + index * 1.9)); });
-    if (!big) {
-      const pool = new THREE.Sprite(new THREE.SpriteMaterial({ map: DOT, color: accent, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
-      pool.scale.set(2.4, 0.9, 1);
-      pool.position.set(0, 0.05, 0.8);
-      group.add(pool);
-    }
-  }
-  const marquee = board(1.36, 0.3, (ctx, w, h) => {
-    ctx.fillStyle = '#0d0c1c';
-    ctx.fillRect(0, 0, w, h);
-    ctx.textAlign = 'center';
-    ctx.shadowColor = '#' + new THREE.Color(accent).getHexString();
-    ctx.shadowBlur = 16;
-    ctx.fillStyle = '#ffffff';
-    ctx.font = `800 ${Math.round(h * 0.42)}px ${FONT}`;
-    ctx.fillText((p[lang()] || p.en).title, w / 2, h * 0.26, w * 0.92);
-  }, { px: 768 });
-  marquee.position.set(0, 2.38, 0.13);
-  for (const k of [-1, 1]) {
-    const button = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.03, 16), new THREE.MeshBasicMaterial({ color: k < 0 ? 0xff5fa2 : 0x5fd4ff }));
-    button.position.set(k * 0.22, 1.1, 0.25);
-    button.rotation.x = 0.25;
-    group.add(button);
-  }
-  group.add(base, top, deck, screen, marquee);
-  const meshes = [screen, top, base, marquee];
-  if (arcade) {
-    // a glowing badge on top and a light pool on the floor
-    const badge = board(1.5, 0.34, (ctx, w, h) => {
-      ctx.clearRect(0, 0, w, h);
-      ctx.textAlign = 'center';
-      ctx.shadowColor = '#ffc93c';
-      ctx.shadowBlur = h * 0.3;
-      ctx.fillStyle = '#ffe28a';
-      ctx.font = `800 ${Math.round(h * 0.52)}px ${FONT}`;
-      ctx.fillText(pick(arcade.badge) || '', w / 2, h * 0.2, w * 0.96);
-    }, { px: 800, transparent: true });
-    badge.position.set(0, 2.78, 0.1);
-    group.add(badge);
-    meshes.push(badge);
-    animated.push((dt, time) => { badge.position.y = 2.78 + Math.sin(time * 1.6) * 0.03; });
-    const pool = new THREE.Sprite(new THREE.SpriteMaterial({ map: DOT, color: accent, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
-    pool.scale.set(3.2, 1.2, 1);
-    pool.position.set(0, 0.05, 0.9);
-    group.add(pool);
-    group.scale.setScalar(1.22);
-  }
-  group.userData.size = [1.4 * (arcade ? 1.22 : 1), arcade ? 3.5 : 2.5];
-  return { group, meshes };
 }
 
 /* --------------------------------------------------------------------------
@@ -2985,7 +2743,7 @@ function workshopKit(r) {
 function buildWorkshop() {
   const r = ROOMS.werkstatt;
   // tools, plus robot ideas that are still future topics (e.g. Ringwheel)
-  const tools = [...projectsIn('tools').filter((p) => p.featured !== false && !isApp(p)), ...projectsIn('robotics').filter((p) => p.id !== 'yusu')];
+  const tools = [...projectsIn('tools').filter((p) => p.featured !== false && !isApp(p) && !LATEST.includes(p)), ...projectsIn('robotics').filter((p) => p.id !== 'yusu' && !LATEST.includes(p))];
   const east = tools.slice(0, Math.ceil(tools.length / 2));
   const west = tools.slice(Math.ceil(tools.length / 2));
   wallTitle('werkstatt', 'e', 0, r.h - 0.75, () => t('toolsTitle'));
@@ -4035,7 +3793,7 @@ function greet() {
 /* Name of the room, like a location card in a film. */
 function placeCard(id) {
   if (!id || !TEXT.en[id]) return;
-  const sub = { foyer: '', robotics: 'roboticsSub', games: 'gamesSub', werkstatt: 'werkstattSub', kunst: 'kunstSub', apps: 'appsSub' }[id];
+  const sub = { foyer: '', robotics: 'roboticsSub', prototypes: 'prototypesSub', werkstatt: 'werkstattSub', kunst: 'kunstSub', apps: 'appsSub' }[id];
   subtitle('<b>' + esc(t(id)) + '</b>' + (sub ? ' · ' + esc(t(sub)) : ''), 2600);
 }
 
@@ -4276,7 +4034,7 @@ function linkButton(href, label, primary) {
 function openLinks(only) {
   const all = [
     ['youtube', 'ytLabel', 'ytHint'], ['github', 'ghLabel', 'ghHint'],
-    ['makerworld', 'mwLabel', 'mwHint'], ['itch', 'itchLabel', 'itchHint']
+    ['makerworld', 'mwLabel', 'mwHint']
   ].filter(([k]) => !only || only.includes(k));
   showPanel(() => `<p class="g-panel-kicker">${esc(t('join'))}</p><h2 id="panel-title">${esc(only ? t(all[0][1]) : t('joinTitle'))}</h2>` +
     `<p>${esc(only ? t(all[0][2]) : t('joinText'))}</p><div class="g-links">` +
@@ -4767,11 +4525,11 @@ document.querySelectorAll('[data-room-link]').forEach((a) => a.addEventListener(
 }));
 
 /* --------------------------------------------------------------------------
-   Links into the gallery: #robotics, #games, #tools, #design, #kunst,
+   Links into the gallery: #robotics, #prototypes, #tools, #design, #kunst,
    #mitmachen, #project-<id>
    -------------------------------------------------------------------------- */
 const HASH_ROOMS = {
-  robotics: 'robotics', projekte: 'robotics', games: 'games', tools: 'werkstatt', design: 'werkstatt',
+  robotics: 'robotics', projekte: 'robotics', prototypes: 'prototypes', prototypen: 'prototypes', games: 'prototypes', tools: 'werkstatt', design: 'werkstatt',
   werkstatt: 'werkstatt', workshop: 'werkstatt', kunst: 'kunst', art: 'kunst', foyer: 'foyer', start: 'foyer', home: 'foyer', haltung: 'foyer', ueber: 'foyer',
   apps: 'apps', online: 'apps'
 };
@@ -5197,10 +4955,10 @@ Object.keys(PASSAGES).forEach(buildPassage);
 buildFoyer();
 // the floor sign of each room; in the robotics hall just inside the door, in front of Yusu
 floorEmblem('robotics', ROOMS.robotics.x, ROOMS.robotics.z + 6.2, EMBLEMS.robotics);
-for (const id of ['games', 'apps', 'werkstatt', 'kunst']) floorEmblem(id, ROOMS[id].x, ROOMS[id].z, EMBLEMS[id]);
+for (const id of ['prototypes', 'apps', 'werkstatt', 'kunst']) floorEmblem(id, ROOMS[id].x, ROOMS[id].z, EMBLEMS[id]);
 // the room you land in first, the others queue their pictures for later
 const firstRoom = HASH_ROOMS[decodeURIComponent(location.hash.slice(1))] || 'robotics';
-for (const [id, build] of [['robotics', buildRobotics], ['games', buildGames], ['apps', buildApps], ['werkstatt', buildWorkshop], ['kunst', buildArt]]) {
+for (const [id, build] of [['robotics', buildRobotics], ['prototypes', buildPrototypes], ['apps', buildApps], ['werkstatt', buildWorkshop], ['kunst', buildArt]]) {
   deferImages = id !== firstRoom;
   build();
 }
@@ -5227,7 +4985,7 @@ function markReady() {
   intro.classList.add('is-ready');
   statusEl.textContent = ''; // the button lights up, no need to say so
   if (pendingChoice) { choose(...pendingChoice); return; }
-  // arriving through a link like index.html#games: beam straight in
+  // arriving through a link like index.html#prototypes: beam straight in
   const target = hashTarget();
   if (target) choose(target.room, target.ex);
 }

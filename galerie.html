@@ -6,19 +6,19 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <title>OneHumanity Labs — 3D-Galerie</title>
-  <meta name="description" content="OneHumanity Labs aus Aachen: Robotics, Games, Tools, 3D-Design und Kunst – als begehbare 3D-Galerie. Verschiedene Projekte, eine Haltung: offen, lokal und für Menschen gemacht.">
+  <meta name="description" content="OneHumanity Labs aus Aachen: Robotik, Prototypen, Tools, 3D-Design und Kunst – als begehbare 3D-Galerie. Verschiedene Projekte, eine Haltung: offen, lokal und für Menschen gemacht.">
   <link rel="canonical" href="https://oneplanetonehumanity.com/galerie.html">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="OneHumanity Labs — One Planet, One Humanity">
-  <meta property="og:description" content="An independent lab from Aachen: robotics, games, tools, 3D design and art – as a gallery you can walk through.">
+  <meta property="og:description" content="An independent lab from Aachen: robotics, prototypes, tools, 3D design and art – as a gallery you can walk through.">
   <meta property="og:image" content="https://oneplanetonehumanity.com/img/yusu-head-render.jpg">
 
   <link rel="stylesheet" href="assets/site.css?v=20261220a">
   <link rel="stylesheet" href="assets/gallery.css?v=20261206a">
   <meta name="theme-color" content="#03050c">
   <link rel="modulepreload" href="assets/vendor/three.module.min.js">
-  <link rel="modulepreload" href="assets/gallery.js?v=20261210b">
+  <link rel="modulepreload" href="assets/gallery.js?v=20270101f">
   <link rel="preload" href="assets/models/yusu-head.bin?v=1" as="fetch" crossorigin>
 </head>
 
@@ -33,14 +33,14 @@
       <svg width="52" height="52" class="g-intro-logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>
       <h1 id="intro-title" class="g-intro-title">OneHumanity Labs</h1>
       <p class="g-intro-claim">One Planet, One Humanity</p>
-      <p class="g-intro-lead" data-i18n="introLead">An independent lab from Aachen. We build robots, make games and tools, design 3D models and make art.</p>
+      <p class="g-intro-lead" data-i18n="introLead">An independent lab from Aachen. We build robots, prototypes and tools, design 3D models and make art.</p>
       <button class="g-enter" type="button" data-choice="robotics">
         <span class="g-enter-label" data-i18n="introEnter">Enter</span>
       </button>
       <p class="g-intro-status" data-status aria-live="polite">Loading the gallery …</p>
       <p class="g-intro-direct" data-i18n="introDirect">Or go straight to</p>
       <nav class="g-intro-rooms" aria-label="Rooms">
-        <a href="#games" data-choice="games" style="--c:#ff6fb0">Games</a>
+        <a href="#prototypes" data-choice="prototypes" style="--c:#ff6fb0" data-i18n="roomPrototypes">Prototypes</a>
         <a href="#apps" data-choice="apps" style="--c:#6dffc4">Apps</a>
         <a href="#werkstatt" data-choice="werkstatt" style="--c:#ffbb73" data-i18n="roomWorkshop">Workshop</a>
         <a href="#kunst" data-choice="kunst" style="--c:#bca2ff" data-i18n="roomArt">Art</a>
@@ -70,7 +70,7 @@
     <nav class="g-rooms" aria-label="Rooms" data-rooms>
       <button type="button" data-room="foyer" data-i18n="roomHome">Home</button>
       <button type="button" data-room="robotics">Robotics</button>
-      <button type="button" data-room="games">Games</button>
+      <button type="button" data-room="prototypes" data-i18n="roomPrototypes">Prototypes</button>
       <button type="button" data-room="apps">Apps</button>
       <button type="button" data-room="werkstatt" data-i18n="roomWorkshop">Workshop</button>
       <button type="button" data-room="kunst" data-i18n="roomArt">Art</button>
@@ -117,24 +117,26 @@
   <script>
     window.OH_I18N = {
       de: {
-        introLead: 'Ein unabhängiges Lab aus Aachen. Wir bauen Roboter, entwickeln Spiele und Werkzeuge, gestalten 3D-Modelle und machen Kunst.',
+        introLead: 'Ein unabhängiges Lab aus Aachen. Wir bauen Roboter, Prototypen und Werkzeuge, gestalten 3D-Modelle und machen Kunst.',
         introEnter: 'Eintreten',
         introDirect: 'Oder direkt in einen Raum',
         introList: 'Zur Webansicht ohne 3D →',
         hudSound: 'Ton an oder aus',
         roomWorkshop: 'Werkstatt',
+        roomPrototypes: 'Prototypen',
         roomHome: 'Start',
         roomArt: 'Kunst',
         hudList: 'Webansicht',
         panelClose: 'Schließen'
       },
       en: {
-        introLead: 'An independent lab from Aachen. We build robots, make games and tools, design 3D models and make art.',
+        introLead: 'An independent lab from Aachen. We build robots, prototypes and tools, design 3D models and make art.',
         introEnter: 'Enter',
         introDirect: 'Or go straight to a room',
         introList: 'Web view without 3D →',
         hudSound: 'Sound on or off',
         roomWorkshop: 'Workshop',
+        roomPrototypes: 'Prototypes',
         roomHome: 'Home',
         roomArt: 'Art',
         hudList: 'Web view',
@@ -142,11 +144,11 @@
       }
     };
   </script>
-  <script src="assets/projects.data.js?v=20270101e"></script>
+  <script src="assets/projects.data.js?v=20270101f"></script>
   <script src="assets/artworks.data.js?v=20261209a"></script>
-  <script src="assets/projects.render.js?v=20261206a"></script>
+  <script src="assets/projects.render.js?v=20270101f"></script>
   <script src="assets/site.js?v=20261228a"></script>
-  <script type="module" src="assets/gallery.js?v=20261210b"></script>
+  <script type="module" src="assets/gallery.js?v=20270101f"></script>
   <script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

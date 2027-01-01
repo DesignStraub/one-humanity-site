@@ -411,7 +411,7 @@ def stickers():
 
 
 for fn in [tubeshield, raumplaner, lifebar, glidesplit, nixie, ringwheel, badge, lifebar_stand,
-           keycaps, skadis, trash, pfandpanik, kometen, sprint, stickers]:
+           keycaps, skadis, trash, stickers]:
     fn()
 print('ok')
 

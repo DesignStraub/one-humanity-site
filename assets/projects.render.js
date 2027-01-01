@@ -11,7 +11,7 @@
                                              [data-rail-more] inside the same
                                              [data-rail] section
      <ol data-projects="index:archive">      compact list rows of one group
-     <ol data-projects="area:games">        large cards of one group (add data-timeline for stages)
+     <ol data-projects="area:tools">        large cards of one group (add data-timeline for stages)
      <div data-projects="cards:design">     small cards of one group
      <ol data-projects="roadmap">           all featured projects (legacy)
      <div data-projects="workshop|archive|more">  small cards (legacy)
@@ -53,12 +53,11 @@
   /* Area names for the rail and the archive list. */
   var GROUPS = {
     robotics: { de: 'Robotics',  en: 'Robotics' },
-    games:    { de: 'Games',     en: 'Games' },
     tools:    { de: 'Tools',     en: 'Tools' },
     design:   { de: '3D-Design', en: '3D design' },
     archive:  { de: 'Archiv',    en: 'Archive' }
   };
-  var RAIL_GROUPS = ['robotics', 'games', 'tools', 'design'];
+  var RAIL_GROUPS = ['robotics', 'tools', 'design'];
 
   function esc(value) {
     return String(value == null ? '' : value)
@@ -280,7 +279,7 @@
     var list = big.filter(function (p) { return p.status === 'new'; })
       .concat(big.filter(function (p) { return p.status !== 'new'; }))
       .concat(inRail.filter(function (p) { return !p.featured; }));
-    /* data-order="tools,robotics,design,games": whole areas in this order */
+    /* data-order="tools,robotics,design": whole areas in this order */
     var order = (container.getAttribute('data-order') || '').split(',').filter(Boolean);
     if (!order.length) return list;
     return order.reduce(function (acc, group) {
@@ -317,7 +316,7 @@
           .map(function (p) { return indexRow(p, lang); }).join('');
         return;
       }
-      /* "area:games" → large cards of one group, "cards:design" → small cards of one group */
+      /* "area:tools" → large cards of one group, "cards:design" → small cards of one group */
       var parts = mode.split(':');
       if (parts.length === 2) {
         var inGroup = projects.filter(function (p) { return p.group === parts[1]; });

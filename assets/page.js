@@ -10,7 +10,7 @@
     playable: ['Playable', 'Spielbar'], new: ['New', 'Neu'], free: ['Freely available', 'Frei verfügbar'], testing: ['In testing', 'Im Test'],
     design: ['In design', 'In Gestaltung'], sketch: ['Sketch', 'Skizze'], open: ['Open', 'Offen'],
   }
-  const AREAS = [['tools', 'Tools', 'Werkzeuge', 'settings'], ['design', '3D design', '3D-Design', 'cube'], ['games', 'Games', 'Games', 'play'], ['robotics', 'Robotics', 'Robotik', 'robot']]
+  const AREAS = [['tools', 'Tools', 'Werkzeuge', 'settings'], ['design', '3D design', '3D-Design', 'cube'], ['robotics', 'Robotics', 'Robotik', 'robot']]
   const href = p => p.link || 'tools.html#project-' + p.id
   const out = h => /^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''
   window.OH = { STATUS, AREAS, esc, href, out }
