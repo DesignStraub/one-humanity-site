@@ -205,7 +205,9 @@
      "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo",
      "Medium"
     ]
-   ]
+   ],
+   "korrektur": "Zur Frage, ob Kuba die USA bedrohte: Laut den US-Sendern CNN und CBS steht in einem Bericht des Geheimdienstes CIA, dass Kubas Drohnen das US-Festland nicht erreichen konnten. Die Sender berufen sich auf Beamte, die nicht genannt werden wollen. Das meldet die tagesschau, den Bericht selbst kennen wir nicht.",
+   "korrektur_en": "On whether Cuba threatened the USA: according to the US broadcasters CNN and CBS, a report by the CIA intelligence service says Cuba’s drones could not have reached the US mainland. The broadcasters cite officials who do not want to be named. This is reported by the German news programme tagesschau; we have not seen the report itself."
   }
  ],
  "lichtblick": {
@@ -388,5 +390,6 @@
     "Nice for the break, but there are other pages for that."
    ]
   ]
- }
+ },
+ "geaendert": "2027-01-01T07:17:15+01:00"
 }

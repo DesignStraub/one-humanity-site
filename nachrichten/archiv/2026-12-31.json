@@ -103,7 +103,9 @@
      "https://www.deutschlandfunk.de/zweitaegige-waffenruhe-in-kraft-getreten-erneut-gefangene-ausgetauscht-100.html",
      "Medium"
     ]
-   ]
+   ],
+   "korrektur": "Der Austausch ist abgeschlossen: Auch am 31. Dezember kamen auf jeder Seite 350 Gefangene frei. Die Waffenruhe hält laut BBC weitgehend, aber nicht überall. Die Ukraine meldet drei Tote seit ihrem Beginn. Für den Angriff auf Lgow nennen die russischen Behörden jetzt 23 Tote statt 18.",
+   "korrektur_en": "The exchange is complete: on 31 December another 350 prisoners on each side were freed. The ceasefire is largely holding, the BBC reports, but not everywhere. Ukraine says three people have died since it began. For the attack on Lgov the Russian authorities now give 23 dead instead of 18."
   },
   {
    "id": "asyl-flughafen",
@@ -442,5 +444,6 @@
     "In France the parliament’s website was hacked. Nobody knows yet whether data is missing, so we won’t guess either."
    ]
   ]
- }
+ },
+ "geaendert": "2027-01-01T07:17:14+01:00"
 }

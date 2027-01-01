@@ -1,446 +1,512 @@
 {
- "datum": "2026-12-31",
+ "datum": "2027-01-01",
  "stand": "Meldungen bis 7 Uhr",
- "kurz": "In der Ukraine soll bis morgen Abend nicht geschossen werden, das ist heute das Wichtigste. In Deutschland endet um Mitternacht der Tankrabatt. Das neue Jahr kommt trotzdem, ganz ohne Antrag.",
+ "kurz": "Frohes neues Jahr! Ab heute kostet Schnaps in Deutschland mehr Steuer, Sekt aber nicht. Der Tankrabatt ist vorbei, und der Spritpreisdeckel kommt erst am 6. Januar.",
  "meldungen": [
   {
-   "id": "wetter-2026",
-   "thema": "Umwelt",
-   "titel": "Wetter 2026 in Deutschland: Hitzerekord mit 41,8 Grad, wenig Regen, viel Sonne",
-   "text": "Das Wetter hat sein Jahreszeugnis bekommen, geschrieben vom Deutschen Wetterdienst. Im Durchschnitt waren es 10,4 Grad. Das sind 2,2 Grad mehr als früher, also in den Jahren 1961 bis 1990. Am 27. Juni wurden in Möckern-Drewitz in Sachsen-Anhalt 41,8 Grad gemessen, so viel wie noch nie in Deutschland. Für alte und kranke Menschen ist solche Hitze lebensgefährlich. Geregnet hat es rund 14 Prozent zu wenig. Die Sonne dagegen hatte ihr Pensum für das ganze Jahr schon Ende August geschafft und machte einfach weiter. Streberin.",
-   "bild": "Eine große Sonne mit Sonnenbrille scheint auf ein riesiges, fast volles Thermometer, daneben steht der Spatz mit Sonnenhut und staunt",
-   "dich": "Heute musst du nichts tun. Für den nächsten Sommer hilft es, an heiße Tage zu denken: Wer in deiner Familie oder Nachbarschaft könnte dann Hilfe brauchen?",
+   "id": "rauchverbot-uk",
+   "thema": "Gesundheit",
+   "titel": "Rauchverbot nach Geburtstag: Briten ab Jahrgang 2009 bekommen nie mehr Zigaretten",
+   "text": "Wer am 1. Januar 2009 geboren ist, wird heute 18. Herzlichen Glückwunsch! In Großbritannien und Nordirland gibt es dazu ein ungewöhnliches Geschenk: Zigaretten darf man diesem Jahrgang trotzdem nicht verkaufen. Heute nicht, mit 40 nicht und mit 80 auch nicht. Das gilt für alle, die an diesem Tag oder später geboren sind. Wer einen Tag älter ist, darf weiter kaufen. In ein paar Jahrzehnten zeigt also womöglich eine Oma an der Kasse ihren Ausweis. Der Grund ist ernst: Am Rauchen sterben dort jedes Jahr ungefähr 75.000 Menschen.",
+   "bild": "Eine Geburtstagstorte mit der Zahl 18 steht auf einer Ladentheke, darüber hängt ein Schild mit einer durchgestrichenen Zigarette, der Spatz trägt einen Partyhut",
+   "dich": "In Deutschland ändert sich nichts, das Gesetz gilt nur im Vereinigten Königreich. Wer dort lebt oder hinreist: Auch Erwachsene dürfen für jemanden ab Jahrgang 2009 keinen Tabak kaufen.",
    "urteil": "Belegt",
    "check": [
-    "Die Zahlen kommen direkt vom Deutschen Wetterdienst und sind noch vorläufig, denn das Jahr ist erst heute Nacht zu Ende.",
-    "2026 gehört zu den zehn wärmsten Jahren seit 1881. Das wärmste war es nicht. In Baden-Württemberg wird es aber wohl ein Rekordjahr.",
-    "Nach einer Schätzung des Robert Koch-Instituts starben zwischen Anfang April und Ende August rund 16.300 Menschen durch Hitze. Diese Zahl nennt die tagesschau, die Schätzung selbst haben wir nicht gelesen."
+    "Die Regel steht so beim britischen Gesundheitsdienst NHS und bei der Regierung von Wales. Das Gesetz selbst ist seit dem 29. April 2026 fertig, der Verkaufsstopp gilt ab heute.",
+    "Verboten ist der Verkauf, nicht das Rauchen. E-Zigaretten sind von der Jahrgangsregel ausgenommen, man darf sie weiter ab 18 kaufen.",
+    "Bei den Todesfällen nennt der NHS rund 75.000 im Jahr, die Regierung rund 80.000. Solche Zahlen sind Schätzungen."
    ],
-   "frage": "Warum vergleicht man mit 1961 bis 1990 und nicht mit den letzten Jahren? Der Wetterdienst nimmt diese alte Zeit, um den Klimawandel über lange Zeit zu zeigen. Verglichen mit 1991 bis 2020 ist der Abstand kleiner, nämlich 1,1 Grad. Beides stimmt. Man muss nur dazusagen, womit man vergleicht.",
+   "frage": "Merkt man heute schon etwas davon? Kaum. Unter 18 war der Verkauf auch vorher verboten. Neu betroffen sind heute nur die, die genau jetzt 18 werden. Mit jedem Tag werden es mehr. Wie gut das klappt, hängt auch davon ab, ob Läden richtig kontrollieren und wie viel Tabak heimlich verkauft wird.",
    "quellen": [
     [
-     "Deutscher Wetterdienst",
-     "https://www.dwd.de/DE/presse/pressemitteilungen/DE/2026/20261230_deutschlandwetter_jahr2026_news.html",
+     "Britischer Gesundheitsdienst NHS",
+     "https://www.nhs.uk/better-health/quit-smoking/tobacco-vapes-act/",
      "Behörde"
     ],
     [
-     "tagesschau",
-     "https://www.tagesschau.de/inland/gesellschaft/wetterbilanz-2026-100.html",
-     "Medium"
+     "Regierung von Wales",
+     "https://www.gov.wales/smoke-free-generation-tobacco-and-vapes-act-2026",
+     "Behörde"
+    ],
+    [
+     "Britische Regierung",
+     "https://www.gov.uk/government/news/tobacco-and-vapes-bill-becomes-law",
+     "Behörde"
+    ],
+    [
+     "Bezirk North Northamptonshire",
+     "https://www.northnorthants.gov.uk/news/new-smokefree-generation-tobacco-law-takes-effect-1-january-2027",
+     "Behörde"
     ]
    ]
   },
   {
-   "id": "snapchat",
+   "id": "alkoholsteuer",
    "thema": "Alltag",
-   "titel": "Snapchat zahlt in den USA und muss Jugendliche nach 90 Minuten bremsen",
-   "text": "Snapchat ist eine App, mit der man Bilder verschickt, die gleich wieder verschwinden. 38 oberste Staatsanwälte aus den USA fanden: Die App ist so gebaut, dass Jugendliche nicht mehr davon loskommen. Jetzt hat sich die Firma Snap mit ihnen geeinigt. Sie zahlt mindestens 337 Millionen Dollar, vielleicht sogar 500 Millionen. Und sie muss umbauen: Für 13- bis 17-Jährige gibt es dort höchstens 90 Minuten am Tag, und während der Schulzeit brummt nichts mehr. Von Mitternacht bis sechs Uhr bleiben die Videos und Beiträge zu. Eine App, die Kinder ins Bett schickt: Eltern machen das seit Jahren, und ganz ohne Vertrag.",
-   "bild": "Ein großes Handy liegt mit Schlafmütze zugedeckt im Bett und schläft, daneben sitzt der Spatz fröhlich auf dem Nachttisch neben einem Wecker",
-   "dich": "In Deutschland ändert sich dadurch erst einmal nichts. Die Regeln gelten nur in den US-Staaten, die mitmachen. Zeitgrenzen kann man aber auch selbst einstellen, am Handy oder am Küchentisch.",
+   "titel": "Alkoholsteuer steigt ab heute: Schnaps wird teurer, Sekt und Wein kommen davon",
+   "text": "Ab heute nimmt der Staat 20 Prozent mehr Steuer auf Schnaps, Gin, Rum und Ähnliches. Bei einer normalen Flasche sind das rund 73 Cent, mit Mehrwertsteuer 87 Cent. Es ist die erste Erhöhung seit knapp 44 Jahren. Sekt sollte auch teurer werden, wurde aber kurz vor Schluss vom Haken gelassen, weil es den Winzern gerade schlecht geht. Auf Wein gibt es weiter gar keine eigene Steuer, und beim Bier bleibt alles gleich. Dem Körper ist es übrigens egal, in welcher Flasche der Alkohol wohnt. Ein bisschen Geld geht auch in die Vorbeugung gegen Sucht, aber höchstens eine Million Euro. Der Staat rechnet für 2027 mit 390 Millionen.",
+   "bild": "Eine Schnapsflasche trägt ein Preisschild mit einer 20, daneben steht eine Sektflasche mit Sonnenbrille und einem Schild mit einer Null, der Spatz schaut skeptisch",
+   "dich": "Kinder müssen nichts tun. Erwachsene zahlen für Schnaps wohl bald etwas mehr. Ob und wann der Preis im Laden steigt, entscheiden Hersteller und Händler.",
    "urteil": "Belegt",
    "check": [
-    "Die Regeln stehen so in den Mitteilungen der Justizminister von Washington und Connecticut. Snap hat bis zum 1. August 2027 Zeit, und Gerichte müssen noch zustimmen.",
-    "Snap selbst nennt rund 350 Millionen Dollar und 39 Beteiligte, die Justizminister nennen 337 Millionen und 38. Warum die Zahlen abweichen, konnten wir nicht sicher klären.",
-    "Eine Einigung ist kein Urteil. Ein Gericht hat also nicht entschieden, ob die Vorwürfe stimmen."
+    "Die neuen Steuersätze nennen der Gastgewerbeverband Dehoga NRW mit Verweis auf den Zoll und die Beratungsfirma PwC gleich: 1.564 statt 1.303 Euro je 100 Liter reinen Alkohol.",
+    "Die 73 Cent gelten für 0,7 Liter mit 40 Prozent Alkohol. Die erwarteten 390 Millionen Euro nennt ein Getränkehändler mit Verweis auf ein Papier des Bundestages, das wir nicht selbst gelesen haben.",
+    "Auch fertige Mischgetränke mit 10 bis unter 15 Prozent Alkohol kosten jetzt Alkopopsteuer. Der Satz dieser Steuer ist dafür gesunken."
    ],
-   "frage": "Warum 90 Minuten und nicht 60? Auf 60 sinkt die Grenze erst, wenn auch TikTok und YouTube ähnliche Regeln annehmen. So steht es in der Einigung. Meta, die Firma hinter Instagram, hatte im August zwei Stunden zugesagt und eine Stunde, falls andere mitziehen.",
+   "frage": "Trinken die Leute dadurch weniger? Das muss sich zeigen. Laut Gesundheitsministerium erhöhen schon kleine Mengen das Risiko für Krebs und Herzkrankheiten. Jeder dritte Erwachsene in Deutschland trinkt so viel, dass Folgen für die Gesundheit drohen, berichtet die tagesschau. Warum dann Sekt und Wein anders behandelt werden, hat mit den Winzern zu tun und nicht mit der Gesundheit.",
    "quellen": [
     [
-     "Justizminister von Washington",
-     "https://www.atg.wa.gov/news/news-releases/ag-brown-joins-bipartisan-national-settlement-snapchat-over-youth-safety",
+     "Dehoga NRW",
+     "https://www.dehoga-nrw.de/newsroom/aktuelles/details/alkoholsteuer2027",
+     "Verband"
+    ],
+    [
+     "PwC zum Haushaltsbegleitgesetz",
+     "https://blogs.pwc.de/de/steuern-und-recht/article/258487/haushaltsbegleitgesetz-2027-neue-regeln-fuer-alkohol-alkopop-und-zuckergetraenkesteuer/",
+     "Fachportal"
+    ],
+    [
+     "Bericht aus dem Finanzausschuss",
+     "https://www.bbh-fortbildungen.de/2026/12/30/gesetzgebung-finanzausschuss-stimmt-verbrauchsteuer-aenderungen-zu-hib/",
+     "Fachportal"
+    ],
+    [
+     "Conalco, Getränkehändler",
+     "https://magazin.conalco.de/alkoholsteuer-2027-was-die-erhoehung-um-20-fuer-spirituosen-sekt-wermut-bedeutet/",
+     "Fachportal"
+    ],
+    [
+     "tagesschau",
+     "https://www.tagesschau.de/inland/innenpolitik/bundesregierung-alkohol-praevention-100.html",
+     "Medium"
+    ]
+   ],
+   "sichtweisen": [
+    [
+     "CDU/CSU, Regierungspartei",
+     "Die Erhöhung sei hoch, aber die erste seit knapp 44 Jahren, und Deutschland liege damit in Europa im Mittelfeld. Die Winzer seien in einer schwierigen Lage, deshalb bleibe Sekt verschont."
+    ],
+    [
+     "Linda Heitmann, Grüne",
+     "Die Erhöhung sei im Grundsatz richtig. Bedenklich sei, dass Wein und Schaumwein ausgenommen sind, und gegen Alkoholwerbung müsse mehr passieren."
+    ],
+    [
+     "Martin Sichert, AfD",
+     "Die Partei lehnt höhere Steuern ab. Man solle über die Gefahren aufklären, den Menschen aber nicht vorschreiben, wie sie leben."
+    ]
+   ]
+  },
+  {
+   "id": "us-autos",
+   "thema": "Wirtschaft",
+   "titel": "USA verbieten Autos aus China und erhöhen den Zoll für Autos aus Kanada",
+   "text": "Die USA haben gleich zweimal die Garage abgeschlossen. Erstens dürfen dort bis mindestens 2042 keine Autos aus China mehr verkauft werden. Die gab es da allerdings sowieso kaum, weil der Zoll mehr als 100 Prozent beträgt. Das ist ein Vorhängeschloss an einer zugemauerten Tür. Zweitens steigt der Zoll auf Autos aus Kanada von 25 auf 35 Prozent. Zoll ist eine Extragebühr, wenn Waren über die Grenze kommen. Nur bauen die USA und Kanada ihre Autos zusammen, und manches Auto fährt dabei mehrmals über die Grenze, bevor es fertig ist. Präsident Trump sagt dazu, man werde sich wahrscheinlich einigen. Erst die Tür zuknallen, dann durchs Schlüsselloch verhandeln.",
+   "bild": "Ein kleines Auto steht vor einer zugemauerten Tür, an der zusätzlich ein großes Vorhängeschloss hängt, der Spatz sitzt skeptisch oben auf der Mauer",
+   "dich": "In Deutschland musst du nichts tun. Für Autos, die hier verkauft werden, gelten diese Regeln nicht.",
+   "urteil": "Belegt",
+   "check": [
+    "Den höheren Zoll für Kanada nennt das Weiße Haus selbst. Er beginnt erst innerhalb einer Woche, nachdem er im Amtsblatt steht. Ein festes Datum fanden wir nicht.",
+    "Viele kanadische Autos fallen unter ein Handelsabkommen. Bei ihnen wird der Zoll nur auf die Teile berechnet, die nicht aus den USA stammen.",
+    "Das China-Gesetz gilt auch für Autos aus Russland, dem Iran und Nordkorea. Dass es vor allem ein Zeichen ist, schreibt die BBC, weil die hohen Zölle den Markt schon vorher versperrt haben."
+   ],
+   "frage": "Geht es um Sicherheit oder um Geschäfte? Die Befürworter nennen beides. Moderne Autos sammeln Daten, und die sollen nicht nach China gelangen. Zugleich sollen US-Fabriken geschützt werden. Trump selbst sagte noch im September, chinesische Fabriken in den USA wären für ihn in Ordnung. Auch das verbietet das neue Gesetz.",
+   "quellen": [
+    [
+     "Weißes Haus zu Kanada",
+     "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-takes-action-to-bolster-the-american-automobile-sector-by-increasing-tariffs-on-canadian-passenger-vehicles-and-core-automobile-parts/",
      "Behörde"
     ],
     [
-     "Justizminister von Connecticut",
-     "https://portal.ct.gov/ag/press-releases/2026-press-releases/attorney-general-tong-announces-bipartisan-national-settlement-with-snapchat",
+     "China-Ausschuss des US-Repräsentantenhauses",
+     "https://chinaselectcommittee.house.gov/media/press-releases/president-trump-drives-american-national-security-forward-signs-ban-on-chinese-vehicles",
+     "Originalquelle"
+    ],
+    [
+     "BBC zum China-Verbot",
+     "https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o",
+     "Medium"
+    ],
+    [
+     "BBC zu Kanada",
+     "https://www.bbc.co.uk/news/articles/cxr556j571y1o",
+     "Medium"
+    ],
+    [
+     "tagesschau",
+     "https://www.tagesschau.de/wirtschaft/weltwirtschaft/usa-kanada-zoelle-autos-100.html",
+     "Medium"
+    ]
+   ],
+   "sichtweisen": [
+    [
+     "US-Regierung und Abgeordnete",
+     "Autos aus China gefährdeten Daten und Arbeitsplätze, und Kanada habe die USA mit eigenen Gegenzöllen unfair behandelt."
+    ],
+    [
+     "Chinas Außenministerium",
+     "Die USA dehnten den Begriff der nationalen Sicherheit zu weit. Das Verbot schade den Kunden in Amerika und helfe der Industrie nicht."
+    ],
+    [
+     "Kanadas Premierminister Mark Carney",
+     "Die Zölle seien ungerechtfertigt und verstießen gegen das gemeinsame Handelsabkommen. Sie schadeten den Autofabriken in allen drei Ländern Nordamerikas."
+    ]
+   ]
+  },
+  {
+   "id": "unifil",
+   "thema": "Welt",
+   "titel": "Libanon: Nach fast 49 Jahren endet der Auftrag der UN-Friedenstruppe Unifil",
+   "text": "Im Süden des Libanon passen seit 1978 Soldaten der Vereinten Nationen auf. Die Vereinten Nationen sind ein Bund fast aller Länder der Welt. Die Soldaten sollten beobachten, vermitteln und den Menschen dort helfen. Seit heute ist dieser Auftrag zu Ende, und rund 7.500 Soldaten gehen im Lauf des Jahres nach Hause. Frieden gibt es dort aber noch nicht. Seit März sind im Libanon nach Angaben der Behörden mehr als 4.300 Menschen durch israelische Angriffe gestorben. Auch sieben Soldaten der Friedenstruppe kamen seitdem ums Leben. Wer künftig aufpasst, soll bis Ende März entschieden werden.",
+   "bild": "Ein Helm liegt auf einer gepackten Reisetasche am Meer, die Sonne steht tief über dem Wasser, der Spatz sitzt still daneben",
+   "dich": "Du musst nichts tun. Vielleicht kennst du jemanden mit Familie im Libanon. Dann ist es schön, einfach mal zu fragen, wie es geht.",
+   "urteil": "Belegt",
+   "check": [
+    "Das Ende und die Regeln für den Abzug stehen in zwei Beschlüssen des UN-Sicherheitsrats, Nummer 2790 und 2844. Unifil beschreibt sie auf der eigenen Seite.",
+    "Einige Aufgaben laufen während des Abzugs weiter, zum Beispiel das Räumen von Minen. Der Abzug soll bis Ende 2027 fertig sein.",
+    "Die Zahl der Toten kommt von libanesischen Behörden. Wir kennen sie aus einem Bericht der türkischen Agentur Anadolu und konnten sie nicht unabhängig prüfen."
+   ],
+   "frage": "Hat die Friedenstruppe etwas gebracht? Darüber wird gestritten. Den Krieg konnte sie nicht verhindern. Sie hat aber Verstöße gemeldet, zwischen den Armeen vermittelt und Hilfslieferungen möglich gemacht. Auch die deutsche Marine war 20 Jahre lang dabei und hat die libanesische Marine ausgebildet. Die EU plant laut taz eine neue, viel kleinere Mission mit 150 Fachleuten.",
+   "quellen": [
+    [
+     "Unifil zum UN-Beschluss 2844",
+     "https://unifil.unmissions.org/en/node/138081",
+     "Originalquelle"
+    ],
+    [
+     "Bundeswehr",
+     "https://www.bundeswehr.de/de/auftrag/einsaetze/missionen/mittelmeer-unifil-irini-sea-guardian/die-bundeswehr-im-libanon/unifil-rueckblick-20-jahre-6184396",
      "Behörde"
     ],
     [
-     "BBC",
-     "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo",
+     "taz",
+     "https://taz.de/Unifil-Mission-im-Libanon-endet-Wie-geht-es-weiter-Die-wichtigsten-Fragen-und-Antworten/!6241719/",
      "Medium"
     ],
     [
-     "tagesschau",
-     "https://www.tagesschau.de/wirtschaft/unternehmen/snap-vergleich-100.html",
+     "Anadolu",
+     "https://aa.com.tr/en/middle-east/factbox-unifil-mandate-ends-after-48-years-in-lebanon-as-yearlong-withdrawal-set-to-begin/4176683",
      "Medium"
+    ],
+    [
+     "The Defense Post",
+     "https://thedefensepost.com/2026/12/19/un-security-council-sets-terms-for-peacekeepers-withdrawal-from-lebanon/",
+     "Fachportal"
     ]
-   ]
-  },
-  {
-   "id": "waffenruhe",
-   "thema": "Europa",
-   "schwer": true,
-   "titel": "Ukraine und Russland: Zwei Tage Waffenruhe, und die ersten Gefangenen sind frei",
-   "text": "In der Ukraine ist seit fast fünf Jahren Krieg, weil Russland das Land angegriffen hat. Seit gestern Abend soll dort zwei Tage lang nicht geschossen werden. Das nennt man Waffenruhe. Sie soll bis morgen Abend dauern. Gestern durften auch gefangene Soldaten nach Hause, 350 auf jeder Seite. Heute sollen noch einmal so viele freikommen. Kurz vor der Pause gab es aber noch schwere Angriffe. In der russischen Stadt Lgow starben dabei nach Angaben der Behörden 18 Menschen, und in der Gegend um Kiew starb mindestens ein Mensch.",
-   "bild": "Ein kleines Haus mit einem hellen Fenster steht nachts unter dem Mond, leise fällt Schnee, der Spatz sitzt still davor",
-   "dich": "Du musst nichts tun. Manche Menschen, die einen Krieg erlebt haben, erschrecken an Silvester bei lautem Knallen besonders. Es ist nett, daran zu denken.",
-   "urteil": "Teilweise offen",
-   "check": [
-    "Den Beginn der Waffenruhe und den ersten Teil des Austauschs melden tagesschau, BBC und Al Jazeera übereinstimmend. Ob die Ruhe hält, war bis sieben Uhr nicht bekannt.",
-    "Die Zahlen zu den Toten kommen von den Behörden der jeweils betroffenen Seite. Unabhängig prüfen konnten wir sie nicht.",
-    "Um den 7. Januar sollen noch einmal je 500 Gefangene freikommen. Das sagt die Ukraine, Russland hatte es laut Al Jazeera noch nicht bestätigt."
    ],
-   "frage": "Bringt so eine kurze Pause etwas? An Weihnachten gab es weniger Angriffe, vor allem weit weg von der Front, aber auch viele Verstöße. Das berichtet die tagesschau. Die BBC sprach mit Menschen in Kiew, die sich über die Ruhe freuen und trotzdem zweifeln, weil danach wieder angegriffen wurde. Über einen echten Frieden soll im Januar weiter gesprochen werden.",
-   "quellen": [
-    [
-     "tagesschau",
-     "https://www.tagesschau.de/ausland/europa/ukraine-waffenruhe-156.html",
-     "Medium"
-    ],
-    [
-     "BBC",
-     "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo",
-     "Medium"
-    ],
-    [
-     "Al Jazeera",
-     "https://www.aljazeera.com/news/2026/12/30/russian-attacks-on-ukraine-kill-at-least-one-trap-miners-underground",
-     "Medium"
-    ],
-    [
-     "Deutschlandfunk",
-     "https://www.deutschlandfunk.de/zweitaegige-waffenruhe-in-kraft-getreten-erneut-gefangene-ausgetauscht-100.html",
-     "Medium"
-    ]
-   ]
-  },
-  {
-   "id": "asyl-flughafen",
-   "thema": "Politik",
-   "titel": "Asyl am Flughafen: Verfassungsgericht rügt Richter, die zu ungenau geprüft haben",
-   "text": "Wer in einem anderen Land Schutz sucht, kann Asyl beantragen. An Flughäfen gibt es dafür seit Juni ein neues Schnellverfahren. Zwei Frauen saßen deshalb monatelang im Frankfurter Flughafen fest. Das Amt lehnte ihre Anträge ab, und ein Gericht in Frankfurt sagte: Passt schon. Das Bundesverfassungsgericht hat jetzt gesagt: Passt nicht. Die Richter hätten viel genauer prüfen und ihre Gründe besser aufschreiben müssen. Jedes Schulkind kennt das: Ergebnis hingeschrieben, Rechenweg fehlt.",
-   "bild": "Ein großes Arbeitsblatt mit einem leeren Kasten und einem Fragezeichen, der Spatz steht mit skeptischem Blick daneben, an ihm lehnt ein riesiger Bleistift",
-   "dich": "Die meisten müssen nichts tun. Wer selbst in so einem Verfahren steckt, kann bei einer Asylberatungsstelle oder einer Anwältin nachfragen, was die Entscheidung bedeutet.",
-   "urteil": "Belegt",
-   "check": [
-    "Verletzt wurde laut Gericht das Grundrecht auf wirksamen Rechtsschutz. Das heißt: Ein Gericht muss wirklich selbst nachprüfen, was ein Amt entschieden hat. Die Entscheidung war einstimmig.",
-    "Ob die Frauen Asyl bekommen, hat das Verfassungsgericht nicht entschieden. Einreisen durften sie schon im November.",
-    "Umstritten ist, woher sie kommen. Sie selbst sagen: aus Somalia. Das Bundesamt geht inzwischen von Äthiopien aus. Beide waren mit gefälschten Pässen gereist."
-   ],
-   "frage": "Ist das Schnellverfahren damit verboten? Nein. Das Gericht hat nicht die neuen EU-Regeln gekippt, sondern gesagt, wie genau deutsche Gerichte dabei prüfen müssen. Nach Einschätzung des Fachportals LTO sind es die ersten ausführlich begründeten Beschlüsse des Gerichts dazu.",
    "sichtweisen": [
     [
-     "Bundesamt für Migration und Flüchtlinge",
-     "Die Ablehnung sei richtig gewesen. Die Voraussetzungen für das Schnellverfahren hätten vorgelegen, und über die Staatsangehörigkeit sei getäuscht worden."
+     "Vertreter des Libanon bei der UN",
+     "Das Land wünscht sich, dass vorübergehend weiter eine internationale Truppe bleibt, am liebsten von den Vereinten Nationen. Eine Lücke müsse vermieden werden."
     ],
     [
-     "Organisation Pro Asyl",
-     "Die Entscheidung stärke den Schutz von Menschen, die Asyl suchen. Somalia habe bestätigt, dass die Frauen Somalierinnen sind."
+     "Israel und die USA",
+     "Die Mission habe ihre Aufgabe verfehlt, weil sie die Miliz Hisbollah nicht daran gehindert habe, Waffen anzuhäufen."
     ]
    ],
-   "quellen": [
-    [
-     "Bundesverfassungsgericht, Mitteilung",
-     "https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2026/bvg26-085.html",
-     "Originalquelle"
-    ],
-    [
-     "Bundesverfassungsgericht, Beschluss",
-     "https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/2026/12/rk20261221_2bvr178826.html",
-     "Originalquelle"
-    ],
-    [
-     "Legal Tribune Online",
-     "https://www.lto.de/recht/hintergruende/h/bverfg-2bvr173526-frauen-somalia-flughafen-verfahren-ablehnung-asyl-zu-duenn-begruendet",
-     "Fachportal"
-    ],
-    [
-     "tagesschau",
-     "https://www.tagesschau.de/inland/bundesverfassungsgericht-asylverfahren-flughafen-100.html",
-     "Medium"
-    ]
-   ]
+   "schwer": true
   },
   {
-   "id": "bauamnestie",
-   "thema": "Europa",
-   "titel": "Italien: Schweigt das Rathaus, gilt das schwarz gebaute Haus oft als erlaubt",
-   "text": "In Italien haben viele Menschen Häuser gebaut, ohne vorher zu fragen. Dreimal sagte der Staat hinterher: Stellt einen Antrag, zahlt etwas, dann ist es gut. Das war 1985, 1994 und 2003. Seitdem liegen die Anträge in den Rathäusern, ungefähr 4,2 Millionen sind noch offen. Das neue Gesetz sagt: Wer bis Ende 2027 noch einmal Bescheid gibt und noch einmal zahlt, bekommt in ein bis zwei Jahren Antwort. Kommt keine, heißt das meistens Ja. In Neapel sind sieben Leute für mehr als 42.000 alte Anträge da. Das macht 6.000 für jeden, also viel Spaß beim Neinsagen.",
-   "bild": "Ein schiefer, sehr hoher Stapel Akten mit Spinnweben ragt neben einem kleinen Haus auf, der Spatz steht davor und staunt nach oben",
-   "dich": "Du musst nichts tun. Wer selbst ein Haus in Italien hat oder kaufen will, sollte dort fragen, ob noch ein alter Antrag offen ist.",
+   "id": "tonga-duerre",
+   "thema": "Umwelt",
+   "titel": "Dürre in Tonga: Das Wasser wird knapp, und das Feuerwerk musste um zehn ins Bett",
+   "text": "Tonga ist ein Königreich aus vielen kleinen Inseln im Pazifik. Rundherum ist nichts als Wasser, nur leider salziges. Zum Trinken brauchen die Menschen Regen, und der fehlt seit Monaten. Seit dem 19. November gilt deshalb der Notstand. Mehr als 1,7 Millionen Liter Trinkwasser wurden schon verteilt, das meiste davon aus Meerwasser, dem man das Salz weggenommen hat. Weil alles so trocken ist, durfte man Silvester nur von 18 bis 22 Uhr Raketen zünden, und nur an offenen Plätzen wie am Ufer oder auf Rugbyfeldern. Um Mitternacht war also offiziell Ruhe. Schuld ist vor allem El Niño. So heißt es, wenn das Meer im Pazifik ungewöhnlich warm wird und das Wetter durcheinanderbringt.",
+   "bild": "Ein großer Wassertank ist fast leer, aus dem Hahn fällt ein einziger Tropfen in einen Eimer, der Spatz staunt unter einer heißen Sonne",
+   "dich": "Du musst nichts tun. Falls du dich heute über Regen ärgerst: In Tonga würden sie ihn sofort nehmen.",
    "urteil": "Belegt",
    "check": [
-    "Den Gesetzestext gibt das italienische Fachportal BibLus wieder. Der Senat hat am 29. Dezember endgültig zugestimmt, am 1. Januar soll das Gesetz in Kraft treten.",
-    "Die 4,2 Millionen sind eine Schätzung eines privaten Studienzentrums, keine amtliche Zählung.",
-    "Die tagesschau nennt eine neue Gebühr von rund 2.000 Euro. Im Gesetz steht kein fester Betrag, sondern ein Anteil von dem, was man damals zahlen musste."
+    "Den Notstand und die Feuerwerksregeln melden mehrere Medien aus Tonga. Der Notstand wurde am 17. Dezember bis zum 14. Januar verlängert.",
+    "Anfang Dezember war Feuerwerk dort sogar ganz verboten. Seit dem 17. Dezember gelten die neuen, etwas lockereren Regeln.",
+    "Die Wassermenge stammt von Tongas Katastrophenschutz. Ob sich an Silvester alle an die Regeln gehalten haben, wissen wir nicht."
    ],
-   "frage": "Werden so auch Häuser erlaubt, die an gefährlichen Stellen stehen? Das stille Ja gilt nicht überall. Ausgenommen sind zum Beispiel Orte mit strengem Bauverbot und bestimmte Schutzgebiete bei Hochwasser- oder Erdrutschgefahr. Offen bleibt, wer das bei so vielen Anträgen prüft. Mehr Personal sieht das Gesetz laut tagesschau nicht vor.",
-   "sichtweisen": [
-    [
-     "Ministerpräsidentin Giorgia Meloni",
-     "Familien warteten seit 40 Jahren auf Antwort. Ohne sie könnten sie ihr Haus nicht verkaufen, nicht ordentlich vererben und keinen Kredit bekommen."
-    ],
-    [
-     "Oppositionsführerin Elly Schlein",
-     "Das Gesetz ermuntere dazu, Bauregeln nicht zu beachten. Es sei unfair gegenüber allen, die sich immer daran gehalten haben."
-    ]
-   ],
+   "frage": "Sind 1,7 Millionen Liter viel? Das klingt riesig, ist aber weniger, als in ein olympisches Schwimmbecken passt, nämlich etwa 2,5 Millionen Liter. Es ist also Hilfe für die nötigsten Dinge und kein Ersatz für Regen. Die Weltwetterorganisation erwartet, dass El Niño im Januar am stärksten ist und danach langsam schwächer wird. Die Folgen dauern wohl noch länger.",
    "quellen": [
     [
-     "Gesetzestext bei BibLus",
-     "https://biblus.acca.it/condono-edilizio-le-ultime-novita/",
-     "Fachportal"
+     "Talanoa ʻo Tonga zu den Feuerwerksregeln",
+     "https://talanoaotonga.to/police-deploy-more-than-300-officers-for-christmas-and-new-year-operation-as-drought-raises-holiday-fire-risks/",
+     "Medium"
     ],
     [
-     "Ingenio zur Abstimmung im Senat",
-     "https://www.ingenio-web.it/articoli/legge-di-bilancio-2027-si-definitivo-del-senato-cosa-succede-adesso-per-bonus-edilizi-e-condono/",
-     "Fachportal"
+     "Talanoa ʻo Tonga zum Notstand",
+     "https://talanoaotonga.to/drought-state-of-emergency-renewed-until-january/",
+     "Medium"
     ],
     [
-     "tagesschau",
-     "https://www.tagesschau.de/ausland/europa/italien-meloni-bauamnestie-100.html",
+     "Matangi Tonga",
+     "https://matangitonga.to/2026/12/04/national-water-restrictions-begin",
+     "Medium"
+    ],
+    [
+     "Pacific Media Network",
+     "https://pmn.co.nz/read/environment/pacific-braces-for-peak-el-nino-as-drought-response-runs-to-2027",
      "Medium"
     ]
    ]
   },
   {
-   "id": "weltbevoelkerung",
+   "id": "brecht-pu",
    "thema": "Wissen",
-   "titel": "Weltbevölkerung: 8,34 Milliarden Menschen, aber die Rechnung geht nicht ganz auf",
-   "text": "Zum Jahreswechsel verrät eine Stiftung aus Hannover, wie viele Menschen es auf der Erde gibt. Diesmal sind es rund 8,34 Milliarden. Vor einem Jahr nannte sie 8,23 Milliarden. Das wären ungefähr 110 Millionen mehr. Im Jahr davor kamen nur 73 Millionen dazu. Trotzdem schreibt die Stiftung: Das Wachstum wird langsamer. In Mathe gäbe es dafür ein freundliches Fragezeichen am Rand. Und mehrere Medien haben die Zahl einfach abgeschrieben, was bekanntlich auch keine Punkte bringt.",
-   "bild": "Eine große Weltkugel sitzt auf einer Küchenwaage, die ein Fragezeichen anzeigt, der Spatz schaut skeptisch zu",
-   "dich": "Du musst nichts tun. Du bist auf jeden Fall mitgezählt, auch wenn niemand bei dir geklingelt hat.",
-   "urteil": "Teilweise offen",
+   "titel": "Urheberrecht: Bertolt Brecht ist ab heute frei, und der englische Pu der Bär auch",
+   "text": "Wer eine Geschichte schreibt, darf bestimmen, wer sie abdruckt. Das nennt man Urheberrecht, und in Deutschland gilt es noch 70 Jahre nach dem Tod. Der Dichter Bertolt Brecht starb 1956. Der Erfinder von Pu dem Bären, A. A. Milne, auch. Seit Mitternacht gehören ihre Texte deshalb allen. Fast jedenfalls. Die Dreigroschenoper bleibt bis Ende 2043 geschützt, weil Elisabeth Hauptmann mitgeschrieben hat. Und Pu ist nur auf Englisch frei: Die deutsche Übersetzung von Harry Rowohlt ist bis Ende 2085 geschützt, die berühmten Zeichnungen bis Ende 2046. Der Bär darf also raus, aber ohne Bilder und ohne Deutsch. Ein Bär von sehr wenig Verstand würde da aussteigen, und das völlig zu Recht.",
+   "bild": "Ein aufgeschlagenes Buch mit Flügeln fliegt aus einem offenen Vogelkäfig, der Spatz freut sich",
+   "dich": "Du darfst jetzt Brechts eigene Gedichte abschreiben, aufführen und ins Internet stellen. Bei Theaterstücken, Liedern und Übersetzungen können noch andere Rechte gelten, da sollten Erwachsene vorher nachsehen.",
+   "urteil": "Belegt",
    "check": [
-    "Beide Zahlen stehen in den Mitteilungen der Stiftung. Den Unterschied von etwa 110 Millionen haben wir selbst ausgerechnet. Eine Erklärung dafür haben wir nicht gefunden.",
-    "Das US-Institut PRB, auf dessen Daten sich die Stiftung teilweise stützt, nennt für 2026 nur 8,24 Milliarden. Es warnt auch davor, seine Tabellen aus verschiedenen Jahren einfach zu vergleichen.",
-    "Vermutlich wurde anders gerechnet als im Vorjahr. Sicher wissen wir das nicht."
+    "Die 70 Jahre stehen im Urheberrechtsgesetz. Gezählt wird ab dem Ende des Todesjahres, deshalb passiert so etwas immer an Neujahr.",
+    "Die Ausnahmen für einzelne Brecht-Stücke kommen vom Suhrkamp Verlag. Er verdient an den Rechten und hat also ein eigenes Interesse. Bei Werken mit mehreren Autoren zählt aber auch im Gesetz, wer am längsten gelebt hat.",
+    "Die Fristen für die deutsche Pu-Ausgabe hat das Portal Dr. Web aus den Todesjahren berechnet: Rowohlt starb 2015, der Zeichner Shepard 1976."
    ],
-   "frage": "Weiß überhaupt jemand die genaue Zahl? Nein. Es sind immer Schätzungen aus Volkszählungen, Geburten und Todesfällen, und in manchen Ländern sind die Daten alt. Das US-Statistikamt kam für Juli 2026 auf 8,2 Milliarden. Die Richtung ist bei allen gleich: Es werden noch viele Jahre lang mehr Menschen.",
+   "frage": "Gilt das überall? Nein, jedes Land hat eigene Regeln. In Spanien bleiben Brechts Werke laut Verlag noch mindestens bis Ende 2036 geschützt. Auch in Deutschland kommt es auf die Ausgabe an: Ein neues Vorwort oder neue Anmerkungen können eigene Rechte haben.",
    "quellen": [
     [
-     "Deutsche Stiftung Weltbevölkerung, 2026",
-     "https://www.dsw.org/press/zum-jahreswechsel-2026-27-leben-834-milliarden-menschen-auf-der-welt/",
+     "Urheberrechtsgesetz, Paragraf 64",
+     "https://www.gesetze-im-internet.de/urhg/__64.html",
      "Originalquelle"
     ],
     [
-     "Deutsche Stiftung Weltbevölkerung, 2025",
-     "https://www.dsw.org/press/823-milliarden-menschenrechte-unter-druck/",
+     "Suhrkamp Verlag",
+     "https://www.suhrkamp.de/nachricht/informationen-zur-urheberrechtlichen-schutzfrist-der-theaterstuecke-von-bertolt-brecht-b-4974",
      "Originalquelle"
     ],
     [
-     "Population Reference Bureau",
-     "https://www.prb.org/app/uploads/2026/10/10.20.26_PRB_World-Population-Data-Sheet_Key-Findings-Brief.pdf",
-     "Wissenschaft"
+     "Dr. Web",
+     "https://www.drweb.de/brecht-gemeinfrei-2027-dreigroschenoper/",
+     "Fachportal"
     ],
     [
-     "US-Statistikamt",
-     "https://www.census.gov/newsroom/stories/world-population-day.html",
-     "Behörde"
-    ],
-    [
-     "dpa bei web.de",
-     "https://web.de/magazine/wissen/psychologie/weltbevoelkerung-waechst-834-milliarden-menschen-43099444",
+     "evangelisch.de zu 100 Jahren Pu",
+     "https://www.evangelisch.de/inhalte/259933/12-10-2026/tollpatschiger-kult-bar-feiert-geburtstag",
      "Medium"
     ]
    ]
   }
  ],
  "lichtblick": {
-  "titel": "Zum ersten Mal mehr als 100 Milliarden Kilowattstunden Solarstrom",
-  "text": "In Deutschland haben Solaranlagen 2026 so viel Strom gemacht wie noch nie: mehr als 100 Milliarden Kilowattstunden. Im Jahr davor waren es 90 Milliarden, vor 20 Jahren gerade einmal 2,2 Milliarden. Gemeldet hat das der Verband der Solarfirmen, der sich darüber natürlich freut, gemessen wird es aber auch von einem Fraunhofer-Institut.",
+  "titel": "Bhutan hat die Malaria besiegt",
+  "text": "Malaria ist eine gefährliche Krankheit, die durch Mücken übertragen wird. Das kleine Land Bhutan im Himalaya hatte 1994 noch fast 40.000 Fälle, seit Ende 2021 hat sich dort niemand mehr angesteckt. Mitte Dezember hat die Weltgesundheitsorganisation das offiziell bestätigt, nach rund 60 Jahren Arbeit.",
   "quellen": [
    [
-    "Deutschlandfunk",
-    "https://www.deutschlandfunk.de/solarbranche-zieht-rekordbilanz-fuer-2026-bei-stromerzeugung-102.html",
-    "Medium"
+    "Weltgesundheitsorganisation",
+    "https://www.who.int/news/item/16-12-2026-bhutan-certified-malaria-free-by-who",
+    "Originalquelle"
    ],
    [
-    "ElektroWirtschaft zu den Fraunhofer-Daten",
-    "https://www.elektrowirtschaft.de/historischer-solarstrom-rekord/",
-    "Fachportal"
+    "Gesundheitsministerium von Bhutan",
+    "https://moh.gov.bt/events/bhutan-achieves-who-certification-of-malaria-elimination/",
+    "Behörde"
    ]
   ]
  },
  "korrekturen": [
   {
-   "datum": "2026-12-30",
-   "id": "austausch",
-   "text": "Der Austausch hat begonnen: Am 30. Dezember kamen auf jeder Seite 350 Gefangene frei, die übrigen sollen heute folgen. Die Waffenruhe begann schon am Abend des 30. Dezember und nicht erst an Silvester, wie wir geschrieben hatten.",
-   "en": "The exchange has begun: on 30 December 350 prisoners on each side were freed, and the rest are due to follow today. The ceasefire began on the evening of 30 December, not on New Year’s Eve as we had written."
+   "datum": "2026-12-31",
+   "id": "waffenruhe",
+   "text": "Der Austausch ist abgeschlossen: Auch am 31. Dezember kamen auf jeder Seite 350 Gefangene frei. Die Waffenruhe hält laut BBC weitgehend, aber nicht überall. Die Ukraine meldet drei Tote seit ihrem Beginn. Für den Angriff auf Lgow nennen die russischen Behörden jetzt 23 Tote statt 18.",
+   "en": "The exchange is complete: on 31 December another 350 prisoners on each side were freed. The ceasefire is largely holding, the BBC reports, but not everywhere. Ukraine says three people have died since it began. For the attack on Lgov the Russian authorities now give 23 dead instead of 18."
   },
   {
-   "datum": "2026-12-30",
-   "id": "kuba-uno",
-   "text": "Kubas Regierung hat Trumps Aussage über Gespräche inzwischen widersprochen. Laut Vize-Außenminister Fernández de Cossío gibt es keine Verhandlungen, sondern nur eine Kommunikation wie schon immer, berichtet der Deutschlandfunk.",
-   "en": "Cuba’s government has since contradicted Trump’s statement about talks. According to deputy foreign minister Fernández de Cossío there are no negotiations, only communication as there has always been, the German radio station Deutschlandfunk reports."
+   "datum": "2026-12-29",
+   "id": "kuba",
+   "text": "Zur Frage, ob Kuba die USA bedrohte: Laut den US-Sendern CNN und CBS steht in einem Bericht des Geheimdienstes CIA, dass Kubas Drohnen das US-Festland nicht erreichen konnten. Die Sender berufen sich auf Beamte, die nicht genannt werden wollen. Das meldet die tagesschau, den Bericht selbst kennen wir nicht.",
+   "en": "On whether Cuba threatened the USA: according to the US broadcasters CNN and CBS, a report by the CIA intelligence service says Cuba’s drones could not have reached the US mainland. The broadcasters cite officials who do not want to be named. This is reported by the German news programme tagesschau; we have not seen the report itself."
   }
  ],
  "weggelassen": [
   [
-   "Verdacht",
-   "Beim eingestürzten Haus in Leverkusen gibt es acht Tote und einen Verdächtigen. Ob der Verdacht stimmt, klärt ein Gericht und nicht wir."
+   "Schlimme Unglücke",
+   "In Kaschmir hat eine Lawine ein Dorf verschüttet, und in der Türkei ist ein Reisebus verunglückt. Viele Menschen sind gestorben. Das ist sehr traurig, aber noch ist zu wenig geklärt, um es gut zu erklären."
   ],
   [
-   "Reden, die jedes Jahr kommen",
-   "Der Bundeskanzler wünscht sich zu Neujahr Geduld und Zuversicht. Das darf er. Neu ist es nicht."
+   "Gute Vorsätze von Chefs",
+   "Der Kanzler ruft zu Zusammenhalt auf, der Papst zu einem neuen Blickwinkel. Das klingt gut. Wir schauen im Dezember nach, was daraus geworden ist."
   ],
   [
-   "Heimliche Aufnahmen",
-   "Chefs von Gucci und Meta haben schlecht über Menschen geredet, und jemand hat die Aufnahmen verbreitet. Peinlich, aber für dich ändert sich nichts."
+   "Wer heute wo Chef wird",
+   "Litauen leitet jetzt ein halbes Jahr lang die Treffen der EU-Länder. Das geht reihum wie der Tafeldienst. Spannend wird es, wenn etwas beschlossen wird."
   ],
   [
-   "Rätsel mit Computern",
-   "In Frankreich wurde die Internetseite des Parlaments gehackt. Ob Daten weg sind, weiß noch niemand, also raten wir auch nicht."
+   "Streit um ein Konzert",
+   "Einige Sender zeigen das Neujahrskonzert aus Wien nicht, weil ein Russe dirigiert. Darüber kann man lange reden. Für dich ändert es nur das Fernsehprogramm."
   ]
  ],
  "en": {
   "stand": "News up to 7 a.m.",
-  "kurz": "In Ukraine there is supposed to be no shooting until tomorrow evening, and that is the most important thing today. In Germany the fuel discount ends at midnight. The new year is coming anyway, no application needed.",
-  "meldungen": {
-   "wetter-2026": {
-    "titel": "Germany’s weather in 2026: record heat of 41.8 degrees, little rain, lots of sun",
-    "text": "The weather in Germany has been given its end-of-year report, written by the German Weather Service. The average was 10.4 degrees Celsius. That is 2.2 degrees more than in the old days, meaning the years 1961 to 1990. On 27 June, 41.8 degrees were measured in Möckern-Drewitz in the state of Saxony-Anhalt, more than ever before in Germany. For old and ill people, heat like that is life-threatening. There was about 14 per cent too little rain. The sun, on the other hand, had finished its work for the whole year by the end of August and simply carried on. Teacher’s pet.",
-    "bild": "A big sun wearing sunglasses shines on a giant, almost full thermometer, next to it stands the amazed sparrow in a sun hat",
-    "dich": "You don’t have to do anything today. For next summer it helps to think about hot days: who in your family or neighbourhood might need help then?",
-    "check": [
-     "The figures come straight from the German Weather Service and are still provisional, because the year only ends tonight.",
-     "2026 is one of the ten warmest years in Germany since 1881. It was not the warmest. In the state of Baden-Württemberg, though, it will probably be a record year.",
-     "According to an estimate by the Robert Koch Institute, Germany’s public health institute, around 16,300 people died because of heat between early April and late August. That figure is reported by tagesschau; we have not read the estimate itself."
-    ],
-    "frage": "Why compare with 1961 to 1990 and not with recent years? The weather service uses that older period to show climate change over a long time. Compared with 1991 to 2020 the gap is smaller, at 1.1 degrees. Both are correct. You just have to say what you are comparing with.",
-    "quellen": [
-     "German Weather Service",
-     "tagesschau"
-    ]
-   },
-   "snapchat": {
-    "titel": "Snapchat pays up in the USA and must stop teenagers after 90 minutes",
-    "text": "Snapchat is an app for sending pictures that vanish again straight away. 38 attorneys general, the top state lawyers in the USA, said: the app is built so that teenagers can’t get away from it. Now the company Snap has reached a deal with them. It will pay at least 337 million dollars, perhaps even 500 million. And it has to rebuild: 13- to 17-year-olds there get 90 minutes a day at most, and nothing buzzes during school hours any more. From midnight to six in the morning the videos and posts stay shut. An app that sends children to bed: parents have been doing that for years, and without any contract.",
-    "bild": "A big phone in a nightcap lies tucked up asleep in bed, next to it the sparrow sits happily on the bedside table beside an alarm clock",
-    "dich": "Outside the USA nothing changes for now. The rules only apply in the US states that are taking part. But you can set time limits yourself, on the phone or at the kitchen table.",
-    "check": [
-     "The rules are set out like this in the statements by the attorneys general of Washington state and Connecticut. Snap has until 1 August 2027, and courts still have to agree.",
-     "Snap itself speaks of around 350 million dollars and 39 participants, the attorneys general of 337 million and 38. We could not establish for certain why the figures differ.",
-     "A settlement is not a verdict. So no court has decided whether the accusations are true."
-    ],
-    "frage": "Why 90 minutes and not 60? The limit only drops to 60 if TikTok and YouTube accept similar rules too. That is part of the deal. Meta, the company behind Instagram, agreed to two hours in August, and to one hour if others join in.",
-    "quellen": [
-     "Attorney General of Washington state",
-     "Attorney General of Connecticut",
-     "BBC",
-     "tagesschau"
-    ]
-   },
-   "waffenruhe": {
-    "titel": "Ukraine and Russia: a two-day ceasefire, and the first prisoners are free",
-    "text": "There has been war in Ukraine for almost five years, because Russia attacked the country. Since yesterday evening there is supposed to be no shooting there for two days. That is called a ceasefire. It is meant to last until tomorrow evening. Yesterday captured soldiers were also allowed to go home, 350 on each side. Today the same number again are due to be freed. But shortly before the pause there were still heavy attacks. In the Russian town of Lgov 18 people died, according to the authorities there, and in the area around Kyiv at least one person died.",
-    "bild": "A small house with one bright window stands under the moon at night, snow falls softly, the sparrow sits quietly in front of it",
-    "dich": "You don’t have to do anything. Some people who have lived through a war are especially startled by loud bangs on New Year’s Eve. It is kind to keep that in mind.",
-    "check": [
-     "tagesschau, the BBC and Al Jazeera all report the start of the ceasefire and the first part of the exchange. Whether the quiet is holding was not known by seven o’clock.",
-     "The figures for the dead come from the authorities on the side that was hit. We could not check them independently.",
-     "Around 7 January another 500 prisoners from each side are due to be freed. Ukraine says so; according to Al Jazeera, Russia had not yet confirmed it."
-    ],
-    "frage": "Does such a short pause help? At Christmas there were fewer attacks, above all far from the front, but also many violations, tagesschau reports. The BBC spoke to people in Kyiv who are glad of the quiet and still have doubts, because the attacks started again afterwards. Talks about a real peace are due to continue in January.",
-    "quellen": [
-     "tagesschau",
-     "BBC",
-     "Al Jazeera",
-     "Deutschlandfunk"
-    ]
-   },
-   "asyl-flughafen": {
-    "titel": "Asylum at a German airport: top court tells off judges who didn’t check properly",
-    "text": "Anyone looking for protection in another country can apply for asylum. At German airports there has been a new fast-track procedure for this since June. Because of it, two women were stuck in Frankfurt airport for months. The authority turned down their applications, and a court in Frankfurt said: looks fine. Now Germany’s constitutional court, the highest in the country, has said: not fine. The judges should have checked much more carefully and written down their reasons better. Every schoolchild knows this one: answer written down, working missing.",
-    "bild": "A big worksheet with an empty box and a question mark, the sparrow stands beside it looking sceptical, with a giant pencil leaning there",
-    "dich": "Most people don’t have to do anything. Anyone who is in a procedure like this in Germany can ask an asylum advice centre or a lawyer what the decision means.",
-    "check": [
-     "According to the court, the basic right to effective legal protection was violated. That means a court really has to check for itself what an authority has decided. The decision was unanimous.",
-     "The constitutional court did not decide whether the women will get asylum. They were allowed to enter the country back in November.",
-     "Where they come from is disputed. They themselves say Somalia. The federal asylum office now believes it is Ethiopia. Both had travelled on forged passports."
-    ],
-    "frage": "Does this ban the fast-track procedure? No. The court did not strike down the new EU rules; it said how carefully German courts have to check. According to the legal news site LTO, these are the court’s first decisions on the subject with detailed reasons.",
-    "sichtweisen": [
-     [
-      "Federal Office for Migration and Refugees",
-      "The rejection was right, it says. The conditions for the fast-track procedure were met, and the women gave false information about their nationality."
-     ],
-     [
-      "Refugee organisation Pro Asyl",
-      "The decision strengthens the protection of people seeking asylum, it says. Somalia has confirmed that the women are Somali."
-     ]
-    ],
-    "quellen": [
-     "German constitutional court, statement",
-     "German constitutional court, decision",
-     "Legal Tribune Online",
-     "tagesschau"
-    ]
-   },
-   "bauamnestie": {
-    "titel": "Italy: if the town hall stays silent, an illegally built house often counts as approved",
-    "text": "In Italy many people have built houses without asking first. Three times the state said afterwards: put in an application, pay something, and all is well. That was in 1985, 1994 and 2003. Since then the applications have been lying in the town halls, and roughly 4.2 million are still open. The new law says: anyone who gets in touch again by the end of 2027 and pays again will get an answer within one to two years. If none comes, that usually means yes. In Naples there are seven people for more than 42,000 old applications. That makes 6,000 each, so have fun saying no.",
-    "bild": "A crooked, very tall pile of files with cobwebs towers next to a small house, the sparrow stands in front of it and looks up in amazement",
-    "dich": "You don’t have to do anything. If you own a house in Italy or want to buy one, ask there whether an old application is still open.",
-    "check": [
-     "The text of the law is reproduced by the Italian specialist site BibLus. The Senate gave its final approval on 29 December, and the law is due to take effect on 1 January.",
-     "The 4.2 million is an estimate by a private research centre, not an official count.",
-     "tagesschau mentions a new fee of around 2,000 euros. The law does not give a fixed amount, but a share of what people had to pay back then."
-    ],
-    "frage": "Does this also allow houses that stand in dangerous places? The silent yes does not apply everywhere. Exceptions include places with a strict building ban and certain protected areas at risk of floods or landslides. It remains open who will check that with so many applications. According to tagesschau, the law does not provide for more staff.",
-    "sichtweisen": [
-     [
-      "Prime Minister Giorgia Meloni",
-      "Families have been waiting 40 years for an answer, she says. Without it they cannot sell their house, leave it properly to their children or get a loan."
-     ],
-     [
-      "Opposition leader Elly Schlein",
-      "The law encourages people to ignore building rules, she says. It is unfair to everyone who has kept to them."
-     ]
-    ],
-    "quellen": [
-     "Text of the law at BibLus",
-     "Ingenio on the Senate vote",
-     "tagesschau"
-    ]
-   },
-   "weltbevoelkerung": {
-    "titel": "World population: 8.34 billion people, but the sums don’t quite add up",
-    "text": "At the turn of the year a foundation from Hanover in Germany reveals how many people there are on Earth. This time it is around 8.34 billion. A year ago it said 8.23 billion. That would be roughly 110 million more. The year before, only 73 million were added. Even so, the foundation writes: growth is slowing down. In maths that would earn a friendly question mark in the margin. And several media simply copied the number out, which, as we all know, gets you no marks either.",
-    "bild": "A big globe sits on kitchen scales that show a question mark, the sparrow looks on sceptically",
-    "dich": "You don’t have to do anything. You have definitely been counted, even if nobody rang your doorbell.",
-    "check": [
-     "Both figures are in the foundation’s own statements. We worked out the difference of about 110 million ourselves. We found no explanation for it.",
-     "The US institute PRB, whose data the foundation partly relies on, gives only 8.24 billion for 2026. It also warns against simply comparing its tables from different years.",
-     "The sums were probably done differently from last year. We don’t know that for certain."
-    ],
-    "frage": "Does anyone know the exact number? No. These are always estimates based on censuses, births and deaths, and in some countries the data is old. The US Census Bureau arrived at 8.2 billion for July 2026. The direction is the same for all of them: there will be more people for many years to come.",
-    "quellen": [
-     "German foundation for world population (DSW), 2026",
-     "German foundation for world population (DSW), 2025",
-     "Population Reference Bureau",
-     "US Census Bureau",
-     "dpa news agency at web.de"
-    ]
-   }
-  },
-  "lichtblick": {
-   "titel": "More than 100 billion kilowatt hours of solar power for the first time",
-   "text": "In 2026 solar panels in Germany made more electricity than ever before: over 100 billion kilowatt hours. The year before it was 90 billion, and 20 years ago just 2.2 billion. The news comes from the association of solar companies, which is naturally pleased about it, but a Fraunhofer research institute measures it too.",
-   "quellen": [
-    "Deutschlandfunk",
-    "ElektroWirtschaft on the Fraunhofer data"
-   ]
-  },
+  "kurz": "Happy New Year! From today spirits are taxed more in Germany, but sparkling wine isn’t. Germany’s fuel discount is over, and the cap on fuel prices only arrives on 6 January.",
   "weggelassen": [
    [
-    "Suspicion",
-    "At the collapsed building in Leverkusen in Germany there are eight dead and one suspect. Whether the suspicion is right is for a court to settle, not for us."
+    "Terrible accidents",
+    "In Kashmir an avalanche buried a village, and in Turkey a coach crashed. Many people died. That is very sad, but too little is known yet for us to explain it well."
    ],
    [
-    "Speeches that come every year",
-    "Germany’s chancellor wishes for patience and confidence in the new year. He is allowed to. It just isn’t new."
+    "Good resolutions from people in charge",
+    "Germany’s chancellor calls for people to stick together, the Pope for a new way of looking at things. Sounds good. We’ll check in December what became of it."
    ],
    [
-    "Secret recordings",
-    "Bosses at Gucci and Meta spoke badly about people, and somebody leaked the recordings. Embarrassing, but it changes nothing for you."
+    "Who gets to be in charge today",
+    "Lithuania now chairs the meetings of the EU countries for half a year. It goes round in turn, like wiping the blackboard. It gets interesting when something is decided."
    ],
    [
-    "Computer puzzles",
-    "In France the parliament’s website was hacked. Nobody knows yet whether data is missing, so we won’t guess either."
+    "A row about a concert",
+    "Some broadcasters aren’t showing the New Year’s concert from Vienna because a Russian is conducting. You can talk about that for a long time. For you it only changes what’s on television."
    ]
-  ]
+  ],
+  "lichtblick": {
+   "titel": "Bhutan has beaten malaria",
+   "text": "Malaria is a dangerous disease spread by mosquitoes. The small country of Bhutan in the Himalayas still had almost 40,000 cases in 1994; since late 2021 nobody has caught it there. In mid-December the World Health Organization officially confirmed it, after around 60 years of work.",
+   "quellen": [
+    "World Health Organization",
+    "Bhutan’s Ministry of Health"
+   ]
+  },
+  "meldungen": {
+   "rauchverbot-uk": {
+    "titel": "UK smoking ban by birthday: anyone born from 2009 can never be sold cigarettes",
+    "text": "Anyone born on 1 January 2009 turns 18 today. Happy birthday! In the United Kingdom it comes with an unusual present: shops still may not sell them cigarettes. Not today, not at 40 and not at 80. That goes for everyone born on that day or later. Anyone one day older may carry on buying. So in a few decades a granny may well be showing her ID at the till. The reason is serious: smoking kills around 75,000 people there every year.",
+    "bild": "A birthday cake with the number 18 stands on a shop counter, above it hangs a sign with a crossed-out cigarette, the sparrow is wearing a party hat",
+    "dich": "The law only applies in the United Kingdom. If you live there or visit: adults are not allowed to buy tobacco for someone born in 2009 or later either.",
+    "check": [
+     "The rule is set out like this by the NHS, the British health service, and by the Welsh government. The law itself was finished on 29 April 2026; the sales ban applies from today.",
+     "Selling is banned, not smoking. Vapes are not part of the birth-year rule; people can still buy them from the age of 18.",
+     "For deaths, the NHS says around 75,000 a year and the government around 80,000. Figures like these are estimates."
+    ],
+    "frage": "Will anyone notice today? Hardly. Selling to under-18s was already banned. The only people newly affected today are those turning 18 right now. Every day there will be more. How well it works also depends on whether shops check properly and how much tobacco is sold in secret.",
+    "quellen": [
+     "NHS",
+     "Welsh Government",
+     "UK Government",
+     "North Northamptonshire Council"
+    ]
+   },
+   "alkoholsteuer": {
+    "titel": "German alcohol tax goes up today: spirits cost more, sparkling wine and wine get off",
+    "text": "From today Germany charges 20 per cent more tax on schnapps, gin, rum and the like. On a normal bottle that is about 73 cents, or 87 with sales tax. It is the first increase in almost 44 years. Sparkling wine was meant to go up too, but was let off the hook shortly before the end because winegrowers are having a hard time. Still wine has no tax of its own at all, and beer stays the same. Your body, by the way, doesn’t care which bottle the alcohol lives in. A little of the money goes into preventing addiction, but one million euros at most. The state expects 390 million for 2027.",
+    "bild": "A bottle of spirits wears a price tag with a 20, next to it stands a bottle of sparkling wine in sunglasses with a tag showing a zero, the sparrow looks sceptical",
+    "dich": "Children don’t have to do anything. Adults in Germany will probably soon pay a little more for spirits. Whether and when shop prices rise is up to makers and sellers.",
+    "check": [
+     "The new tax rates are given identically by the hospitality association Dehoga NRW, citing German customs, and by the consultancy PwC: 1,564 instead of 1,303 euros per 100 litres of pure alcohol.",
+     "The 73 cents apply to 0.7 litres at 40 per cent alcohol. The expected 390 million euros come from a drinks retailer citing a German parliament paper that we have not read ourselves.",
+     "Ready-mixed drinks with 10 to just under 15 per cent alcohol now also face the so-called alcopop tax. In return, the rate of that tax has come down."
+    ],
+    "frage": "Will people drink less because of it? That remains to be seen. According to Germany’s health ministry, even small amounts raise the risk of cancer and heart disease. One in three adults in Germany drinks enough to risk their health, the news programme tagesschau reports. Why sparkling wine and wine are treated differently has to do with the winegrowers, not with health.",
+    "quellen": [
+     "Dehoga NRW",
+     "PwC on the budget law",
+     "Report from the finance committee",
+     "Conalco, drinks retailer",
+     "tagesschau"
+    ],
+    "sichtweisen": [
+     [
+      "CDU/CSU, governing party",
+      "The rise is high but the first in almost 44 years, and it puts Germany in the middle in Europe. Winegrowers are in a difficult position, so sparkling wine is spared."
+     ],
+     [
+      "Linda Heitmann, Greens",
+      "The increase is right in principle. It is worrying that wine and sparkling wine are left out, and more should be done against alcohol advertising."
+     ],
+     [
+      "Martin Sichert, AfD",
+      "The party rejects higher taxes. People should be informed about the dangers, but not told how to live."
+     ]
+    ]
+   },
+   "us-autos": {
+    "titel": "USA bans cars from China and raises its tariff on cars from Canada",
+    "text": "The USA has locked the garage twice in one go. First, no cars from China may be sold there until at least 2042. There were hardly any anyway, because the tariff is over 100 per cent. That is a padlock on a bricked-up door. Second, the tariff on cars from Canada goes up from 25 to 35 per cent. A tariff is an extra charge when goods cross the border. But the USA and Canada build their cars together, and some cars cross the border several times before they are finished. President Trump says they will probably make a deal. First slam the door, then negotiate through the keyhole.",
+    "bild": "A small car stands in front of a bricked-up door that also has a big padlock on it, the sceptical sparrow sits on top of the wall",
+    "dich": "Outside North America you don’t have to do anything. These rules are about cars sold in the USA.",
+    "check": [
+     "The higher tariff on Canada is announced by the White House itself. It only starts within a week of appearing in the official gazette. We did not find a fixed date.",
+     "Many Canadian cars are covered by a trade agreement. For them the tariff is only charged on the parts that don’t come from the USA.",
+     "The China law also covers cars from Russia, Iran and North Korea. The BBC writes that it is largely symbolic, because high tariffs had already closed the market."
+    ],
+    "frage": "Is this about safety or about business? Supporters say both. Modern cars collect data, and it is not supposed to end up in China. At the same time US factories are to be protected. Trump himself said in September that Chinese factories in the USA would be fine by him. The new law bans those too.",
+    "quellen": [
+     "White House on Canada",
+     "China committee of the US House of Representatives",
+     "BBC on the China ban",
+     "BBC on Canada",
+     "tagesschau"
+    ],
+    "sichtweisen": [
+     [
+      "US government and lawmakers",
+      "Chinese cars endanger data and jobs, and Canada has treated the USA unfairly with its own counter-tariffs."
+     ],
+     [
+      "China’s foreign ministry",
+      "The USA is stretching the idea of national security too far. The ban harms American customers and doesn’t help industry."
+     ],
+     [
+      "Canada’s prime minister Mark Carney",
+      "The tariffs are unjustified and break the shared trade agreement. They harm car factories in all three countries of North America."
+     ]
+    ]
+   },
+   "unifil": {
+    "titel": "Lebanon: after almost 49 years the mission of the UN peacekeepers, Unifil, ends",
+    "text": "Soldiers from the United Nations have been keeping watch in the south of Lebanon since 1978. The United Nations is a union of almost all the countries in the world. The soldiers were there to observe, to mediate and to help the people who live there. As of today that mission is over, and around 7,500 soldiers will go home in the course of the year. But there is no peace there yet. Since March more than 4,300 people in Lebanon have died in Israeli attacks, according to the authorities there. Seven of the peacekeepers have also lost their lives since then. Who will keep watch in future is to be decided by the end of March.",
+    "bild": "A helmet lies on a packed travel bag by the sea, the sun is low over the water, the sparrow sits quietly beside it",
+    "dich": "You don’t have to do anything. Perhaps you know someone with family in Lebanon. Then it is kind simply to ask how they are.",
+    "check": [
+     "The end of the mission and the rules for leaving are set out in two UN Security Council resolutions, numbers 2790 and 2844. Unifil describes them on its own website.",
+     "Some tasks continue during the withdrawal, such as clearing mines. The withdrawal is due to be finished by the end of 2027.",
+     "The number of dead comes from the Lebanese authorities. We know it from a report by the Turkish news agency Anadolu and could not check it independently."
+    ],
+    "frage": "Did the peacekeepers achieve anything? People disagree. They could not prevent the war. But they reported violations, mediated between the armies and made aid deliveries possible. The German navy was part of it for 20 years too and trained Lebanon’s navy. According to the German newspaper taz, the EU is planning a new, much smaller mission with 150 experts.",
+    "quellen": [
+     "Unifil on UN resolution 2844",
+     "German armed forces",
+     "taz",
+     "Anadolu",
+     "The Defense Post"
+    ],
+    "sichtweisen": [
+     [
+      "Lebanon’s representative at the UN",
+      "The country wants an international force to stay for a time, preferably from the United Nations. A gap must be avoided."
+     ],
+     [
+      "Israel and the USA",
+      "The mission failed in its task because it did not stop the Hezbollah militia from building up weapons."
+     ]
+    ]
+   },
+   "tonga-duerre": {
+    "titel": "Drought in Tonga: water is running short, and the fireworks had to be in bed by ten",
+    "text": "Tonga is a kingdom of many small islands in the Pacific. All around it there is nothing but water, only sadly the salty kind. For drinking, people need rain, and that has been missing for months. So there has been a state of emergency since 19 November. More than 1.7 million litres of drinking water have already been handed out, most of it seawater with the salt taken out. Because everything is so dry, rockets were only allowed on New Year’s Eve from 6 to 10 p.m., and only in open places such as the shore or rugby fields. So at midnight it was officially quiet. The main culprit is El Niño. That is the name for when the Pacific Ocean gets unusually warm and muddles up the weather.",
+    "bild": "A big water tank is almost empty, a single drop falls from the tap into a bucket, the sparrow is amazed under a hot sun",
+    "dich": "You don’t have to do anything. If you are grumbling about rain today: in Tonga they would take it at once.",
+    "check": [
+     "The state of emergency and the fireworks rules are reported by several news outlets in Tonga. On 17 December the emergency was extended until 14 January.",
+     "In early December fireworks were banned there altogether. Since 17 December the new, slightly looser rules have applied.",
+     "The amount of water comes from Tonga’s disaster management office. We don’t know whether everyone kept to the rules on New Year’s Eve."
+    ],
+    "frage": "Is 1.7 million litres a lot? It sounds huge, but it is less than fits into an Olympic swimming pool, which is about 2.5 million litres. So it is help with the most necessary things and not a replacement for rain. The World Meteorological Organization expects El Niño to be strongest in January and then slowly weaken. The effects will probably last longer.",
+    "quellen": [
+     "Talanoa ʻo Tonga on the fireworks rules",
+     "Talanoa ʻo Tonga on the emergency",
+     "Matangi Tonga",
+     "Pacific Media Network"
+    ]
+   },
+   "brecht-pu": {
+    "titel": "Copyright in Germany: Bertolt Brecht is free from today, and so is Winnie-the-Pooh in English",
+    "text": "Whoever writes a story gets to decide who may print it. That is called copyright, and in Germany it lasts for 70 years after death. The poet Bertolt Brecht died in 1956. So did A. A. Milne, who invented Winnie-the-Pooh. Since midnight their texts have therefore belonged to everyone there. Well, almost. The Threepenny Opera stays protected until the end of 2043, because Elisabeth Hauptmann helped write it. And in Germany Pooh is only free in English: Harry Rowohlt’s German translation is protected until the end of 2085, the famous drawings until the end of 2046. So the bear may go out, but without pictures and without German. A bear of very little brain would give up at this point, and quite rightly.",
+    "bild": "An open book with wings flies out of an open birdcage, the sparrow is delighted",
+    "dich": "In Germany you may now copy out, perform and post Brecht’s own poems. Other rights can still apply to plays, songs and translations, so adults should check first. If you live elsewhere, your own country’s rules count.",
+    "check": [
+     "The 70 years are in Germany’s copyright law. Counting starts at the end of the year of death, which is why this always happens on New Year’s Day.",
+     "The exceptions for individual Brecht plays come from his publisher, Suhrkamp. It earns money from the rights, so it has an interest of its own. But the law also says that for works with several authors, what counts is who lived longest.",
+     "The dates for the German Pooh edition were worked out by the website Dr. Web from the years of death: Rowohlt died in 2015, the illustrator Shepard in 1976."
+    ],
+    "frage": "Does this apply everywhere? No, every country has its own rules. In Spain, according to the publisher, Brecht’s works stay protected until at least the end of 2036. Even in Germany it depends on the edition: a new foreword or new notes can have rights of their own.",
+    "quellen": [
+     "German Copyright Act, section 64",
+     "Suhrkamp publishing house",
+     "Dr. Web",
+     "evangelisch.de on 100 years of Pooh"
+    ]
+   }
+  }
  }
 }

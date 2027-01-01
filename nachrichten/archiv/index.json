@@ -1,5 +1,40 @@
 [
  {
+  "datum": "2027-01-01",
+  "meldungen": [
+   [
+    "rauchverbot-uk",
+    "Rauchverbot nach Geburtstag: Briten ab Jahrgang 2009 bekommen nie mehr Zigaretten",
+    "UK smoking ban by birthday: anyone born from 2009 can never be sold cigarettes"
+   ],
+   [
+    "alkoholsteuer",
+    "Alkoholsteuer steigt ab heute: Schnaps wird teurer, Sekt und Wein kommen davon",
+    "German alcohol tax goes up today: spirits cost more, sparkling wine and wine get off"
+   ],
+   [
+    "us-autos",
+    "USA verbieten Autos aus China und erhöhen den Zoll für Autos aus Kanada",
+    "USA bans cars from China and raises its tariff on cars from Canada"
+   ],
+   [
+    "unifil",
+    "Libanon: Nach fast 49 Jahren endet der Auftrag der UN-Friedenstruppe Unifil",
+    "Lebanon: after almost 49 years the mission of the UN peacekeepers, Unifil, ends"
+   ],
+   [
+    "tonga-duerre",
+    "Dürre in Tonga: Das Wasser wird knapp, und das Feuerwerk musste um zehn ins Bett",
+    "Drought in Tonga: water is running short, and the fireworks had to be in bed by ten"
+   ],
+   [
+    "brecht-pu",
+    "Urheberrecht: Bertolt Brecht ist ab heute frei, und der englische Pu der Bär auch",
+    "Copyright in Germany: Bertolt Brecht is free from today, and so is Winnie-the-Pooh in English"
+   ]
+  ]
+ },
+ {
   "datum": "2026-12-31",
   "meldungen": [
    [
