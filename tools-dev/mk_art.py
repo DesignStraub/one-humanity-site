@@ -722,6 +722,25 @@ def baeumchen():
     svg('art-baeumchen.svg', 'Drawing of Zwei Baeumchen: a desk lamp made of two small trees with wooden trunks, glowing crowns and three keys', b)
 
 
+# --- Flat PC case: low white box with a heart button and a glass top, next to a monitor ---
+def pcgehaeuse():
+    b = floor(600, 760, 470)
+    # monitor with a calm picture
+    b += f'<rect x="806" y="560" width="26" height="176" fill="#d2d2d7"/><rect x="726" y="734" width="186" height="16" rx="8" fill="{K}"/>'
+    b += f'<g filter="url(#d)"><rect x="568" y="232" width="502" height="316" rx="16" fill="{K}"/></g>'
+    b += '<circle cx="900" cy="356" r="34" fill="#fff" opacity=".9"/><path d="M584 470q90-70 190-20t170-14 110 30v66H584z" fill="#fff" opacity=".22"/><path d="M584 506q120-40 240 0t230-10v36H584z" fill="#fff" opacity=".3"/>'
+    # case: glass top seen at a low angle, with card and cooler underneath
+    b += '<g filter="url(#d)"><path d="M182 560h404l52 66H130z" fill="#fff"/></g>'
+    b += '<path d="M196 568h376l40 50H156z" fill="#d2d2d7"/>'
+    b += f'<path d="M232 574h132l-8 38H206z" fill="{K}"/><path d="M420 574h92l14 38H420z" fill="{K}" opacity=".75"/><ellipse cx="470" cy="593" rx="34" ry="12" fill="#fff" opacity=".35"/>'
+    b += '<path d="M330 568h60l-60 50h-60z" fill="#fff" opacity=".35"/>'
+    b += '<g filter="url(#d)"><rect x="130" y="624" width="508" height="118" rx="16" fill="#fff"/></g>'
+    b += f'<g fill="{K}"><rect x="176" y="742" width="44" height="14" rx="5"/><rect x="548" y="742" width="44" height="14" rx="5"/></g>'
+    b += f'<circle cx="196" cy="684" r="31" fill="none" stroke="{K}" stroke-width="2.4" opacity=".16"/>'
+    b += f'<path d="M196 706c-30-20-26-42-12-42 7 0 11 5 12 9 1-4 5-9 12-9 14 0 18 22-12 42z" fill="{K}"/>'
+    svg('art-pc-gehaeuse.svg', 'Drawing of a flat white PC case with a glass top and a heart button, next to a monitor', b)
+
+
 studio()
 ws_bench()
 ws_printer()
@@ -732,3 +751,4 @@ paddisplay()
 heimlieger()
 lichtbalken()
 baeumchen()
+pcgehaeuse()

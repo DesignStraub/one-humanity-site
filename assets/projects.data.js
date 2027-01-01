@@ -1205,6 +1205,78 @@ window.OH_PROJECTS = [
 
   /* ---------------------------------------------------------------- */
   {
+    id: 'pc-gehaeuse',
+    status: 'concept',
+    featured: true,
+    group: 'tools',
+    art: {
+      src: 'img/art-pc-gehaeuse.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung eines flachen weißen PC-Gehäuses mit Glasdeckel und Herz-Taster, daneben ein Bildschirm',
+        en: 'Drawing of a flat white PC case with a glass top and a heart button, next to a monitor'
+      }
+    },
+    image: {
+      src: 'img/pc-gehaeuse-hero.jpg',
+      w: 1600, h: 1066,
+      alt: {
+        de: 'Render eines aufgeräumten Schreibtischs am Abend: das flache weiße PC-Gehäuse mit leuchtendem Weltherz zwischen der Lampe Zwei Bäumchen und einem Bildschirm',
+        en: 'Render of a tidy desk in the evening: the flat white PC case with its glowing world heart between the Zwei Bäumchen lamp and a monitor'
+      }
+    },
+    gallery: [
+      {
+        src: 'img/pc-gehaeuse-desk.jpg', w: 1600, h: 1066,
+        caption: { de: '9 cm hoch: Der PC liegt flach neben dem Bildschirm', en: '9 cm tall: the PC lies flat next to the monitor' },
+        alt: {
+          de: 'Render bei Tag: heller Eichentisch mit flachem weißem PC-Gehäuse, Lampe, Bildschirm, Tastatur, Maus und Pflanze',
+          en: 'Daytime render: a light oak desk with the flat white PC case, lamp, monitor, keyboard, mouse and a plant'
+        }
+      },
+      {
+        src: 'img/pc-gehaeuse-close.jpg', w: 1600, h: 1066,
+        caption: { de: 'Das Weltherz ist der Einschalter und leuchtet, wenn der PC läuft', en: 'The world heart is the power button and glows while the PC is on' },
+        alt: {
+          de: 'Render aus der Nähe: weißes Gehäuse mit Seitengitter, Glasdeckel und leuchtendem Weltherz links auf der Front',
+          en: 'Close-up render: white case with side grille, glass top and the glowing world heart on the left of the front'
+        }
+      },
+      {
+        src: 'img/pc-gehaeuse-inside.jpg', w: 1600, h: 1200,
+        caption: { de: 'Luftweg: frische Luft von rechts und unten, warme Luft links hinaus', en: 'Airflow: fresh air from the right and below, warm air out on the left' },
+        alt: {
+          de: 'Render von oben ohne Glas: links zwei Lüfter und die Grafikkarte, rechts Mainboard mit Kühler und Netzteil, Pfeile zeigen den Luftweg',
+          en: 'Top view render without the glass: two fans and the graphics card on the left, mainboard with cooler and power supply on the right, arrows show the airflow'
+        }
+      }
+    ],
+    de: {
+      title: 'Flaches PC-Gehäuse',
+      tagline: 'Ein Mini-ITX-PC, der flach auf dem Schreibtisch liegt.',
+      text: 'Ein weißes Gehäuse aus dem 3D-Drucker mit einer Glasplatte obendrauf, nur 9 cm hoch. Zwei gedruckte Schieber halten das Glas, verklebt wird nichts. Die Grafikkarte liegt flach auf einem flexiblen Adapterkabel und saugt frische Luft von unten, zwei Lüfter schieben die warme Luft links hinaus. Eine Aluplatte trägt alle Bauteile. Das Weltherz auf der Front ist der Einschalter. Fertig konstruiert und überschlagen, aber noch nicht gebaut.',
+      facts: ['41 × 32 × 9 cm', 'Mini-ITX, SFX-Netzteil', 'Grafikkarte bis 28 cm', '3D-Druck, Glas, Alu'],
+      timeline: [
+        { state: 'done', text: 'Konstruktion in Fusion 360, Druckteile auf Kollisionen und Druckbett geprüft' },
+        { state: 'done', text: 'Wärme überschlagen und Luftführung verbessert' },
+        { state: 'next', text: 'Als Nächstes: Stückliste mit Kosten, Probedruck, Temperaturen messen' }
+      ]
+    },
+    en: {
+      title: 'Flat PC case',
+      tagline: 'A Mini-ITX PC that lies flat on your desk.',
+      text: 'A white 3D-printed case with a glass plate on top, only 9 cm tall. Two printed sliders hold the glass, and nothing is glued. The graphics card lies flat on a flexible riser cable and draws fresh air from below, while two fans push the warm air out on the left. An aluminium plate carries all the parts. The world heart on the front is the power button. Fully designed, with rough calculations, but not built yet.',
+      facts: ['41 × 32 × 9 cm', 'Mini-ITX, SFX power supply', 'Graphics cards up to 28 cm', '3D print, glass, aluminium'],
+      timeline: [
+        { state: 'done', text: 'Designed in Fusion 360, printed parts checked for collisions and bed size' },
+        { state: 'done', text: 'Rough heat calculation and improved airflow' },
+        { state: 'next', text: 'Next: parts list with costs, test print, measure temperatures' }
+      ]
+    }
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
     id: 'badge',
     status: 'new',
     featured: false,
