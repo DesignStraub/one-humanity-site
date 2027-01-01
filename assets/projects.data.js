@@ -1259,28 +1259,34 @@ window.OH_PROJECTS = [
         }
       }
     ],
+    build: {
+      href: 'https://github.com/DesignStraub/flat-pc-case',
+      label: { de: 'CAD & Anleitung auf GitHub', en: 'CAD & guide on GitHub' }
+    },
     de: {
       title: 'Flaches PC-Gehäuse',
       tagline: 'Ein Mini-ITX-PC, der flach auf dem Schreibtisch liegt.',
-      text: 'Ein weißes Gehäuse aus dem 3D-Drucker mit einer Glasplatte obendrauf, nur 9 cm hoch. Zwei gedruckte Schieber halten das Glas, verklebt wird nichts. Die Grafikkarte liegt flach auf einem flexiblen Adapterkabel und saugt frische Luft von unten, zwei Lüfter schieben die warme Luft links hinaus. Eine Aluplatte trägt alle Bauteile. Das Weltherz auf der Front ist der Einschalter. Fertig konstruiert und überschlagen, aber noch nicht gebaut.',
+      text: 'Ein weißes Gehäuse aus dem 3D-Drucker mit einer Glasplatte obendrauf, nur 9 cm hoch. Zwei gedruckte Schieber halten das Glas, ganz ohne Kleber. Die Grafikkarte liegt flach auf einem flexiblen Adapterkabel und saugt frische Luft von unten, zwei Lüfter schieben die warme Luft links hinaus. Eine Aluplatte trägt alle Bauteile. Das Weltherz auf der Front ist der Einschalter. Fertig konstruiert und überschlagen, aber noch nicht gebaut.',
       facts: ['41 × 32 × 9 cm', 'Mini-ITX, SFX-Netzteil', 'Grafikkarte bis 28 cm', '3D-Druck, Glas, Alu'],
       timeline: [
         { state: 'done', text: 'Konstruktion in Fusion 360, Druckteile auf Kollisionen und Druckbett geprüft' },
         { state: 'done', text: 'Wärme überschlagen und Luftführung verbessert' },
         { state: 'done', text: 'Kabelwege geplant, auch fürs Netzkabel im Gehäuse' },
-        { state: 'next', text: 'Als Nächstes: Stückliste mit Kosten, Probedruck, Temperaturen messen' }
+        { state: 'done', text: 'CAD, Druckdateien, Stückliste mit Kosten und Montageanleitung auf GitHub' },
+        { state: 'next', text: 'Als Nächstes: Probedruck, Temperaturen messen' }
       ]
     },
     en: {
       title: 'Flat PC case',
       tagline: 'A Mini-ITX PC that lies flat on your desk.',
-      text: 'A white 3D-printed case with a glass plate on top, only 9 cm tall. Two printed sliders hold the glass, and nothing is glued. The graphics card lies flat on a flexible riser cable and draws fresh air from below, while two fans push the warm air out on the left. An aluminium plate carries all the parts. The world heart on the front is the power button. Fully designed, with rough calculations, but not built yet.',
+      text: 'A white 3D-printed case with a glass plate on top, only 9 cm tall. Two printed sliders hold the glass, without any glue. The graphics card lies flat on a flexible riser cable and draws fresh air from below, while two fans push the warm air out on the left. An aluminium plate carries all the parts. The world heart on the front is the power button. Fully designed, with rough calculations, but not built yet.',
       facts: ['41 × 32 × 9 cm', 'Mini-ITX, SFX power supply', 'Graphics cards up to 28 cm', '3D print, glass, aluminium'],
       timeline: [
         { state: 'done', text: 'Designed in Fusion 360, printed parts checked for collisions and bed size' },
         { state: 'done', text: 'Rough heat calculation and improved airflow' },
         { state: 'done', text: 'Cable routes planned, including the mains cable inside the case' },
-        { state: 'next', text: 'Next: parts list with costs, test print, measure temperatures' }
+        { state: 'done', text: 'CAD, print files, parts list with costs and assembly guide on GitHub (in German)' },
+        { state: 'next', text: 'Next: test print, measure temperatures' }
       ]
     }
   },
