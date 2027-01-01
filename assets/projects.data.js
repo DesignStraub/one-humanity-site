@@ -632,6 +632,10 @@ window.OH_PROJECTS = [
       href: 'https://github.com/DesignStraub/tubeshield',
       label: { de: 'Code auf GitHub', en: 'Code on GitHub' }
     },
+    follow: {
+      href: 'https://www.youtube.com/watch?v=3rovs9_9RPE',
+      label: { de: 'Video ansehen', en: 'Watch the video' }
+    },
     de: {
       title: 'TubeShield',
       tagline: 'Ein Open-Source-Adblocker für Safari – mit YouTube-Auto-Pause-Block.',
@@ -689,6 +693,10 @@ window.OH_PROJECTS = [
     build: {
       href: 'https://github.com/DesignStraub/raumplaner',
       label: { de: 'Code auf GitHub', en: 'Code on GitHub' }
+    },
+    follow: {
+      href: 'https://www.youtube.com/watch?v=8kftefMCaDM',
+      label: { de: 'Video ansehen', en: 'Watch the video' }
     },
     de: {
       title: 'Raumplaner',

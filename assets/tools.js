@@ -29,6 +29,15 @@
         `${w.facts?.length ? `<div gem="row" class="facts-row">${w.facts.map(f => `<span gem="chip">${esc(f)}</span>`).join('')}</div>` : ''}${buttons(p)}</div>${pic ? `<figure gem="media" style="--ratio:4/3">${image(pic)}</figure>` : ''}</div>${steps(p)}${pictures(p)}</article>`
     }
     const small = p => { const w = p[lang] || p.en, pic = p.art || p.image; return `<div gem="card" id="project-${p.id}">${pic ? image(pic) : ''}${chip(p)}<h3>${esc(w.title)}</h3><p>${esc(w.text)}</p>${buttons(p)}</div>` }
+    // one line per project: what it is, where it stands, where the files and the video are
+    const entry = p => {
+      const w = p[lang] || p.en, pic = p.image || p.art, steps = w.timeline || [], now = steps.find(s => s.state === 'now') || steps.find(s => s.state === 'next') || steps.at(-1)
+      const files = p.build?.href && !p.build.href.startsWith('#TODO') ? p.build.href : '', page = p.link && p.link !== files ? p.link : ''
+      const link = (h, name) => h ? `<a href="${esc(h)}"${out(h)}>${name}</a>` : ''
+      return `<div class="entry">${pic ? `<img src="${esc(pic.src)}" width="${pic.w}" height="${pic.h}" loading="lazy" alt="">` : '<span></span>'}<div><h3><a href="#project-${p.id}">${esc(w.title)}</a></h3><p>${STATUS[p.status] ? t(...STATUS[p.status]) : ''}</p></div><p>${esc(now?.text || w.tagline || (w.text || '').split(/(?<=[.!?]) /)[0])}</p>` +
+        `<div class="links">${link(page, t('Page', 'Seite'))}${link(files, /github\.com/.test(files) ? 'GitHub' : t('Files', 'Dateien'))}${/youtu/.test(p.follow?.href || '') ? link(p.follow.href, 'Video') : ''}</div></div>`
+    }
+    document.querySelector('#index').innerHTML = [...window.OH_PROJECTS].sort((a, b) => (b.fresh || 0) - (a.fresh || 0)).map(entry).join('')
     for (const box of document.querySelectorAll('[data-projects]')) {
       const [kind, group] = box.dataset.projects.split(':')
       box.innerHTML = window.OH_PROJECTS.filter(p => p.group === group).map(kind === 'cards' ? small : big).join('')

@@ -36,9 +36,9 @@ try{var t=localStorage.getItem('onehumanity-theme');if(t)GEM.theme(t==='dark'?'y
 .real [gem=media] { width: 100%; max-width: none; margin: 0; }
 @media (min-width: 720px) { .real { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; } }
 #projekte [gem=card] h3 { margin-bottom: 6px; } #projekte [gem=card] [gem=chip] { margin-top: 14px; }
-#projekte .sub { margin: 40px 0 16px; } #latest { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); } #latest [gem=card] { margin: 0; max-width: none; }
+.big-link { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 40px; padding: clamp(28px, 5vw, 56px); border-radius: 28px; background: var(--ink); color: var(--paper, Canvas); text-decoration: none; }
+.big-link b { display: block; font-size: clamp(40px, 7vw, 88px); line-height: 1; letter-spacing: -.04em; font-weight: 600; } .big-link small { display: block; color: inherit; margin-top: 14px; font-size: clamp(15px, 1.6vw, 19px); opacity: .72; } .big-link svg { flex: none; width: clamp(36px, 6vw, 72px); transition: transform .25s; } .big-link:hover svg { transform: translateX(8px); }
 #projekte [gem=card] > img { height: auto; aspect-ratio: 4/3; object-fit: cover; }
-@media (min-width: 960px) { #latest { grid-template-columns: repeat(6, minmax(0, 1fr)); } #latest > * { grid-column: span 2; } #latest > :nth-child(-n+2) { grid-column: span 3; } #projekte #latest img { aspect-ratio: 3/2; } }
 .why .say { font-size: clamp(22px, 2.9vw, 36px); line-height: 1.32; font-weight: 600; letter-spacing: -.018em; max-width: 34em; text-wrap: wrap; }
 .sign { color: var(--ink-2); } #numbers { margin-top: 56px; }
 .walk { text-align: center; } .walk p { margin-inline: auto; }
@@ -49,7 +49,7 @@ try{var t=localStorage.getItem('onehumanity-theme');if(t)GEM.theme(t==='dark'?'y
   <a href="index.html"><svg class="logo" viewBox="15.4 15.4 196 196" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>OneHumanity Labs</a>
   <nav>
     <a href="yusu.html">Robotics</a>
-    <a href="tools.html" data-de="Prototypen">Prototypes</a>
+    <a href="tools.html" data-de="Projekte">Projects</a>
     <a href="news.html" data-de-href="nachrichten.html" data-de="Nachrichten">News</a>
     <a href="galerie.html" data-de="3D-Galerie">3D gallery</a>
   </nav>
@@ -67,7 +67,7 @@ try{var t=localStorage.getItem('onehumanity-theme');if(t)GEM.theme(t==='dark'?'y
   <section gem="hero" id="top" data-hero-dots="1.3">
     <h1 data-de="Technik, die Menschen gehört.">Technology that belongs to people.</h1>
     <p data-de="OneHumanity Labs ist eine Werkstatt für Robotik und Prototypen in Aachen. Wir bauen Technik, die ohne Cloud auskommt und den Menschen gehört, die sie benutzen – angefangen mit einem Roboter für zu Hause.">OneHumanity Labs is a workshop for robotics and prototyping in Aachen. We build technology that runs without the cloud and belongs to the people who use it – starting with a robot for the home.</p>
-    <div gem="row"><a gem="button" href="#robotics" data-de="Unseren Roboter kennenlernen">Meet our robot</a><a gem="ghost" href="#projekte" icon="wrench"><span data-de="Neueste Projekte">Latest projects</span></a></div>
+    <div gem="row"><a gem="button" href="#robotics" data-de="Unseren Roboter kennenlernen">Meet our robot</a><a gem="ghost" href="tools.html" icon="folder"><span data-de="Alle Projekte">All projects</span></a></div>
   </section>
 
   <section id="robotics" tone="yin">
@@ -109,11 +109,8 @@ try{var t=localStorage.getItem('onehumanity-theme');if(t)GEM.theme(t==='dark'?'y
     <p><span gem="chip" icon="wrench"><span data-de="Prototypen">Prototypes</span></span></p>
     <h2 data-de="Mehr aus der Werkstatt.">More from the workshop.</h2>
     <p data-de="Jedes Projekt beginnt als Prototyp auf der Werkbank. Vieles läuft lokal, ist offen oder lässt sich zu Hause drucken.">Every project starts as a prototype on the bench. Many run locally, are open or can be printed at home.</p>
-    <h3 class="sub" data-de="Zuletzt entstanden">Latest from the workshop</h3>
-    <div id="latest"></div>
-    <h3 class="sub" data-de="Alle Bereiche">All areas</h3>
     <div id="projects"></div>
-    <div gem="row" style="margin-top:32px"><a gem="ghost" href="tools.html" icon="arrow-right"><span data-de="Zur Projektübersicht">Project overview</span></a><button gem="quiet" icon="search" commandfor="find" command="show-modal" tip="⌘K"><span data-de="Projekt suchen">Find a project</span></button></div>
+    <a class="big-link" href="tools.html"><span><b data-de="Projekte">Projects</b><small data-de="Alles dokumentiert: Stand, Etappen, Bilder, Dateien und Videos">Everything documented: status, stages, pictures, files and videos</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
   </section>
 
   <section id="ueber">
@@ -178,9 +175,9 @@ try{var t=localStorage.getItem('onehumanity-theme');if(t)GEM.theme(t==='dark'?'y
 </footer>
 <button gem="top"></button>
 
-<script src="assets/projects.data.js?v=20270101f"></script>
+<script src="assets/projects.data.js?v=20270101g"></script>
 <script src="assets/page.js?v=20270101f"></script>
-<script src="assets/home.js?v=20270101f"></script>
+<script src="assets/home.js?v=20270101g"></script>
 <script src="assets/hero-dots.js?v=20261228g"></script>
 <script data-goatcounter="https://onehumanity.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

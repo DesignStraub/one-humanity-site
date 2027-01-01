@@ -2,8 +2,8 @@
 (() => {
   const { STATUS, AREAS, esc, href, out } = window.OH
 
-  const card = (p, lang, photo) => {
-    const words = p[lang] || p.en, pic = photo ? p.image : p.art || p.image, state = p.status !== 'new' && STATUS[p.status]
+  const card = (p, lang) => {
+    const words = p[lang] || p.en, pic = p.art || p.image, state = p.status !== 'new' && STATUS[p.status]
     return `<a gem="card" href="${esc(href(p))}"${out(href(p))}>` +
       (pic ? `<img src="${esc(pic.src)}" width="${pic.w}" height="${pic.h}" loading="lazy" alt="${esc(pic.alt[lang])}">` : '') +
       `<h3>${esc(words.title)}</h3>${words.tagline ? `<p>${esc(words.tagline)}</p>` : ''}${state ? `<span gem="chip">${state[lang === 'de' ? 1 : 0]}</span>` : ''}</a>`
@@ -19,8 +19,6 @@
     if (open > 0) requestAnimationFrame(() => box.querySelectorAll('[role=tab]')[open]?.click())
   }
 
-  const latest = lang => { document.querySelector('#latest').innerHTML = window.OH_PROJECTS.filter(p => p.fresh && p.image).sort((a, b) => b.fresh - a.fresh).map(p => card(p, lang, true)).join('') }
-
   const put = (id, html, gem, tag = 'div') => { const el = document.createElement(tag); el.id = id; if (gem) el.setAttribute('gem', gem); el.innerHTML = html; document.querySelector('#' + id).replaceWith(el); return el }
   const fromData = lang => { // everything that is counted or listed comes from projects.data.js
     const t = (en, de) => lang === 'de' ? de : en, all = window.OH_PROJECTS, yusu = all.find(p => p.id === 'yusu'), steps = yusu[lang].timeline
@@ -33,7 +31,6 @@
 
   document.addEventListener('oh:lang', ({ detail: lang }) => {
     fromData(lang)
-    latest(lang)
     projects(lang, [...document.querySelectorAll('#projects [role=tab]')].findIndex(t => t.ariaSelected === 'true'))
     area()
   })
