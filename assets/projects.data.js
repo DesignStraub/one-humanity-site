@@ -1287,6 +1287,76 @@ window.OH_PROJECTS = [
 
   /* ---------------------------------------------------------------- */
   {
+    id: 'klapptiere',
+    status: 'concept',
+    featured: true,
+    group: 'tools',
+    art: {
+      src: 'img/art-klapptiere.svg',
+      w: 1200, h: 900,
+      alt: {
+        de: 'Zeichnung eines Holzbretts mit vier Klapphaken: Elefant, Katze, Krake und Schwan, daran Schlüssel und ein Stoffbeutel',
+        en: 'Drawing of a wooden board with four fold-out hooks: elephant, cat, octopus and swan, holding keys and a tote bag'
+      }
+    },
+    image: {
+      src: 'img/klapptiere-hero.jpg',
+      w: 1600, h: 1066,
+      alt: {
+        de: 'Render: Auf einem Holzbrett sitzen ein grauer Elefant, eine schwarze Katze, eine orange Krake und ein weißer Schwan, ihre ausgeklappten Haken halten Schlüssel und einen Stoffbeutel',
+        en: 'Render: a grey elephant, a black cat, an orange octopus and a white swan on a wooden board, their fold-out hooks holding keys and a cloth bag'
+      }
+    },
+    gallery: [
+      {
+        src: 'img/klapptiere-closed.jpg', w: 1400, h: 840,
+        caption: { de: 'Eingeklappt liegen Rüssel, Schwanz, Fangarm und Hals am Körper', en: 'Folded in, the trunk, tail, tentacle and neck rest against the body' },
+        alt: {
+          de: 'Render von vorn: alle vier Tiere auf dem Holzbrett mit eingeklappten Haken',
+          en: 'Front view render: all four animals on the wooden board with their hooks folded in'
+        }
+      },
+      {
+        src: 'img/klapptiere-parts.jpg', w: 1400, h: 1050,
+        caption: { de: 'Zwei Druckteile, ein Stift und zwei Schrauben je Tier', en: 'Two printed parts, one pin and two screws per animal' },
+        alt: {
+          de: 'Explosionsbild des Elefanten: Holzbrett, Stift, schwarzer Rüssel, grauer Körper und zwei Schrauben',
+          en: 'Exploded view of the elephant: wooden board, pin, black trunk, grey body and two screws'
+        }
+      }
+    ],
+    build: {
+      href: 'https://github.com/DesignStraub/klapptiere',
+      label: { de: 'Druckdateien & CAD auf GitHub', en: 'Print files & CAD on GitHub' }
+    },
+    de: {
+      title: 'Klapptiere',
+      tagline: 'Vier Tiere, die aus altem Holz eine Garderobe machen.',
+      text: 'Elefant, Katze, Krake und Schwan halten Jacken und Taschen an Rüssel, Schwanz, Fangarm und Hals. Ein Druck auf das untere Ende, und der Haken kippt heraus. Hochgeschoben bleibt er durch sein eigenes Gewicht stehen, ganz ohne Feder oder Magnet. Jedes Tier besteht aus zwei Druckteilen und einem Stift und passt mit zwei Schrauben auf fast jedes Brett, auch vom Sperrmüll. Gerechnet und im Slicer geprüft, aber noch nicht gedruckt.',
+      facts: ['4 Tiere', 'Ab 7 cm Bretthöhe', '8 kg je Haken, gerechnet', 'Druck ohne Stützen'],
+      timeline: [
+        { state: 'done', text: 'Alle vier Tiere konstruiert, Klappbewegung im Modell geprüft' },
+        { state: 'done', text: 'Traglast gerechnet, Druckteile im Slicer geprüft' },
+        { state: 'done', text: 'Veröffentlicht: Druckdateien, CAD und Bauanleitung' },
+        { state: 'next', text: 'Als Nächstes: Probedruck und Belastung mit Gewichten' }
+      ]
+    },
+    en: {
+      title: 'Klapptiere',
+      tagline: 'Four animals that turn old wood into a coat rack.',
+      text: 'An elephant, a cat, an octopus and a swan hold coats and bags on a trunk, tail, tentacle and neck. Press at the bottom and the hook tips out. Push it back up and its own weight keeps it there, with no spring or magnet. Each animal is two printed parts and a pin, and two screws fix it to almost any board, even one from the scrap pile. Calculated and checked in the slicer, but not printed yet.',
+      facts: ['4 animals', 'Boards from 7 cm tall', '8 kg per hook, calculated', 'Prints without supports'],
+      timeline: [
+        { state: 'done', text: 'All four animals designed, folding motion checked in the model' },
+        { state: 'done', text: 'Load calculated, printed parts checked in the slicer' },
+        { state: 'done', text: 'Published: print files, CAD and building guide' },
+        { state: 'next', text: 'Next: test print and a load test with weights' }
+      ]
+    }
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
     id: 'badge',
     status: 'new',
     featured: false,
