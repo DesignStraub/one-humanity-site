@@ -1,0 +1,539 @@
+{
+ "datum": "2027-01-02",
+ "stand": "Meldungen bis 7 Uhr",
+ "kurz": "Im Iran wird wieder gekämpft, das erklären wir ruhig und ohne Witze. Griechenland wirft Kinder unter 15 aus TikTok, und beim neuen Sparen fürs Alter muss sich niemand beeilen.",
+ "meldungen": [
+  {
+   "id": "griechenland-social-media",
+   "thema": "Europa",
+   "titel": "Griechenland: Social Media ist für Kinder unter 15 Jahren jetzt verboten",
+   "text": "In Griechenland dürfen Kinder unter 15 seit gestern kein Konto mehr bei Instagram, TikTok oder Facebook haben. Das gibt es bisher in keinem anderen Land der EU. Kontrollieren müssen das die Firmen selbst, und nur nach dem Geburtstag zu fragen, soll nicht reichen. Beim Rechnen ist das Gesetz großzügig: Alle Kinder eines Jahrgangs haben dort am 1. Januar Geburtstag. Wer 2012 geboren ist, gilt also schon jetzt als 15, nur ohne Kuchen. Halten sich die Firmen nicht daran, drohen ihnen Strafen von bis zu sechs Prozent ihres weltweiten Umsatzes. Wie sie das Alter prüfen, dürfen sie sich aber selbst aussuchen. Das ist, als dürfte die Klasse bestimmen, wie man sie beim Abschreiben erwischt.",
+   "bild": "Vor einem riesigen Handy steht eine Messlatte wie an der Achterbahn mit der Zahl 15 ganz oben, der Spatz steht darunter, ist viel zu klein und schaut skeptisch",
+   "dich": "In Deutschland ändert sich dadurch nichts, das Gesetz gilt nur in Griechenland. Dort werden auch keine Kinder und keine Eltern bestraft, sondern nur die Firmen. WhatsApp und andere Nachrichtendienste bleiben erlaubt.",
+   "urteil": "Belegt",
+   "check": [
+    "Das Gesetz hat die Nummer 5350/2026 und steht seit dem 26. Oktober im griechischen Gesetzblatt. Es gilt seit dem 1. Januar 2027. Die Regel mit dem Jahrgang steht wörtlich darin.",
+    "Die Konten verschwinden nicht über Nacht. Laut griechischer Regierung wollen Meta und TikTok bis Ende Februar fertig werden, einen ersten Bericht soll es am 15. Januar geben.",
+    "Ob YouTube und Snapchat ganz dazugehören, ist nicht eindeutig. Al Jazeera zählt sie mit auf, die griechische Zeitung To Vima sieht dort noch offene Fragen."
+   ],
+   "frage": "Klappt so ein Verbot? In Australien gilt seit Dezember 2025 ein Verbot für alle unter 16. Dort wurden nach Angaben der Regierung Millionen Konten gesperrt. Die Regierung räumt aber auch ein, dass viele Kinder die Alterskontrolle umgehen. Für Griechenland gibt es nach einem Tag noch keine Ergebnisse.",
+   "sichtweisen": [
+    [
+     "Griechische Regierung",
+     "Kinder unter 15 könnten die echte und die digitale Welt noch nicht gut genug unterscheiden. Das Gesetz sei nicht perfekt, aber irgendwo müsse man anfangen."
+    ],
+    [
+     "25 Organisationen, darunter Homo Digitalis",
+     "Die Gefahren seien echt, das Verbot gehe aber zu weit. Am Ende müssten alle ihr Alter nachweisen, auch Erwachsene. Besser seien mehr Medienbildung und Apps, die nicht süchtig machen."
+    ],
+    [
+     "Ein Kinderpsychiater aus Griechenland",
+     "Kinder würden nicht aufhören, sondern es heimlich tun. Dann trauten sie sich bei Problemen nicht mehr, Erwachsene um Hilfe zu bitten."
+    ]
+   ],
+   "quellen": [
+    [
+     "Lawspot zum Gesetzestext",
+     "https://www.lawspot.gr/nomika-nea/prosbase-anelikon-sta-social-media-demosieutheke-o-n-53502026/",
+     "Fachportal"
+    ],
+    [
+     "To Vima",
+     "https://www.tovima.com/society/greeces-social-media-ban-for-under-15s-takes-effect/",
+     "Medium"
+    ],
+    [
+     "Associated Press bei PBS",
+     "https://www.pbs.org/newshour/world/social-media-ban-for-children-under-15-goes-into-effect-in-greece-on-new-years-day",
+     "Medium"
+    ],
+    [
+     "Homo Digitalis",
+     "https://homodigitalis.gr/en/posts/136244/",
+     "Verband"
+    ],
+    [
+     "Al Jazeera",
+     "https://www.aljazeera.com/news/2026/12/30/greece-to-enforce-social-media-ban-for-under-15s-from-january-1",
+     "Medium"
+    ],
+    [
+     "Deutsche Welle",
+     "https://www.dw.com/de/griechenland-social-media-verbot-f%C3%BCr-kinder-startet/a-80330519",
+     "Medium"
+    ]
+   ]
+  },
+  {
+   "id": "iran-angriffe",
+   "thema": "Welt",
+   "schwer": true,
+   "titel": "Iran: Die USA und Israel greifen wieder an, der Iran schießt zurück",
+   "text": "Ende Februar haben die USA und Israel einen Krieg gegen den Iran begonnen. Zuletzt gab es monatelang keine großen Kämpfe mehr. In der vergangenen Nacht haben die beiden Länder wieder angegriffen, in vielen Städten und auch in der Hauptstadt Teheran. Der Iran schoss danach Raketen auf Israel und nach eigenen Angaben auch auf amerikanische Stützpunkte in Nachbarländern. Dabei sind Menschen gestorben. Staatliche iranische Medien berichten von drei Toten in der Stadt Täbris, und in Dubai wurde ein Mensch von herabfallenden Trümmern getötet. Wie viele es insgesamt sind, weiß heute früh noch niemand sicher. Mehrere Länder hatten vorher darum gebeten, lieber zu reden.",
+   "bild": "Eine brennende Kerze steht nachts auf einer Fensterbank, draußen scheint der Mond, der Spatz sitzt mit geschlossenen Augen daneben",
+   "dich": "Du musst nichts tun. Wenn dich das traurig oder unruhig macht, sprich mit jemandem, dem du vertraust. Wer heute ab Dubai fliegen will, fragt am besten bei der Fluggesellschaft nach: Emirates hat das Einchecken dort vorübergehend gestoppt.",
+   "urteil": "Teilweise offen",
+   "check": [
+    "Die Angriffe bestätigen alle drei Seiten, die USA, Israel und der Iran. Was genau getroffen wurde und wie viele Menschen starben, ist noch nicht unabhängig geprüft. Im Iran ist außerdem das Internet fast ganz ausgefallen.",
+    "Auch die Atomanlage Fordo wurde getroffen. Die iranische Atombehörde sagt, für die Menschen in der Nähe bestehe keine Gefahr durch Strahlung. Eine Bestätigung von unabhängiger Stelle fanden wir nicht.",
+    "US-Präsident Trump hält es für möglich, dass Irans oberster Führer getötet wurde. Bestätigt war das am frühen Morgen nicht."
+   ],
+   "frage": "Warum gerade jetzt? Trump sagt, der Iran entwickle schnell chemische Waffen. Belege dafür hat er laut der Nachrichtenagentur AP nicht vorgelegt, und der Iran bestreitet seit Langem, solche Waffen zu haben. CNN berichtet unter Berufung auf ungenannte Quellen, die US-Geheimdienste sähen keine unmittelbare Bedrohung. Am Sonntag bekommt das US-Parlament eine neue Mehrheit, die den Krieg beenden will.",
+   "sichtweisen": [
+    [
+     "Regierungen der USA und Israels",
+     "Der Iran bedrohe andere mit Atomplänen und weiteren gefährlichen Waffen. Diese Fähigkeiten müsse man jetzt zerstören."
+    ],
+    [
+     "Iranische Regierung",
+     "Die Angriffe seien eine schwere Verletzung des Friedens, und der Iran dürfe sich verteidigen. Atomwaffen wolle man nicht bauen. Der UN-Sicherheitsrat solle sofort zusammenkommen."
+    ],
+    [
+     "Demokraten im US-Parlament",
+     "Der Krieg sei leichtsinnig und teuer und müsse enden. Ab nächster Woche wollen sie das mit einem Gesetz erreichen."
+    ]
+   ],
+   "quellen": [
+    [
+     "tagesschau",
+     "https://www.tagesschau.de/ausland/asien/usa-iran-angriffe-128.html",
+     "Medium"
+    ],
+    [
+     "tagesschau, Liveblog",
+     "https://www.tagesschau.de/newsticker/liveblog-iran-108.html",
+     "Medium"
+    ],
+    [
+     "Associated Press bei Yahoo",
+     "https://www.yahoo.com/news/world/articles/iranian-state-media-reports-explosions-224108629.html",
+     "Medium"
+    ],
+    [
+     "CNN, Liveblog",
+     "https://edition.cnn.com/2027/01/01/world/live-news/us-iran-strikes",
+     "Medium"
+    ],
+    [
+     "BBC",
+     "https://www.bbc.co.uk/news/articles/cv4gg681zw37o",
+     "Medium"
+    ]
+   ]
+  },
+  {
+   "id": "altersvorsorgedepot",
+   "thema": "Alltag",
+   "titel": "Altersvorsorgedepot startet: Der Staat gibt Geld dazu, kommt selbst aber zu spät",
+   "text": "Erwachsene sollen Geld für später sparen, wenn sie alt sind. Dafür gab es bisher die Riester-Rente, und die hat laut Verbraucherschützern viel Vertrauen verspielt. Seit gestern gibt es etwas Neues mit einem noch längeren Namen: das Altersvorsorgedepot. Das Geld steckt dabei zum Beispiel in Aktien, also in winzigen Stückchen von Firmen. Das kann mehr werden, aber auch weniger. Für die ersten 360 Euro im Jahr legt der Staat 50 Cent pro Euro dazu, danach 25 Cent, höchstens 540 Euro. Zum Start waren 263 Verträge zugelassen. Nur das Angebot vom Staat selbst fehlt noch, das Finanzministerium prüft gerade, wie das gehen soll. Zur eigenen Party zu spät, und der Kuchen ist auch noch in Prüfung.",
+   "bild": "Ein großes Sparschwein mit Lesebrille und Gehstock steht da, der Spatz sitzt fröhlich auf seinem Rücken neben einer Münze, die gerade in den Schlitz fällt",
+   "dich": "Kinder müssen nichts tun. Erwachsene müssen sich nicht beeilen: Alte Riester-Verträge laufen weiter, und die Verbraucherzentralen sehen keinen Grund für schnelle Abschlüsse. Gefördert wird ab 120 Euro Einzahlung im Jahr. Für jedes Kind gibt es bis zu 300 Euro extra.",
+   "urteil": "Teilweise offen",
+   "check": [
+    "Start und Zuschüsse stehen beim Bundesfinanzministerium und bei der Bundesregierung. Die 540 Euro bekommt nur, wer selbst 1.800 Euro im Jahr einzahlt.",
+    "Die 263 Verträge hat das Portal Netz-Trends aus einer Liste des Bundeszentralamts für Steuern gezählt. Selbst nachgezählt haben wir nicht.",
+    "Unklar ist das einfache Standardprodukt. Laut Ministerium ist es im Januar noch nicht zu haben, in der Liste tragen aber 87 Verträge das Wort Standard im Namen. Ob sie alle Regeln dafür erfüllen, konnten wir nicht prüfen."
+   ],
+   "frage": "Was kostet das Sparen? Beim Standarddepot dürfen die Kosten die Rendite, also den Gewinn, höchstens um einen Prozentpunkt im Jahr drücken. Für die anderen Verträge gilt diese Grenze nicht. Ein Prozentpunkt klingt winzig. Die Verbraucherzentralen haben aber gerechnet: Bei sechs Prozent Rendite und 40 Jahren frisst er etwa ein Drittel der Gewinne.",
+   "sichtweisen": [
+    [
+     "Bundesregierung",
+     "Die neue Vorsorge sei günstiger, einfacher und flexibler als Riester und bringe mehr Gewinn. Auch Selbstständige könnten jetzt mitmachen."
+    ],
+    [
+     "Verbraucherzentralen",
+     "Die Reform verspreche viele Verbesserungen. Es drohten aber teure Verträge und eine große Verkaufswelle, deshalb solle man genau hinschauen."
+    ]
+   ],
+   "quellen": [
+    [
+     "Bundesfinanzministerium",
+     "https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html",
+     "Behörde"
+    ],
+    [
+     "Bundesregierung",
+     "https://www.bundesregierung.de/breg-de/aktuelles/reform-private-altersvorsorge-2400072",
+     "Behörde"
+    ],
+    [
+     "Verbraucherzentrale",
+     "https://www.verbraucherzentrale.de/wissen/geld-versicherungen/altersvorsorge/neues-altersvorsorgedepot-rentenchance-oder-teure-verkaufsfalle-118178",
+     "Verband"
+    ],
+    [
+     "Netz-Trends",
+     "https://www.netz-trends.de/altersvorsorgedepot-zertifikate-start-2027/",
+     "Medium"
+    ]
+   ]
+  },
+  {
+   "id": "fluessiggas",
+   "thema": "Wirtschaft",
+   "titel": "EU verbietet Flüssiggas aus Russland, und kurz vorher wurde noch gehamstert",
+   "text": "Macht man Erdgas sehr kalt, wird es flüssig und passt aufs Schiff. Das nennt man LNG. Seit gestern darf solches Gas aus Russland nicht mehr in die EU. Russland soll dadurch weniger Geld für seinen Krieg gegen die Ukraine bekommen. Beschlossen wurde das schon im Januar 2026, es kam also nicht ganz überraschend. Und was taten die Käufer in der EU im November? Sie holten 84 Prozent mehr russisches Flüssiggas als im Oktober. Das ist, als würde man ab Montag auf Süßes verzichten und am Sonntag noch schnell die ganze Dose leeren.",
+   "bild": "Ein Einkaufswagen ist bis oben voll mit Gasflaschen, darüber zeigt eine Uhr kurz vor zwölf, der Spatz sitzt skeptisch auf dem Griff",
+   "dich": "Du musst nichts tun. Das Wirtschaftsministerium sagt, die Versorgung in Deutschland sei durch das Verbot nicht gefährdet. Gas könne aber durch Krisen in der Welt teurer werden.",
+   "urteil": "Belegt",
+   "check": [
+    "Das Verbot steht in der EU-Verordnung 2026/261. Für kurze Verträge gilt es schon seit April 2026, seit dem 1. Januar auch für die langen. Im Notfall darf die EU-Kommission es für bis zu vier Wochen aussetzen.",
+    "Die 84 Prozent hat das Forschungsinstitut CREA berechnet. Andere Berichte darüber stützen sich auf dieselbe Auswertung.",
+    "Deutschlands Gasspeicher waren Ende Dezember zu 45,7 Prozent gefüllt, deutlich weniger als in früheren Jahren. Die Bundesnetzagentur nimmt das sehr ernst, hält die Gefahr einer angespannten Versorgung aber für gering."
+   ],
+   "frage": "Kauft die EU jetzt gar keine Energie mehr aus Russland? Doch. Gas durch Rohre darf noch bis Ende September kommen, notfalls bis Ende Oktober. Ungarn und die Slowakei dürfen weiter russisches Öl beziehen. Und das Flüssiggas der EU kam 2026 bis November schon zu 63 Prozent aus den USA. Wer weniger von einem abhängt, hängt schnell mehr von einem anderen ab.",
+   "quellen": [
+    [
+     "Rat der EU, veröffentlicht vom Auswärtigen Dienst",
+     "https://www.eeas.europa.eu/delegations/ukraine/russian-gas-imports-council-gives-final-greenlight-stepwise-ban_en",
+     "Originalquelle"
+    ],
+    [
+     "Germany Trade & Invest zur Verordnung",
+     "https://www.gtai.de/de/trade/eu/zoll/eu-verordnung-russland-gas-1975678",
+     "Behörde"
+    ],
+    [
+     "CREA, Auswertung für November",
+     "https://energyandcleanair.org/november-2026-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+     "Wissenschaft"
+    ],
+    [
+     "Bundesnetzagentur",
+     "https://www.bundesnetzagentur.de/DE/Gasversorgung/aktuelle_gasversorgung/start.html",
+     "Behörde"
+    ],
+    [
+     "tagesschau",
+     "https://www.tagesschau.de/ausland/europa/fluessiggas-eu-russland-100.html",
+     "Medium"
+    ],
+    [
+     "Deutsche Welle",
+     "https://www.dw.com/de/eu-importverbot-f%C3%BCr-russisches-fl%C3%BCssigerdgas-in-kraft/a-80330504",
+     "Medium"
+    ]
+   ]
+  },
+  {
+   "id": "kongo-pause",
+   "thema": "Welt",
+   "schwer": true,
+   "titel": "Kongo: Ein Monat Kampfpause, damit Hilfe zu den Menschen kommt",
+   "text": "Die Demokratische Republik Kongo ist ein großes Land in der Mitte Afrikas. Im Osten wird dort seit mehr als 30 Jahren immer wieder gekämpft. Nun haben die Regierung und ein Bündnis von Rebellen eine Pause vereinbart. Rebellen sind Kämpfer, die sich gegen die Regierung stellen. Seit Donnerstagabend sollen einen Monat lang die Waffen schweigen. In dieser Zeit sollen Helfer und Medizin durchkommen. Das ist dringend, denn im Osten breitet sich auch die schwere Krankheit Ebola aus. Seit Mai sind daran mehr als 7.000 Menschen gestorben.",
+   "bild": "Eine Schranke steht offen, ein Lastwagen mit einem großen Herz fährt darauf zu, der Spatz steht still am Straßenrand",
+   "dich": "Du musst nichts tun. Über dieses Land hört man hier wenig, obwohl dort sehr viele Menschen Hilfe brauchen. Es hilft schon, davon zu wissen.",
+   "urteil": "Belegt",
+   "check": [
+    "Die Vereinten Nationen begrüßen die Vereinbarung, beide Seiten haben sie gemeinsam veröffentlicht. Sie kann verlängert werden, wenn beide zustimmen.",
+    "Die Pause gilt für Teile der Provinzen Nord- und Süd-Kivu. Die Provinz Ituri, in der Ebola am schlimmsten ist, gehört nicht dazu.",
+    "Die Zahlen zu Ebola stammen von den Gesundheitsbehörden des Landes, zuletzt waren es 7.184 Tote. Wie viele Menschen allein in Süd-Kivu geflohen sind, geben Berichte unterschiedlich an. Die Vereinten Nationen sprechen von mehr als 600.000."
+   ],
+   "frage": "Hält die Pause diesmal? Das ist offen. Im Juli und im Dezember 2025 gab es schon Abkommen, und beide haben die Kämpfe nicht beendet. Ein Fachmann der Organisation Crisis Group sagt, er sei sehr vorsichtig zuversichtlich. Die Weltgesundheitsorganisation hatte um sechs Monate Ruhe gebeten, damit man Ebola stoppen kann.",
+   "sichtweisen": [
+    [
+     "USA und Vereinte Nationen",
+     "Das Nachbarland Ruanda unterstütze die Miliz M23, die zum Bündnis der Rebellen gehört."
+    ],
+    [
+     "Regierung von Ruanda",
+     "Man unterstütze die M23 nicht. Ruanda habe berechtigte Sorgen um die eigene Sicherheit, und die Regierung des Kongo habe die Unruhe selbst nicht beendet."
+    ]
+   ],
+   "quellen": [
+    [
+     "UN News bei allAfrica",
+     "https://allafrica.com/stories/202701010257.html",
+     "Originalquelle"
+    ],
+    [
+     "allAfrica",
+     "https://allafrica.com/stories/202701020001.html",
+     "Medium"
+    ],
+    [
+     "Al Jazeera",
+     "https://aljazeera.com/news/2026/12/31/dr-congo-rebel-alliance-announce-humanitarian-pause-in-fighting",
+     "Medium"
+    ]
+   ]
+  },
+  {
+   "id": "norwegen-autos",
+   "thema": "Umwelt",
+   "titel": "Norwegen: 98 von 100 neuen Autos sind elektrisch, und im Dezember wurde gedrängelt",
+   "text": "In Norwegen kamen 2026 so viele neue Autos auf die Straße wie noch nie, nämlich 191.842. Davon fahren 98,2 Prozent nur mit Strom. Jedes fünfte neue Auto stammt von einer chinesischen Marke. Lustig wird es beim Kalender. Im ganzen Januar wurden 2.218 neue Autos angemeldet, am 29. Dezember waren es 4.306 an einem einzigen Tag. Der Grund war keine plötzliche Liebe zum Auto, sondern eine Steuer, die an Neujahr gestiegen ist. Erwachsene machen ihre Hausaufgaben also auch erst am letzten Abend.",
+   "bild": "Ein Auto hängt mit einem langen Kabel an einer Ladesäule, daneben zeigt ein großes Kalenderblatt die Zahl 31, der Spatz steht fröhlich auf dem Autodach",
+   "dich": "Du musst nichts tun. In Deutschland gelten andere Regeln und andere Steuern.",
+   "urteil": "Belegt",
+   "check": [
+    "Die Zahlen kommen vom norwegischen Straßenverkehrsverband OFV, der das Register auswertet. Die Nachrichtenagentur Reuters nennt dieselben Anteile.",
+    "Es geht nur um neue Autos. Von allen Autos auf Norwegens Straßen sind fast vier von zehn elektrisch, und jedes vierte ist mindestens 15 Jahre alt.",
+    "Was als chinesische Marke zählt, ist Ansichtssache. Der Verband zählt auch Polestar und Smart mit und kommt auf 20,1 Prozent. Eine andere Zählung ohne Smart ergibt 18,9 Prozent."
+   ],
+   "frage": "Sind die Menschen in Norwegen einfach besonders umweltfreundlich? Vor allem hat der Staat es günstig gemacht. Der Chef des Verbands sagt es selbst: Als Diesel sich lohnte, kaufte man Diesel, und als Strom sich lohnte, kaufte man Strom. In der EU waren von Januar bis August 2026 rund 22 von 100 neuen Autos elektrisch. Norwegens Sicherheitsbehörde warnt zugleich, dass unklar sei, wohin die Daten aus chinesischen Autos gehen.",
+   "quellen": [
+    [
+     "Straßenverkehrsverband OFV",
+     "https://kommunikasjon.ntb.no/pressemelding/19190117/fra-brastopp-til-rekordrush-2026-ble-tidenes-bilar?lang=no",
+     "Originalquelle"
+    ],
+    [
+     "Reuters bei Global Banking & Finance Review",
+     "https://www.globalbankingandfinance.com/sales-chinese-cars-norway-rise-2026/",
+     "Medium"
+    ],
+    [
+     "Yahoo Finance zum Vergleich mit der EU",
+     "https://finance.yahoo.com/markets/stocks/articles/why-norwegians-buying-more-chinese-050045725.html",
+     "Medium"
+    ],
+    [
+     "TeslAnt zur anderen Zählung",
+     "https://teslant.com/en/news/norway-full-year-2026-tesla-first-30572-cars-toyota-doubles-chinese-brands-ahead-2027-01",
+     "Fachportal"
+    ]
+   ]
+  }
+ ],
+ "lichtblick": {
+  "titel": "Mehr Menschen schenken anderen neues Gewebe",
+  "text": "Manche Menschen erlauben, dass nach ihrem Tod ein Teil von ihnen anderen hilft, zum Beispiel die Hornhaut, das klare Fenster vorn am Auge. In Deutschland zählte die Gesellschaft für Gewebetransplantation 2026 nach vorläufigen Zahlen 4.802 Gewebespenden, 14,3 Prozent mehr als im Jahr davor. 6.578 Menschen bekamen so eine Hornhaut, nur bei Herzklappen reicht es noch lange nicht für alle.",
+  "quellen": [
+   [
+    "Deutsche Gesellschaft für Gewebetransplantation",
+    "https://www.presseportal.de/pm/134908/6418808",
+    "Originalquelle"
+   ],
+   [
+    "evangelisch.de",
+    "https://www.evangelisch.de/inhalte/262452/01-01-2027/fachgesellschaft-deutlich-mehr-gewebespenden-im-jahr-2026",
+    "Medium"
+   ]
+  ]
+ },
+ "korrekturen": [
+  {
+   "datum": "2026-12-31",
+   "id": "waffenruhe",
+   "text": "Die Waffenruhe ist am Freitagabend ausgelaufen, in der Ukraine gab es gleich danach wieder Luftalarm. Sie wurde oft gebrochen: Die Ukraine meldet mindestens sechs getötete Zivilisten seit Silvester. Der Austausch ist abgeschlossen, auf jeder Seite kamen insgesamt 700 Gefangene frei. Für den Angriff auf Lgow nennen die russischen Behörden 23 Tote statt 18. Eine weitere Pause ist für den 6. und 7. Januar zugesagt.",
+   "en": "The ceasefire ran out on Friday evening, and there were air raid alerts in Ukraine straight afterwards. It was often broken: Ukraine reports at least six civilians killed since New Year’s Eve. The exchange is complete, with 700 prisoners freed on each side in total. For the attack on Lgov the Russian authorities give 23 dead instead of 18. Another pause has been promised for 6 and 7 January."
+  },
+  {
+   "datum": "2026-12-30",
+   "id": "d-you",
+   "text": "Der Start klappt offenbar wie geplant: Laut Deutschlandfunk gibt es die App ab heute Mittag. Eine Funktion fehlt aber, ein Bankkonto kann man damit vorerst nicht eröffnen. Das Bundesamt für Sicherheit in der Informationstechnik hat laut t-online nichts gegen den Start, verlangt aber Nachbesserungen. Den richtigen Link zum Herunterladen gibt es auf d-you.gov.de.",
+   "en": "The launch seems to be going as planned: according to the radio station Deutschlandfunk, the app is available from midday today. But one feature is missing; for now you can’t use it to open a bank account. Germany’s office for IT security has no objection to the launch, t-online reports, but demands improvements. The correct download link is on d-you.gov.de."
+  }
+ ],
+ "weggelassen": [
+  [
+   "Gazastreifen",
+   "Dort sind bei israelischen Angriffen nach palästinensischen Angaben wieder etwa 20 Menschen gestorben. Das ist schlimm und wichtig. Wir haben heute schon zwei schwere Meldungen und erzählen es deshalb nur hier."
+  ],
+  [
+   "Streit um Böller",
+   "Über ein Böllerverbot wird wieder diskutiert. Die Innenminister konnten sich Anfang Dezember nicht einigen. Wir melden uns, sobald sie es tun."
+  ],
+  [
+   "Blick in die Glaskugel",
+   "Der Autoverband erwartet 2027 in Deutschland deutlich mehr neue E-Autos. Kann sein. Wir zählen lieber hinterher."
+  ],
+  [
+   "Der Hund vom Papst",
+   "Papst Leo hat jetzt einen Welpen namens Max. Sehr süß. Für eine Nachricht müsste Max aber erst etwas beschließen."
+  ]
+ ],
+ "en": {
+  "stand": "News up to 7 a.m.",
+  "kurz": "There is fighting in Iran again; we explain that calmly and without jokes. Greece is throwing under-15s off TikTok, and nobody in Germany needs to rush into the new way of saving for old age.",
+  "weggelassen": [
+   [
+    "Gaza Strip",
+    "According to Palestinian sources, around 20 people have again died there in Israeli attacks. That is terrible and important. We already have two hard stories today, so we only tell it here."
+   ],
+   [
+    "The row about bangers",
+    "Germany is arguing again about banning private fireworks. Its interior ministers couldn’t agree in early December. We’ll be in touch as soon as they do."
+   ],
+   [
+    "Gazing into the crystal ball",
+    "Germany’s car industry association expects far more new electric cars there in 2027. Maybe. We prefer to count afterwards."
+   ],
+   [
+    "The Pope’s dog",
+    "Pope Leo now has a puppy called Max. Very sweet. But to be news, Max would have to decide something first."
+   ]
+  ],
+  "lichtblick": {
+   "titel": "More people are giving others new tissue",
+   "text": "Some people allow a part of them to help others after they die, for example the cornea, the clear window at the front of the eye. In Germany the society for tissue transplantation counted 4,802 tissue donations in 2026, according to provisional figures, 14.3 per cent more than the year before. 6,578 people received a cornea this way; only for heart valves there is still far from enough for everyone.",
+   "quellen": [
+    "German Society for Tissue Transplantation",
+    "evangelisch.de"
+   ]
+  },
+  "meldungen": {
+   "griechenland-social-media": {
+    "titel": "Greece: social media is now banned for children under 15",
+    "text": "Since yesterday children under 15 in Greece may no longer have an account on Instagram, TikTok or Facebook. No other country in the EU has that so far. The companies themselves have to check, and just asking for a birthday is not supposed to be enough. The law is generous with its sums: everyone born in the same year has their birthday on 1 January. So if you were born in 2012 you already count as 15, only without the cake. If the companies don’t obey, they face fines of up to six per cent of their worldwide turnover. But they may choose for themselves how to check ages. That is like letting the class decide how it gets caught copying.",
+    "bild": "In front of a giant phone stands a height chart like the one at a roller coaster, with the number 15 at the very top; the sparrow stands beneath it, far too small, looking sceptical",
+    "dich": "The law only applies in Greece. No children or parents are punished there, only the companies. WhatsApp and other messaging services are still allowed.",
+    "check": [
+     "The law is number 5350/2026 and has been in Greece’s official gazette since 26 October. It has applied since 1 January 2027. The rule about the year of birth is written in it word for word.",
+     "The accounts won’t vanish overnight. According to the Greek government, Meta and TikTok want to be finished by the end of February, and a first report is due on 15 January.",
+     "Whether YouTube and Snapchat are fully included is not clear. Al Jazeera lists them, while the Greek newspaper To Vima still sees open questions there."
+    ],
+    "frage": "Does a ban like this work? Australia has had one for everyone under 16 since December 2025. According to the government there, millions of accounts were blocked. But it also admits that many children get around the age checks. For Greece there are no results yet after one day.",
+    "sichtweisen": [
+     [
+      "Greek government",
+      "Children under 15 can’t yet tell the real and the digital world apart well enough. The law isn’t perfect, but you have to start somewhere."
+     ],
+     [
+      "25 organisations, including Homo Digitalis",
+      "The dangers are real, but the ban goes too far. In the end everyone would have to prove their age, adults too. Better media education and apps that aren’t addictive would be the better way."
+     ],
+     [
+      "A child psychiatrist from Greece",
+      "Children won’t stop, they will do it in secret. Then they won’t dare to ask adults for help when something goes wrong."
+     ]
+    ],
+    "quellen": [
+     "Lawspot on the text of the law",
+     "To Vima",
+     "Associated Press on PBS",
+     "Homo Digitalis",
+     "Al Jazeera",
+     "Deutsche Welle"
+    ]
+   },
+   "iran-angriffe": {
+    "titel": "Iran: the USA and Israel attack again, and Iran fires back",
+    "text": "At the end of February the USA and Israel began a war against Iran. Lately there had been no major fighting for months. Last night the two countries attacked again, in many cities and also in the capital, Tehran. Iran then fired missiles at Israel and, it says, at American bases in neighbouring countries as well. People have died. Iranian state media report three deaths in the city of Tabriz, and in Dubai one person was killed by falling debris. How many there are in total, nobody knows for certain this morning. Several countries had asked beforehand for talks instead.",
+    "bild": "A candle burns on a windowsill at night, the moon is shining outside, the sparrow sits beside it with its eyes closed",
+    "dich": "You don’t have to do anything. If this makes you sad or uneasy, talk to someone you trust. Anyone due to fly from Dubai today should check with their airline: Emirates has paused check-in there for now.",
+    "check": [
+     "All three sides, the USA, Israel and Iran, confirm the attacks. Exactly what was hit and how many people died has not been checked independently yet. The internet in Iran is also almost completely down.",
+     "The Fordow nuclear site was hit too. Iran’s atomic energy organisation says there is no danger from radiation for people nearby. We found no independent confirmation.",
+     "US President Trump thinks it possible that Iran’s supreme leader was killed. Early this morning that was not confirmed."
+    ],
+    "frage": "Why now? Trump says Iran is rapidly developing chemical weapons. According to the news agency AP he offered no evidence, and Iran has long denied having such weapons. CNN reports, citing unnamed sources, that US intelligence sees no imminent threat. On Sunday the US Congress gets a new majority that wants to end the war.",
+    "sichtweisen": [
+     [
+      "Governments of the USA and Israel",
+      "Iran threatens others with its nuclear plans and other dangerous weapons. Those abilities must be destroyed now."
+     ],
+     [
+      "Iranian government",
+      "The attacks are a serious breach of the peace, and Iran may defend itself. It does not want to build nuclear weapons. The UN Security Council should meet at once."
+     ],
+     [
+      "Democrats in the US Congress",
+      "The war is reckless and expensive and must end. From next week they want to achieve that with a law."
+     ]
+    ],
+    "quellen": [
+     "tagesschau",
+     "tagesschau, live blog",
+     "Associated Press on Yahoo",
+     "CNN, live blog",
+     "BBC"
+    ]
+   },
+   "altersvorsorgedepot": {
+    "titel": "Germany’s new pension savings account starts: the state adds money but is late itself",
+    "text": "Grown-ups are supposed to save money for later, when they are old. In Germany there used to be the so-called Riester pension for that, and according to consumer advocates it lost a lot of people’s trust. Since yesterday there has been something new with an even longer name: the Altersvorsorgedepot, a savings account for old age. The money goes, for example, into shares, which are tiny pieces of companies. It can grow, but it can also shrink. For the first 360 euros a year the state adds 50 cents per euro, after that 25 cents, 540 euros at most. At the start 263 contracts had been approved. Only the state’s own offer is still missing; the finance ministry is looking into how that might work. Late to its own party, and the cake is still under review.",
+    "bild": "A big piggy bank with reading glasses and a walking stick, the cheerful sparrow sits on its back next to a coin that is just dropping into the slot",
+    "dich": "This only applies in Germany. Adults there don’t have to hurry: old Riester contracts carry on, and the consumer advice centres see no reason to sign quickly. Support starts at 120 euros paid in per year. For each child there is up to 300 euros extra.",
+    "check": [
+     "The start and the top-ups are set out by Germany’s finance ministry and government. Only people who pay in 1,800 euros a year themselves get the 540 euros.",
+     "The 263 contracts were counted by the website Netz-Trends from a list kept by Germany’s central tax office. We did not recount them.",
+     "The simple standard product is unclear. The ministry says it is not available in January yet, but 87 contracts on the list have the word standard in their name. We could not check whether they meet all the rules for it."
+    ],
+    "frage": "What does the saving cost? With the standard account, costs may reduce the yearly return, meaning the gain, by one percentage point at most. That limit does not apply to the other contracts. One percentage point sounds tiny. But the consumer advice centres did the sums: with a six per cent return over 40 years it eats up about a third of the gains.",
+    "sichtweisen": [
+     [
+      "German government",
+      "The new savings are cheaper, simpler and more flexible than Riester and bring higher gains. Self-employed people can now join in too."
+     ],
+     [
+      "Consumer advice centres",
+      "The reform promises many improvements. But expensive contracts and a big wave of selling are a risk, so people should look closely."
+     ]
+    ],
+    "quellen": [
+     "German Federal Ministry of Finance",
+     "German Federal Government",
+     "Verbraucherzentrale, consumer advice centre",
+     "Netz-Trends"
+    ]
+   },
+   "fluessiggas": {
+    "titel": "EU bans liquefied gas from Russia, after a last-minute shopping spree",
+    "text": "If you make natural gas very cold it turns liquid and fits on a ship. That is called LNG. Since yesterday this kind of gas from Russia may no longer enter the EU. The idea is that Russia gets less money for its war against Ukraine. It was decided back in January 2026, so it didn’t exactly come as a surprise. And what did buyers in the EU do in November? They fetched 84 per cent more Russian LNG than in October. That is like giving up sweets from Monday and quickly emptying the whole tin on Sunday.",
+    "bild": "A shopping trolley is piled high with gas bottles, above it a clock shows just before twelve, the sceptical sparrow sits on the handle",
+    "dich": "You don’t have to do anything. Germany’s economy ministry says the ban does not endanger supplies there. But gas could become more expensive because of crises around the world.",
+    "check": [
+     "The ban is in EU Regulation 2026/261. For short contracts it has applied since April 2026, and since 1 January for the long ones too. In an emergency the European Commission may suspend it for up to four weeks.",
+     "The 84 per cent was worked out by the research institute CREA. Other reports about it rely on the same analysis.",
+     "Germany’s gas stores were 45.7 per cent full at the end of December, clearly less than in earlier years. The regulator there, the Bundesnetzagentur, takes that very seriously but considers the risk of tight supplies to be low."
+    ],
+    "frage": "Does the EU now buy no energy from Russia at all? It still does. Gas through pipes may keep coming until the end of September, or the end of October if need be. Hungary and Slovakia may still buy Russian oil. And up to November 2026, 63 per cent of the EU’s LNG already came from the USA. If you depend less on one, you soon depend more on another.",
+    "quellen": [
+     "Council of the EU, published by the EU’s diplomatic service",
+     "Germany Trade & Invest on the regulation",
+     "CREA, analysis for November",
+     "Bundesnetzagentur, German energy regulator",
+     "tagesschau",
+     "Deutsche Welle"
+    ]
+   },
+   "kongo-pause": {
+    "titel": "DR Congo: a month’s pause in the fighting so that help can reach people",
+    "text": "The Democratic Republic of the Congo is a large country in the middle of Africa. In the east there has been fighting again and again for more than 30 years. Now the government and an alliance of rebels have agreed on a pause. Rebels are fighters who stand against the government. Since Thursday evening the weapons are meant to be silent for a month. During that time helpers and medicine are supposed to get through. That is urgent, because the serious disease Ebola is also spreading in the east. More than 7,000 people have died of it since May.",
+    "bild": "A barrier stands open, a lorry with a big heart on its side drives towards it, the sparrow stands quietly by the roadside",
+    "dich": "You don’t have to do anything. Little is heard about this country, although very many people there need help. Just knowing about it is a start.",
+    "check": [
+     "The United Nations welcomes the agreement, and both sides published it together. It can be extended if both agree.",
+     "The pause covers parts of the provinces of North and South Kivu. The province of Ituri, where Ebola is worst, is not included.",
+     "The Ebola figures come from the country’s health authorities, most recently 7,184 deaths. Reports differ on how many people have fled in South Kivu alone. The United Nations speaks of more than 600,000."
+    ],
+    "frage": "Will the pause hold this time? That is open. There were agreements in July and December 2025, and neither ended the fighting. An expert from the organisation Crisis Group says he is very cautiously optimistic. The World Health Organization had asked for six months of calm so that Ebola can be stopped.",
+    "sichtweisen": [
+     [
+      "USA and United Nations",
+      "The neighbouring country Rwanda supports the M23 militia, which belongs to the rebel alliance."
+     ],
+     [
+      "Government of Rwanda",
+      "It does not support M23. Rwanda has legitimate worries about its own security, and Congo’s government has failed to end the unrest itself."
+     ]
+    ],
+    "quellen": [
+     "UN News on allAfrica",
+     "allAfrica",
+     "Al Jazeera"
+    ]
+   },
+   "norwegen-autos": {
+    "titel": "Norway: 98 in 100 new cars are electric, and in December there was a scramble",
+    "text": "In 2026 more new cars took to the road in Norway than ever before: 191,842. Of those, 98.2 per cent run on electricity alone. One new car in five is from a Chinese brand. The calendar is where it gets funny. In the whole of January 2,218 new cars were registered; on 29 December it was 4,306 in a single day. The reason was not a sudden love of cars but a tax that went up at New Year. So grown-ups also leave their homework until the last evening.",
+    "bild": "A car is plugged into a charging point with a long cable, next to it a big calendar page shows the number 31, the cheerful sparrow stands on the car roof",
+    "dich": "You don’t have to do anything. Other countries have other rules and other taxes.",
+    "check": [
+     "The figures come from OFV, Norway’s road traffic federation, which analyses the register. The news agency Reuters gives the same shares.",
+     "This is only about new cars. Of all the cars on Norway’s roads almost four in ten are electric, and one in four is at least 15 years old.",
+     "What counts as a Chinese brand is a matter of opinion. The federation includes Polestar and Smart and arrives at 20.1 per cent. Another count without Smart comes to 18.9 per cent."
+    ],
+    "frage": "Are people in Norway simply very green? Above all, the state made it cheap. The head of the federation says so himself: when diesel paid off, people bought diesel, and when electric paid off, they bought electric. In the EU around 22 in 100 new cars were electric from January to August 2026. At the same time Norway’s security authority warns that it is unclear where the data from Chinese cars goes.",
+    "quellen": [
+     "OFV, road traffic federation",
+     "Reuters on Global Banking & Finance Review",
+     "Yahoo Finance on the comparison with the EU",
+     "TeslAnt on the other count"
+    ]
+   }
+  }
+ }
+}

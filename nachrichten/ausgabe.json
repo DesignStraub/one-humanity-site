@@ -1,298 +1,314 @@
 {
- "datum": "2027-01-01",
+ "datum": "2027-01-02",
  "stand": "Meldungen bis 7 Uhr",
- "kurz": "Frohes neues Jahr! Ab heute kostet Schnaps in Deutschland mehr Steuer, Sekt aber nicht. Der Tankrabatt ist vorbei, und der Spritpreisdeckel kommt erst am 6. Januar.",
+ "kurz": "Im Iran wird wieder gekämpft, das erklären wir ruhig und ohne Witze. Griechenland wirft Kinder unter 15 aus TikTok, und beim neuen Sparen fürs Alter muss sich niemand beeilen.",
  "meldungen": [
   {
-   "id": "rauchverbot-uk",
-   "thema": "Gesundheit",
-   "titel": "Rauchverbot nach Geburtstag: Briten ab Jahrgang 2009 bekommen nie mehr Zigaretten",
-   "text": "Wer am 1. Januar 2009 geboren ist, wird heute 18. Herzlichen Glückwunsch! In Großbritannien und Nordirland gibt es dazu ein ungewöhnliches Geschenk: Zigaretten darf man diesem Jahrgang trotzdem nicht verkaufen. Heute nicht, mit 40 nicht und mit 80 auch nicht. Das gilt für alle, die an diesem Tag oder später geboren sind. Wer einen Tag älter ist, darf weiter kaufen. In ein paar Jahrzehnten zeigt also womöglich eine Oma an der Kasse ihren Ausweis. Der Grund ist ernst: Am Rauchen sterben dort jedes Jahr ungefähr 75.000 Menschen.",
-   "bild": "Eine Geburtstagstorte mit der Zahl 18 steht auf einer Ladentheke, darüber hängt ein Schild mit einer durchgestrichenen Zigarette, der Spatz trägt einen Partyhut",
-   "dich": "In Deutschland ändert sich nichts, das Gesetz gilt nur im Vereinigten Königreich. Wer dort lebt oder hinreist: Auch Erwachsene dürfen für jemanden ab Jahrgang 2009 keinen Tabak kaufen.",
+   "id": "griechenland-social-media",
+   "thema": "Europa",
+   "titel": "Griechenland: Social Media ist für Kinder unter 15 Jahren jetzt verboten",
+   "text": "In Griechenland dürfen Kinder unter 15 seit gestern kein Konto mehr bei Instagram, TikTok oder Facebook haben. Das gibt es bisher in keinem anderen Land der EU. Kontrollieren müssen das die Firmen selbst, und nur nach dem Geburtstag zu fragen, soll nicht reichen. Beim Rechnen ist das Gesetz großzügig: Alle Kinder eines Jahrgangs haben dort am 1. Januar Geburtstag. Wer 2012 geboren ist, gilt also schon jetzt als 15, nur ohne Kuchen. Halten sich die Firmen nicht daran, drohen ihnen Strafen von bis zu sechs Prozent ihres weltweiten Umsatzes. Wie sie das Alter prüfen, dürfen sie sich aber selbst aussuchen. Das ist, als dürfte die Klasse bestimmen, wie man sie beim Abschreiben erwischt.",
+   "bild": "Vor einem riesigen Handy steht eine Messlatte wie an der Achterbahn mit der Zahl 15 ganz oben, der Spatz steht darunter, ist viel zu klein und schaut skeptisch",
+   "dich": "In Deutschland ändert sich dadurch nichts, das Gesetz gilt nur in Griechenland. Dort werden auch keine Kinder und keine Eltern bestraft, sondern nur die Firmen. WhatsApp und andere Nachrichtendienste bleiben erlaubt.",
    "urteil": "Belegt",
    "check": [
-    "Die Regel steht so beim britischen Gesundheitsdienst NHS und bei der Regierung von Wales. Das Gesetz selbst ist seit dem 29. April 2026 fertig, der Verkaufsstopp gilt ab heute.",
-    "Verboten ist der Verkauf, nicht das Rauchen. E-Zigaretten sind von der Jahrgangsregel ausgenommen, man darf sie weiter ab 18 kaufen.",
-    "Bei den Todesfällen nennt der NHS rund 75.000 im Jahr, die Regierung rund 80.000. Solche Zahlen sind Schätzungen."
+    "Das Gesetz hat die Nummer 5350/2026 und steht seit dem 26. Oktober im griechischen Gesetzblatt. Es gilt seit dem 1. Januar 2027. Die Regel mit dem Jahrgang steht wörtlich darin.",
+    "Die Konten verschwinden nicht über Nacht. Laut griechischer Regierung wollen Meta und TikTok bis Ende Februar fertig werden, einen ersten Bericht soll es am 15. Januar geben.",
+    "Ob YouTube und Snapchat ganz dazugehören, ist nicht eindeutig. Al Jazeera zählt sie mit auf, die griechische Zeitung To Vima sieht dort noch offene Fragen."
    ],
-   "frage": "Merkt man heute schon etwas davon? Kaum. Unter 18 war der Verkauf auch vorher verboten. Neu betroffen sind heute nur die, die genau jetzt 18 werden. Mit jedem Tag werden es mehr. Wie gut das klappt, hängt auch davon ab, ob Läden richtig kontrollieren und wie viel Tabak heimlich verkauft wird.",
-   "quellen": [
+   "frage": "Klappt so ein Verbot? In Australien gilt seit Dezember 2025 ein Verbot für alle unter 16. Dort wurden nach Angaben der Regierung Millionen Konten gesperrt. Die Regierung räumt aber auch ein, dass viele Kinder die Alterskontrolle umgehen. Für Griechenland gibt es nach einem Tag noch keine Ergebnisse.",
+   "sichtweisen": [
     [
-     "Britischer Gesundheitsdienst NHS",
-     "https://www.nhs.uk/better-health/quit-smoking/tobacco-vapes-act/",
-     "Behörde"
+     "Griechische Regierung",
+     "Kinder unter 15 könnten die echte und die digitale Welt noch nicht gut genug unterscheiden. Das Gesetz sei nicht perfekt, aber irgendwo müsse man anfangen."
     ],
     [
-     "Regierung von Wales",
-     "https://www.gov.wales/smoke-free-generation-tobacco-and-vapes-act-2026",
-     "Behörde"
+     "25 Organisationen, darunter Homo Digitalis",
+     "Die Gefahren seien echt, das Verbot gehe aber zu weit. Am Ende müssten alle ihr Alter nachweisen, auch Erwachsene. Besser seien mehr Medienbildung und Apps, die nicht süchtig machen."
     ],
     [
-     "Britische Regierung",
-     "https://www.gov.uk/government/news/tobacco-and-vapes-bill-becomes-law",
-     "Behörde"
-    ],
-    [
-     "Bezirk North Northamptonshire",
-     "https://www.northnorthants.gov.uk/news/new-smokefree-generation-tobacco-law-takes-effect-1-january-2027",
-     "Behörde"
+     "Ein Kinderpsychiater aus Griechenland",
+     "Kinder würden nicht aufhören, sondern es heimlich tun. Dann trauten sie sich bei Problemen nicht mehr, Erwachsene um Hilfe zu bitten."
     ]
-   ]
-  },
-  {
-   "id": "alkoholsteuer",
-   "thema": "Alltag",
-   "titel": "Alkoholsteuer steigt ab heute: Schnaps wird teurer, Sekt und Wein kommen davon",
-   "text": "Ab heute nimmt der Staat 20 Prozent mehr Steuer auf Schnaps, Gin, Rum und Ähnliches. Bei einer normalen Flasche sind das rund 73 Cent, mit Mehrwertsteuer 87 Cent. Es ist die erste Erhöhung seit knapp 44 Jahren. Sekt sollte auch teurer werden, wurde aber kurz vor Schluss vom Haken gelassen, weil es den Winzern gerade schlecht geht. Auf Wein gibt es weiter gar keine eigene Steuer, und beim Bier bleibt alles gleich. Dem Körper ist es übrigens egal, in welcher Flasche der Alkohol wohnt. Ein bisschen Geld geht auch in die Vorbeugung gegen Sucht, aber höchstens eine Million Euro. Der Staat rechnet für 2027 mit 390 Millionen.",
-   "bild": "Eine Schnapsflasche trägt ein Preisschild mit einer 20, daneben steht eine Sektflasche mit Sonnenbrille und einem Schild mit einer Null, der Spatz schaut skeptisch",
-   "dich": "Kinder müssen nichts tun. Erwachsene zahlen für Schnaps wohl bald etwas mehr. Ob und wann der Preis im Laden steigt, entscheiden Hersteller und Händler.",
-   "urteil": "Belegt",
-   "check": [
-    "Die neuen Steuersätze nennen der Gastgewerbeverband Dehoga NRW mit Verweis auf den Zoll und die Beratungsfirma PwC gleich: 1.564 statt 1.303 Euro je 100 Liter reinen Alkohol.",
-    "Die 73 Cent gelten für 0,7 Liter mit 40 Prozent Alkohol. Die erwarteten 390 Millionen Euro nennt ein Getränkehändler mit Verweis auf ein Papier des Bundestages, das wir nicht selbst gelesen haben.",
-    "Auch fertige Mischgetränke mit 10 bis unter 15 Prozent Alkohol kosten jetzt Alkopopsteuer. Der Satz dieser Steuer ist dafür gesunken."
    ],
-   "frage": "Trinken die Leute dadurch weniger? Das muss sich zeigen. Laut Gesundheitsministerium erhöhen schon kleine Mengen das Risiko für Krebs und Herzkrankheiten. Jeder dritte Erwachsene in Deutschland trinkt so viel, dass Folgen für die Gesundheit drohen, berichtet die tagesschau. Warum dann Sekt und Wein anders behandelt werden, hat mit den Winzern zu tun und nicht mit der Gesundheit.",
    "quellen": [
     [
-     "Dehoga NRW",
-     "https://www.dehoga-nrw.de/newsroom/aktuelles/details/alkoholsteuer2027",
+     "Lawspot zum Gesetzestext",
+     "https://www.lawspot.gr/nomika-nea/prosbase-anelikon-sta-social-media-demosieutheke-o-n-53502026/",
+     "Fachportal"
+    ],
+    [
+     "To Vima",
+     "https://www.tovima.com/society/greeces-social-media-ban-for-under-15s-takes-effect/",
+     "Medium"
+    ],
+    [
+     "Associated Press bei PBS",
+     "https://www.pbs.org/newshour/world/social-media-ban-for-children-under-15-goes-into-effect-in-greece-on-new-years-day",
+     "Medium"
+    ],
+    [
+     "Homo Digitalis",
+     "https://homodigitalis.gr/en/posts/136244/",
      "Verband"
     ],
     [
-     "PwC zum Haushaltsbegleitgesetz",
-     "https://blogs.pwc.de/de/steuern-und-recht/article/258487/haushaltsbegleitgesetz-2027-neue-regeln-fuer-alkohol-alkopop-und-zuckergetraenkesteuer/",
-     "Fachportal"
-    ],
-    [
-     "Bericht aus dem Finanzausschuss",
-     "https://www.bbh-fortbildungen.de/2026/12/30/gesetzgebung-finanzausschuss-stimmt-verbrauchsteuer-aenderungen-zu-hib/",
-     "Fachportal"
-    ],
-    [
-     "Conalco, Getränkehändler",
-     "https://magazin.conalco.de/alkoholsteuer-2027-was-die-erhoehung-um-20-fuer-spirituosen-sekt-wermut-bedeutet/",
-     "Fachportal"
-    ],
-    [
-     "tagesschau",
-     "https://www.tagesschau.de/inland/innenpolitik/bundesregierung-alkohol-praevention-100.html",
+     "Al Jazeera",
+     "https://www.aljazeera.com/news/2026/12/30/greece-to-enforce-social-media-ban-for-under-15s-from-january-1",
      "Medium"
-    ]
-   ],
-   "sichtweisen": [
-    [
-     "CDU/CSU, Regierungspartei",
-     "Die Erhöhung sei hoch, aber die erste seit knapp 44 Jahren, und Deutschland liege damit in Europa im Mittelfeld. Die Winzer seien in einer schwierigen Lage, deshalb bleibe Sekt verschont."
     ],
     [
-     "Linda Heitmann, Grüne",
-     "Die Erhöhung sei im Grundsatz richtig. Bedenklich sei, dass Wein und Schaumwein ausgenommen sind, und gegen Alkoholwerbung müsse mehr passieren."
-    ],
-    [
-     "Martin Sichert, AfD",
-     "Die Partei lehnt höhere Steuern ab. Man solle über die Gefahren aufklären, den Menschen aber nicht vorschreiben, wie sie leben."
+     "Deutsche Welle",
+     "https://www.dw.com/de/griechenland-social-media-verbot-f%C3%BCr-kinder-startet/a-80330519",
+     "Medium"
     ]
    ]
   },
   {
-   "id": "us-autos",
-   "thema": "Wirtschaft",
-   "titel": "USA verbieten Autos aus China und erhöhen den Zoll für Autos aus Kanada",
-   "text": "Die USA haben gleich zweimal die Garage abgeschlossen. Erstens dürfen dort bis mindestens 2042 keine Autos aus China mehr verkauft werden. Die gab es da allerdings sowieso kaum, weil der Zoll mehr als 100 Prozent beträgt. Das ist ein Vorhängeschloss an einer zugemauerten Tür. Zweitens steigt der Zoll auf Autos aus Kanada von 25 auf 35 Prozent. Zoll ist eine Extragebühr, wenn Waren über die Grenze kommen. Nur bauen die USA und Kanada ihre Autos zusammen, und manches Auto fährt dabei mehrmals über die Grenze, bevor es fertig ist. Präsident Trump sagt dazu, man werde sich wahrscheinlich einigen. Erst die Tür zuknallen, dann durchs Schlüsselloch verhandeln.",
-   "bild": "Ein kleines Auto steht vor einer zugemauerten Tür, an der zusätzlich ein großes Vorhängeschloss hängt, der Spatz sitzt skeptisch oben auf der Mauer",
-   "dich": "In Deutschland musst du nichts tun. Für Autos, die hier verkauft werden, gelten diese Regeln nicht.",
-   "urteil": "Belegt",
-   "check": [
-    "Den höheren Zoll für Kanada nennt das Weiße Haus selbst. Er beginnt erst innerhalb einer Woche, nachdem er im Amtsblatt steht. Ein festes Datum fanden wir nicht.",
-    "Viele kanadische Autos fallen unter ein Handelsabkommen. Bei ihnen wird der Zoll nur auf die Teile berechnet, die nicht aus den USA stammen.",
-    "Das China-Gesetz gilt auch für Autos aus Russland, dem Iran und Nordkorea. Dass es vor allem ein Zeichen ist, schreibt die BBC, weil die hohen Zölle den Markt schon vorher versperrt haben."
-   ],
-   "frage": "Geht es um Sicherheit oder um Geschäfte? Die Befürworter nennen beides. Moderne Autos sammeln Daten, und die sollen nicht nach China gelangen. Zugleich sollen US-Fabriken geschützt werden. Trump selbst sagte noch im September, chinesische Fabriken in den USA wären für ihn in Ordnung. Auch das verbietet das neue Gesetz.",
-   "quellen": [
-    [
-     "Weißes Haus zu Kanada",
-     "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-takes-action-to-bolster-the-american-automobile-sector-by-increasing-tariffs-on-canadian-passenger-vehicles-and-core-automobile-parts/",
-     "Behörde"
-    ],
-    [
-     "China-Ausschuss des US-Repräsentantenhauses",
-     "https://chinaselectcommittee.house.gov/media/press-releases/president-trump-drives-american-national-security-forward-signs-ban-on-chinese-vehicles",
-     "Originalquelle"
-    ],
-    [
-     "BBC zum China-Verbot",
-     "https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o",
-     "Medium"
-    ],
-    [
-     "BBC zu Kanada",
-     "https://www.bbc.co.uk/news/articles/cxr556j571y1o",
-     "Medium"
-    ],
-    [
-     "tagesschau",
-     "https://www.tagesschau.de/wirtschaft/weltwirtschaft/usa-kanada-zoelle-autos-100.html",
-     "Medium"
-    ]
-   ],
-   "sichtweisen": [
-    [
-     "US-Regierung und Abgeordnete",
-     "Autos aus China gefährdeten Daten und Arbeitsplätze, und Kanada habe die USA mit eigenen Gegenzöllen unfair behandelt."
-    ],
-    [
-     "Chinas Außenministerium",
-     "Die USA dehnten den Begriff der nationalen Sicherheit zu weit. Das Verbot schade den Kunden in Amerika und helfe der Industrie nicht."
-    ],
-    [
-     "Kanadas Premierminister Mark Carney",
-     "Die Zölle seien ungerechtfertigt und verstießen gegen das gemeinsame Handelsabkommen. Sie schadeten den Autofabriken in allen drei Ländern Nordamerikas."
-    ]
-   ]
-  },
-  {
-   "id": "unifil",
+   "id": "iran-angriffe",
    "thema": "Welt",
-   "titel": "Libanon: Nach fast 49 Jahren endet der Auftrag der UN-Friedenstruppe Unifil",
-   "text": "Im Süden des Libanon passen seit 1978 Soldaten der Vereinten Nationen auf. Die Vereinten Nationen sind ein Bund fast aller Länder der Welt. Die Soldaten sollten beobachten, vermitteln und den Menschen dort helfen. Seit heute ist dieser Auftrag zu Ende, und rund 7.500 Soldaten gehen im Lauf des Jahres nach Hause. Frieden gibt es dort aber noch nicht. Seit März sind im Libanon nach Angaben der Behörden mehr als 4.300 Menschen durch israelische Angriffe gestorben. Auch sieben Soldaten der Friedenstruppe kamen seitdem ums Leben. Wer künftig aufpasst, soll bis Ende März entschieden werden.",
-   "bild": "Ein Helm liegt auf einer gepackten Reisetasche am Meer, die Sonne steht tief über dem Wasser, der Spatz sitzt still daneben",
-   "dich": "Du musst nichts tun. Vielleicht kennst du jemanden mit Familie im Libanon. Dann ist es schön, einfach mal zu fragen, wie es geht.",
-   "urteil": "Belegt",
+   "schwer": true,
+   "titel": "Iran: Die USA und Israel greifen wieder an, der Iran schießt zurück",
+   "text": "Ende Februar haben die USA und Israel einen Krieg gegen den Iran begonnen. Zuletzt gab es monatelang keine großen Kämpfe mehr. In der vergangenen Nacht haben die beiden Länder wieder angegriffen, in vielen Städten und auch in der Hauptstadt Teheran. Der Iran schoss danach Raketen auf Israel und nach eigenen Angaben auch auf amerikanische Stützpunkte in Nachbarländern. Dabei sind Menschen gestorben. Staatliche iranische Medien berichten von drei Toten in der Stadt Täbris, und in Dubai wurde ein Mensch von herabfallenden Trümmern getötet. Wie viele es insgesamt sind, weiß heute früh noch niemand sicher. Mehrere Länder hatten vorher darum gebeten, lieber zu reden.",
+   "bild": "Eine brennende Kerze steht nachts auf einer Fensterbank, draußen scheint der Mond, der Spatz sitzt mit geschlossenen Augen daneben",
+   "dich": "Du musst nichts tun. Wenn dich das traurig oder unruhig macht, sprich mit jemandem, dem du vertraust. Wer heute ab Dubai fliegen will, fragt am besten bei der Fluggesellschaft nach: Emirates hat das Einchecken dort vorübergehend gestoppt.",
+   "urteil": "Teilweise offen",
    "check": [
-    "Das Ende und die Regeln für den Abzug stehen in zwei Beschlüssen des UN-Sicherheitsrats, Nummer 2790 und 2844. Unifil beschreibt sie auf der eigenen Seite.",
-    "Einige Aufgaben laufen während des Abzugs weiter, zum Beispiel das Räumen von Minen. Der Abzug soll bis Ende 2027 fertig sein.",
-    "Die Zahl der Toten kommt von libanesischen Behörden. Wir kennen sie aus einem Bericht der türkischen Agentur Anadolu und konnten sie nicht unabhängig prüfen."
+    "Die Angriffe bestätigen alle drei Seiten, die USA, Israel und der Iran. Was genau getroffen wurde und wie viele Menschen starben, ist noch nicht unabhängig geprüft. Im Iran ist außerdem das Internet fast ganz ausgefallen.",
+    "Auch die Atomanlage Fordo wurde getroffen. Die iranische Atombehörde sagt, für die Menschen in der Nähe bestehe keine Gefahr durch Strahlung. Eine Bestätigung von unabhängiger Stelle fanden wir nicht.",
+    "US-Präsident Trump hält es für möglich, dass Irans oberster Führer getötet wurde. Bestätigt war das am frühen Morgen nicht."
    ],
-   "frage": "Hat die Friedenstruppe etwas gebracht? Darüber wird gestritten. Den Krieg konnte sie nicht verhindern. Sie hat aber Verstöße gemeldet, zwischen den Armeen vermittelt und Hilfslieferungen möglich gemacht. Auch die deutsche Marine war 20 Jahre lang dabei und hat die libanesische Marine ausgebildet. Die EU plant laut taz eine neue, viel kleinere Mission mit 150 Fachleuten.",
-   "quellen": [
-    [
-     "Unifil zum UN-Beschluss 2844",
-     "https://unifil.unmissions.org/en/node/138081",
-     "Originalquelle"
-    ],
-    [
-     "Bundeswehr",
-     "https://www.bundeswehr.de/de/auftrag/einsaetze/missionen/mittelmeer-unifil-irini-sea-guardian/die-bundeswehr-im-libanon/unifil-rueckblick-20-jahre-6184396",
-     "Behörde"
-    ],
-    [
-     "taz",
-     "https://taz.de/Unifil-Mission-im-Libanon-endet-Wie-geht-es-weiter-Die-wichtigsten-Fragen-und-Antworten/!6241719/",
-     "Medium"
-    ],
-    [
-     "Anadolu",
-     "https://aa.com.tr/en/middle-east/factbox-unifil-mandate-ends-after-48-years-in-lebanon-as-yearlong-withdrawal-set-to-begin/4176683",
-     "Medium"
-    ],
-    [
-     "The Defense Post",
-     "https://thedefensepost.com/2026/12/19/un-security-council-sets-terms-for-peacekeepers-withdrawal-from-lebanon/",
-     "Fachportal"
-    ]
-   ],
+   "frage": "Warum gerade jetzt? Trump sagt, der Iran entwickle schnell chemische Waffen. Belege dafür hat er laut der Nachrichtenagentur AP nicht vorgelegt, und der Iran bestreitet seit Langem, solche Waffen zu haben. CNN berichtet unter Berufung auf ungenannte Quellen, die US-Geheimdienste sähen keine unmittelbare Bedrohung. Am Sonntag bekommt das US-Parlament eine neue Mehrheit, die den Krieg beenden will.",
    "sichtweisen": [
     [
-     "Vertreter des Libanon bei der UN",
-     "Das Land wünscht sich, dass vorübergehend weiter eine internationale Truppe bleibt, am liebsten von den Vereinten Nationen. Eine Lücke müsse vermieden werden."
+     "Regierungen der USA und Israels",
+     "Der Iran bedrohe andere mit Atomplänen und weiteren gefährlichen Waffen. Diese Fähigkeiten müsse man jetzt zerstören."
     ],
     [
-     "Israel und die USA",
-     "Die Mission habe ihre Aufgabe verfehlt, weil sie die Miliz Hisbollah nicht daran gehindert habe, Waffen anzuhäufen."
+     "Iranische Regierung",
+     "Die Angriffe seien eine schwere Verletzung des Friedens, und der Iran dürfe sich verteidigen. Atomwaffen wolle man nicht bauen. Der UN-Sicherheitsrat solle sofort zusammenkommen."
+    ],
+    [
+     "Demokraten im US-Parlament",
+     "Der Krieg sei leichtsinnig und teuer und müsse enden. Ab nächster Woche wollen sie das mit einem Gesetz erreichen."
     ]
    ],
-   "schwer": true
-  },
-  {
-   "id": "tonga-duerre",
-   "thema": "Umwelt",
-   "titel": "Dürre in Tonga: Das Wasser wird knapp, und das Feuerwerk musste um zehn ins Bett",
-   "text": "Tonga ist ein Königreich aus vielen kleinen Inseln im Pazifik. Rundherum ist nichts als Wasser, nur leider salziges. Zum Trinken brauchen die Menschen Regen, und der fehlt seit Monaten. Seit dem 19. November gilt deshalb der Notstand. Mehr als 1,7 Millionen Liter Trinkwasser wurden schon verteilt, das meiste davon aus Meerwasser, dem man das Salz weggenommen hat. Weil alles so trocken ist, durfte man Silvester nur von 18 bis 22 Uhr Raketen zünden, und nur an offenen Plätzen wie am Ufer oder auf Rugbyfeldern. Um Mitternacht war also offiziell Ruhe. Schuld ist vor allem El Niño. So heißt es, wenn das Meer im Pazifik ungewöhnlich warm wird und das Wetter durcheinanderbringt.",
-   "bild": "Ein großer Wassertank ist fast leer, aus dem Hahn fällt ein einziger Tropfen in einen Eimer, der Spatz staunt unter einer heißen Sonne",
-   "dich": "Du musst nichts tun. Falls du dich heute über Regen ärgerst: In Tonga würden sie ihn sofort nehmen.",
-   "urteil": "Belegt",
-   "check": [
-    "Den Notstand und die Feuerwerksregeln melden mehrere Medien aus Tonga. Der Notstand wurde am 17. Dezember bis zum 14. Januar verlängert.",
-    "Anfang Dezember war Feuerwerk dort sogar ganz verboten. Seit dem 17. Dezember gelten die neuen, etwas lockereren Regeln.",
-    "Die Wassermenge stammt von Tongas Katastrophenschutz. Ob sich an Silvester alle an die Regeln gehalten haben, wissen wir nicht."
-   ],
-   "frage": "Sind 1,7 Millionen Liter viel? Das klingt riesig, ist aber weniger, als in ein olympisches Schwimmbecken passt, nämlich etwa 2,5 Millionen Liter. Es ist also Hilfe für die nötigsten Dinge und kein Ersatz für Regen. Die Weltwetterorganisation erwartet, dass El Niño im Januar am stärksten ist und danach langsam schwächer wird. Die Folgen dauern wohl noch länger.",
    "quellen": [
     [
-     "Talanoa ʻo Tonga zu den Feuerwerksregeln",
-     "https://talanoaotonga.to/police-deploy-more-than-300-officers-for-christmas-and-new-year-operation-as-drought-raises-holiday-fire-risks/",
+     "tagesschau",
+     "https://www.tagesschau.de/ausland/asien/usa-iran-angriffe-128.html",
      "Medium"
     ],
     [
-     "Talanoa ʻo Tonga zum Notstand",
-     "https://talanoaotonga.to/drought-state-of-emergency-renewed-until-january/",
+     "tagesschau, Liveblog",
+     "https://www.tagesschau.de/newsticker/liveblog-iran-108.html",
      "Medium"
     ],
     [
-     "Matangi Tonga",
-     "https://matangitonga.to/2026/12/04/national-water-restrictions-begin",
+     "Associated Press bei Yahoo",
+     "https://www.yahoo.com/news/world/articles/iranian-state-media-reports-explosions-224108629.html",
      "Medium"
     ],
     [
-     "Pacific Media Network",
-     "https://pmn.co.nz/read/environment/pacific-braces-for-peak-el-nino-as-drought-response-runs-to-2027",
+     "CNN, Liveblog",
+     "https://edition.cnn.com/2027/01/01/world/live-news/us-iran-strikes",
+     "Medium"
+    ],
+    [
+     "BBC",
+     "https://www.bbc.co.uk/news/articles/cv4gg681zw37o",
      "Medium"
     ]
    ]
   },
   {
-   "id": "brecht-pu",
-   "thema": "Wissen",
-   "titel": "Urheberrecht: Bertolt Brecht ist ab heute frei, und der englische Pu der Bär auch",
-   "text": "Wer eine Geschichte schreibt, darf bestimmen, wer sie abdruckt. Das nennt man Urheberrecht, und in Deutschland gilt es noch 70 Jahre nach dem Tod. Der Dichter Bertolt Brecht starb 1956. Der Erfinder von Pu dem Bären, A. A. Milne, auch. Seit Mitternacht gehören ihre Texte deshalb allen. Fast jedenfalls. Die Dreigroschenoper bleibt bis Ende 2043 geschützt, weil Elisabeth Hauptmann mitgeschrieben hat. Und Pu ist nur auf Englisch frei: Die deutsche Übersetzung von Harry Rowohlt ist bis Ende 2085 geschützt, die berühmten Zeichnungen bis Ende 2046. Der Bär darf also raus, aber ohne Bilder und ohne Deutsch. Ein Bär von sehr wenig Verstand würde da aussteigen, und das völlig zu Recht.",
-   "bild": "Ein aufgeschlagenes Buch mit Flügeln fliegt aus einem offenen Vogelkäfig, der Spatz freut sich",
-   "dich": "Du darfst jetzt Brechts eigene Gedichte abschreiben, aufführen und ins Internet stellen. Bei Theaterstücken, Liedern und Übersetzungen können noch andere Rechte gelten, da sollten Erwachsene vorher nachsehen.",
-   "urteil": "Belegt",
+   "id": "altersvorsorgedepot",
+   "thema": "Alltag",
+   "titel": "Altersvorsorgedepot startet: Der Staat gibt Geld dazu, kommt selbst aber zu spät",
+   "text": "Erwachsene sollen Geld für später sparen, wenn sie alt sind. Dafür gab es bisher die Riester-Rente, und die hat laut Verbraucherschützern viel Vertrauen verspielt. Seit gestern gibt es etwas Neues mit einem noch längeren Namen: das Altersvorsorgedepot. Das Geld steckt dabei zum Beispiel in Aktien, also in winzigen Stückchen von Firmen. Das kann mehr werden, aber auch weniger. Für die ersten 360 Euro im Jahr legt der Staat 50 Cent pro Euro dazu, danach 25 Cent, höchstens 540 Euro. Zum Start waren 263 Verträge zugelassen. Nur das Angebot vom Staat selbst fehlt noch, das Finanzministerium prüft gerade, wie das gehen soll. Zur eigenen Party zu spät, und der Kuchen ist auch noch in Prüfung.",
+   "bild": "Ein großes Sparschwein mit Lesebrille und Gehstock steht da, der Spatz sitzt fröhlich auf seinem Rücken neben einer Münze, die gerade in den Schlitz fällt",
+   "dich": "Kinder müssen nichts tun. Erwachsene müssen sich nicht beeilen: Alte Riester-Verträge laufen weiter, und die Verbraucherzentralen sehen keinen Grund für schnelle Abschlüsse. Gefördert wird ab 120 Euro Einzahlung im Jahr. Für jedes Kind gibt es bis zu 300 Euro extra.",
+   "urteil": "Teilweise offen",
    "check": [
-    "Die 70 Jahre stehen im Urheberrechtsgesetz. Gezählt wird ab dem Ende des Todesjahres, deshalb passiert so etwas immer an Neujahr.",
-    "Die Ausnahmen für einzelne Brecht-Stücke kommen vom Suhrkamp Verlag. Er verdient an den Rechten und hat also ein eigenes Interesse. Bei Werken mit mehreren Autoren zählt aber auch im Gesetz, wer am längsten gelebt hat.",
-    "Die Fristen für die deutsche Pu-Ausgabe hat das Portal Dr. Web aus den Todesjahren berechnet: Rowohlt starb 2015, der Zeichner Shepard 1976."
+    "Start und Zuschüsse stehen beim Bundesfinanzministerium und bei der Bundesregierung. Die 540 Euro bekommt nur, wer selbst 1.800 Euro im Jahr einzahlt.",
+    "Die 263 Verträge hat das Portal Netz-Trends aus einer Liste des Bundeszentralamts für Steuern gezählt. Selbst nachgezählt haben wir nicht.",
+    "Unklar ist das einfache Standardprodukt. Laut Ministerium ist es im Januar noch nicht zu haben, in der Liste tragen aber 87 Verträge das Wort Standard im Namen. Ob sie alle Regeln dafür erfüllen, konnten wir nicht prüfen."
    ],
-   "frage": "Gilt das überall? Nein, jedes Land hat eigene Regeln. In Spanien bleiben Brechts Werke laut Verlag noch mindestens bis Ende 2036 geschützt. Auch in Deutschland kommt es auf die Ausgabe an: Ein neues Vorwort oder neue Anmerkungen können eigene Rechte haben.",
+   "frage": "Was kostet das Sparen? Beim Standarddepot dürfen die Kosten die Rendite, also den Gewinn, höchstens um einen Prozentpunkt im Jahr drücken. Für die anderen Verträge gilt diese Grenze nicht. Ein Prozentpunkt klingt winzig. Die Verbraucherzentralen haben aber gerechnet: Bei sechs Prozent Rendite und 40 Jahren frisst er etwa ein Drittel der Gewinne.",
+   "sichtweisen": [
+    [
+     "Bundesregierung",
+     "Die neue Vorsorge sei günstiger, einfacher und flexibler als Riester und bringe mehr Gewinn. Auch Selbstständige könnten jetzt mitmachen."
+    ],
+    [
+     "Verbraucherzentralen",
+     "Die Reform verspreche viele Verbesserungen. Es drohten aber teure Verträge und eine große Verkaufswelle, deshalb solle man genau hinschauen."
+    ]
+   ],
    "quellen": [
     [
-     "Urheberrechtsgesetz, Paragraf 64",
-     "https://www.gesetze-im-internet.de/urhg/__64.html",
-     "Originalquelle"
+     "Bundesfinanzministerium",
+     "https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html",
+     "Behörde"
     ],
     [
-     "Suhrkamp Verlag",
-     "https://www.suhrkamp.de/nachricht/informationen-zur-urheberrechtlichen-schutzfrist-der-theaterstuecke-von-bertolt-brecht-b-4974",
-     "Originalquelle"
+     "Bundesregierung",
+     "https://www.bundesregierung.de/breg-de/aktuelles/reform-private-altersvorsorge-2400072",
+     "Behörde"
     ],
     [
-     "Dr. Web",
-     "https://www.drweb.de/brecht-gemeinfrei-2027-dreigroschenoper/",
-     "Fachportal"
+     "Verbraucherzentrale",
+     "https://www.verbraucherzentrale.de/wissen/geld-versicherungen/altersvorsorge/neues-altersvorsorgedepot-rentenchance-oder-teure-verkaufsfalle-118178",
+     "Verband"
     ],
     [
-     "evangelisch.de zu 100 Jahren Pu",
-     "https://www.evangelisch.de/inhalte/259933/12-10-2026/tollpatschiger-kult-bar-feiert-geburtstag",
+     "Netz-Trends",
+     "https://www.netz-trends.de/altersvorsorgedepot-zertifikate-start-2027/",
      "Medium"
+    ]
+   ]
+  },
+  {
+   "id": "fluessiggas",
+   "thema": "Wirtschaft",
+   "titel": "EU verbietet Flüssiggas aus Russland, und kurz vorher wurde noch gehamstert",
+   "text": "Macht man Erdgas sehr kalt, wird es flüssig und passt aufs Schiff. Das nennt man LNG. Seit gestern darf solches Gas aus Russland nicht mehr in die EU. Russland soll dadurch weniger Geld für seinen Krieg gegen die Ukraine bekommen. Beschlossen wurde das schon im Januar 2026, es kam also nicht ganz überraschend. Und was taten die Käufer in der EU im November? Sie holten 84 Prozent mehr russisches Flüssiggas als im Oktober. Das ist, als würde man ab Montag auf Süßes verzichten und am Sonntag noch schnell die ganze Dose leeren.",
+   "bild": "Ein Einkaufswagen ist bis oben voll mit Gasflaschen, darüber zeigt eine Uhr kurz vor zwölf, der Spatz sitzt skeptisch auf dem Griff",
+   "dich": "Du musst nichts tun. Das Wirtschaftsministerium sagt, die Versorgung in Deutschland sei durch das Verbot nicht gefährdet. Gas könne aber durch Krisen in der Welt teurer werden.",
+   "urteil": "Belegt",
+   "check": [
+    "Das Verbot steht in der EU-Verordnung 2026/261. Für kurze Verträge gilt es schon seit April 2026, seit dem 1. Januar auch für die langen. Im Notfall darf die EU-Kommission es für bis zu vier Wochen aussetzen.",
+    "Die 84 Prozent hat das Forschungsinstitut CREA berechnet. Andere Berichte darüber stützen sich auf dieselbe Auswertung.",
+    "Deutschlands Gasspeicher waren Ende Dezember zu 45,7 Prozent gefüllt, deutlich weniger als in früheren Jahren. Die Bundesnetzagentur nimmt das sehr ernst, hält die Gefahr einer angespannten Versorgung aber für gering."
+   ],
+   "frage": "Kauft die EU jetzt gar keine Energie mehr aus Russland? Doch. Gas durch Rohre darf noch bis Ende September kommen, notfalls bis Ende Oktober. Ungarn und die Slowakei dürfen weiter russisches Öl beziehen. Und das Flüssiggas der EU kam 2026 bis November schon zu 63 Prozent aus den USA. Wer weniger von einem abhängt, hängt schnell mehr von einem anderen ab.",
+   "quellen": [
+    [
+     "Rat der EU, veröffentlicht vom Auswärtigen Dienst",
+     "https://www.eeas.europa.eu/delegations/ukraine/russian-gas-imports-council-gives-final-greenlight-stepwise-ban_en",
+     "Originalquelle"
+    ],
+    [
+     "Germany Trade & Invest zur Verordnung",
+     "https://www.gtai.de/de/trade/eu/zoll/eu-verordnung-russland-gas-1975678",
+     "Behörde"
+    ],
+    [
+     "CREA, Auswertung für November",
+     "https://energyandcleanair.org/november-2026-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+     "Wissenschaft"
+    ],
+    [
+     "Bundesnetzagentur",
+     "https://www.bundesnetzagentur.de/DE/Gasversorgung/aktuelle_gasversorgung/start.html",
+     "Behörde"
+    ],
+    [
+     "tagesschau",
+     "https://www.tagesschau.de/ausland/europa/fluessiggas-eu-russland-100.html",
+     "Medium"
+    ],
+    [
+     "Deutsche Welle",
+     "https://www.dw.com/de/eu-importverbot-f%C3%BCr-russisches-fl%C3%BCssigerdgas-in-kraft/a-80330504",
+     "Medium"
+    ]
+   ]
+  },
+  {
+   "id": "kongo-pause",
+   "thema": "Welt",
+   "schwer": true,
+   "titel": "Kongo: Ein Monat Kampfpause, damit Hilfe zu den Menschen kommt",
+   "text": "Die Demokratische Republik Kongo ist ein großes Land in der Mitte Afrikas. Im Osten wird dort seit mehr als 30 Jahren immer wieder gekämpft. Nun haben die Regierung und ein Bündnis von Rebellen eine Pause vereinbart. Rebellen sind Kämpfer, die sich gegen die Regierung stellen. Seit Donnerstagabend sollen einen Monat lang die Waffen schweigen. In dieser Zeit sollen Helfer und Medizin durchkommen. Das ist dringend, denn im Osten breitet sich auch die schwere Krankheit Ebola aus. Seit Mai sind daran mehr als 7.000 Menschen gestorben.",
+   "bild": "Eine Schranke steht offen, ein Lastwagen mit einem großen Herz fährt darauf zu, der Spatz steht still am Straßenrand",
+   "dich": "Du musst nichts tun. Über dieses Land hört man hier wenig, obwohl dort sehr viele Menschen Hilfe brauchen. Es hilft schon, davon zu wissen.",
+   "urteil": "Belegt",
+   "check": [
+    "Die Vereinten Nationen begrüßen die Vereinbarung, beide Seiten haben sie gemeinsam veröffentlicht. Sie kann verlängert werden, wenn beide zustimmen.",
+    "Die Pause gilt für Teile der Provinzen Nord- und Süd-Kivu. Die Provinz Ituri, in der Ebola am schlimmsten ist, gehört nicht dazu.",
+    "Die Zahlen zu Ebola stammen von den Gesundheitsbehörden des Landes, zuletzt waren es 7.184 Tote. Wie viele Menschen allein in Süd-Kivu geflohen sind, geben Berichte unterschiedlich an. Die Vereinten Nationen sprechen von mehr als 600.000."
+   ],
+   "frage": "Hält die Pause diesmal? Das ist offen. Im Juli und im Dezember 2025 gab es schon Abkommen, und beide haben die Kämpfe nicht beendet. Ein Fachmann der Organisation Crisis Group sagt, er sei sehr vorsichtig zuversichtlich. Die Weltgesundheitsorganisation hatte um sechs Monate Ruhe gebeten, damit man Ebola stoppen kann.",
+   "sichtweisen": [
+    [
+     "USA und Vereinte Nationen",
+     "Das Nachbarland Ruanda unterstütze die Miliz M23, die zum Bündnis der Rebellen gehört."
+    ],
+    [
+     "Regierung von Ruanda",
+     "Man unterstütze die M23 nicht. Ruanda habe berechtigte Sorgen um die eigene Sicherheit, und die Regierung des Kongo habe die Unruhe selbst nicht beendet."
+    ]
+   ],
+   "quellen": [
+    [
+     "UN News bei allAfrica",
+     "https://allafrica.com/stories/202701010257.html",
+     "Originalquelle"
+    ],
+    [
+     "allAfrica",
+     "https://allafrica.com/stories/202701020001.html",
+     "Medium"
+    ],
+    [
+     "Al Jazeera",
+     "https://aljazeera.com/news/2026/12/31/dr-congo-rebel-alliance-announce-humanitarian-pause-in-fighting",
+     "Medium"
+    ]
+   ]
+  },
+  {
+   "id": "norwegen-autos",
+   "thema": "Umwelt",
+   "titel": "Norwegen: 98 von 100 neuen Autos sind elektrisch, und im Dezember wurde gedrängelt",
+   "text": "In Norwegen kamen 2026 so viele neue Autos auf die Straße wie noch nie, nämlich 191.842. Davon fahren 98,2 Prozent nur mit Strom. Jedes fünfte neue Auto stammt von einer chinesischen Marke. Lustig wird es beim Kalender. Im ganzen Januar wurden 2.218 neue Autos angemeldet, am 29. Dezember waren es 4.306 an einem einzigen Tag. Der Grund war keine plötzliche Liebe zum Auto, sondern eine Steuer, die an Neujahr gestiegen ist. Erwachsene machen ihre Hausaufgaben also auch erst am letzten Abend.",
+   "bild": "Ein Auto hängt mit einem langen Kabel an einer Ladesäule, daneben zeigt ein großes Kalenderblatt die Zahl 31, der Spatz steht fröhlich auf dem Autodach",
+   "dich": "Du musst nichts tun. In Deutschland gelten andere Regeln und andere Steuern.",
+   "urteil": "Belegt",
+   "check": [
+    "Die Zahlen kommen vom norwegischen Straßenverkehrsverband OFV, der das Register auswertet. Die Nachrichtenagentur Reuters nennt dieselben Anteile.",
+    "Es geht nur um neue Autos. Von allen Autos auf Norwegens Straßen sind fast vier von zehn elektrisch, und jedes vierte ist mindestens 15 Jahre alt.",
+    "Was als chinesische Marke zählt, ist Ansichtssache. Der Verband zählt auch Polestar und Smart mit und kommt auf 20,1 Prozent. Eine andere Zählung ohne Smart ergibt 18,9 Prozent."
+   ],
+   "frage": "Sind die Menschen in Norwegen einfach besonders umweltfreundlich? Vor allem hat der Staat es günstig gemacht. Der Chef des Verbands sagt es selbst: Als Diesel sich lohnte, kaufte man Diesel, und als Strom sich lohnte, kaufte man Strom. In der EU waren von Januar bis August 2026 rund 22 von 100 neuen Autos elektrisch. Norwegens Sicherheitsbehörde warnt zugleich, dass unklar sei, wohin die Daten aus chinesischen Autos gehen.",
+   "quellen": [
+    [
+     "Straßenverkehrsverband OFV",
+     "https://kommunikasjon.ntb.no/pressemelding/19190117/fra-brastopp-til-rekordrush-2026-ble-tidenes-bilar?lang=no",
+     "Originalquelle"
+    ],
+    [
+     "Reuters bei Global Banking & Finance Review",
+     "https://www.globalbankingandfinance.com/sales-chinese-cars-norway-rise-2026/",
+     "Medium"
+    ],
+    [
+     "Yahoo Finance zum Vergleich mit der EU",
+     "https://finance.yahoo.com/markets/stocks/articles/why-norwegians-buying-more-chinese-050045725.html",
+     "Medium"
+    ],
+    [
+     "TeslAnt zur anderen Zählung",
+     "https://teslant.com/en/news/norway-full-year-2026-tesla-first-30572-cars-toyota-doubles-chinese-brands-ahead-2027-01",
+     "Fachportal"
     ]
    ]
   }
  ],
  "lichtblick": {
-  "titel": "Bhutan hat die Malaria besiegt",
-  "text": "Malaria ist eine gefährliche Krankheit, die durch Mücken übertragen wird. Das kleine Land Bhutan im Himalaya hatte 1994 noch fast 40.000 Fälle, seit Ende 2021 hat sich dort niemand mehr angesteckt. Mitte Dezember hat die Weltgesundheitsorganisation das offiziell bestätigt, nach rund 60 Jahren Arbeit.",
+  "titel": "Mehr Menschen schenken anderen neues Gewebe",
+  "text": "Manche Menschen erlauben, dass nach ihrem Tod ein Teil von ihnen anderen hilft, zum Beispiel die Hornhaut, das klare Fenster vorn am Auge. In Deutschland zählte die Gesellschaft für Gewebetransplantation 2026 nach vorläufigen Zahlen 4.802 Gewebespenden, 14,3 Prozent mehr als im Jahr davor. 6.578 Menschen bekamen so eine Hornhaut, nur bei Herzklappen reicht es noch lange nicht für alle.",
   "quellen": [
    [
-    "Weltgesundheitsorganisation",
-    "https://www.who.int/news/item/16-12-2026-bhutan-certified-malaria-free-by-who",
+    "Deutsche Gesellschaft für Gewebetransplantation",
+    "https://www.presseportal.de/pm/134908/6418808",
     "Originalquelle"
    ],
    [
-    "Gesundheitsministerium von Bhutan",
-    "https://moh.gov.bt/events/bhutan-achieves-who-certification-of-malaria-elimination/",
-    "Behörde"
+    "evangelisch.de",
+    "https://www.evangelisch.de/inhalte/262452/01-01-2027/fachgesellschaft-deutlich-mehr-gewebespenden-im-jahr-2026",
+    "Medium"
    ]
   ]
  },
@@ -300,211 +316,222 @@
   {
    "datum": "2026-12-31",
    "id": "waffenruhe",
-   "text": "Der Austausch ist abgeschlossen: Auch am 31. Dezember kamen auf jeder Seite 350 Gefangene frei. Die Waffenruhe hält laut BBC weitgehend, aber nicht überall. Die Ukraine meldet drei Tote seit ihrem Beginn. Für den Angriff auf Lgow nennen die russischen Behörden jetzt 23 Tote statt 18.",
-   "en": "The exchange is complete: on 31 December another 350 prisoners on each side were freed. The ceasefire is largely holding, the BBC reports, but not everywhere. Ukraine says three people have died since it began. For the attack on Lgov the Russian authorities now give 23 dead instead of 18."
+   "text": "Die Waffenruhe ist am Freitagabend ausgelaufen, in der Ukraine gab es gleich danach wieder Luftalarm. Sie wurde oft gebrochen: Die Ukraine meldet mindestens sechs getötete Zivilisten seit Silvester. Der Austausch ist abgeschlossen, auf jeder Seite kamen insgesamt 700 Gefangene frei. Für den Angriff auf Lgow nennen die russischen Behörden 23 Tote statt 18. Eine weitere Pause ist für den 6. und 7. Januar zugesagt.",
+   "en": "The ceasefire ran out on Friday evening, and there were air raid alerts in Ukraine straight afterwards. It was often broken: Ukraine reports at least six civilians killed since New Year’s Eve. The exchange is complete, with 700 prisoners freed on each side in total. For the attack on Lgov the Russian authorities give 23 dead instead of 18. Another pause has been promised for 6 and 7 January."
   },
   {
-   "datum": "2026-12-29",
-   "id": "kuba",
-   "text": "Zur Frage, ob Kuba die USA bedrohte: Laut den US-Sendern CNN und CBS steht in einem Bericht des Geheimdienstes CIA, dass Kubas Drohnen das US-Festland nicht erreichen konnten. Die Sender berufen sich auf Beamte, die nicht genannt werden wollen. Das meldet die tagesschau, den Bericht selbst kennen wir nicht.",
-   "en": "On whether Cuba threatened the USA: according to the US broadcasters CNN and CBS, a report by the CIA intelligence service says Cuba’s drones could not have reached the US mainland. The broadcasters cite officials who do not want to be named. This is reported by the German news programme tagesschau; we have not seen the report itself."
+   "datum": "2026-12-30",
+   "id": "d-you",
+   "text": "Der Start klappt offenbar wie geplant: Laut Deutschlandfunk gibt es die App ab heute Mittag. Eine Funktion fehlt aber, ein Bankkonto kann man damit vorerst nicht eröffnen. Das Bundesamt für Sicherheit in der Informationstechnik hat laut t-online nichts gegen den Start, verlangt aber Nachbesserungen. Den richtigen Link zum Herunterladen gibt es auf d-you.gov.de.",
+   "en": "The launch seems to be going as planned: according to the radio station Deutschlandfunk, the app is available from midday today. But one feature is missing; for now you can’t use it to open a bank account. Germany’s office for IT security has no objection to the launch, t-online reports, but demands improvements. The correct download link is on d-you.gov.de."
   }
  ],
  "weggelassen": [
   [
-   "Schlimme Unglücke",
-   "In Kaschmir hat eine Lawine ein Dorf verschüttet, und in der Türkei ist ein Reisebus verunglückt. Viele Menschen sind gestorben. Das ist sehr traurig, aber noch ist zu wenig geklärt, um es gut zu erklären."
+   "Gazastreifen",
+   "Dort sind bei israelischen Angriffen nach palästinensischen Angaben wieder etwa 20 Menschen gestorben. Das ist schlimm und wichtig. Wir haben heute schon zwei schwere Meldungen und erzählen es deshalb nur hier."
   ],
   [
-   "Gute Vorsätze von Chefs",
-   "Der Kanzler ruft zu Zusammenhalt auf, der Papst zu einem neuen Blickwinkel. Das klingt gut. Wir schauen im Dezember nach, was daraus geworden ist."
+   "Streit um Böller",
+   "Über ein Böllerverbot wird wieder diskutiert. Die Innenminister konnten sich Anfang Dezember nicht einigen. Wir melden uns, sobald sie es tun."
   ],
   [
-   "Wer heute wo Chef wird",
-   "Litauen leitet jetzt ein halbes Jahr lang die Treffen der EU-Länder. Das geht reihum wie der Tafeldienst. Spannend wird es, wenn etwas beschlossen wird."
+   "Blick in die Glaskugel",
+   "Der Autoverband erwartet 2027 in Deutschland deutlich mehr neue E-Autos. Kann sein. Wir zählen lieber hinterher."
   ],
   [
-   "Streit um ein Konzert",
-   "Einige Sender zeigen das Neujahrskonzert aus Wien nicht, weil ein Russe dirigiert. Darüber kann man lange reden. Für dich ändert es nur das Fernsehprogramm."
+   "Der Hund vom Papst",
+   "Papst Leo hat jetzt einen Welpen namens Max. Sehr süß. Für eine Nachricht müsste Max aber erst etwas beschließen."
   ]
  ],
  "en": {
   "stand": "News up to 7 a.m.",
-  "kurz": "Happy New Year! From today spirits are taxed more in Germany, but sparkling wine isn’t. Germany’s fuel discount is over, and the cap on fuel prices only arrives on 6 January.",
+  "kurz": "There is fighting in Iran again; we explain that calmly and without jokes. Greece is throwing under-15s off TikTok, and nobody in Germany needs to rush into the new way of saving for old age.",
   "weggelassen": [
    [
-    "Terrible accidents",
-    "In Kashmir an avalanche buried a village, and in Turkey a coach crashed. Many people died. That is very sad, but too little is known yet for us to explain it well."
+    "Gaza Strip",
+    "According to Palestinian sources, around 20 people have again died there in Israeli attacks. That is terrible and important. We already have two hard stories today, so we only tell it here."
    ],
    [
-    "Good resolutions from people in charge",
-    "Germany’s chancellor calls for people to stick together, the Pope for a new way of looking at things. Sounds good. We’ll check in December what became of it."
+    "The row about bangers",
+    "Germany is arguing again about banning private fireworks. Its interior ministers couldn’t agree in early December. We’ll be in touch as soon as they do."
    ],
    [
-    "Who gets to be in charge today",
-    "Lithuania now chairs the meetings of the EU countries for half a year. It goes round in turn, like wiping the blackboard. It gets interesting when something is decided."
+    "Gazing into the crystal ball",
+    "Germany’s car industry association expects far more new electric cars there in 2027. Maybe. We prefer to count afterwards."
    ],
    [
-    "A row about a concert",
-    "Some broadcasters aren’t showing the New Year’s concert from Vienna because a Russian is conducting. You can talk about that for a long time. For you it only changes what’s on television."
+    "The Pope’s dog",
+    "Pope Leo now has a puppy called Max. Very sweet. But to be news, Max would have to decide something first."
    ]
   ],
   "lichtblick": {
-   "titel": "Bhutan has beaten malaria",
-   "text": "Malaria is a dangerous disease spread by mosquitoes. The small country of Bhutan in the Himalayas still had almost 40,000 cases in 1994; since late 2021 nobody has caught it there. In mid-December the World Health Organization officially confirmed it, after around 60 years of work.",
+   "titel": "More people are giving others new tissue",
+   "text": "Some people allow a part of them to help others after they die, for example the cornea, the clear window at the front of the eye. In Germany the society for tissue transplantation counted 4,802 tissue donations in 2026, according to provisional figures, 14.3 per cent more than the year before. 6,578 people received a cornea this way; only for heart valves there is still far from enough for everyone.",
    "quellen": [
-    "World Health Organization",
-    "Bhutan’s Ministry of Health"
+    "German Society for Tissue Transplantation",
+    "evangelisch.de"
    ]
   },
   "meldungen": {
-   "rauchverbot-uk": {
-    "titel": "UK smoking ban by birthday: anyone born from 2009 can never be sold cigarettes",
-    "text": "Anyone born on 1 January 2009 turns 18 today. Happy birthday! In the United Kingdom it comes with an unusual present: shops still may not sell them cigarettes. Not today, not at 40 and not at 80. That goes for everyone born on that day or later. Anyone one day older may carry on buying. So in a few decades a granny may well be showing her ID at the till. The reason is serious: smoking kills around 75,000 people there every year.",
-    "bild": "A birthday cake with the number 18 stands on a shop counter, above it hangs a sign with a crossed-out cigarette, the sparrow is wearing a party hat",
-    "dich": "The law only applies in the United Kingdom. If you live there or visit: adults are not allowed to buy tobacco for someone born in 2009 or later either.",
+   "griechenland-social-media": {
+    "titel": "Greece: social media is now banned for children under 15",
+    "text": "Since yesterday children under 15 in Greece may no longer have an account on Instagram, TikTok or Facebook. No other country in the EU has that so far. The companies themselves have to check, and just asking for a birthday is not supposed to be enough. The law is generous with its sums: everyone born in the same year has their birthday on 1 January. So if you were born in 2012 you already count as 15, only without the cake. If the companies don’t obey, they face fines of up to six per cent of their worldwide turnover. But they may choose for themselves how to check ages. That is like letting the class decide how it gets caught copying.",
+    "bild": "In front of a giant phone stands a height chart like the one at a roller coaster, with the number 15 at the very top; the sparrow stands beneath it, far too small, looking sceptical",
+    "dich": "The law only applies in Greece. No children or parents are punished there, only the companies. WhatsApp and other messaging services are still allowed.",
     "check": [
-     "The rule is set out like this by the NHS, the British health service, and by the Welsh government. The law itself was finished on 29 April 2026; the sales ban applies from today.",
-     "Selling is banned, not smoking. Vapes are not part of the birth-year rule; people can still buy them from the age of 18.",
-     "For deaths, the NHS says around 75,000 a year and the government around 80,000. Figures like these are estimates."
+     "The law is number 5350/2026 and has been in Greece’s official gazette since 26 October. It has applied since 1 January 2027. The rule about the year of birth is written in it word for word.",
+     "The accounts won’t vanish overnight. According to the Greek government, Meta and TikTok want to be finished by the end of February, and a first report is due on 15 January.",
+     "Whether YouTube and Snapchat are fully included is not clear. Al Jazeera lists them, while the Greek newspaper To Vima still sees open questions there."
     ],
-    "frage": "Will anyone notice today? Hardly. Selling to under-18s was already banned. The only people newly affected today are those turning 18 right now. Every day there will be more. How well it works also depends on whether shops check properly and how much tobacco is sold in secret.",
-    "quellen": [
-     "NHS",
-     "Welsh Government",
-     "UK Government",
-     "North Northamptonshire Council"
-    ]
-   },
-   "alkoholsteuer": {
-    "titel": "German alcohol tax goes up today: spirits cost more, sparkling wine and wine get off",
-    "text": "From today Germany charges 20 per cent more tax on schnapps, gin, rum and the like. On a normal bottle that is about 73 cents, or 87 with sales tax. It is the first increase in almost 44 years. Sparkling wine was meant to go up too, but was let off the hook shortly before the end because winegrowers are having a hard time. Still wine has no tax of its own at all, and beer stays the same. Your body, by the way, doesn’t care which bottle the alcohol lives in. A little of the money goes into preventing addiction, but one million euros at most. The state expects 390 million for 2027.",
-    "bild": "A bottle of spirits wears a price tag with a 20, next to it stands a bottle of sparkling wine in sunglasses with a tag showing a zero, the sparrow looks sceptical",
-    "dich": "Children don’t have to do anything. Adults in Germany will probably soon pay a little more for spirits. Whether and when shop prices rise is up to makers and sellers.",
-    "check": [
-     "The new tax rates are given identically by the hospitality association Dehoga NRW, citing German customs, and by the consultancy PwC: 1,564 instead of 1,303 euros per 100 litres of pure alcohol.",
-     "The 73 cents apply to 0.7 litres at 40 per cent alcohol. The expected 390 million euros come from a drinks retailer citing a German parliament paper that we have not read ourselves.",
-     "Ready-mixed drinks with 10 to just under 15 per cent alcohol now also face the so-called alcopop tax. In return, the rate of that tax has come down."
-    ],
-    "frage": "Will people drink less because of it? That remains to be seen. According to Germany’s health ministry, even small amounts raise the risk of cancer and heart disease. One in three adults in Germany drinks enough to risk their health, the news programme tagesschau reports. Why sparkling wine and wine are treated differently has to do with the winegrowers, not with health.",
-    "quellen": [
-     "Dehoga NRW",
-     "PwC on the budget law",
-     "Report from the finance committee",
-     "Conalco, drinks retailer",
-     "tagesschau"
-    ],
+    "frage": "Does a ban like this work? Australia has had one for everyone under 16 since December 2025. According to the government there, millions of accounts were blocked. But it also admits that many children get around the age checks. For Greece there are no results yet after one day.",
     "sichtweisen": [
      [
-      "CDU/CSU, governing party",
-      "The rise is high but the first in almost 44 years, and it puts Germany in the middle in Europe. Winegrowers are in a difficult position, so sparkling wine is spared."
+      "Greek government",
+      "Children under 15 can’t yet tell the real and the digital world apart well enough. The law isn’t perfect, but you have to start somewhere."
      ],
      [
-      "Linda Heitmann, Greens",
-      "The increase is right in principle. It is worrying that wine and sparkling wine are left out, and more should be done against alcohol advertising."
+      "25 organisations, including Homo Digitalis",
+      "The dangers are real, but the ban goes too far. In the end everyone would have to prove their age, adults too. Better media education and apps that aren’t addictive would be the better way."
      ],
      [
-      "Martin Sichert, AfD",
-      "The party rejects higher taxes. People should be informed about the dangers, but not told how to live."
+      "A child psychiatrist from Greece",
+      "Children won’t stop, they will do it in secret. Then they won’t dare to ask adults for help when something goes wrong."
      ]
+    ],
+    "quellen": [
+     "Lawspot on the text of the law",
+     "To Vima",
+     "Associated Press on PBS",
+     "Homo Digitalis",
+     "Al Jazeera",
+     "Deutsche Welle"
     ]
    },
-   "us-autos": {
-    "titel": "USA bans cars from China and raises its tariff on cars from Canada",
-    "text": "The USA has locked the garage twice in one go. First, no cars from China may be sold there until at least 2042. There were hardly any anyway, because the tariff is over 100 per cent. That is a padlock on a bricked-up door. Second, the tariff on cars from Canada goes up from 25 to 35 per cent. A tariff is an extra charge when goods cross the border. But the USA and Canada build their cars together, and some cars cross the border several times before they are finished. President Trump says they will probably make a deal. First slam the door, then negotiate through the keyhole.",
-    "bild": "A small car stands in front of a bricked-up door that also has a big padlock on it, the sceptical sparrow sits on top of the wall",
-    "dich": "Outside North America you don’t have to do anything. These rules are about cars sold in the USA.",
+   "iran-angriffe": {
+    "titel": "Iran: the USA and Israel attack again, and Iran fires back",
+    "text": "At the end of February the USA and Israel began a war against Iran. Lately there had been no major fighting for months. Last night the two countries attacked again, in many cities and also in the capital, Tehran. Iran then fired missiles at Israel and, it says, at American bases in neighbouring countries as well. People have died. Iranian state media report three deaths in the city of Tabriz, and in Dubai one person was killed by falling debris. How many there are in total, nobody knows for certain this morning. Several countries had asked beforehand for talks instead.",
+    "bild": "A candle burns on a windowsill at night, the moon is shining outside, the sparrow sits beside it with its eyes closed",
+    "dich": "You don’t have to do anything. If this makes you sad or uneasy, talk to someone you trust. Anyone due to fly from Dubai today should check with their airline: Emirates has paused check-in there for now.",
     "check": [
-     "The higher tariff on Canada is announced by the White House itself. It only starts within a week of appearing in the official gazette. We did not find a fixed date.",
-     "Many Canadian cars are covered by a trade agreement. For them the tariff is only charged on the parts that don’t come from the USA.",
-     "The China law also covers cars from Russia, Iran and North Korea. The BBC writes that it is largely symbolic, because high tariffs had already closed the market."
+     "All three sides, the USA, Israel and Iran, confirm the attacks. Exactly what was hit and how many people died has not been checked independently yet. The internet in Iran is also almost completely down.",
+     "The Fordow nuclear site was hit too. Iran’s atomic energy organisation says there is no danger from radiation for people nearby. We found no independent confirmation.",
+     "US President Trump thinks it possible that Iran’s supreme leader was killed. Early this morning that was not confirmed."
     ],
-    "frage": "Is this about safety or about business? Supporters say both. Modern cars collect data, and it is not supposed to end up in China. At the same time US factories are to be protected. Trump himself said in September that Chinese factories in the USA would be fine by him. The new law bans those too.",
-    "quellen": [
-     "White House on Canada",
-     "China committee of the US House of Representatives",
-     "BBC on the China ban",
-     "BBC on Canada",
-     "tagesschau"
-    ],
+    "frage": "Why now? Trump says Iran is rapidly developing chemical weapons. According to the news agency AP he offered no evidence, and Iran has long denied having such weapons. CNN reports, citing unnamed sources, that US intelligence sees no imminent threat. On Sunday the US Congress gets a new majority that wants to end the war.",
     "sichtweisen": [
      [
-      "US government and lawmakers",
-      "Chinese cars endanger data and jobs, and Canada has treated the USA unfairly with its own counter-tariffs."
+      "Governments of the USA and Israel",
+      "Iran threatens others with its nuclear plans and other dangerous weapons. Those abilities must be destroyed now."
      ],
      [
-      "China’s foreign ministry",
-      "The USA is stretching the idea of national security too far. The ban harms American customers and doesn’t help industry."
+      "Iranian government",
+      "The attacks are a serious breach of the peace, and Iran may defend itself. It does not want to build nuclear weapons. The UN Security Council should meet at once."
      ],
      [
-      "Canada’s prime minister Mark Carney",
-      "The tariffs are unjustified and break the shared trade agreement. They harm car factories in all three countries of North America."
+      "Democrats in the US Congress",
+      "The war is reckless and expensive and must end. From next week they want to achieve that with a law."
      ]
+    ],
+    "quellen": [
+     "tagesschau",
+     "tagesschau, live blog",
+     "Associated Press on Yahoo",
+     "CNN, live blog",
+     "BBC"
     ]
    },
-   "unifil": {
-    "titel": "Lebanon: after almost 49 years the mission of the UN peacekeepers, Unifil, ends",
-    "text": "Soldiers from the United Nations have been keeping watch in the south of Lebanon since 1978. The United Nations is a union of almost all the countries in the world. The soldiers were there to observe, to mediate and to help the people who live there. As of today that mission is over, and around 7,500 soldiers will go home in the course of the year. But there is no peace there yet. Since March more than 4,300 people in Lebanon have died in Israeli attacks, according to the authorities there. Seven of the peacekeepers have also lost their lives since then. Who will keep watch in future is to be decided by the end of March.",
-    "bild": "A helmet lies on a packed travel bag by the sea, the sun is low over the water, the sparrow sits quietly beside it",
-    "dich": "You don’t have to do anything. Perhaps you know someone with family in Lebanon. Then it is kind simply to ask how they are.",
+   "altersvorsorgedepot": {
+    "titel": "Germany’s new pension savings account starts: the state adds money but is late itself",
+    "text": "Grown-ups are supposed to save money for later, when they are old. In Germany there used to be the so-called Riester pension for that, and according to consumer advocates it lost a lot of people’s trust. Since yesterday there has been something new with an even longer name: the Altersvorsorgedepot, a savings account for old age. The money goes, for example, into shares, which are tiny pieces of companies. It can grow, but it can also shrink. For the first 360 euros a year the state adds 50 cents per euro, after that 25 cents, 540 euros at most. At the start 263 contracts had been approved. Only the state’s own offer is still missing; the finance ministry is looking into how that might work. Late to its own party, and the cake is still under review.",
+    "bild": "A big piggy bank with reading glasses and a walking stick, the cheerful sparrow sits on its back next to a coin that is just dropping into the slot",
+    "dich": "This only applies in Germany. Adults there don’t have to hurry: old Riester contracts carry on, and the consumer advice centres see no reason to sign quickly. Support starts at 120 euros paid in per year. For each child there is up to 300 euros extra.",
     "check": [
-     "The end of the mission and the rules for leaving are set out in two UN Security Council resolutions, numbers 2790 and 2844. Unifil describes them on its own website.",
-     "Some tasks continue during the withdrawal, such as clearing mines. The withdrawal is due to be finished by the end of 2027.",
-     "The number of dead comes from the Lebanese authorities. We know it from a report by the Turkish news agency Anadolu and could not check it independently."
+     "The start and the top-ups are set out by Germany’s finance ministry and government. Only people who pay in 1,800 euros a year themselves get the 540 euros.",
+     "The 263 contracts were counted by the website Netz-Trends from a list kept by Germany’s central tax office. We did not recount them.",
+     "The simple standard product is unclear. The ministry says it is not available in January yet, but 87 contracts on the list have the word standard in their name. We could not check whether they meet all the rules for it."
     ],
-    "frage": "Did the peacekeepers achieve anything? People disagree. They could not prevent the war. But they reported violations, mediated between the armies and made aid deliveries possible. The German navy was part of it for 20 years too and trained Lebanon’s navy. According to the German newspaper taz, the EU is planning a new, much smaller mission with 150 experts.",
-    "quellen": [
-     "Unifil on UN resolution 2844",
-     "German armed forces",
-     "taz",
-     "Anadolu",
-     "The Defense Post"
-    ],
+    "frage": "What does the saving cost? With the standard account, costs may reduce the yearly return, meaning the gain, by one percentage point at most. That limit does not apply to the other contracts. One percentage point sounds tiny. But the consumer advice centres did the sums: with a six per cent return over 40 years it eats up about a third of the gains.",
     "sichtweisen": [
      [
-      "Lebanon’s representative at the UN",
-      "The country wants an international force to stay for a time, preferably from the United Nations. A gap must be avoided."
+      "German government",
+      "The new savings are cheaper, simpler and more flexible than Riester and bring higher gains. Self-employed people can now join in too."
      ],
      [
-      "Israel and the USA",
-      "The mission failed in its task because it did not stop the Hezbollah militia from building up weapons."
+      "Consumer advice centres",
+      "The reform promises many improvements. But expensive contracts and a big wave of selling are a risk, so people should look closely."
      ]
+    ],
+    "quellen": [
+     "German Federal Ministry of Finance",
+     "German Federal Government",
+     "Verbraucherzentrale, consumer advice centre",
+     "Netz-Trends"
     ]
    },
-   "tonga-duerre": {
-    "titel": "Drought in Tonga: water is running short, and the fireworks had to be in bed by ten",
-    "text": "Tonga is a kingdom of many small islands in the Pacific. All around it there is nothing but water, only sadly the salty kind. For drinking, people need rain, and that has been missing for months. So there has been a state of emergency since 19 November. More than 1.7 million litres of drinking water have already been handed out, most of it seawater with the salt taken out. Because everything is so dry, rockets were only allowed on New Year’s Eve from 6 to 10 p.m., and only in open places such as the shore or rugby fields. So at midnight it was officially quiet. The main culprit is El Niño. That is the name for when the Pacific Ocean gets unusually warm and muddles up the weather.",
-    "bild": "A big water tank is almost empty, a single drop falls from the tap into a bucket, the sparrow is amazed under a hot sun",
-    "dich": "You don’t have to do anything. If you are grumbling about rain today: in Tonga they would take it at once.",
+   "fluessiggas": {
+    "titel": "EU bans liquefied gas from Russia, after a last-minute shopping spree",
+    "text": "If you make natural gas very cold it turns liquid and fits on a ship. That is called LNG. Since yesterday this kind of gas from Russia may no longer enter the EU. The idea is that Russia gets less money for its war against Ukraine. It was decided back in January 2026, so it didn’t exactly come as a surprise. And what did buyers in the EU do in November? They fetched 84 per cent more Russian LNG than in October. That is like giving up sweets from Monday and quickly emptying the whole tin on Sunday.",
+    "bild": "A shopping trolley is piled high with gas bottles, above it a clock shows just before twelve, the sceptical sparrow sits on the handle",
+    "dich": "You don’t have to do anything. Germany’s economy ministry says the ban does not endanger supplies there. But gas could become more expensive because of crises around the world.",
     "check": [
-     "The state of emergency and the fireworks rules are reported by several news outlets in Tonga. On 17 December the emergency was extended until 14 January.",
-     "In early December fireworks were banned there altogether. Since 17 December the new, slightly looser rules have applied.",
-     "The amount of water comes from Tonga’s disaster management office. We don’t know whether everyone kept to the rules on New Year’s Eve."
+     "The ban is in EU Regulation 2026/261. For short contracts it has applied since April 2026, and since 1 January for the long ones too. In an emergency the European Commission may suspend it for up to four weeks.",
+     "The 84 per cent was worked out by the research institute CREA. Other reports about it rely on the same analysis.",
+     "Germany’s gas stores were 45.7 per cent full at the end of December, clearly less than in earlier years. The regulator there, the Bundesnetzagentur, takes that very seriously but considers the risk of tight supplies to be low."
     ],
-    "frage": "Is 1.7 million litres a lot? It sounds huge, but it is less than fits into an Olympic swimming pool, which is about 2.5 million litres. So it is help with the most necessary things and not a replacement for rain. The World Meteorological Organization expects El Niño to be strongest in January and then slowly weaken. The effects will probably last longer.",
+    "frage": "Does the EU now buy no energy from Russia at all? It still does. Gas through pipes may keep coming until the end of September, or the end of October if need be. Hungary and Slovakia may still buy Russian oil. And up to November 2026, 63 per cent of the EU’s LNG already came from the USA. If you depend less on one, you soon depend more on another.",
     "quellen": [
-     "Talanoa ʻo Tonga on the fireworks rules",
-     "Talanoa ʻo Tonga on the emergency",
-     "Matangi Tonga",
-     "Pacific Media Network"
+     "Council of the EU, published by the EU’s diplomatic service",
+     "Germany Trade & Invest on the regulation",
+     "CREA, analysis for November",
+     "Bundesnetzagentur, German energy regulator",
+     "tagesschau",
+     "Deutsche Welle"
     ]
    },
-   "brecht-pu": {
-    "titel": "Copyright in Germany: Bertolt Brecht is free from today, and so is Winnie-the-Pooh in English",
-    "text": "Whoever writes a story gets to decide who may print it. That is called copyright, and in Germany it lasts for 70 years after death. The poet Bertolt Brecht died in 1956. So did A. A. Milne, who invented Winnie-the-Pooh. Since midnight their texts have therefore belonged to everyone there. Well, almost. The Threepenny Opera stays protected until the end of 2043, because Elisabeth Hauptmann helped write it. And in Germany Pooh is only free in English: Harry Rowohlt’s German translation is protected until the end of 2085, the famous drawings until the end of 2046. So the bear may go out, but without pictures and without German. A bear of very little brain would give up at this point, and quite rightly.",
-    "bild": "An open book with wings flies out of an open birdcage, the sparrow is delighted",
-    "dich": "In Germany you may now copy out, perform and post Brecht’s own poems. Other rights can still apply to plays, songs and translations, so adults should check first. If you live elsewhere, your own country’s rules count.",
+   "kongo-pause": {
+    "titel": "DR Congo: a month’s pause in the fighting so that help can reach people",
+    "text": "The Democratic Republic of the Congo is a large country in the middle of Africa. In the east there has been fighting again and again for more than 30 years. Now the government and an alliance of rebels have agreed on a pause. Rebels are fighters who stand against the government. Since Thursday evening the weapons are meant to be silent for a month. During that time helpers and medicine are supposed to get through. That is urgent, because the serious disease Ebola is also spreading in the east. More than 7,000 people have died of it since May.",
+    "bild": "A barrier stands open, a lorry with a big heart on its side drives towards it, the sparrow stands quietly by the roadside",
+    "dich": "You don’t have to do anything. Little is heard about this country, although very many people there need help. Just knowing about it is a start.",
     "check": [
-     "The 70 years are in Germany’s copyright law. Counting starts at the end of the year of death, which is why this always happens on New Year’s Day.",
-     "The exceptions for individual Brecht plays come from his publisher, Suhrkamp. It earns money from the rights, so it has an interest of its own. But the law also says that for works with several authors, what counts is who lived longest.",
-     "The dates for the German Pooh edition were worked out by the website Dr. Web from the years of death: Rowohlt died in 2015, the illustrator Shepard in 1976."
+     "The United Nations welcomes the agreement, and both sides published it together. It can be extended if both agree.",
+     "The pause covers parts of the provinces of North and South Kivu. The province of Ituri, where Ebola is worst, is not included.",
+     "The Ebola figures come from the country’s health authorities, most recently 7,184 deaths. Reports differ on how many people have fled in South Kivu alone. The United Nations speaks of more than 600,000."
     ],
-    "frage": "Does this apply everywhere? No, every country has its own rules. In Spain, according to the publisher, Brecht’s works stay protected until at least the end of 2036. Even in Germany it depends on the edition: a new foreword or new notes can have rights of their own.",
+    "frage": "Will the pause hold this time? That is open. There were agreements in July and December 2025, and neither ended the fighting. An expert from the organisation Crisis Group says he is very cautiously optimistic. The World Health Organization had asked for six months of calm so that Ebola can be stopped.",
+    "sichtweisen": [
+     [
+      "USA and United Nations",
+      "The neighbouring country Rwanda supports the M23 militia, which belongs to the rebel alliance."
+     ],
+     [
+      "Government of Rwanda",
+      "It does not support M23. Rwanda has legitimate worries about its own security, and Congo’s government has failed to end the unrest itself."
+     ]
+    ],
     "quellen": [
-     "German Copyright Act, section 64",
-     "Suhrkamp publishing house",
-     "Dr. Web",
-     "evangelisch.de on 100 years of Pooh"
+     "UN News on allAfrica",
+     "allAfrica",
+     "Al Jazeera"
+    ]
+   },
+   "norwegen-autos": {
+    "titel": "Norway: 98 in 100 new cars are electric, and in December there was a scramble",
+    "text": "In 2026 more new cars took to the road in Norway than ever before: 191,842. Of those, 98.2 per cent run on electricity alone. One new car in five is from a Chinese brand. The calendar is where it gets funny. In the whole of January 2,218 new cars were registered; on 29 December it was 4,306 in a single day. The reason was not a sudden love of cars but a tax that went up at New Year. So grown-ups also leave their homework until the last evening.",
+    "bild": "A car is plugged into a charging point with a long cable, next to it a big calendar page shows the number 31, the cheerful sparrow stands on the car roof",
+    "dich": "You don’t have to do anything. Other countries have other rules and other taxes.",
+    "check": [
+     "The figures come from OFV, Norway’s road traffic federation, which analyses the register. The news agency Reuters gives the same shares.",
+     "This is only about new cars. Of all the cars on Norway’s roads almost four in ten are electric, and one in four is at least 15 years old.",
+     "What counts as a Chinese brand is a matter of opinion. The federation includes Polestar and Smart and arrives at 20.1 per cent. Another count without Smart comes to 18.9 per cent."
+    ],
+    "frage": "Are people in Norway simply very green? Above all, the state made it cheap. The head of the federation says so himself: when diesel paid off, people bought diesel, and when electric paid off, they bought electric. In the EU around 22 in 100 new cars were electric from January to August 2026. At the same time Norway’s security authority warns that it is unclear where the data from Chinese cars goes.",
+    "quellen": [
+     "OFV, road traffic federation",
+     "Reuters on Global Banking & Finance Review",
+     "Yahoo Finance on the comparison with the EU",
+     "TeslAnt on the other count"
     ]
    }
   }

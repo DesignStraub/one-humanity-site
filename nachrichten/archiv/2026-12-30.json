@@ -107,7 +107,9 @@
      "https://www.heise.de/hintergrund/Digitale-Brieftasche-d-you-Wie-die-deutsche-EUDI-Wallet-funktioniert-11569482.html",
      "Fachportal"
     ]
-   ]
+   ],
+   "korrektur": "Der Start klappt offenbar wie geplant: Laut Deutschlandfunk gibt es die App ab heute Mittag. Eine Funktion fehlt aber, ein Bankkonto kann man damit vorerst nicht eröffnen. Das Bundesamt für Sicherheit in der Informationstechnik hat laut t-online nichts gegen den Start, verlangt aber Nachbesserungen. Den richtigen Link zum Herunterladen gibt es auf d-you.gov.de.",
+   "korrektur_en": "The launch seems to be going as planned: according to the radio station Deutschlandfunk, the app is available from midday today. But one feature is missing; for now you can’t use it to open a bank account. Germany’s office for IT security has no objection to the launch, t-online reports, but demands improvements. The correct download link is on d-you.gov.de."
   },
   {
    "id": "kanzlerwahl",
@@ -477,5 +479,5 @@
    ]
   ]
  },
- "geaendert": "2026-12-31T07:17:01+01:00"
+ "geaendert": "2027-01-02T07:16:52+01:00"
 }

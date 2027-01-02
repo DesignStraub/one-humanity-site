@@ -1,5 +1,40 @@
 [
  {
+  "datum": "2027-01-02",
+  "meldungen": [
+   [
+    "griechenland-social-media",
+    "Griechenland: Social Media ist für Kinder unter 15 Jahren jetzt verboten",
+    "Greece: social media is now banned for children under 15"
+   ],
+   [
+    "iran-angriffe",
+    "Iran: Die USA und Israel greifen wieder an, der Iran schießt zurück",
+    "Iran: the USA and Israel attack again, and Iran fires back"
+   ],
+   [
+    "altersvorsorgedepot",
+    "Altersvorsorgedepot startet: Der Staat gibt Geld dazu, kommt selbst aber zu spät",
+    "Germany’s new pension savings account starts: the state adds money but is late itself"
+   ],
+   [
+    "fluessiggas",
+    "EU verbietet Flüssiggas aus Russland, und kurz vorher wurde noch gehamstert",
+    "EU bans liquefied gas from Russia, after a last-minute shopping spree"
+   ],
+   [
+    "kongo-pause",
+    "Kongo: Ein Monat Kampfpause, damit Hilfe zu den Menschen kommt",
+    "DR Congo: a month’s pause in the fighting so that help can reach people"
+   ],
+   [
+    "norwegen-autos",
+    "Norwegen: 98 von 100 neuen Autos sind elektrisch, und im Dezember wurde gedrängelt",
+    "Norway: 98 in 100 new cars are electric, and in December there was a scramble"
+   ]
+  ]
+ },
+ {
   "datum": "2027-01-01",
   "meldungen": [
    [
