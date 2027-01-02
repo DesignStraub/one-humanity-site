@@ -1025,6 +1025,38 @@ window.OH_PROJECTS = [
         }
       },
       {
+        src: 'img/pc-gehaeuse-card.jpg', w: 1600, h: 1067,
+        caption: { de: 'Die Grafikkarte liegt flach und darf bis 28 cm lang sein', en: 'The graphics card lies flat and can be up to 28 cm long' },
+        alt: {
+          de: 'Render: Die dunkle Grafikkarte schwebt über dem offenen weißen Gehäuse, darunter die Luftschlitze in der Aluplatte',
+          en: 'Render: the dark graphics card floats above the open white case, with the air slots in the aluminium plate below'
+        }
+      },
+      {
+        src: 'img/pc-gehaeuse-intake.jpg', w: 1600, h: 1067,
+        caption: { de: 'Luftschlitze über die ganze Kartenlänge, die Stütze lässt sich auf die Karte einstellen', en: 'Air slots along the full length of the card, and a support that adjusts to it' },
+        alt: {
+          de: 'Render aus der Nähe: lange Reihen von Luftschlitzen in der Aluplatte, umrahmt von schwarzem Moosgummi, davor die schwarze Kartenstütze mit weichem Schuh',
+          en: 'Close-up render: long rows of air slots in the aluminium plate framed by black foam rubber, with the black card support and its soft pad in front'
+        }
+      },
+      {
+        src: 'img/pc-gehaeuse-wiring.jpg', w: 1600, h: 1067,
+        caption: { de: 'Jedes Kabel hat seinen festen Weg', en: 'Every cable has its own route' },
+        alt: {
+          de: 'Render von oben: weiße Kabel laufen in sauberen Bögen zwischen Riserkabel und Prozessorkühler nach hinten',
+          en: 'Top view render: white cables run in clean curves between the riser cable and the processor cooler to the back'
+        }
+      },
+      {
+        src: 'img/pc-gehaeuse-glass.jpg', w: 1600, h: 1067,
+        caption: { de: 'Obendrauf kommt eine Glasscheibe im Standardmaß 40 × 30 cm', en: 'A standard 40 × 30 cm glass pane goes on top' },
+        alt: {
+          de: 'Render von hinten: Die Glasscheibe schwebt über dem fertig eingerichteten Gehäuse mit Netzteil, Kühler und Grafikkarte',
+          en: 'Render from behind: the glass pane floats above the finished case with power supply, cooler and graphics card'
+        }
+      },
+      {
         src: 'img/pc-gehaeuse-inside.jpg', w: 1600, h: 1200,
         caption: { de: 'Luftweg: frische Luft von rechts und unten, warme Luft links hinaus', en: 'Airflow: fresh air from the right and below, warm air out on the left' },
         alt: {
@@ -1045,29 +1077,35 @@ window.OH_PROJECTS = [
       href: 'https://github.com/DesignStraub/flat-pc-case',
       label: { de: 'CAD & Anleitung auf GitHub', en: 'CAD & guide on GitHub' }
     },
+    follow: {
+      href: 'https://www.youtube.com/shorts/6xGCjyeoMuk',
+      label: { de: 'Video ansehen', en: 'Watch the video' }
+    },
     de: {
       title: 'Flaches PC-Gehäuse',
       tagline: 'Ein Mini-ITX-PC, der flach auf dem Schreibtisch liegt.',
-      text: 'Ein weißes Gehäuse aus dem 3D-Drucker mit einer Glasplatte obendrauf, nur 9 cm hoch. Zwei gedruckte Schieber halten das Glas, ganz ohne Kleber. Die Grafikkarte liegt flach auf einem flexiblen Adapterkabel und saugt frische Luft von unten, zwei Lüfter schieben die warme Luft links hinaus. Eine Aluplatte trägt alle Bauteile. Das Weltherz auf der Front ist der Einschalter. Fertig konstruiert und überschlagen, aber noch nicht gebaut.',
+      text: 'Ein weißes Gehäuse aus dem 3D-Drucker mit einer Glasplatte obendrauf, nur 9 cm hoch. Zwei gedruckte Schieber halten das Glas, ganz ohne Kleber. Die Grafikkarte liegt flach auf einem flexiblen Adapterkabel und saugt auf ganzer Länge frische Luft von unten, zwei Lüfter schieben die warme Luft links hinaus. Eine Aluplatte trägt alle Bauteile. Das Weltherz auf der Front ist der Einschalter. Fertig konstruiert und überschlagen, aber noch nicht gebaut.',
       facts: ['41 × 32 × 9 cm', 'Mini-ITX, SFX-Netzteil', 'Grafikkarte bis 28 cm', '3D-Druck, Glas, Alu'],
       timeline: [
         { state: 'done', text: 'Konstruktion in Fusion 360, Druckteile auf Kollisionen und Druckbett geprüft' },
         { state: 'done', text: 'Wärme überschlagen und Luftführung verbessert' },
         { state: 'done', text: 'Kabelwege geplant, auch fürs Netzkabel im Gehäuse' },
         { state: 'done', text: 'CAD, Druckdateien, Stückliste mit Kosten und Montageanleitung auf GitHub' },
+        { state: 'done', text: 'Video zum Aufbau' },
         { state: 'next', text: 'Als Nächstes: Probedruck, Temperaturen messen' }
       ]
     },
     en: {
       title: 'Flat PC case',
       tagline: 'A Mini-ITX PC that lies flat on your desk.',
-      text: 'A white 3D-printed case with a glass plate on top, only 9 cm tall. Two printed sliders hold the glass, without any glue. The graphics card lies flat on a flexible riser cable and draws fresh air from below, while two fans push the warm air out on the left. An aluminium plate carries all the parts. The world heart on the front is the power button. Fully designed, with rough calculations, but not built yet.',
+      text: 'A white 3D-printed case with a glass plate on top, only 9 cm tall. Two printed sliders hold the glass, without any glue. The graphics card lies flat on a flexible riser cable and draws fresh air from below along its full length, while two fans push the warm air out on the left. An aluminium plate carries all the parts. The world heart on the front is the power button. Fully designed, with rough calculations, but not built yet.',
       facts: ['41 × 32 × 9 cm', 'Mini-ITX, SFX power supply', 'Graphics cards up to 28 cm', '3D print, glass, aluminium'],
       timeline: [
         { state: 'done', text: 'Designed in Fusion 360, printed parts checked for collisions and bed size' },
         { state: 'done', text: 'Rough heat calculation and improved airflow' },
         { state: 'done', text: 'Cable routes planned, including the mains cable inside the case' },
         { state: 'done', text: 'CAD, print files, parts list with costs and assembly guide on GitHub (in German)' },
+        { state: 'done', text: 'Build video' },
         { state: 'next', text: 'Next: test print, measure temperatures' }
       ]
     }
